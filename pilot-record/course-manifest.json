@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "courseRevision": "block1-sha256:02a63820e82a12da4362d46fb39f3fb2eaf551d870c142db1bb5f8a5ca968fbe",
+  "files": [
+    {
+      "path": "READ-ME.txt",
+      "bytes": 231,
+      "sha256": "7ec469bb4ac5dd2aa03445dacc94cd98d7794d3add31b1d29f32d746f1f4669e"
+    },
+    {
+      "path": "assets/algorithm-lab.js",
+      "bytes": 1617,
+      "sha256": "6cef7cc799fe2fc5c03055bd0b0d4b2393281a6c115707ba8dfdc7c91d5e0a7e"
+    },
+    {
+      "path": "assets/app.js",
+      "bytes": 31933,
+      "sha256": "1ccfcfd3c65959e64e49690888a53ff3e9e5180c2562919f707a63030d9cb215"
+    },
+    {
+      "path": "assets/arithmetic.js",
+      "bytes": 6306,
+      "sha256": "79133192a74e6e5c94a9fef7cdcb89f6d5c37694f542337beff36c3c56b3aa50"
+    },
+    {
+      "path": "assets/boundaries-lab.js",
+      "bytes": 2558,
+      "sha256": "562c8a0be7782b3d9417067ac4cb1cd37c605b7a88c06313a9dcea20da834acf"
+    },
+    {
+      "path": "assets/choices-lab.js",
+      "bytes": 2077,
+      "sha256": "af13c1efeadb0a974384e17f4660c9d85b1afd541f9ffff06132d8e297b439b4"
+    },
+    {
+      "path": "assets/debugger-lab.js",
+      "bytes": 2980,
+      "sha256": "a29d66d2835078cb7408e374b867413c4498f3219ba54a3cad0628a4cab831fd"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "bytes": 270,
+      "sha256": "c0c3eaec4f15e26bbf9494f990caa2dc41b667b7b1c8e7b2c0b123cae8f80628"
+    },
+    {
+      "path": "assets/for-lab.js",
+      "bytes": 2776,
+      "sha256": "9f2a8e80bd0d7dc87880e7f2dd91dfd23e898f6fbf18cdf513e0a227f6eb0959"
+    },
+    {
+      "path": "assets/gate-lab.js",
+      "bytes": 3088,
+      "sha256": "d5627f2316313f3fa3ac71c08f351b67c2c0f1d13ad7c30066691e084cca0c9e"
+    },
+    {
+      "path": "assets/git-lab.js",
+      "bytes": 2215,
+      "sha256": "edda0b6ec3fef25e9c21d2ead254a6f8f2a7bfe7c5a4503b69c7cd2b55a34bc3"
+    },
+    {
+      "path": "assets/input-loop-lab.js",
+      "bytes": 3535,
+      "sha256": "d5b5c62da03df2159124770ca383ad76c936b089b8480bd21a6d585bc9d93b75"
+    },
+    {
+      "path": "assets/lesson-unit.js",
+      "bytes": 12350,
+      "sha256": "3bfb03daa795c3b4c6a5d160e2766dc832e3ccb5781c22779fc479bd76c8d745"
+    },
+    {
+      "path": "assets/loops-lab.js",
+      "bytes": 2534,
+      "sha256": "3a4bc1bdc534a51d6e30fa872ba573cc54705514b53863c672b96417f5f17c68"
+    },
+    {
+      "path": "assets/menu-lab.js",
+      "bytes": 2981,
+      "sha256": "da0fb36d0b948ffc4c5f541fac655d7500d2779124f12a8b22142dc87515f84e"
+    },
+    {
+      "path": "assets/method-lab.js",
+      "bytes": 2927,
+      "sha256": "29937c8f1628da2025fe429f3f48ebf03be3d7ce8691d487bba8a4c102e0f3a0"
+    },
+    {
+      "path": "assets/nested-lab.js",
+      "bytes": 3928,
+      "sha256": "ff01d31fcdfa54d7629fc2da6c81aeacec9991ab4bc6b11c453652e850fdbfc7"
+    },
+    {
+      "path": "assets/primitive-lab.js",
+      "bytes": 1442,
+      "sha256": "375ed792a4e6162120a722d8ea7a5b9c0c7b1f3e555de35a997df79b5a00efef"
+    },
+    {
+      "path": "assets/remote-lab.js",
+      "bytes": 2759,
+      "sha256": "ed15085d1daff5e8eddd1d47bea0e846162e7f147b933658670e3d1af3350275"
+    },
+    {
+      "path": "assets/style.css",
+      "bytes": 35672,
+      "sha256": "a0c6c92bc5f21acd5d20c1d543c3c4dbf2cce6c945109ef9c9a7fb0cbd7c098a"
+    },
+    {
+      "path": "downloads/algorithm-design-and-bounded-practice.pdf",
+      "bytes": 143021,
+      "sha256": "1798c0ff87a28f1dde3873698b00fade5a107262f071ddcebe0e319fdd26f053"
+    },
+    {
+      "path": "downloads/arithmetic-and-integer-division.pdf",
+      "bytes": 115856,
+      "sha256": "4b97608bd2a4b5990fd47c4b8efb13f6d2a44301f4280c4b5b649a0c0a31bb67"
+    },
+    {
+      "path": "downloads/block-1-assessor-guide.pdf",
+      "bytes": 116366,
+      "sha256": "23ba2c8f34da15fb0bd5cbc095f4253cece544c57be26953e4a7b2395ac0c257"
+    },
+    {
+      "path": "downloads/block-1-concept-ledger.md",
+      "bytes": 7247,
+      "sha256": "68848c63cc0b2b9ea24f9997a8a6d8d8c18434101c915f56219cda8071053eda"
+    },
+    {
+      "path": "downloads/block-1-first-round.md",
+      "bytes": 6376,
+      "sha256": "cabe9d4d1b6a188220d28c526e0c3db500c03d27187b5f1b5051feaf5583b891"
+    },
+    {
+      "path": "downloads/block-1-independent-gate.pdf",
+      "bytes": 129232,
+      "sha256": "12f5aa200ae2fec811b26ff7cf09a4e226251be034172b92a19e13dfebfede03"
+    },
+    {
+      "path": "downloads/block-1-pilot-protocol.md",
+      "bytes": 15159,
+      "sha256": "99b8689d4bd0e7caa70da94efdd3c35e0d31090ba9d7af89f8da7318d9959544"
+    },
+    {
+      "path": "downloads/block-1-pilot-tools.zip",
+      "bytes": 13538,
+      "sha256": "18d7e98ac3270f85488f6fc2cf3c4cc7de723259cc7967dcdd71b56a16a3dc54"
+    },
+    {
+      "path": "downloads/block-1-readiness-and-pilot.pdf",
+      "bytes": 80036,
+      "sha256": "adf5720f66a3224e663bcaca92c8b9a03f1513d5d0972dd78a4dcc83510e70b5"
+    },
+    {
+      "path": "downloads/block-1-reasoning-bank.md",
+      "bytes": 46518,
+      "sha256": "3ab3871d3e760b3494d26cf9dbecf81fb7f0780828414ab2d0aac4302d20facc"
+    },
+    {
+      "path": "downloads/boundaries-and-debugging.pdf",
+      "bytes": 129377,
+      "sha256": "42023f4efa42181cc902f94b7244e0c97e7ce4adeeeb1d91973c8fde6a47b557"
+    },
+    {
+      "path": "downloads/comparisons-and-boolean-expressions.pdf",
+      "bytes": 127768,
+      "sha256": "c591ea21d1bdd19e7607c89c7ae0af1d92d9e003ef248686ef2122e6acfd067e"
+    },
+    {
+      "path": "downloads/console-program-with-methods.pdf",
+      "bytes": 127424,
+      "sha256": "36d175666533c85ec9a2b71bad4ba0c4bad62dc5c7fcb898d34b336c7fe32b8a"
+    },
+    {
+      "path": "downloads/counted-loops-with-for.pdf",
+      "bytes": 123734,
+      "sha256": "d1b6328f23eca1c29c566dce6dbf30808c03161b15e4afcaf60d45793aab14ca"
+    },
+    {
+      "path": "downloads/curriculum-and-teacher-notes.md",
+      "bytes": 52240,
+      "sha256": "0af54659937652d41ada7e8236fa807b029248f55d8946b286617344e189e0d3"
+    },
+    {
+      "path": "downloads/debugging-loops-with-breakpoints.pdf",
+      "bytes": 125370,
+      "sha256": "ed1d0b1d1e4a516ad125122d3a5066211bfff7129285ef5f69f9dd80ff398b33"
+    },
+    {
+      "path": "downloads/decisions-with-if-else.pdf",
+      "bytes": 128025,
+      "sha256": "174d0ee8bf7283daf54106d7053f92cce3d086ef3c7d0801d3dad73b8c1df828"
+    },
+    {
+      "path": "downloads/first-independent-checkpoint.pdf",
+      "bytes": 120798,
+      "sha256": "159e96b804e18a4d68eebe1f926e08ff6b31dc058e91ea4d22efde74d6c5ab5a"
+    },
+    {
+      "path": "downloads/input-loops-and-stopping-rules.pdf",
+      "bytes": 127305,
+      "sha256": "1fed97be2f4d9df8f18bed1f75114e627095abe5090d48f7bbb57ec7db7d6428"
+    },
+    {
+      "path": "downloads/java-practice.zip",
+      "bytes": 95926,
+      "sha256": "ca72fd17dfcb54f99761efc8c2231f43800fc84a8affb70a73ceb2631bf4e4df"
+    },
+    {
+      "path": "downloads/keyboard-input.pdf",
+      "bytes": 125416,
+      "sha256": "8dbd290e4a5d0e94f72ad61ec5bbe3a95e02823f7615fdf6d4b376954f74ab09"
+    },
+    {
+      "path": "downloads/nested-loops-and-loop-control.pdf",
+      "bytes": 123863,
+      "sha256": "600495b3ce994a2e5389fdcc30ddd4489d46b5e79464e2a01f34b54add346b6b"
+    },
+    {
+      "path": "downloads/primitive-details-and-output-reference.pdf",
+      "bytes": 135785,
+      "sha256": "62d0b7b7c8c8451d5a9f5935cb8270cb3d3a7acc473db66c2da7820b762bf379"
+    },
+    {
+      "path": "downloads/readable-updates-and-menu-choices.pdf",
+      "bytes": 124116,
+      "sha256": "1ba4f8c5c4087a4311a1a0a2c04da5706e7f9cd167a6cc3ced78e44063d4711d"
+    },
+    {
+      "path": "downloads/repetition-with-while.pdf",
+      "bytes": 125417,
+      "sha256": "27e7a99ab43ea3b3e811db0da705a82aeaaeecfdcb8a813289211b532204c6d0"
+    },
+    {
+      "path": "downloads/save-meaningful-versions-with-git.pdf",
+      "bytes": 125966,
+      "sha256": "07463623a2f188b6cffe43fc4beb2c1710791b01ff3ae9763572fb348002bec8"
+    },
+    {
+      "path": "downloads/share-a-repository-with-git-remotes.pdf",
+      "bytes": 126106,
+      "sha256": "75196f031323996975642f82d5c5ad64c038273ebdc79c1768c0355a4ec63f67"
+    },
+    {
+      "path": "downloads/simple-methods-and-parameters.pdf",
+      "bytes": 124085,
+      "sha256": "9dbe5de974d89630e3d6cb24b10d0beea65bd28bfc21aa5404b91cd7af869dcf"
+    },
+    {
+      "path": "downloads/types-names-and-conversions.pdf",
+      "bytes": 122458,
+      "sha256": "a2f815906f32cf370a269af79bc912b466ec7925bd71d693281ecde19a3c8466"
+    },
+    {
+      "path": "downloads/variables-and-assignment-revised.pdf",
+      "bytes": 124164,
+      "sha256": "82661e6a0ffc899683b05c34e87ca1b4ee06b989f72379557da2658fdfbd1ea2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1535083,
+      "sha256": "895bd91c9976d16af7bf86bf2d3c3f73cbbe69778fd43b6902b9eb8ad76144da"
+    }
+  ],
+  "status": "Course fingerprint only; no learner observations or mastery decision."
+}

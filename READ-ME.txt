@@ -1,0 +1,1 @@
+Extract this entire ZIP before opening index.html. Keep assets and downloads beside it. Install a JDK before disconnecting. Browser progress is local; use export/import when switching copies. The PDF and Java ZIP are in downloads.

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "pilotId": "block1-round-01",
+  "courseRevision": "block1-sha256:02a63820e82a12da4362d46fb39f3fb2eaf551d870c142db1bb5f8a5ca968fbe",
+  "learners": [],
+  "learnerTemplate": {
+    "id": null,
+    "priorExperience": null,
+    "scopeUnits": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "includesPrelude": true,
+    "completedUnits": [],
+    "preludeCompleted": false,
+    "sessions": [],
+    "observations": [],
+    "withdrawalReason": null
+  },
+  "sessionTemplate": {
+    "id": null,
+    "unit": null,
+    "phase": "study",
+    "category": "teaching",
+    "startedAt": null,
+    "endedAt": null,
+    "activeMinutes": null,
+    "breakMinutes": 0,
+    "waitingMinutes": 0,
+    "teacherMinutes": null,
+    "learnerPresent": true,
+    "notes": "Record measurement source, help and first divergence",
+    "artifact": null
+  },
+  "observationTemplate": {
+    "dimension": "trace",
+    "level": "pending",
+    "date": null,
+    "assessor": null,
+    "artifact": null,
+    "freshTask": false,
+    "substantialHelp": false,
+    "permittedDocumentation": false,
+    "baselineDimension": null,
+    "baselineDate": null,
+    "baselineArtifact": null,
+    "targetDelayDays": null
+  }
+}
