@@ -1,0 +1,529 @@
+{
+  "title": "Go deeper: under the hood and the same idea elsewhere",
+  "note": "Every program here is run in Java 21, Python 3 and Node.js by scripts/verify_foundations.py, and each stated output must match the real run.",
+  "units": {
+    "runtime": {
+      "underTheHood": [
+        "Java uses a compiler: a program that translates your whole file before anything runs. Python and JavaScript are usually run by an interpreter: a program that reads your code and carries it out as it goes. The difference is less sharp than it sounds. Python quietly compiles to its own bytecode too, and modern JavaScript engines compile hot code to machine instructions while it runs.",
+        "Before any of that, the compiler reads your text as tokens: the smallest meaningful pieces. System.out.println(\"Hi\"); is the tokens System . out . println ( \"Hi\" ) ;. Grammar rules (the syntax) decide which arrangements of tokens are allowed. A missing semicolon is a grammar error: the tokens are fine, the arrangement is not.",
+        "Every language you will ever meet has this pipeline: text, tokens, grammar, meaning, then execution. If you ever build your own language, those are exactly the stages you will write."
+      ],
+      "elsewhere": {
+        "intro": "The smallest program that prints one line, in three languages:",
+        "java": "System.out.println(\"Hello, world\");",
+        "python": "print(\"Hello, world\")",
+        "javascript": "console.log(\"Hello, world\");",
+        "outputs": {
+          "java": "Hello, world",
+          "python": "Hello, world",
+          "javascript": "Hello, world"
+        },
+        "same": [
+          "All three send text to standard output and end the line.",
+          "Text in double quotes is a string literal in all three."
+        ],
+        "different": [
+          "Java needs the class and main wrapper around this line; Python and JavaScript can run the line on its own.",
+          "Java and JavaScript end statements with a semicolon; Python ends them with the line break."
+        ]
+      }
+    },
+    "ide": {
+      "underTheHood": [
+        "An IDE keeps compiling your code in the background as you type. It builds a tree of your program (a syntax tree) so it knows that a word is a method name or a variable, which is how it can colour code, find errors and suggest fixes.",
+        "A debugger works by asking the running program to stop. The JVM has a built-in debugging interface; IntelliJ connects to it, sets a breakpoint at a line and is told when the program reaches it. While paused, the debugger reads the current values straight out of the running program's memory."
+      ],
+      "elsewhere": {
+        "intro": "The StepThrough program in three languages. Every language has a debugger that can pause on any of these lines.",
+        "java": "int points = 0;\nSystem.out.println(points);\npoints = points + 5;\npoints = points + 3;\nSystem.out.println(points);\npoints = points * 2;\nSystem.out.println(points);",
+        "python": "points = 0\nprint(points)\npoints = points + 5\npoints = points + 3\nprint(points)\npoints = points * 2\nprint(points)",
+        "javascript": "let points = 0;\nconsole.log(points);\npoints = points + 5;\npoints = points + 3;\nconsole.log(points);\npoints = points * 2;\nconsole.log(points);",
+        "outputs": {
+          "java": "0\n8\n16",
+          "python": "0\n8\n16",
+          "javascript": "0\n8\n16"
+        },
+        "same": [
+          "The same lines run in the same order, and the values change the same way.",
+          "A breakpoint in any of them pauses before the highlighted line runs."
+        ],
+        "different": [
+          "Python's built-in debugger starts when the code calls breakpoint(); JavaScript has a debugger; statement. In Java you set breakpoints from the IDE."
+        ]
+      }
+    },
+    "lesson": {
+      "underTheHood": [
+        "Memory is a long row of numbered cells, each holding a small number. A variable is a name the compiler gives to one of those places. int score = 0; asks for 32 bits of space, calls it score, and stores the pattern for 0 there.",
+        "Assignment copies a value into that place. score = score + 1; reads the bits stored for score, adds 1 using the processor, and writes the result back to the same place. Nothing links score to the old value afterwards: it simply holds new bits.",
+        "Read as tokens, int score = 0; is: the keyword int, the name score, the symbol =, the literal 0 and the symbol ;. The = sign does not mean equals as in maths; it means store."
+      ],
+      "elsewhere": {
+        "intro": "A score that starts at 0 and gains two points, in three languages:",
+        "java": "int score = 0;\nscore = score + 1;\nscore = score + 1;\nSystem.out.println(score);",
+        "python": "score = 0\nscore = score + 1\nscore = score + 1\nprint(score)",
+        "javascript": "let score = 0;\nscore = score + 1;\nscore = score + 1;\nconsole.log(score);",
+        "outputs": {
+          "java": "2",
+          "python": "2",
+          "javascript": "2"
+        },
+        "same": [
+          "A variable is a named place; = stores a value; the right side is worked out first."
+        ],
+        "different": [
+          "Java states the type (int) when declaring. Python and JavaScript do not: their variables can hold any kind of value, and the type travels with the value instead (dynamic typing).",
+          "JavaScript declares with let; Python creates the variable the first time you assign it."
+        ]
+      }
+    },
+    "arithmetic": {
+      "underTheHood": [
+        "The compiler turns 2 + 3 * 4 into a tree. The * sits lower in the tree, so it is worked out first, and its result becomes one input of the +. Precedence is not a separate rule to memorise: it is simply the shape of that tree. Parentheses force a different shape.",
+        "Integer division is a different processor instruction from fractional division. When both operands are int, Java uses the integer instruction, which throws the fraction away."
+      ],
+      "code": "      +\n     / \\\n    2   *\n       / \\\n      3   4      2 + 3 * 4 is 2 + (3 * 4) = 14",
+      "elsewhere": {
+        "intro": "Seven sweets shared between two people, in three languages. Watch the division carefully: the languages disagree.",
+        "java": "System.out.println(7 / 2);\nSystem.out.println(7 % 2);\nSystem.out.println(-7 / 2);",
+        "python": "print(7 // 2)\nprint(7 % 2)\nprint(-7 // 2)",
+        "javascript": "console.log(Math.trunc(7 / 2));\nconsole.log(7 % 2);\nconsole.log(Math.trunc(-7 / 2));",
+        "outputs": {
+          "java": "3\n1\n-3",
+          "python": "3\n1\n-4",
+          "javascript": "3\n1\n-3"
+        },
+        "same": [
+          "% gives the remainder for positive numbers in all three.",
+          "Precedence (* before +) is the same in all three."
+        ],
+        "different": [
+          "In Python and JavaScript, 7 / 2 is 3.5. Python uses // for whole-number division; JavaScript has no integer division, so you truncate with Math.trunc.",
+          "With negative numbers, Python's // rounds down (-4) while Java rounds toward zero (-3). Always check how a new language divides negative numbers."
+        ]
+      }
+    },
+    "types": {
+      "underTheHood": [
+        "Everything in memory is bits. A type tells the computer how to read them. The same 32 bits can mean a whole number in one type and something completely different in another.",
+        "A double stores numbers in binary scientific notation (the IEEE 754 standard). Just as 1/3 has no exact decimal form, 0.1 has no exact binary form, so it is stored very slightly wrong. Almost every language uses the same standard, so they all share this surprise.",
+        "Java checks types before the program runs (static typing): putting text into an int variable is a compiler error. Python and JavaScript check while running (dynamic typing)."
+      ],
+      "elsewhere": {
+        "intro": "Adding 0.1 and 0.2 in three languages:",
+        "java": "System.out.println(0.1 + 0.2);",
+        "python": "print(0.1 + 0.2)",
+        "javascript": "console.log(0.1 + 0.2);",
+        "outputs": {
+          "java": "0.30000000000000004",
+          "python": "0.30000000000000004",
+          "javascript": "0.30000000000000004"
+        },
+        "same": [
+          "All three use the same IEEE 754 doubles, so all three print the same imprecise answer. This is a fact about binary, not a Java bug."
+        ],
+        "different": [
+          "Java's int overflows past 2147483647. Python's whole numbers grow as large as memory allows and never overflow. JavaScript stores every number as a double, so whole numbers above 9007199254740992 lose precision instead."
+        ]
+      }
+    },
+    "input": {
+      "underTheHood": [
+        "Keyboard input reaches your program as a stream: a queue of characters that arrive one after another. Pressing Enter adds a newline character to the end of the line and releases the line to the program. Reading a line takes characters out of the queue up to that newline.",
+        "The text \"12\" is two character codes, not the number twelve. Parsing is the work of turning those characters into a number: Integer.parseInt does arithmetic on the digits to build the int 12."
+      ],
+      "elsewhere": {
+        "intro": "Read one line, turn it into a number and double it. The input line is 21.",
+        "stdin": "21\n",
+        "java": "Scanner input = new Scanner(System.in);\nint number = Integer.parseInt(input.nextLine().trim());\nSystem.out.println(number * 2);",
+        "python": "number = int(input().strip())\nprint(number * 2)",
+        "javascript": "const line = require('fs').readFileSync(0, 'utf8').split('\\n')[0];\nconst number = parseInt(line.trim(), 10);\nconsole.log(number * 2);",
+        "outputs": {
+          "java": "42",
+          "python": "42",
+          "javascript": "42"
+        },
+        "same": [
+          "Input always arrives as text; every language needs a parse step to get a number.",
+          "All three remove surrounding spaces (trim or strip) before parsing."
+        ],
+        "different": [
+          "Python has input() built in. JavaScript in Node.js reads the whole standard input stream and splits it into lines; Java uses a Scanner."
+        ],
+        "javaImports": "import java.util.Scanner;"
+      }
+    },
+    "booleans": {
+      "underTheHood": [
+        "Inside the processor, true and false are just 1 and 0, and AND, OR and NOT are tiny circuits called logic gates. Your truth tables are exactly what those circuits do. Every calculation a computer makes is built from millions of them.",
+        "Short-circuit evaluation is a decision the language makes: if the left side of && is false, the right side is skipped entirely because the answer is already known."
+      ],
+      "elsewhere": {
+        "intro": "Is 15 pages inside the range 10 to 20? In three languages:",
+        "java": "int pages = 15;\nboolean inRange = pages >= 10 && pages <= 20;\nSystem.out.println(inRange);\nSystem.out.println(!inRange);",
+        "python": "pages = 15\nin_range = pages >= 10 and pages <= 20\nprint(in_range)\nprint(not in_range)",
+        "javascript": "const pages = 15;\nconst inRange = pages >= 10 && pages <= 20;\nconsole.log(inRange);\nconsole.log(!inRange);",
+        "outputs": {
+          "java": "true\nfalse",
+          "python": "True\nFalse",
+          "javascript": "true\nfalse"
+        },
+        "same": [
+          "The same comparisons and the same logic, with short-circuiting in all three."
+        ],
+        "different": [
+          "Python spells the operators and, or, not, and prints True and False with capital letters.",
+          "Python names variables with underscores (in_range); Java and JavaScript use camelCase (inRange). This is a style convention, not a rule."
+        ]
+      }
+    },
+    "decisions": {
+      "underTheHood": [
+        "Machine code has no if. It has a conditional jump: test something, and if it is true, jump to a different instruction. The compiler turns your if/else into a test and a jump that skips the branch that should not run.",
+        "This is why only one branch of an else-if chain ever runs: after a branch finishes, there is a jump straight past the rest of the chain."
+      ],
+      "elsewhere": {
+        "intro": "Choose a grade from a score, in three languages:",
+        "java": "int score = 65;\nif (score >= 70) {\n    System.out.println(\"A\");\n} else if (score >= 60) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}",
+        "python": "score = 65\nif score >= 70:\n    print(\"A\")\nelif score >= 60:\n    print(\"B\")\nelse:\n    print(\"C\")",
+        "javascript": "const score = 65;\nif (score >= 70) {\n  console.log(\"A\");\n} else if (score >= 60) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
+        "outputs": {
+          "java": "B",
+          "python": "B",
+          "javascript": "B"
+        },
+        "same": [
+          "The first true condition wins and the rest of the chain is skipped."
+        ],
+        "different": [
+          "Python uses indentation instead of braces to mark a block, and spells else if as elif. In Python the indentation is the grammar, not just style.",
+          "JavaScript's syntax here is almost identical to Java's: both descend from the C language."
+        ]
+      }
+    },
+    "boundaries": {
+      "underTheHood": [
+        "Programs fail most often at edges, because that is where one comparison (< or <=) decides the result. Testers call this boundary value analysis, and it works the same way in every language and every kind of software, from games to banking.",
+        "A related trap is the fencepost problem: a 10-metre fence with a post every metre needs 11 posts, not 10. Counting items versus counting gaps causes most off-by-one bugs."
+      ],
+      "elsewhere": {
+        "intro": "Is 20 pages inside the range 10 to 20 inclusive? Check the edge in three languages:",
+        "java": "int pages = 20;\nSystem.out.println(pages >= 10 && pages <= 20);\nSystem.out.println(pages >= 10 && pages < 20);",
+        "python": "pages = 20\nprint(10 <= pages <= 20)\nprint(10 <= pages < 20)",
+        "javascript": "const pages = 20;\nconsole.log(pages >= 10 && pages <= 20);\nconsole.log(pages >= 10 && pages < 20);",
+        "outputs": {
+          "java": "true\nfalse",
+          "python": "True\nFalse",
+          "javascript": "true\nfalse"
+        },
+        "same": [
+          "At the edge value 20, <= includes it and < excludes it, in every language. One character decides the boundary."
+        ],
+        "different": [
+          "Python lets you chain comparisons the way maths does: 10 <= pages <= 20. Java and JavaScript need two comparisons joined with &&. In JavaScript, 10 <= pages <= 20 is legal but means something else entirely, a classic trap."
+        ]
+      }
+    },
+    "checkpoint": {
+      "underTheHood": [
+        "When you trace code by hand you are being the computer: keeping the current value of every variable and following one instruction at a time. Teachers call this picture of the machine a notional machine. Having an accurate one is the difference between programming and guessing.",
+        "The same tracing skill works in any language, because every language you will learn in this course runs statements in order, stores values in named places and repeats or chooses based on conditions."
+      ],
+      "elsewhere": {
+        "intro": "Trace this in your head first. It is the same program in three languages:",
+        "java": "int total = 10;\nint used = 4;\nint left = total - used;\ntotal = 20;\nSystem.out.println(left);\nleft = total - used;\nSystem.out.println(left);",
+        "python": "total = 10\nused = 4\nleft = total - used\ntotal = 20\nprint(left)\nleft = total - used\nprint(left)",
+        "javascript": "let total = 10;\nconst used = 4;\nlet left = total - used;\ntotal = 20;\nconsole.log(left);\nleft = total - used;\nconsole.log(left);",
+        "outputs": {
+          "java": "6\n16",
+          "python": "6\n16",
+          "javascript": "6\n16"
+        },
+        "same": [
+          "A stored result does not update itself in any of these languages. left only changes when it is assigned again."
+        ],
+        "different": [
+          "JavaScript lets you mark a variable that never changes with const; Java's equivalent is final, which you meet in Unit 19."
+        ]
+      }
+    },
+    "loops": {
+      "underTheHood": [
+        "A while loop becomes two jumps in machine code: a test at the top that jumps past the loop when the condition is false, and a jump at the bottom that goes back to the test. A loop is nothing more than a jump backwards.",
+        "An infinite loop is a backward jump whose test never becomes false. The computer is not stuck; it is doing exactly what it was told, very fast, forever."
+      ],
+      "elsewhere": {
+        "intro": "Count down from 3, in three languages:",
+        "java": "int n = 3;\nwhile (n > 0) {\n    System.out.println(n);\n    n = n - 1;\n}\nSystem.out.println(\"Go\");",
+        "python": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Go\")",
+        "javascript": "let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n = n - 1;\n}\nconsole.log(\"Go\");",
+        "outputs": {
+          "java": "3\n2\n1\nGo",
+          "python": "3\n2\n1\nGo",
+          "javascript": "3\n2\n1\nGo"
+        },
+        "same": [
+          "Test, body, update, test again: the while loop works identically in all three."
+        ],
+        "different": [
+          "Python marks the loop body by indentation; Java and JavaScript use braces."
+        ]
+      }
+    },
+    "for-loops": {
+      "underTheHood": [
+        "Java's for loop is shorthand for a while loop: the compiler produces the same jumps for both. The three parts of the header are just the setup, the test and the update moved onto one line.",
+        "Some languages think about repetition differently. Python's for does not count with a test at all: it takes the next value from a sequence until the sequence runs out."
+      ],
+      "elsewhere": {
+        "intro": "Add the numbers 1 to 5, in three languages:",
+        "java": "int total = 0;\nfor (int i = 1; i <= 5; i = i + 1) {\n    total = total + i;\n}\nSystem.out.println(total);",
+        "python": "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)",
+        "javascript": "let total = 0;\nfor (let i = 1; i <= 5; i = i + 1) {\n  total = total + i;\n}\nconsole.log(total);",
+        "outputs": {
+          "java": "15",
+          "python": "15",
+          "javascript": "15"
+        },
+        "same": [
+          "An accumulator starts outside the loop and grows on each visit."
+        ],
+        "different": [
+          "JavaScript copies Java's three-part header exactly. Python's for walks through a range, so there is no test or update to get wrong, but you must remember range excludes its end."
+        ]
+      }
+    },
+    "input-loops": {
+      "underTheHood": [
+        "A do/while loop puts its test at the bottom, so the machine code runs the body before the first test. That one structural difference is the whole reason it always runs at least once.",
+        "A sentinel (a special stop value) is a very old idea: early programs read cards from a deck until a card with a special mark appeared. Modern programs often stop at the end of the input stream instead."
+      ],
+      "elsewhere": {
+        "intro": "A loop that always runs once, in three languages. Python has no do/while, so it uses a loop that only stops from inside.",
+        "java": "int n = 0;\ndo {\n    System.out.println(n);\n    n = n - 1;\n} while (n > 0);",
+        "python": "n = 0\nwhile True:\n    print(n)\n    n = n - 1\n    if not n > 0:\n        break",
+        "javascript": "let n = 0;\ndo {\n  console.log(n);\n  n = n - 1;\n} while (n > 0);",
+        "outputs": {
+          "java": "0",
+          "python": "0",
+          "javascript": "0"
+        },
+        "same": [
+          "The body runs once before any test, so 0 is printed even though 0 > 0 is false."
+        ],
+        "different": [
+          "JavaScript has do/while like Java. Python deliberately left it out; the pattern while True with a break at the bottom does the same job."
+        ]
+      }
+    },
+    "nested-loops": {
+      "underTheHood": [
+        "A nested loop multiplies work. If the outer loop runs n times and the inner loop runs n times for each, the body runs n times n. Doubling n makes the work four times bigger. In Block 2 you will write this as O(n squared).",
+        "Joining text with + builds a brand new piece of text each time, copying the old characters. In Block 2 you will measure why doing this in a long loop gets slow."
+      ],
+      "elsewhere": {
+        "intro": "A small triangle pattern, in three languages:",
+        "java": "for (int r = 1; r <= 3; r = r + 1) {\n    String line = \"\";\n    for (int c = 1; c <= r; c = c + 1) {\n        line = line + \"*\";\n    }\n    System.out.println(line);\n}",
+        "python": "for r in range(1, 4):\n    line = \"\"\n    for c in range(1, r + 1):\n        line = line + \"*\"\n    print(line)",
+        "javascript": "for (let r = 1; r <= 3; r = r + 1) {\n  let line = \"\";\n  for (let c = 1; c <= r; c = c + 1) {\n    line = line + \"*\";\n  }\n  console.log(line);\n}",
+        "outputs": {
+          "java": "*\n**\n***",
+          "python": "*\n**\n***",
+          "javascript": "*\n**\n***"
+        },
+        "same": [
+          "The inner loop restarts for each row; line is reset at the start of every row."
+        ],
+        "different": [
+          "Python could write the row as \"*\" * r in one step, because its * can repeat text. Java and JavaScript need the inner loop (or a library method)."
+        ]
+      }
+    },
+    "debugger": {
+      "underTheHood": [
+        "When a method is running, the computer keeps a stack frame for it: a block of memory holding its local variables. The debugger's Variables panel is a window onto the current frame. Unit 16 shows that every method call gets its own frame.",
+        "Print statements change the program you are studying and must be removed afterwards. A debugger observes without changing the code, which is why professionals reach for it first."
+      ],
+      "elsewhere": {
+        "intro": "The faulty daily total from this unit, in three languages. Each has the same bug: the reset is inside the loop.",
+        "java": "int total = 0;\nfor (int day = 1; day <= 3; day = day + 1) {\n    total = 0;\n    total = total + 10;\n}\nSystem.out.println(total);",
+        "python": "total = 0\nfor day in range(1, 4):\n    total = 0\n    total = total + 10\nprint(total)",
+        "javascript": "let total = 0;\nfor (let day = 1; day <= 3; day = day + 1) {\n  total = 0;\n  total = total + 10;\n}\nconsole.log(total);",
+        "outputs": {
+          "java": "10",
+          "python": "10",
+          "javascript": "10"
+        },
+        "same": [
+          "The bug, and the way to find it (pause inside the loop and watch total), are identical in every language."
+        ],
+        "different": [
+          "Python's debugger is pdb, JavaScript's runs in the browser or with node inspect, Java's in IntelliJ or jdb. Breakpoints, stepping and watching variables work the same way in all of them."
+        ]
+      }
+    },
+    "methods": {
+      "underTheHood": [
+        "Calling a method pushes a new stack frame on top of the call stack, holding that call's parameters and local variables. Returning pops the frame off, and its locals disappear. That is why a method's local variable cannot be seen from main.",
+        "The argument's value is copied into the parameter. Changing the parameter inside the method changes only the copy in the new frame, never the caller's variable."
+      ],
+      "elsewhere": {
+        "intro": "A helper that adds a bonus, in three languages. Notice the caller's value does not change:",
+        "java": "int points = 4;\nSystem.out.println(addBonus(points));\nSystem.out.println(points);",
+        "javaMethods": "static int addBonus(int value) {\n    value = value + 2;\n    return value;\n}",
+        "python": "def add_bonus(value):\n    value = value + 2\n    return value\n\npoints = 4\nprint(add_bonus(points))\nprint(points)",
+        "javascript": "function addBonus(value) {\n  value = value + 2;\n  return value;\n}\n\nconst points = 4;\nconsole.log(addBonus(points));\nconsole.log(points);",
+        "outputs": {
+          "java": "6\n4",
+          "python": "6\n4",
+          "javascript": "6\n4"
+        },
+        "same": [
+          "A function gets its own copy of a number argument, and return sends a result back."
+        ],
+        "different": [
+          "Python uses def, JavaScript uses function, and neither states parameter or return types. Java's static int says the method belongs to the class and returns an int."
+        ]
+      }
+    },
+    "console-integration": {
+      "underTheHood": [
+        "A menu program is a state machine: it is always in one state (waiting for a choice), and each input moves it to another state or back again. Traffic lights, games, vending machines and web servers are all built the same way: a loop that reads an event and updates state.",
+        "The totals that survive between menu choices are the program's state. The skill of deciding which values must survive and which are temporary is the start of object design in Block 3."
+      ],
+      "elsewhere": {
+        "intro": "A tiny state machine: a traffic light changing four times, in three languages.",
+        "java": "int state = 0;\nfor (int tick = 1; tick <= 4; tick = tick + 1) {\n    if (state == 0) {\n        System.out.println(\"green\");\n        state = 1;\n    } else if (state == 1) {\n        System.out.println(\"amber\");\n        state = 2;\n    } else {\n        System.out.println(\"red\");\n        state = 0;\n    }\n}",
+        "python": "state = 0\nfor tick in range(1, 5):\n    if state == 0:\n        print(\"green\")\n        state = 1\n    elif state == 1:\n        print(\"amber\")\n        state = 2\n    else:\n        print(\"red\")\n        state = 0",
+        "javascript": "let state = 0;\nfor (let tick = 1; tick <= 4; tick = tick + 1) {\n  if (state === 0) {\n    console.log(\"green\");\n    state = 1;\n  } else if (state === 1) {\n    console.log(\"amber\");\n    state = 2;\n  } else {\n    console.log(\"red\");\n    state = 0;\n  }\n}",
+        "outputs": {
+          "java": "green\namber\nred\ngreen",
+          "python": "green\namber\nred\ngreen",
+          "javascript": "green\namber\nred\ngreen"
+        },
+        "same": [
+          "One variable holds the current state; each loop visit decides what to do and which state comes next."
+        ],
+        "different": [
+          "JavaScript prefers === for equality because its == converts types first and can surprise you. Java's == on numbers has no such conversion trap."
+        ]
+      }
+    },
+    "git": {
+      "underTheHood": [
+        "Git stores every version of every file by a fingerprint of its contents: a hash, a long number calculated from the bytes. Two identical files have the same hash, so Git stores them once. Change one character and the hash changes completely.",
+        "A commit is a small record: a pointer to a snapshot of all your files, your message, the time, and a pointer to the previous commit. Your history is a chain of these records, and a branch is just a name pointing at the newest one."
+      ],
+      "same": [
+        "Git works the same for Java, Python, JavaScript or any text files: it stores snapshots of files, not of a language."
+      ],
+      "different": [
+        "Other version control systems exist (Mercurial, Subversion), but nearly every software team today uses Git, so this skill transfers to almost any job."
+      ]
+    },
+    "choices": {
+      "underTheHood": [
+        "A switch over whole numbers can compile to a jump table: a list of addresses indexed by the value, so the computer jumps straight to the right case instead of testing each one. That is why classic switch fell through: the cases were just labels on a run of instructions.",
+        "x++ and x += 1 compile to the same instruction when used on their own. The prefix/postfix difference only matters when the expression's value is used somewhere else in the same statement."
+      ],
+      "elsewhere": {
+        "intro": "Choosing a label with a ternary, and adding with a compound update, in three languages:",
+        "java": "int count = 1;\ncount += 2;\nString label = count == 1 ? \"item\" : \"items\";\nSystem.out.println(count);\nSystem.out.println(label);",
+        "python": "count = 1\ncount += 2\nlabel = \"item\" if count == 1 else \"items\"\nprint(count)\nprint(label)",
+        "javascript": "let count = 1;\ncount += 2;\nconst label = count === 1 ? \"item\" : \"items\";\nconsole.log(count);\nconsole.log(label);",
+        "outputs": {
+          "java": "3\nitems",
+          "python": "3\nitems",
+          "javascript": "3\nitems"
+        },
+        "same": [
+          "+= exists in all three, and all three can pick one of two values with a condition."
+        ],
+        "different": [
+          "Python has no ++ at all, and writes the ternary as value if condition else other. Python's match statement (from 3.10) plays the role of switch."
+        ]
+      }
+    },
+    "primitive-output": {
+      "underTheHood": [
+        "Negative whole numbers are stored in two's complement: the top bit counts as a large negative value. That is why adding 1 to the largest int lands on the most negative one: the bits simply roll over, like a car's distance counter.",
+        "A char is a 16-bit number (a UTF-16 code unit). 'A' is 65. Text is a sequence of these numbers, and the font draws the shapes. Most emoji need two code units, which surprises people who count characters."
+      ],
+      "elsewhere": {
+        "intro": "Bit operations on 6 (binary 110) and 3 (binary 011), in three languages:",
+        "java": "System.out.println(6 & 3);\nSystem.out.println(6 | 3);\nSystem.out.println(6 ^ 3);\nSystem.out.println(1 << 4);",
+        "python": "print(6 & 3)\nprint(6 | 3)\nprint(6 ^ 3)\nprint(1 << 4)",
+        "javascript": "console.log(6 & 3);\nconsole.log(6 | 3);\nconsole.log(6 ^ 3);\nconsole.log(1 << 4);",
+        "outputs": {
+          "java": "2\n7\n5\n16",
+          "python": "2\n7\n5\n16",
+          "javascript": "2\n7\n5\n16"
+        },
+        "same": [
+          "The bit operators use the same symbols and give the same answers, because they describe the hardware."
+        ],
+        "different": [
+          "JavaScript converts numbers to 32-bit integers for bit operations and back afterwards. Python's integers have no fixed size, so there is no overflow to wrap around."
+        ]
+      }
+    },
+    "algorithm-practice": {
+      "underTheHood": [
+        "An algorithm is independent of any language. Euclid described the GCD method around 300 BC, two thousand years before computers. Once you can state an algorithm in plain steps, writing it in Java, Python or JavaScript is translation.",
+        "An interpreter for a language is itself an algorithm: a loop that reads the next instruction, decides what kind it is (like a switch) and updates the stored values. A calculator that reads 2 + 3 * 4, builds the tree from Unit 04 and evaluates it is a tiny interpreter, and is within reach by the end of Block 2."
+      ],
+      "elsewhere": {
+        "intro": "Euclid's GCD of 48 and 18, in three languages:",
+        "java": "int a = 48;\nint b = 18;\nwhile (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n}\nSystem.out.println(a);",
+        "python": "a = 48\nb = 18\nwhile b != 0:\n    r = a % b\n    a = b\n    b = r\nprint(a)",
+        "javascript": "let a = 48;\nlet b = 18;\nwhile (b !== 0) {\n  const r = a % b;\n  a = b;\n  b = r;\n}\nconsole.log(a);",
+        "outputs": {
+          "java": "6",
+          "python": "6",
+          "javascript": "6"
+        },
+        "same": [
+          "The algorithm is the same three updates in a loop; only the spelling changes."
+        ],
+        "different": [
+          "Python can swap without a temporary variable: a, b = b, a % b. Java needs the extra variable r."
+        ]
+      }
+    },
+    "git-sharing": {
+      "underTheHood": [
+        "Every clone of a repository is a full copy of its history; GitHub is simply another copy that everyone agrees to share. Git is distributed: no single copy is special to Git itself.",
+        "Push sends the commits the other copy is missing, identified by their hashes. Pull fetches commits you are missing and joins them to your history. Because commits are identified by content, both sides can tell exactly what is new."
+      ],
+      "same": [
+        "The same push, pull and clone commands share Java, Python, JavaScript or any project."
+      ],
+      "different": [
+        "GitHub, GitLab and Bitbucket are different hosting services for the same Git; the commands you learned work with all of them."
+      ]
+    },
+    "block1-gate": {
+      "underTheHood": [
+        "You now have the whole Block 1 model of the machine: memory cells holding bits; types that say how to read them; tokens and grammar that the compiler checks; expressions that form trees; conditions that become jumps; loops that are backward jumps; and method calls that push and pop stack frames.",
+        "Every language you meet later is built from these same parts. When you learn a new one, ask: how does it store values, which types does it have, how does it decide, how does it repeat, and how does it call a function?"
+      ],
+      "elsewhere": {
+        "intro": "FizzBuzz from 1 to 15: the classic first interview task, in three languages.",
+        "java": "for (int k = 1; k <= 15; k++) {\n    if (k % 15 == 0) {\n        System.out.println(\"FizzBuzz\");\n    } else if (k % 3 == 0) {\n        System.out.println(\"Fizz\");\n    } else if (k % 5 == 0) {\n        System.out.println(\"Buzz\");\n    } else {\n        System.out.println(k);\n    }\n}",
+        "python": "for k in range(1, 16):\n    if k % 15 == 0:\n        print(\"FizzBuzz\")\n    elif k % 3 == 0:\n        print(\"Fizz\")\n    elif k % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(k)",
+        "javascript": "for (let k = 1; k <= 15; k++) {\n  if (k % 15 === 0) {\n    console.log(\"FizzBuzz\");\n  } else if (k % 3 === 0) {\n    console.log(\"Fizz\");\n  } else if (k % 5 === 0) {\n    console.log(\"Buzz\");\n  } else {\n    console.log(k);\n  }\n}",
+        "outputs": {
+          "java": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+          "python": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+          "javascript": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+        },
+        "same": [
+          "Loop, remainder, ordered decisions: the same plan in every language."
+        ],
+        "different": [
+          "If you can read all three versions now, you can already read simple code in two languages you never studied. That is the point of Block 1."
+        ]
+      }
+    }
+  }
+}

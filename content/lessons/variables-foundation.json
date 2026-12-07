@@ -1,0 +1,113 @@
+{
+  "title": "Start with one quiz score",
+  "introduction": "You are making a quiz. It starts at zero points. Each correct answer earns one point. How can the program remember the score between questions? We will build the answer one small step at a time.",
+  "studyAdvice": "Begin with these six small steps. Pause whenever you need to; the check after each step tells you what to revisit. Work with several variables only after you can explain and change this one-variable program.",
+  "steps": [
+    {
+      "id": "why", "title": "Why does a program need a variable?", "shortTitle": "Why we need it",
+      "goal": "Identify the piece of information the program must remember.",
+      "paragraphs": [
+        "Think about a quiz you have played. Before the first question, your score is 0. After a correct answer, it is 1. After another correct answer, it is 2. The program needs the current score so it can show it and work out the next score.",
+        "A value is a particular piece of information. Here, 0, 1 and 2 are possible values. A variable gives a value a name so that instructions can refer to it. We will choose the name score.",
+        "For these whole-number examples, picture a labelled place in the running program: the label says score, and the place holds the current number. Later instructions can read the number or replace it.",
+        "The name tells us what the number means. A bare 8 could mean eight points, eight books or eight minutes. A name such as score or booksOnShelf makes the purpose clearer.",
+        "This is useful whenever information must be used again or can change: the number of correct answers, items in a basket, or seats still available. This lesson uses a quiz so we can concentrate on one changing number."
+      ],
+      "table": {"headers": ["What has happened?", "Name", "Current value"], "rows": [["Quiz has just started", "score", "0"], ["One correct answer", "score", "1"], ["Two correct answers", "score", "2"]]},
+      "question": {"prompt": "What does this quiz need to remember between questions?", "options": ["The current number of points", "The colour of the code editor", "The filename of this lesson"], "answer": 0, "feedback": ["Yes. The current score is information the quiz will use again and update.", "The editor colour does not tell the quiz how many points the player has. Look for information that changes during the quiz.", "The filename identifies a file. It does not hold the player's current points."]},
+      "takeaway": "A variable lets instructions refer to a value by a meaningful name."
+    },
+    {
+      "id": "create", "title": "Give that value a name in Java", "shortTitle": "Create a variable",
+      "goal": "Read every piece of one Java statement.",
+      "paragraphs": [
+        "We want to tell Java: create a whole-number variable called score, and start it at 0. One statement does that. A statement is an instruction in the program."
+      ],
+      "code": "int score = 0;",
+      "table": {"headers": ["Piece", "Read it as", "Why it is there"], "rows": [["int", "A whole-number type", "Tells Java what kind of value this variable can hold."], ["score", "The name I chose", "Lets later statements refer to this value."], ["=", "Store the value on the right", "Puts a value into the variable on the left."], ["0", "The starting value", "The quiz begins with zero points."], [";", "End of this statement", "Marks the end of this instruction."]]},
+      "after": [
+        "int is short for integer. We use it for whole-number counts such as 0, 7 or -2, within its supported range. A value such as 3.5 needs a different type, which we will study later.",
+        "You choose score; Java does not require that particular name. correctAnswers would also be meaningful for a count of correct answers. Keep the spelling and capitalisation consistent wherever you use the name.",
+        "Now attach the technical words to the action you already understand: declaring a variable introduces its type and name; initialising it gives it a first value. This statement does both."
+      ],
+      "question": {"prompt": "In int score = 0;, which piece is the variable name chosen by the programmer?", "options": ["int", "score", "0"], "answer": 1, "feedback": ["int is the type. It says what kind of value is allowed.", "Correct. score is the name. int is its type, and 0 is its first value.", "0 is the first value stored in the variable. The name is the word used to refer to that value later."]},
+      "takeaway": "Read int score = 0; as: create a whole-number variable named score and start it at zero."
+    },
+    {
+      "id": "read-value", "title": "Read the value and show it", "shortTitle": "Read a value",
+      "goal": "Distinguish storing a value from displaying it.",
+      "paragraphs": [
+        "Creating a variable does not display anything on the screen. To see its value, we ask Java to print it. Here, print means display text in the program's output area, not send something to a paper printer.",
+        "The program runs these statements in order: first create score with the value 0; then read score's current value and display it."
+      ],
+      "code": "int score = 0;\nSystem.out.println(score);",
+      "table": {"headers": ["Statement", "What it does", "Visible output"], "rows": [["int score = 0;", "Creates score and stores 0", "Nothing yet"], ["System.out.println(score);", "Reads and displays the value of score", "0"]]},
+      "after": [
+        "System.out.println(...) is the output instruction introduced in the setup guide. What goes inside the parentheses is what you want to display. The semicolon ends the instruction.",
+        "Notice that score has no quotation marks. Java reads the variable's value. If you write System.out.println(\"score\"); instead, the quotation marks ask Java to display the literal word score. It will print score, not 0."
+      ],
+      "question": {"prompt": "If the first statement becomes int score = 4;, what does System.out.println(score); display?", "options": ["The word score", "4", "Nothing, because int was not printed"], "answer": 1, "feedback": ["Without quotation marks, score refers to the stored value. Quotation marks would be needed to print the word itself.", "Yes. The output instruction reads the value currently held by score, which is 4.", "The type int is not something we need to print. println(score) displays the stored number."]},
+      "takeaway": "A variable stores a value; println displays a value. Those are separate actions."
+    },
+    {
+      "id": "replace", "title": "Replace the current value", "shortTitle": "Change a value",
+      "goal": "Understand assignment before doing arithmetic with it.",
+      "paragraphs": [
+        "Suppose we correct the score to 2. The variable already exists, so we use its name and store the new number. We do not write int again."
+      ],
+      "code": "int score = 0;\nscore = 2;\nSystem.out.println(score);",
+      "table": {"headers": ["After this statement", "Value stored in score"], "rows": [["int score = 0;", "0"], ["score = 2;", "2 replaces 0"], ["System.out.println(score);", "Still 2; reading it does not change it"]]},
+      "after": [
+        "Assignment is the programming word for storing a value in a variable. Here, score = 2; assigns 2 to score. The previous value 0 is replaced; the variable does not keep a history of earlier scores for you.",
+        "The equals sign describes an action, not a question. Read score = 2; as 'store 2 in score'. We will learn how to ask whether two values are equal in the comparisons lesson.",
+        "int score = 0; creates the variable. score = 2; updates that existing variable. Repeating int score in the same block would try to declare the name again."
+      ],
+      "question": {"prompt": "After int score = 2; followed by score = 7;, what value is stored in score?", "options": ["2", "9", "7"], "answer": 2, "feedback": ["2 was the earlier value. The second statement replaces it.", "Assignment alone does not add the two values. There is no + in score = 7;.", "Correct. 7 replaces 2. The variable now holds one current value: 7."]},
+      "takeaway": "Assignment replaces a variable's current value with the value supplied on the right."
+    },
+    {
+      "id": "increase", "title": "Use the old value to calculate the next one", "shortTitle": "Update a score",
+      "goal": "Explain the order of work in score = score + 1;.",
+      "paragraphs": [
+        "A quiz does not always know the next score in advance. It needs an instruction that means 'one more than the current score'. The + sign adds numbers. In score + 1, Java reads the current score and adds 1.",
+        "That small calculation is called an expression: something Java can work out to produce a value. Assignment can store the result of an expression."
+      ],
+      "code": "score = score + 1;",
+      "table": {"headers": ["If score currently holds 2", "What Java does"], "rows": [["1. Read the right-hand side", "Read score as 2, so the calculation is 2 + 1."], ["2. Calculate", "2 + 1 produces 3."], ["3. Store on the left", "Replace score's old value with 3."]]},
+      "after": [
+        "Java finishes the right-hand side before storing the result on the left. That is why using score on both sides works. You are not claiming that 2 equals 3; you are changing the stored value from 2 to 3.",
+        "Compare score = 1; with score = score + 1;. The first always sets the score to 1. The second adds one to whatever score is currently stored. If the quiz already has 8 points, they produce 1 and 9 respectively."
+      ],
+      "interactive": true,
+      "question": {"prompt": "score currently holds 4. After score = score + 1;, what does it hold?", "options": ["1", "4", "5"], "answer": 2, "feedback": ["That would be the result of score = 1;. This statement first adds 1 to the old score.", "The old value is used in the calculation, then replaced by the result.", "Yes: read 4, calculate 4 + 1, then store 5. Say those three actions aloud."]},
+      "takeaway": "Read the old value, calculate the new value, then store the result."
+    },
+    {
+      "id": "first-build", "title": "Put the idea into a real program", "shortTitle": "Build & explain",
+      "goal": "Use a variable to meet a written requirement, then adapt the program.",
+      "paragraphs": [
+        "Here is the complete quiz-score example. Save it as QuizScore.java. The outer class and main lines are the same runnable structure explained in the setup guide. For this task, keep those lines and put your instructions inside main.",
+        "Run javac QuizScore.java, then java QuizScore, from its folder. It should display 0, 1 and 2 on separate lines: the starting score, the score after one correct answer, and the score after two correct answers."
+      ],
+      "source": "examples/QuizScore.java",
+      "table": {"headers": ["What happens inside main", "score afterwards", "Output"], "rows": [["Create score with a starting value", "0", "Nothing yet"], ["Print score", "0", "0"], ["Add 1 and store the result", "1", "Nothing new yet"], ["Print score", "1", "1"], ["Add 1 and store the result again", "2", "Nothing new yet"], ["Print score", "2", "2"]]},
+      "after": [
+        "Now change only the starting score from 0 to 5. Predict the output before running: it should become 5, 6 and 7. The update statements still work because they use the current score rather than fixed results.",
+        "Your independent task: another quiz begins with 3 bonus points. Each correct answer adds 2 points. Show the score after the first correct answer and after the second. Decide what value the program must remember, choose the name score, and write the updates and output statements.",
+        "Start from practice/QuizPractice.java in the Java download. It contains the runnable structure and a comment describing the task. Your original result should be 5 and 7 on two lines. Then change the starting score to 10; the same updates should produce 12 and 14.",
+        "If you are stuck, first write the story in plain words: start at 3, add 2, show it, add 2, show it. Turn one action at a time into Java. Look back at the worked example before opening the reference answer.",
+        "Before moving on, explain why you chose a variable, what int score = 3; does, why int is not repeated on an update, and how score = score + 2; works. A correct output alone does not answer those questions."
+      ],
+      "reference": "solutions/QuizPractice.java",
+      "takeaway": "You can now turn a changing piece of information into a named value, update it and show the result."
+    }
+  ],
+  "value": [
+    {"skill": "Read code", "evidence": "Given a short new program, state the current value after each statement and predict its output."},
+    {"skill": "Write code", "evidence": "Turn a new points or item-count requirement into a variable, updates and output statements."},
+    {"skill": "Reason about a change", "evidence": "Change the starting value and explain why the same update instructions still work."},
+    {"skill": "Debug", "evidence": "Explain why score = 1 keeps resetting a score, and replace it with an appropriate update."},
+    {"skill": "Retain and transfer", "evidence": "After a break, solve a similar count problem with a different context and explain it without the reference."}
+  ],
+  "teacherNote": "Do not introduce the multi-variable puzzle until the learner can explain the one-variable program. Use the new checks to identify the first unclear step. The lesson's educational value must be established through independent work, changed requirements and delayed recall with actual learners; website checks only establish software behaviour."
+}

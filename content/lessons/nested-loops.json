@@ -1,0 +1,361 @@
+{
+  "id": "nested-loops",
+  "number": "14",
+  "title": "Nested loops and loop control",
+  "subtitle": "Repeat a task within a task, then explain exactly what gets skipped or stopped.",
+  "pdf": "nested-loops-and-loop-control.pdf",
+  "previous": {
+    "route": "input-loops",
+    "label": "Input loops and stopping rules"
+  },
+  "introduction": "A workshop has several rows, and each row has several seats. Listing every seat needs the same small task for each row. A loop inside another loop expresses that structure. We will make both counters visible before adding rules that skip a seat or finish one row early.",
+  "prerequisites": [
+    "Trace for setup, condition, body and update, including zero visits.",
+    "Distinguish a counter from a total and explain block scope.",
+    "Use range validation and explain why an input loop must make progress."
+  ],
+  "readiness": "Trace for (int seat = 1; seat <= 3; seat = seat + 1). How often does the condition run, and what happens after seat becomes 4? Explain the four tests before putting this loop inside another.",
+  "outcomes": [
+    "Trace inner and outer loops separately, including each fresh inner setup.",
+    "Place a row count and a whole-plan total in the scopes that match their jobs.",
+    "Explain the exact destination of an unlabeled break or continue.",
+    "Build a seating plan that skips unavailable seats and respects a per-row limit.",
+    "Test empty dimensions, skipped seats, early exits and a changed rule."
+  ],
+  "studyAdvice": "Use four parts with breaks: steps 1-3 understand and trace nesting; 4-7 study counts and loop control; step 8 build independently; steps 9-10 test and revisit. Start with two rows and three seats. No arrays or custom methods are needed.",
+  "explanationPrompt": "Which loop repeats next? Which counter changes? What is skipped, what still runs, and why does each row start with a fresh count?",
+  "pdfAnswerBreakBefore": [
+    "nested-continue"
+  ],
+  "pdfBreakBeforeTeacher": true,
+  "steps": [
+    {
+      "id": "nested-purpose",
+      "shortTitle": "A task inside a task",
+      "title": "List seats one row at a time",
+      "goal": "Translate a repeated real task into two levels.",
+      "paragraphs": [
+        "Start without code: row 1 needs seats 1, 2 and 3; row 2 needs seats 1, 2 and 3. Finish the seat list for the current row before moving to the next row. The seat numbers restart, while the row number advances.",
+        "The outer loop chooses the row. Its body contains an inner loop that visits that row's seats. Nested means that one loop is inside the other's body. These loops do not run at the same time; Java follows one statement at a time.",
+        "With two rows and three seats in each, there are six seat labels, not five. Adding the dimensions does not count the row-and-seat combinations. If either dimension is zero, there are no labels."
+      ],
+      "takeaway": "Describe one outer task, then the smaller task repeated inside it.",
+      "table": {
+        "headers": [
+          "Current row",
+          "Seats visited before moving on"
+        ],
+        "rows": [
+          [
+            "1",
+            "1, 2, 3"
+          ],
+          [
+            "2",
+            "1, 2, 3"
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "Three rows each have two seats. How many seat labels are needed?",
+        "options": [
+          "5",
+          "6",
+          "3"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Adding dimensions does not count their combinations.",
+          "Correct. Two labels for each of three rows gives six.",
+          "Each row needs more than one label."
+        ]
+      }
+    },
+    {
+      "id": "nested-anatomy",
+      "shortTitle": "Read both headers",
+      "title": "Follow one complete inner loop",
+      "goal": "Connect the braces, counters and output.",
+      "paragraphs": [
+        "In SeatLabels, row belongs to the outer header and seat belongs to the inner header. The inner setup int seat = 1 runs again every time execution reaches the inner for statement. It does not run just once for the whole program.",
+        "For row 1, seat visits 1, 2 and 3. The update makes seat 4 and the inner condition is false. Only then does the outer update make row 2. The inner setup creates a fresh seat starting at 1 for row 2.",
+        "Indentation helps the reader see the nesting; braces determine it. labels is outside both loops because it must preserve the total across rows. The label line uses + to join text with the current integer values, producing text such as Row 1 seat 2."
+      ],
+      "takeaway": "Finish the current inner run before advancing the outer counter.",
+      "source": "examples/SeatLabels.java",
+      "after": [
+        "In examples run javac SeatLabels.java, then java SeatLabels. Expect Row 1 seat 1, Row 1 seat 2, Row 1 seat 3, then the same three seats for Row 2, each on its own line. The last line is Labels: 6. Change rows to 0, recompile and run: only Labels: 0 is printed."
+      ],
+      "question": {
+        "prompt": "When does row change from 1 to 2?",
+        "options": [
+          "After each printed seat",
+          "After the inner loop finishes for row 1",
+          "When labels first becomes 1"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The seat update belongs to the inner loop.",
+          "Correct. The outer update follows completion of its body, including the entire inner loop.",
+          "Updating labels does not assign a new value to row."
+        ]
+      }
+    },
+    {
+      "id": "nested-trace",
+      "shortTitle": "Trace two counters",
+      "title": "Watch setup, tests and updates at both levels",
+      "goal": "Keep the current row stable during its inner run.",
+      "paragraphs": [
+        "Predict the six labels before starting the model. Each Next action executes one setup, test, print or increment from SeatLabels. The final label summary is printed after the outer loop ends.",
+        "With rows 2 and seatsPerRow 3, the outer condition runs three times. Each inner run tests four times, so there are eight inner tests in total. labels increases six times. The final false tests do not print labels.",
+        "With rows 2 and seatsPerRow 0, the inner setup still occurs twice, followed by two false inner tests. There are no label prints or label increments. With rows 0, the first outer test is false, so the inner setup is never reached."
+      ],
+      "takeaway": "Count body visits, setups and condition tests separately.",
+      "lab": "nested-trace",
+      "labPaper": "Trace SeatLabels with rows 2 and seatsPerRow 3. Use columns for action, row, seat, labels and output. Include both inner setups, eight inner tests and three outer tests. Repeat with 0 rows, then with 2 rows and 0 seats. The totals are 6, 0 and 0 labels respectively.",
+      "question": {
+        "prompt": "With 2 rows and 0 seats per row, how often is int seat = 1 reached?",
+        "options": [
+          "Zero times",
+          "Once",
+          "Twice"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The outer body still runs for each row.",
+          "There is a separate inner setup for each row.",
+          "Correct. Each row reaches a fresh setup, then a false inner test."
+        ]
+      }
+    },
+    {
+      "id": "nested-scope",
+      "shortTitle": "Reset the right count",
+      "title": "Separate a row count from the whole total",
+      "goal": "Choose where each stored value begins and ends.",
+      "paragraphs": [
+        "A row count answers how many assignments belong to the current row. Declare it inside the outer body but before the inner loop, so it starts at zero for each new row and survives all seats in that row.",
+        "A whole-plan total must survive every row. Declare it before the outer loop. Resetting it at the start of each row loses earlier work. Declaring the row count inside the inner body resets it for every seat instead.",
+        "In this fragment, inRow can be printed after the inner loop because it is still inside the outer body. It cannot be used after that body ends. The inner header's seat is also out of scope after its for statement; use a separate count for the row summary."
+      ],
+      "takeaway": "Reset a value at the level whose work it measures.",
+      "code": "int total = 0;\nfor (int row = 1; row <= 2; row = row + 1) {\n    int inRow = 0;\n    for (int seat = 1; seat <= 3; seat = seat + 1) {\n        inRow = inRow + 1;\n        total = total + 1;\n    }\n    System.out.println(inRow);\n}\nSystem.out.println(total);",
+      "question": {
+        "prompt": "What are the three printed values?",
+        "options": [
+          "3, 3, 6",
+          "1, 1, 2",
+          "3, 6, 6"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Each fresh row count reaches 3; the preserved total reaches 6.",
+          "Each row contains three inner visits.",
+          "inRow starts again at zero for row 2."
+        ]
+      }
+    },
+    {
+      "id": "nested-continue",
+      "shortTitle": "Skip one seat",
+      "title": "Use continue to skip the rest of one body visit",
+      "goal": "Trace the next action after skipping.",
+      "paragraphs": [
+        "An unavailable seat should receive no label, while later seats should still be considered. In SkipSeat, continue skips the print and printed increment for seat 2. It does not end the whole loop.",
+        "For a for loop, continue goes to the header update, then the condition. Here seat becomes 3, which lets the loop progress. The output is Seat 1, Seat 3, Seat 4 and Printed: 3 on separate lines.",
+        "Do not copy that assumption into while. There, continue goes to the condition, so a manual update later in the body is skipped. A while loop that keeps seeing seat 2 can get stuck. In do/while, continue goes to its trailing condition. Always identify the exact next action."
+      ],
+      "takeaway": "continue skips the remainder of this body visit; the loop may run again.",
+      "source": "examples/SkipSeat.java",
+      "after": [
+        "Run javac SkipSeat.java, then java SkipSeat. Change unavailableSeat to 1 and predict before rerunning. An if that prints only when seat != unavailableSeat is another clear solution for this small task; continue is useful only when its skipped work is clear."
+      ],
+      "question": {
+        "prompt": "After continue at seat 2 in SkipSeat, what happens next?",
+        "options": [
+          "The header updates seat to 3",
+          "The program exits main",
+          "The print still uses seat 2"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. The for update still runs before the next condition test.",
+          "continue does not end the method.",
+          "The rest of this body visit is skipped."
+        ]
+      }
+    },
+    {
+      "id": "nested-break",
+      "shortTitle": "Finish a search early",
+      "title": "Use break when one loop has done its job",
+      "goal": "Leave the loop without another header update.",
+      "paragraphs": [
+        "FirstFreeSeat searches seats 1 through 4 in ascending order. In this simplified example, every seat from firstFree onward is free. Choose the first such seat, then stop searching. firstFree is assumed to be 1 through 4.",
+        "At seat 3 the program prints Choose seat 3 and executes break. It skips the later unavailable message, the header update and any further tests in that loop. Execution continues with Search finished after the loop.",
+        "break does not mean stop the entire program. It exits the nearest enclosing loop in these examples. We use only unlabeled break and continue here; labeled forms and switch are later material."
+      ],
+      "takeaway": "break leaves one loop immediately; the code after that loop still runs.",
+      "source": "examples/FirstFreeSeat.java",
+      "after": [
+        "Run javac FirstFreeSeat.java, then java FirstFreeSeat. Expect Unavailable seat 1, Unavailable seat 2, Choose seat 3 and Search finished. Change firstFree to 1, then to 4. Explain why continuing to seat 4 after choosing seat 3 would violate the first-seat requirement."
+      ],
+      "question": {
+        "prompt": "Which action follows break in FirstFreeSeat?",
+        "options": [
+          "The header increments seat",
+          "The condition tests the next seat",
+          "Search finished is printed"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The update is skipped when break exits.",
+          "There is no next test in this loop.",
+          "Correct. Execution continues after the loop."
+        ]
+      }
+    },
+    {
+      "id": "nested-nearest",
+      "shortTitle": "Which loop is affected?",
+      "title": "Keep inner control separate from outer progress",
+      "goal": "Trace the nearest enclosing loop and the shared continuation.",
+      "paragraphs": [
+        "This fragment exits the inner loop when seat reaches 2. Each row therefore contributes one visit, at seat 1. The outer loop is still active, and its Row finished line runs after each inner exit.",
+        "The output is Row finished twice, then 2. Replacing break with continue gives four visits: seats 1 and 3 in each row. The outer loop still finishes both rows. Follow braces to identify the nearest loop.",
+        "A progress hazard to diagnose: int seat = 1; while (seat <= 3) { if (seat == 2) { continue; } seat = seat + 1; } never finishes. At 2 it skips its only update and tests 2 again. Repair it by updating before continue on that path, or by restructuring the condition so every continuing path advances. Use Ctrl+C to stop a stuck terminal program."
+      ],
+      "takeaway": "An inner break or continue does not automatically control the outer loop.",
+      "code": "int visits = 0;\nfor (int row = 1; row <= 2; row = row + 1) {\n    for (int seat = 1; seat <= 3; seat = seat + 1) {\n        if (seat == 2) {\n            break;\n        }\n        visits = visits + 1;\n    }\n    System.out.println(\"Row finished\");\n}\nSystem.out.println(visits);",
+      "question": {
+        "prompt": "What changes if the fragment uses continue instead of break?",
+        "options": [
+          "The outer loop stops after row 1",
+          "visits becomes 4",
+          "Row finished is never reached"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The continue belongs to the inner loop.",
+          "Correct. Seat 2 is skipped, but seat 3 is visited in both rows.",
+          "The inner loop still finishes, then the row message runs."
+        ]
+      }
+    },
+    {
+      "id": "nested-build",
+      "shortTitle": "Build a seating plan",
+      "title": "Assign seats while respecting two rules",
+      "goal": "Combine nesting, counters and purposeful loop control.",
+      "paragraphs": [
+        "Complete practice/WorkshopSeats.java. Read four trimmed whole-number lines in this order, printing the matching prompt before each read: Rows:, Seats per row:, Unavailable seat (0 for none):, Maximum per row:. Read all four values before checking their ranges.",
+        "Accept rows from 0 through 3. Accept each other value from 0 through 4. If any is outside its range, print Check plan, then Plan finished, with no row or total output. Malformed number text and missing lines are outside this task's contract.",
+        "For valid inputs, visit rows 1 through rows. Print Row followed by a space and its number. Start assignedInRow at 0 for this row. Visit seats 1 through seatsPerRow in ascending order using an inner for loop. At the top of that body, if assignedInRow has reached maximumPerRow, break out of the inner loop.",
+        "Otherwise, if this seat equals unavailableSeat, continue the inner loop without printing or counting it. For any other seat, print Seat followed by its number, then increase assignedInRow and totalAssigned by 1. After the inner loop print Assigned: followed by the row count. After all rows print Total assigned: followed by the whole count. Finally print Plan finished in both valid and invalid plans.",
+        "Zero rows gives no row sections and total 0. Zero seats or a zero maximum gives a zero count for every requested row. Unavailable seat 0 means none, since real seats begin at 1; a number beyond this row's seat count also skips nothing. A maximum above available capacity assigns only the seats that exist. All summaries use one space between the label and number."
+      ],
+      "takeaway": "Keep each row independent while preserving the whole-plan total.",
+      "practiceDownload": true,
+      "pdfBreakBeforeTable": "Seating plan examples",
+      "table": {
+        "headers": [
+          "Inputs: rows / seats / unavailable / maximum",
+          "Required assignment after prompts"
+        ],
+        "rows": [
+          [
+            "2 / 3 / 0 / 3",
+            "Each row: seats 1, 2, 3; Assigned: 3. Total assigned: 6."
+          ],
+          [
+            "2 / 4 / 2 / 2",
+            "Each row: seats 1 and 3; Assigned: 2. Total assigned: 4."
+          ],
+          [
+            "2 / 4 / 2 / 0",
+            "Two row sections, no Seat lines, each Assigned: 0. Total assigned: 0."
+          ],
+          [
+            "0 / 4 / 2 / 2",
+            "No row sections. Total assigned: 0."
+          ],
+          [
+            "1 / 1 / 1 / 4",
+            "Row 1 has no available seat. Assigned: 0. Total assigned: 0."
+          ],
+          [
+            "-1 / 3 / 0 / 3",
+            "Check plan, then Plan finished; no row or total lines."
+          ]
+        ]
+      },
+      "after": [
+        "For inputs 2 / 4 / 2 / 2, after the four prompts the exact lines are: Row 1; Seat 1; Seat 3; Assigned: 2; Row 2; Seat 1; Seat 3; Assigned: 2; Total assigned: 4; Plan finished. Semicolons here separate output lines, and slashes separate input lines. Do not type those separators.",
+        "In practice run javac WorkshopSeats.java CheckWorkshopSeats.java, then java WorkshopSeats using your own cases. Attempt before opening the reference. After your attempt, run java CheckWorkshopSeats; it supplies twelve cases in separate Java processes with a ten-second limit per case. A match exits 0; a mismatch or timeout exits 1.",
+        "The checker detects incorrect output and stalled runs. Its process APIs are supplied infrastructure. A very slow computer can also time out, so inspect the message and run manually if needed. Passing output tests does not prove your loop structure: explain the inner break and continue, both counter scopes, and a fresh rule change."
+      ],
+      "hints": [
+        "Read all four values, then use one invalid-range decision. Declare totalAssigned in the valid branch before the outer loop.",
+        "Declare assignedInRow at the start of the outer body. In the inner body check the maximum before assigning a seat.",
+        "Use continue for the unavailable seat. Increment both counts only after assigning a seat. Put the row summary after the inner loop and the total after the outer loop."
+      ],
+      "reference": "solutions/WorkshopSeats.java",
+      "pdfReferenceBreakBeforeCode": true,
+      "referenceNote": "The row count starts fresh for each row; the total survives all rows. The inner break leaves the row summary reachable. The inner continue still executes the for update, so the unavailable seat cannot stall the loop. Both counts change only for assignments. Compile this same-named reference in its own folder; the practice checker checks the compiled WorkshopSeats in its own class path."
+    },
+    {
+      "id": "nested-test",
+      "shortTitle": "Test the changed paths",
+      "title": "Choose cases that expose nesting mistakes",
+      "goal": "Check zero work, skipped work and early exits.",
+      "paragraphs": [
+        "Test zero rows separately from zero seats: the first has no row summaries, while the second has a summary for every requested row. Try a zero maximum, an unavailable first or last seat, a row whose only seat is unavailable, and an unavailable number beyond the row size.",
+        "Use at least two rows to expose a row count that was not reset or a seat counter that was not restarted. Compare a maximum smaller than capacity with one larger than capacity. Skipped seats must not use up the assignment maximum. Invalid endpoints and their neighbours check the input ranges.",
+        "Fresh requirement: the last seat in every row is also unavailable. Keep the original unavailable-seat input and skip a seat when it matches that number OR equals seatsPerRow. For 2 / 4 / 2 / 4, each row now gets seats 1 and 3, giving total 4. For 1 / 1 / 0 / 1, the only seat is unavailable, so the total is 0.",
+        "Predict the changed output before editing. Retest 2 / 3 / 3 / 1: both rules identify seat 3, so each row still assigns seat 1 and the total is 2. The original checker expects the original rule; restore that rule before using it again."
+      ],
+      "takeaway": "Test the path that is skipped or stopped, as well as the final number.",
+      "question": {
+        "prompt": "Why include two rows with an assignment maximum of 2?",
+        "options": [
+          "To see whether the row count starts fresh for row 2",
+          "To force four seats to exist",
+          "To make continue leave the outer loop"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Carrying the first row's count into the second can stop the second row immediately.",
+          "Capacity is a separate input.",
+          "The nearest enclosing loop determines the destination."
+        ]
+      }
+    },
+    {
+      "id": "nested-review",
+      "shortTitle": "Explain and revisit",
+      "title": "Trace skipped work on a fresh fragment",
+      "goal": "Retrieve both counters without running first.",
+      "paragraphs": [
+        "Predict the two printed values. Mark the body statements skipped for seat 2 and the update that still happens. Distinguish seat visits from increments of visits and rowsFinished.",
+        "Revisit after 1, 7 and 30 calendar days. Change continue to break, then separately change rows from 2 to 0 in the header bound. Predict again and explain why leaving the inner loop does not skip the row-finished increment. Also write a fresh small plan from requirements to assess retained skill."
+      ],
+      "takeaway": "Trace the next executed statement; do not infer it from a keyword's name.",
+      "code": "int visits = 0;\nint rowsFinished = 0;\nfor (int row = 1; row <= 2; row = row + 1) {\n    for (int seat = 1; seat <= 3; seat = seat + 1) {\n        if (seat == 2) {\n            continue;\n        }\n        visits = visits + 1;\n    }\n    rowsFinished = rowsFinished + 1;\n}\nSystem.out.println(visits);\nSystem.out.println(rowsFinished);"
+    }
+  ],
+  "review": {
+    "answer": "4,2",
+    "label": "Enter the two printed values, separated by a comma",
+    "explanation": "The outputs are 4 and 2. Seats 1 and 3 increase visits in each of two rows; continue skips only seat 2. rowsFinished increases after each completed inner loop. With break instead, the outputs are 2 and 2. With zero rows, both outputs are 0.",
+    "incorrect": "Count only the increments that execute. continue at seat 2 still reaches the inner header update; rowsFinished changes after the inner loop."
+  },
+  "completionChecks": [
+    "I traced both counters, inner restarts, zero dimensions and the final false tests.",
+    "I wrote and tested WorkshopSeats, including unavailable seats and a per-row maximum.",
+    "I explained the destination of break and continue and predicted a changed seating rule before running."
+  ],
+  "teacherNote": "Ask the learner to trace two rows aloud, pausing at every inner setup and final false test. Contrast zero rows with zero seats, a per-row count with a whole total, and inner break with inner continue. Inspect the independent task's loop structure as well as its output. Request an unfamiliar seating rule and a prediction before editing. If nesting is confused, return to two paper row lists and one inner trace; if control is confused, point to the exact next executed statement. Ask why a while continue can skip its progress update. The supplied checker does not certify independent understanding. Arrays, labeled control, switch, custom methods, malformed-input recovery and checker internals are not assessed here.",
+  "next": "Next in Block 1: open Unit 15, Debugging loops with breakpoints. Connect a paper prediction with real pauses, inspected values and a tested repair. Basic methods and the full Block 1 assessment remain ahead.",
+  "nextRoute": "debugger"
+}

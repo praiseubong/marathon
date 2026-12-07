@@ -1,0 +1,8 @@
+"""HTML for Unit 09's deliberately limited test-selection model."""
+from html import escape as esc
+
+
+def render_test_lab(data):
+    uid=data['id']
+    cases=''.join(f'<label><input type="checkbox" value="{case["value"]}" {"checked" if case.get("initial") else ""}><span>{case["value"]} pages</span></label>' for case in data['labCases'])
+    return f'''<div class="score-lab" id="{uid}-test-lab"><h3>Can your test set expose the bug?</h3><p>Start with the four selected cases. Then add the exact boundary 10. Compare the same inputs against the original and repaired versions.</p><form id="{uid}-test-form"><label for="{uid}-test-version">Version to test</label><select id="{uid}-test-version"><option value="original">Original: normal target uses &gt; 10</option><option value="repaired">Repaired: normal target uses &gt;= 10</option></select><fieldset class="boundary-cases"><legend>Choose page counts from this fixed set</legend>{cases}</fieldset><button class="button button-green" type="submit">Run selected tests</button></form><p id="{uid}-test-feedback" class="feedback" aria-live="polite">Predict which cases can distinguish the two versions.</p><div id="{uid}-test-results" hidden><p id="{uid}-test-snapshot"></p><div class="teaching-table-wrap"><table class="teaching-table"><thead><tr><th>Input</th><th>Expected message</th><th>Actual message</th><th>Result</th></tr></thead><tbody id="{uid}-test-rows"></tbody></table></div></div><p class="small-note">This model compares selected messages for a fixed set of inputs. It does not run Java. The real programs also print Pages read: and Check finished. Expected messages come from the stated requirement. Matching selected tests does not prove every input works.</p></div>'''

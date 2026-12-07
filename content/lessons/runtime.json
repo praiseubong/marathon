@@ -1,0 +1,431 @@
+{
+  "id": "runtime",
+  "number": "01",
+  "title": "How Java runs",
+  "subtitle": "See every stage between the text you type and the output you read: source, compiler, bytecode, JVM.",
+  "introduction": "Most beginners struggle not because Java is hard, but because the computer is invisible. You type some text, something happens, and either words appear or an error does. This unit makes each stage visible. You will install the tools, compile from the command line, look inside a compiled file, read every word of the main method and learn to read a compiler error. When you later use an IDE, you will know exactly what it is doing for you.",
+  "pdf": "how-java-runs.pdf",
+  "previous": {
+    "route": "setup/thinking-first",
+    "label": "Thinking before Java"
+  },
+  "readiness": "You should be able to write a short plan in plain English and trace it step by step. If you have not done that yet, start with the thinking-first guide.",
+  "prerequisites": [
+    "Create a folder, save a plain-text file and find it again.",
+    "Open a terminal (PowerShell on Windows, Terminal on macOS or Linux).",
+    "Write and hand-trace a short step-by-step plan in plain English (thinking-first guide)."
+  ],
+  "outcomes": [
+    "Explain source code, compiling, bytecode and the JVM in your own words.",
+    "Say what the JDK, JRE and JVM each are, and which one you install.",
+    "Install JDK 21 and check which java and javac your terminal is using.",
+    "Compile and run a program with javac and java, and say what each command reads and writes.",
+    "Explain every word of public static void main(String[] args).",
+    "Read a compiler error, find the first real cause and ignore the cascade behind it.",
+    "Write, compile and run a complete program from an empty file."
+  ],
+  "studyAdvice": "Work in three parts: steps 1-3 explain the tools and install them; steps 4-6 compile, look inside the result and read main; steps 7-9 read errors, write a program from nothing and review. Type every command yourself. Copying and pasting hides exactly the details this unit is about.",
+  "steps": [
+    {
+      "id": "runtime-why",
+      "shortTitle": "Why compile?",
+      "title": "People write source code; the computer needs instructions",
+      "goal": "Explain what compiling is and why Java does it.",
+      "paragraphs": [
+        "A Java program starts as a text file that a person writes, such as HelloJava.java. This is source code. It is written for people to read: it has words like class and println, spaces and line breaks.",
+        "The computer cannot run that text directly. A program called a compiler reads the source, checks that it follows Java's rules, and translates it into a more basic set of instructions. For Java the compiler is called javac.",
+        "If the compiler finds a broken rule, such as a missing semicolon, it stops and reports a compiler error. Nothing new is produced. This is helpful: many mistakes are caught before the program ever runs.",
+        "Java's compiler does not produce instructions for your particular processor. It produces bytecode: instructions for an imaginary, standard computer. A second program, the Java Virtual Machine (JVM), runs that bytecode on your real computer. The next steps show both."
+      ],
+      "table": {
+        "headers": [
+          "Stage",
+          "What it is",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Source code",
+            "Text you write and read",
+            "HelloJava.java"
+          ],
+          [
+            "Compiler",
+            "Checks the rules and translates",
+            "javac"
+          ],
+          [
+            "Bytecode",
+            "Translated instructions in a .class file",
+            "HelloJava.class"
+          ],
+          [
+            "JVM",
+            "Runs bytecode on this computer",
+            "started by the java command"
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "You save a file with a missing semicolon and run javac. What happens?",
+        "options": [
+          "javac reports an error and no new .class file is produced.",
+          "javac skips the broken line and compiles the rest.",
+          "The program runs, then crashes at that line."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. A compiler error stops the translation. You must fix the source and compile again.",
+          "The compiler does not guess or skip. Any broken rule stops compilation, so there is nothing to run.",
+          "The program never reaches running. The compiler catches this problem first."
+        ]
+      },
+      "takeaway": "Source code is for people. javac checks and translates it into bytecode. The JVM runs the bytecode."
+    },
+    {
+      "id": "runtime-tools",
+      "shortTitle": "JDK, JRE, JVM",
+      "title": "Three names you will hear: JVM, JRE and JDK",
+      "goal": "Say what each one contains and which one a programmer installs.",
+      "paragraphs": [
+        "These three names nest inside each other, like boxes. The smallest box is the JVM, the engine that runs bytecode.",
+        "A JVM on its own is not enough to run real programs. Programs also use ready-made library code, such as the code behind System.out.println. The JVM plus those libraries is called the Java Runtime Environment, or JRE. A JRE can run Java programs but cannot compile them.",
+        "The largest box is the Java Development Kit, or JDK. It contains a runtime plus the developer tools: javac to compile, jdb to debug, javap to look inside .class files, and others. Programmers install a JDK. Today you rarely install a separate JRE at all.",
+        "This course uses JDK 21. The 21 is the Java version. Version numbers matter: bytecode compiled by a newer JDK may refuse to run on an older JVM."
+      ],
+      "table": {
+        "headers": [
+          "Name",
+          "Contains",
+          "Can it compile?",
+          "Can it run?"
+        ],
+        "rows": [
+          [
+            "JVM",
+            "The engine that executes bytecode",
+            "No",
+            "Yes, with the libraries"
+          ],
+          [
+            "JRE",
+            "JVM + standard libraries",
+            "No",
+            "Yes"
+          ],
+          [
+            "JDK",
+            "A runtime + javac, jdb, javap and other tools",
+            "Yes",
+            "Yes"
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "A classmate installed something that lets them run Java programs, but javac is 'not recognised'. What did they most likely install?",
+        "options": [
+          "A runtime only (a JRE), without the JDK tools.",
+          "Two JDKs that cancel each other out.",
+          "A JDK that is too new."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Yes. A runtime can run programs but has no compiler. Installing a JDK provides javac.",
+          "Several JDKs can live on one computer. The terminal then uses whichever one it finds first, which step 3 shows you how to check.",
+          "A newer JDK still includes javac. Missing javac means the compiler tools are not installed or not found."
+        ]
+      },
+      "takeaway": "JVM runs bytecode. JRE = JVM + libraries. JDK = runtime + developer tools. Programmers install the JDK."
+    },
+    {
+      "id": "runtime-install",
+      "shortTitle": "Install & PATH",
+      "title": "Install JDK 21 and check which Java your terminal finds",
+      "goal": "Install the JDK and explain PATH and JAVA_HOME with real values from your computer.",
+      "paragraphs": [
+        "Install Eclipse Temurin JDK 21 (or another JDK 21 distribution) using the setup guide. On Windows, accept the installer options that add Java to PATH and set JAVA_HOME if they are offered. Then close every terminal and open a new one, because a terminal reads these settings only when it starts.",
+        "Check both tools. Each should report version 21:"
+      ],
+      "commands": "java -version\njavac -version",
+      "after": [
+        "When you type javac, the terminal has to find a program with that name. PATH is a list of folders that the terminal searches, in order, for commands. The first folder containing a javac program wins. If an older JDK appears earlier in the list, you get the older javac.",
+        "JAVA_HOME is a different setting. It holds the path of one JDK's main folder, such as C:\\Program Files\\Eclipse Adoptium\\jdk-21. Build tools like Maven and IDEs read it to find a JDK. Your terminal does not use JAVA_HOME to find javac. Only PATH does that. So JAVA_HOME can say 21 while the terminal still runs 17.",
+        "Look at the real values on your computer. Windows PowerShell: where.exe javac, then $env:JAVA_HOME, then $env:Path -split ';'. macOS or Linux: which javac, then echo $JAVA_HOME, then echo $PATH. Write the javac location in your RuntimeRecord. Read these values but do not delete or overwrite other Java installations. If something is wrong, follow the setup guide or ask your teacher with these outputs in hand."
+      ],
+      "question": {
+        "prompt": "JAVA_HOME points to JDK 21, but javac -version prints 17. Why?",
+        "options": [
+          "The terminal finds javac through PATH, and a JDK 17 folder comes first in PATH.",
+          "JAVA_HOME is ignored completely by every program.",
+          "javac -version always prints the oldest installed version."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. PATH decides which javac runs. JAVA_HOME is read by tools like Maven and IDEs, not by the terminal's command search.",
+          "Build tools and IDEs do read JAVA_HOME. It just does not control which command the terminal runs.",
+          "It prints the version of whichever javac the terminal found first in PATH."
+        ]
+      },
+      "takeaway": "PATH decides which java and javac the terminal runs. JAVA_HOME tells other tools where a JDK lives. Check both; do not guess."
+    },
+    {
+      "id": "runtime-compile",
+      "shortTitle": "javac & java",
+      "title": "Compile and run by hand, and watch the files change",
+      "goal": "Say exactly what javac reads and writes, and what java reads.",
+      "paragraphs": [
+        "Create a folder named JavaPractice. Save the program below as MachineTour.java. The file name must match the class name exactly, including capital letters. On Windows, turn on 'File name extensions' in File Explorer so the file is not secretly called MachineTour.java.txt.",
+        "Open a terminal in that folder and run the four commands below in order. The first lists the folder's files (dir on Windows, ls on macOS/Linux): there is only MachineTour.java. The program to save is shown underneath the commands."
+      ],
+      "source": "examples/MachineTour.java",
+      "commands": "dir                     (Windows)   or   ls   (macOS/Linux)\njavac MachineTour.java\ndir                     (or ls)\njava MachineTour",
+      "after": [
+        "If javac succeeds it prints nothing at all. Silence means success. List the files again: a new file, MachineTour.class, has appeared. That is the bytecode.",
+        "javac takes a file name, so you include .java. java takes a class name, so you do not add .class. If you type java MachineTour.class, you get: Error: Could not find or load main class MachineTour.class, because no class has that name.",
+        "java MachineTour starts a JVM, loads MachineTour.class, finds its main method and runs it. The output is two lines: Source is for people. Bytecode is for the JVM.",
+        "One trap catches everyone once. If you edit the .java file but forget to compile again, java still runs the old .class file, so you see old output. After every edit: save, compile, then run."
+      ],
+      "question": {
+        "prompt": "You change a message in MachineTour.java, save it, and run java MachineTour without compiling. What do you see?",
+        "options": [
+          "The old message, because java runs the existing .class file.",
+          "The new message, because java reads the .java file.",
+          "A compiler error."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. java only reads bytecode. Until you run javac again, the .class file holds the old version.",
+          "java never reads the .java file. It loads the compiled .class file.",
+          "Nothing was compiled, so no compiler ran and no compiler error can appear."
+        ]
+      },
+      "takeaway": "Save, compile, run. javac reads Name.java and writes Name.class. java reads Name.class, but you type only the class name."
+    },
+    {
+      "id": "runtime-bytecode",
+      "shortTitle": "Inside bytecode",
+      "title": "Look inside a .class file",
+      "goal": "See that bytecode is real instructions, and explain why the same .class file runs on different operating systems.",
+      "paragraphs": [
+        "A .class file is not meant for people, but the JDK includes a tool, javap, that prints its instructions in a readable form. In the same folder, run: javap -c MachineTour",
+        "The part of the output for main looks like this:"
+      ],
+      "code": "  public static void main(java.lang.String[]);\n    Code:\n       0: getstatic     #7    // Field java/lang/System.out\n       3: ldc           #13   // String Source is for people.\n       5: invokevirtual #15   // Method java/io/PrintStream.println\n       8: getstatic     #7    // Field java/lang/System.out\n      11: ldc           #21   // String Bytecode is for the JVM.\n      13: invokevirtual #15   // Method java/io/PrintStream.println\n      16: return",
+      "after": [
+        "This is a shortened copy of the real output from JDK 21 (your numbers after # may differ). You do not need to learn these instructions. Notice the pattern: each println line in your source became three small steps: fetch System.out (getstatic), load the text (ldc), call println (invokevirtual). The compiler did that translation.",
+        "javap also shows a part you did not write, a constructor called MachineTour(). The compiler adds it automatically. You will write constructors yourself in Block 3.",
+        "Here is why Java uses bytecode. Windows, macOS and Linux each need their own JVM. But they all understand the same bytecode. So you can compile MachineTour.class once on Windows, copy it to a Linux computer with a compatible JVM, and run it there unchanged. This is called platform independence: write and compile once, run anywhere a suitable JVM exists.",
+        "There are limits. The JVM must be new enough for the bytecode's version, and a program that uses Windows-only file paths such as C:\\Users will still fail on Linux. Platform independence covers the instructions, not every assumption your program makes."
+      ],
+      "question": {
+        "prompt": "You compile a program on Windows and copy only the .class file to a Linux laptop that has JDK 21. What happens when you run it there?",
+        "options": [
+          "It runs, because the Linux JVM understands the same bytecode.",
+          "It fails, because .class files only work on the operating system that created them.",
+          "You must copy the .java file and compile it again first."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Each operating system has its own JVM, but bytecode is the same everywhere. That is the point of bytecode.",
+          "That is how many other compiled languages behave, but not Java. Its bytecode targets the JVM, not the operating system.",
+          "Recompiling works too, but it is not needed. The .class file is already portable."
+        ]
+      },
+      "takeaway": "Bytecode is real, simple instructions for the JVM. Each operating system has its own JVM, so one .class file runs on all of them."
+    },
+    {
+      "id": "runtime-main",
+      "shortTitle": "Every word of main",
+      "title": "Read every word of the main method",
+      "goal": "Explain each token of the program wrapper instead of treating it as magic.",
+      "paragraphs": [
+        "Every program in Block 1 uses the same wrapper. You will type it hundreds of times, so understand it now. Read the table one row at a time and point at each word in MachineTour.java as you go."
+      ],
+      "code": "public class MachineTour {\n    public static void main(String[] args) {\n        System.out.println(\"Source is for people.\");\n    }\n}",
+      "table": {
+        "headers": [
+          "Word or symbol",
+          "Meaning",
+          "Fuller lesson"
+        ],
+        "rows": [
+          [
+            "public (on the class)",
+            "Other code may use this class. A public class must live in a file with the same name.",
+            "Block 3"
+          ],
+          [
+            "class MachineTour",
+            "Declares a class named MachineTour. In Java all code lives inside a class.",
+            "Block 3"
+          ],
+          [
+            "{ and }",
+            "Braces mark where something starts and ends: the outer pair holds the class, the inner pair holds main.",
+            "Now"
+          ],
+          [
+            "public (on main)",
+            "The JVM, which is outside your class, is allowed to call main.",
+            "Block 3"
+          ],
+          [
+            "static",
+            "main can run without first creating a MachineTour object. When the program starts, no objects exist yet.",
+            "Block 3"
+          ],
+          [
+            "void",
+            "main does not give back a result when it finishes.",
+            "Unit 16"
+          ],
+          [
+            "main",
+            "The exact name the JVM looks for as the starting point.",
+            "Now"
+          ],
+          [
+            "(String[] args)",
+            "main can receive text typed after the class name on the command line. String is text; [] means a list (an array); args is the list's name.",
+            "Block 2"
+          ],
+          [
+            "System.out.println(...);",
+            "Print a value to the terminal, then end the line. The semicolon ends the statement.",
+            "Unit 02 onward"
+          ]
+        ]
+      },
+      "after": [
+        "Three details are fixed by Java. The JVM looks for exactly this main signature, with main spelled in lowercase. The file name must match the public class name. Statements end with a semicolon.",
+        "The parameter name args is a convention. You could rename it, but nobody does, so keep it. You will not use args in Block 1."
+      ],
+      "question": {
+        "prompt": "Why is main declared static?",
+        "options": [
+          "So the JVM can call it when the program starts, before any object of the class exists.",
+          "So its output never changes.",
+          "Because static means the method is fast."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. A static method belongs to the class itself. Nothing has been created yet when the program starts, so the entry point must not need an object.",
+          "static has nothing to do with output staying the same. It means the method belongs to the class rather than to one object.",
+          "static is about what the method belongs to, not about speed."
+        ]
+      },
+      "takeaway": "public class Name { public static void main(String[] args) { ... } } is the entry point the JVM looks for. Every word has a reason."
+    },
+    {
+      "id": "runtime-errors",
+      "shortTitle": "Read an error",
+      "title": "Read a compiler error, and fix only the first one",
+      "goal": "Find the file, line and cause in a compiler message, and avoid chasing cascade errors.",
+      "paragraphs": [
+        "Remove the semicolon after the first println in MachineTour.java, save, and compile. JDK 21 prints a message with three parts:"
+      ],
+      "code": "MachineTour.java:3: error: ';' expected\n        System.out.println(\"Source is for people.\")\n                                                   ^\n1 error",
+      "table": {
+        "headers": [
+          "Part",
+          "In this message",
+          "What to do with it"
+        ],
+        "rows": [
+          [
+            "Location",
+            "MachineTour.java:3",
+            "Open that file and go to line 3."
+          ],
+          [
+            "Description",
+            "error: ';' expected",
+            "What rule was broken. Read it slowly, word by word."
+          ],
+          [
+            "Pointer",
+            "The source line with a ^ underneath",
+            "Where the compiler noticed the problem. The real mistake is usually at the ^ or just before it."
+          ]
+        ]
+      },
+      "after": [
+        "Restore the semicolon and compile again before moving on. Now try a different mistake: delete the { at the end of the main line. This single missing brace produces four errors:",
+        "MachineTour.java:2: error: ';' expected, then <identifier> expected, then illegal start of type, then class, interface, enum, or record expected.",
+        "Only the first message describes the real cause. Once the compiler got confused about where main begins, everything after it looked wrong too. Those extra messages are called a cascade. They often disappear by themselves once the first cause is fixed.",
+        "So the rule is: fix the first error only, then compile again. Each time, read the location, the description and the pointer. Do not edit lines you have not understood, and do not try to fix all four messages at once. Guessing at a cascade usually adds new mistakes. Errors that appear when the program runs, and programs that run but print the wrong answer, are different problems. Unit 09 teaches how to find them."
+      ],
+      "question": {
+        "prompt": "javac prints 4 errors. The first is on line 2; the others are on lines 4 and 6. What should you do first?",
+        "options": [
+          "Fix the cause of the line 2 error, then compile again and read the new list.",
+          "Fix line 6 first, because the last error is the most serious.",
+          "Fix all four lines, then compile once."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Later errors are often a cascade from the first. Recompiling after each fix shows which errors were real.",
+          "Errors are not ranked by seriousness. The first one is usually the real cause; the later ones may vanish.",
+          "Some of those lines may have nothing wrong with them. Changing them anyway adds new mistakes."
+        ]
+      },
+      "takeaway": "Location, description, pointer. Fix the first error, compile again, then read the new list."
+    },
+    {
+      "id": "runtime-build",
+      "shortTitle": "Write from nothing",
+      "title": "Write, compile and run a program from an empty file",
+      "goal": "Produce a complete program from a plain-English requirement without copying a wrapper.",
+      "paragraphs": [
+        "Close every example. In your JavaPractice folder create a new, empty file named DayOnePlan.java. Type the whole program yourself, class and main included, from memory. Use this unit's table only if you get stuck, and record that you did.",
+        "Requirement: the program prints exactly these four lines, in this order, and nothing else:",
+        "Day one plan / 1. Write the source file / 2. Compile it with javac / 3. Run it with java (each part on its own line, without the slashes).",
+        "Compile and run it from the command line, not an IDE. Fix any compiler errors one at a time, reading the first error each time. Then copy CheckDayOnePlan.java from the practice pack into the same folder and run it to compare your output:"
+      ],
+      "commands": "javac DayOnePlan.java CheckDayOnePlan.java\njava DayOnePlan\njava CheckDayOnePlan",
+      "practiceDownload": true,
+      "after": [
+        "The checker compares the printed output only. It does not check whether you typed the wrapper yourself, so be honest in your record.",
+        "Finally, fill in practice/RuntimeRecord.md: your java and javac versions, the javac location PATH found, the files before and after compiling, and one compiler error you met with its three parts. Then start your Git history: follow steps 1-6 of the early local Git guide linked from the setup page (about 30 minutes, no extra Java needed) and make DayOnePlan.java your first commit. From now on, every exercise in the course ends with a commit."
+      ],
+      "hints": [
+        "Start with the outer shell: public class DayOnePlan { } and save the file. The file name and class name must match exactly.",
+        "Inside the class braces, add the entry point: public static void main(String[] args) { }. Then put four System.out.println statements inside main.",
+        "Each line of text goes inside double quotes, for example System.out.println(\"Day one plan\"); and every statement ends with a semicolon."
+      ],
+      "reference": "solutions/DayOnePlan.java",
+      "referenceNote": "If you opened this reference, close it, delete your file and write DayOnePlan again from an empty file tomorrow. Typing the wrapper from memory is the skill.",
+      "takeaway": "You can write a complete Java program from nothing and build it with the JDK's own tools. The IDE in the next unit will automate these same steps."
+    },
+    {
+      "id": "runtime-review",
+      "shortTitle": "Review",
+      "title": "Explain it without looking",
+      "goal": "Retrieve the whole model from memory and connect it to the next unit.",
+      "paragraphs": [
+        "Without looking back, say aloud or write: what javac reads and writes; what java reads; what the JVM does; what is inside a JDK; what PATH decides; why main is static; and what to do when javac reports several errors.",
+        "Then do the review question below. In about a week, write DayOnePlan again from an empty file with a different set of four lines, and time yourself. Five minutes or less, with no help, is a good sign the wrapper is yours.",
+        "Next, Unit 02 introduces IntelliJ IDEA. It compiles and runs with the same JDK you just installed. When it shows a red error marker, it is reporting the same javac messages you learned to read here."
+      ],
+      "code": "javac Greeting.java\njava Greeting",
+      "takeaway": "The IDE is a convenience, not magic. Underneath it are the same source file, compiler, bytecode and JVM."
+    }
+  ],
+  "review": {
+    "label": "For the two commands shown: the file javac creates, and the exact name you give java (separate with a comma)",
+    "placeholder": "file created, name given to java",
+    "answer": "Greeting.class,Greeting",
+    "explanation": "javac reads Greeting.java and writes the bytecode file Greeting.class. java takes the class name Greeting, without any extension.",
+    "incorrect": "javac turns Name.java into a bytecode file. java takes the class name only, with no .java or .class. Enter both, separated by a comma."
+  },
+  "completionChecks": [
+    "I installed JDK 21 and recorded which javac my terminal uses.",
+    "I wrote DayOnePlan from an empty file, compiled it from the command line and committed it.",
+    "I can explain source, javac, bytecode, the JVM, every word of main and the first-error rule."
+  ],
+  "explanationPrompt": "Which part of the main wrapper did you find hardest to remember, and what does it mean?",
+  "teacherNote": "Ask the learner to narrate save-compile-run while doing it, list the folder before and after javac, and explain why java MachineTour.class fails. Ask them to show where.exe javac or which javac and explain PATH versus JAVA_HOME with their own values. Watch DayOnePlan being typed from an empty file. Note any wrapper token they need help with and recheck it after a delay. For error reading, remove the main brace and ask which of the four messages to act on and why. Installation failures are setup time, not learner failure; record them separately. Recover by re-tracing one command at a time with the folder listing visible.",
+  "next": "Next in Block 1: Unit 02, IntelliJ, compiler errors and the debugger. You will run the same JDK through an IDE and pause a program to watch its values.",
+  "nextRoute": "ide",
+  "pdfReviewLabel": "Review: after javac Greeting.java and java Greeting, the file javac created: __________ ; the exact name given to java: __________"
+}

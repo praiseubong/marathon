@@ -1,0 +1,610 @@
+{
+  "id": "booleans",
+  "number": "07",
+  "title": "Comparisons & boolean expressions",
+  "subtitle": "Turn a written rule into a question Java can answer with true or false.",
+  "introduction": "Your input programs can read a session count, but they do not yet ask whether that count makes sense. A comparison supplies that missing question. You can store its answer, combine it with other answers and explain which requirement passed or failed.",
+  "pdf": "comparisons-and-boolean-expressions.pdf",
+  "previous": {
+    "route": "input",
+    "label": "Keyboard input"
+  },
+  "prerequisites": [
+    "Read and update int, String and boolean variables.",
+    "Read a complete input line and parse whole-number text.",
+    "Explain conversion before division and the difference between parsing and task validity."
+  ],
+  "readiness": "If a person enters 0 sessions, can Integer.parseInt read it? Yes. Does that make it a valid session count for an average? No. Revisit Unit 06 if those answers seem contradictory.",
+  "outcomes": [
+    "Translate minimums, maximums and exact matches into comparisons.",
+    "Combine complete boolean expressions using &&, || and !.",
+    "Trace stored boolean values and short-circuit evaluation.",
+    "Compare the contents of text read from the keyboard.",
+    "Write a rule-checking program and test values just below, at and above a boundary."
+  ],
+  "studyAdvice": "Use four study parts: steps 1-3 ask and store simple questions; 4-6 combine and trace; 7-8 compare text and run a complete example; 9-10 build and revisit. Take a break between parts. This unit prints the answers to rules. Unit 08 will use those answers to choose actions with if/else.",
+  "explanationPrompt": "Which requirement does each expression represent? Show one input that changes each answer, and explain why.",
+  "steps": [
+    {
+      "id": "booleans-purpose",
+      "shortTitle": "Ask a question",
+      "title": "Let an expression answer a question",
+      "goal": "Understand how a comparison produces a boolean value.",
+      "paragraphs": [
+        "An expression is code that produces a value. You already used 11 / 2 to produce a number. The expression readingSessions > 0 produces a different kind of value: true or false.",
+        "Read > as 'greater than'. With 2 sessions, the question 'Is 2 greater than 0?' has the answer true. The boolean variable sessionsValid stores that answer. Java prints boolean values as lowercase true or false, without quotes."
+      ],
+      "code": "int readingSessions = 2;\nboolean sessionsValid = readingSessions > 0;\nSystem.out.println(sessionsValid);",
+      "table": {
+        "headers": [
+          "Part",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "readingSessions > 0",
+            "Compares the current number with zero; produces true."
+          ],
+          [
+            "boolean sessionsValid",
+            "Declares a variable for a true-or-false answer."
+          ],
+          [
+            "=",
+            "Stores the answer produced on the right."
+          ],
+          [
+            "System.out.println(sessionsValid);",
+            "Displays the stored answer."
+          ]
+        ]
+      },
+      "after": [
+        "Read the statement from right to left for the value flow: compare, obtain true, then store true. The variable's type is boolean, even though the comparison used two int values.",
+        "A result of false is useful information, not a compiler error. Printing false does not stop the program or ask for new input. Choosing an action based on the answer comes next unit."
+      ],
+      "question": {
+        "prompt": "With readingSessions equal to 0, what value does readingSessions > 0 produce?",
+        "options": [
+          "0",
+          "false",
+          "A compiler error"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The comparison produces a boolean, not the count itself.",
+          "Correct. Zero is not greater than zero, so the answer is false.",
+          "This is a valid comparison. A false answer does not mean the code failed."
+        ]
+      },
+      "takeaway": "A comparison turns a question about values into a boolean answer."
+    },
+    {
+      "id": "booleans-boundaries",
+      "shortTitle": "Choose the boundary",
+      "title": "Translate the exact words of the rule",
+      "goal": "Choose the comparison that includes or excludes the boundary correctly.",
+      "paragraphs": [
+        "A boundary is where a rule's answer can change. If the rule says 'at least 10 pages', exactly 10 must pass. If it says 'more than 10', exactly 10 must fail. Read these words before selecting a symbol.",
+        "The six comparisons below are for numbers. Their result is boolean. Test 9, 10 and 11 to expose a mistaken boundary instead of relying only on a far-away value such as 100."
+      ],
+      "table": {
+        "headers": [
+          "Written rule",
+          "Java expression",
+          "When pagesRead is 10"
+        ],
+        "rows": [
+          [
+            "More than 10",
+            "pagesRead > 10",
+            "false"
+          ],
+          [
+            "At least 10",
+            "pagesRead >= 10",
+            "true"
+          ],
+          [
+            "Less than 10",
+            "pagesRead < 10",
+            "false"
+          ],
+          [
+            "At most 10",
+            "pagesRead <= 10",
+            "true"
+          ],
+          [
+            "Exactly 10",
+            "pagesRead == 10",
+            "true"
+          ],
+          [
+            "Different from 10",
+            "pagesRead != 10",
+            "false"
+          ]
+        ]
+      },
+      "code": "int pagesRead = 10;\nSystem.out.println(pagesRead > 10);\nSystem.out.println(pagesRead >= 10);\nSystem.out.println(pagesRead == 10);",
+      "after": [
+        "Predict false, true, true. Change pagesRead to 9 and then 11, predicting all three lines before running each version. Code fragments in this lesson go inside main in a temporary Snippet.java; use the class/main wrapper from your previous examples.",
+        "A rule of 'at most 10' only states an upper limit. It also accepts negative numbers. If the task also requires a non-negative count, you need a second comparison; step 4 combines the two."
+      ],
+      "question": {
+        "prompt": "A form allows at most 4 sessions. Which comparison includes exactly 4?",
+        "options": [
+          "sessions < 4",
+          "sessions >= 4",
+          "sessions <= 4"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Less than 4 excludes the boundary value 4.",
+          "This checks a minimum, but the rule states a maximum.",
+          "Correct. <= includes values below the maximum and the maximum itself."
+        ]
+      },
+      "takeaway": "Test just below, exactly at and just above a boundary."
+    },
+    {
+      "id": "booleans-store",
+      "shortTitle": "Compare, then store",
+      "title": "Equality asks; assignment stores",
+      "goal": "Distinguish = from == and trace a stored answer after inputs change.",
+      "paragraphs": [
+        "One equals sign, =, assigns a value to a variable. Two equals signs, ==, compare values for equality. With int pagesRead = 10;, boolean exactTarget = pagesRead == 10; asks the equality question first and then stores its boolean answer.",
+        "Use names that read as facts: sessionsValid, targetMet or hasSpace. The name helps a reader, but it does not keep checking the rule. A stored boolean is a value calculated at that moment, just like a stored arithmetic result."
+      ],
+      "code": "int pagesRead = 10;\nboolean targetMet = pagesRead >= 10;\npagesRead = 4;\nSystem.out.println(targetMet);\ntargetMet = pagesRead >= 10;\nSystem.out.println(targetMet);",
+      "table": {
+        "headers": [
+          "After this statement",
+          "pagesRead",
+          "targetMet"
+        ],
+        "rows": [
+          [
+            "boolean targetMet = pagesRead >= 10;",
+            "10",
+            "true"
+          ],
+          [
+            "pagesRead = 4;",
+            "4",
+            "true (still stored)"
+          ],
+          [
+            "targetMet = pagesRead >= 10;",
+            "4",
+            "false (recomputed)"
+          ]
+        ]
+      },
+      "after": [
+        "The outputs are true, then false. Reading the variable does not re-run its earlier comparison. Reassign it when the program needs a new answer.",
+        "boolean same = pagesRead = 10; is incorrect: the inner assignment produces an int, which cannot be stored as a boolean. Some boolean-to-boolean assignments do compile, so do not rely on the compiler to catch every accidental =. Keep assignments out of the conditions you write here.",
+        "Java does not treat 0 as false or 1 as true. A boolean expression must produce true or false. The text \"true\" is a String and is not the boolean literal true."
+      ],
+      "question": {
+        "prompt": "Why does the first println above print true even though pagesRead is now 4?",
+        "options": [
+          "targetMet stores the earlier answer until reassigned",
+          "Java ignores the change to pagesRead",
+          "Printing recomputes the rule using 10"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Yes. Its earlier result was stored. Reassignment computes a fresh answer.",
+          "pagesRead did change to 4. targetMet is a separate stored value.",
+          "Printing a variable reads its value; it does not repeat the expression that created it."
+        ]
+      },
+      "takeaway": "Use == to ask equality and = to store; stored answers change only when assigned again."
+    },
+    {
+      "id": "booleans-and",
+      "shortTitle": "Require both",
+      "title": "Use && when every requirement must hold",
+      "goal": "Build an inclusive range from two complete comparisons.",
+      "paragraphs": [
+        "A reading challenge accepts 10 through 20 pages, including both endpoints. This requires at least 10 AND at most 20. The operator && means both sides must be true for the combined result to be true.",
+        "Write each comparison completely. Java cannot read 10 <= pagesRead <= 20 as a mathematical range. Use pagesRead >= 10 && pagesRead <= 20. The first expression answers the lower-limit question; the second answers the upper-limit question."
+      ],
+      "code": "int pagesRead = 15;\nboolean enoughPages = pagesRead >= 10;\nboolean withinLimit = pagesRead <= 20;\nboolean inRange = enoughPages && withinLimit;\nSystem.out.println(inRange);",
+      "table": {
+        "headers": [
+          "Left answer",
+          "Right answer",
+          "left && right"
+        ],
+        "rows": [
+          [
+            "true",
+            "true",
+            "true"
+          ],
+          [
+            "true",
+            "false",
+            "false"
+          ],
+          [
+            "false",
+            "true",
+            "false"
+          ],
+          [
+            "false",
+            "false",
+            "false"
+          ]
+        ]
+      },
+      "after": [
+        "This is a truth table: it lists the result for each possible pair of boolean values. It describes the logical result; step 6 explains when Java skips evaluating a right-hand expression.",
+        "Write the two separate answers for 9, 10, 20 and 21. With 9, the lower requirement fails. With 21, the upper requirement fails. Both endpoints pass. The model evaluates expressions again only when you press its button; it does not represent a boolean variable updating itself."
+      ],
+      "question": {
+        "prompt": "With pagesRead equal to 21, what are enoughPages, withinLimit and inRange?",
+        "options": [
+          "true, false, false",
+          "true, false, true",
+          "false, false, false"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. The minimum passes, the maximum fails, and && requires both.",
+          "One true side is insufficient for &&. The failed upper limit makes inRange false.",
+          "21 is at least 10, so enoughPages is true. Only the upper-limit check fails."
+        ]
+      },
+      "takeaway": "For an inclusive range, require both the lower and upper conditions."
+    },
+    {
+      "id": "booleans-or-not",
+      "shortTitle": "Either and not",
+      "title": "Express alternatives and reverse an answer",
+      "goal": "Use inclusive OR and negate a complete boolean expression.",
+      "paragraphs": [
+        "The operator || means at least one side is true. Both sides may be true as well. For example, a learner may have a printed guide OR an offline copy; having both still satisfies that requirement.",
+        "The operator ! means 'not': it changes true to false and false to true. If inRange is true, !inRange is false. To negate a complete expression, put that expression in parentheses: !(pagesRead >= 10 && pagesRead <= 20)."
+      ],
+      "code": "int pagesRead = 21;\nboolean outsideRange = pagesRead < 10 || pagesRead > 20;\nboolean inRange = !outsideRange;\nSystem.out.println(outsideRange);\nSystem.out.println(inRange);",
+      "table": {
+        "headers": [
+          "Left answer",
+          "Right answer",
+          "left || right"
+        ],
+        "rows": [
+          [
+            "true",
+            "true",
+            "true"
+          ],
+          [
+            "true",
+            "false",
+            "true"
+          ],
+          [
+            "false",
+            "true",
+            "true"
+          ],
+          [
+            "false",
+            "false",
+            "false"
+          ]
+        ]
+      },
+      "after": [
+        "The code prints true, then false. A value outside 10 through 20 is either below 10 or above 20. It cannot be both, so && would be wrong for this outside test.",
+        "Using pagesRead >= 10 || pagesRead <= 20 for the inside range would accept 9 and 21: one comparison is still true. The inside range needs &&; the outside test needs ||.",
+        "When operators are mixed, arithmetic happens before numeric comparisons, comparisons before &&, and && before ||. ! applies to its immediate operand. Use names and parentheses to show the intended grouping instead of relying on a long expression's precedence.",
+        "For example, (hasPrintedGuide || hasOfflineCopy) && hasTime requires time plus either guide. Without the parentheses, hasPrintedGuide || hasOfflineCopy && hasTime also accepts a printed guide with no time. Java groups && first."
+      ],
+      "question": {
+        "prompt": "What is true || true?",
+        "options": [
+          "false, because only one side is allowed",
+          "true, because at least one side is true",
+          "A compiler error"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Java's || includes the case where both sides are true.",
+          "Correct. Inclusive OR accepts one true side or both true sides.",
+          "Both operands are boolean values, so this is a valid expression."
+        ]
+      },
+      "takeaway": "Use || for at least one requirement and ! to reverse a boolean answer.",
+      "lab": "conditions",
+      "labPaper": "Make columns for pagesRead >= 10, pagesRead <= 20, their && result, and pagesRead < 10 || pagesRead > 20. Fill rows for 9, 10, 15, 20 and 21. The inside/outside pairs are false/true, true/false, true/false, true/false, false/true. Predict before checking.",
+      "pdfBreakBeforeAfter": "Group the rules and test their answers"
+    },
+    {
+      "id": "booleans-short-circuit",
+      "shortTitle": "Trace what runs",
+      "title": "Sometimes the left answer is enough",
+      "goal": "Explain short-circuit evaluation and put a guard before a risky calculation.",
+      "paragraphs": [
+        "Java evaluates the left side of && first. If it is false, the full answer must be false, so Java skips the right side. This is called short-circuit evaluation. For ||, a true left side already makes the answer true, so the right side is skipped.",
+        "A guard is a check placed before an operation that needs a valid value. Integer division by zero fails. The first expression below checks for a positive basket count before evaluating the division."
+      ],
+      "code": "int baskets = 0;\nboolean enoughPerBasket = baskets > 0 && 12 / baskets >= 3;\nboolean missingOrSmall = baskets == 0 || 12 / baskets < 3;\nSystem.out.println(enoughPerBasket);\nSystem.out.println(missingOrSmall);",
+      "table": {
+        "headers": [
+          "Expression",
+          "Left answer",
+          "Right side and final answer"
+        ],
+        "rows": [
+          [
+            "baskets > 0 && 12 / baskets >= 3",
+            "false",
+            "Division skipped; result false."
+          ],
+          [
+            "baskets == 0 || 12 / baskets < 3",
+            "true",
+            "Division skipped; result true."
+          ]
+        ]
+      },
+      "after": [
+        "The program prints false and true without dividing by zero. Change baskets to 4: the division now runs, giving 3, so the outputs become true and false. With 5 baskets they are false and true because integer division produces 2.",
+        "Reversing the first expression to 12 / baskets >= 3 && baskets > 0 fails for zero: the division runs before its guard. Order matters. Use the doubled && and || operators shown here; single & and | have different evaluation behaviour.",
+        "The second guard only checks for zero. Neither expression claims to validate every possible business rule for baskets. State the rule first and trace which expression Java actually evaluates."
+      ],
+      "question": {
+        "prompt": "If the left side of && is false, what happens to the right side?",
+        "options": [
+          "It must still run to complete the truth table",
+          "It runs before the left side",
+          "It is skipped; the combined answer is false"
+        ],
+        "answer": 2,
+        "feedback": [
+          "A truth table describes possible results. Java can know this result without evaluating the right expression.",
+          "Java evaluates the left side first for && and ||.",
+          "Correct. A false left side determines an AND result immediately."
+        ]
+      },
+      "takeaway": "Trace left to right; place a necessary guard before the operation it protects."
+    },
+    {
+      "id": "booleans-text",
+      "shortTitle": "Compare typed text",
+      "title": "Ask whether two strings have the same contents",
+      "goal": "Use equals for text and specify whether case and spaces count.",
+      "paragraphs": [
+        "For the numeric and boolean values in this lesson, == compares their values. Strings are objects. For String variables, == asks whether they refer to the same object, which is a different question from whether the characters match. Shared string literals can make == look correct in a small experiment; do not use it for the text-content requirement.",
+        "The call destination.equals(\"local\") asks whether destination contains exactly the same characters as local. It returns a boolean. You already met a method call with input.nextLine(); equals is another named operation, and its argument is the text to compare."
+      ],
+      "code": "String destination = input.nextLine();\nboolean isLocal = destination.equals(\"local\");\nSystem.out.println(isLocal);\nSystem.out.println(!isLocal);",
+      "table": {
+        "headers": [
+          "Input line",
+          "isLocal",
+          "Why?"
+        ],
+        "rows": [
+          [
+            "local",
+            "true",
+            "Exact lowercase match."
+          ],
+          [
+            "Local",
+            "false",
+            "Capital L differs."
+          ],
+          [
+            " local (one leading space)",
+            "false",
+            "The space is part of the text."
+          ],
+          [
+            "Empty line",
+            "false",
+            "Empty text does not equal local."
+          ]
+        ]
+      },
+      "after": [
+        "Use this fragment inside main after the supplied Scanner setup. Run with local for true, false; run again with Local for false, true. nextLine returns a String when it succeeds; the null case and wider object-identity rules come later.",
+        "Our parcel task deliberately requires the exact lowercase destination, without extra spaces. If a future requirement permits surrounding spaces, destination.trim().equals(\"local\") checks trimmed text. Do not silently change a rule's case or whitespace policy.",
+        "Negate text equality with !destination.equals(\"local\"). Do not use != to ask whether text contents differ."
+      ],
+      "question": {
+        "prompt": "Which expression checks that the typed destination is exactly nearby?",
+        "options": [
+          "destination == \"nearby\"",
+          "destination.equals(\"nearby\")",
+          "destination = \"nearby\""
+        ],
+        "answer": 1,
+        "feedback": [
+          "For String values, == compares object identity. Use equals for text contents.",
+          "Correct. equals compares the characters and produces a boolean answer.",
+          "This assigns new text; it does not ask whether the supplied text matches."
+        ]
+      },
+      "takeaway": "For text-content equality, use equals and make case/space requirements explicit."
+    },
+    {
+      "id": "booleans-run",
+      "shortTitle": "Run reading checks",
+      "title": "Explain each answer in a complete program",
+      "goal": "Combine input, validation questions and a guarded target calculation.",
+      "paragraphs": [
+        "A reading log requires non-negative pages and a positive session count. Its target is an average of at least 5 pages per session. Report each requirement as a boolean. This makes it possible to explain a failed combined result.",
+        "ReadingRules reads two whole-number lines. It builds small named checks, combines them, and evaluates the average only when the counts satisfy the input rules. A long declaration can continue on the next line; the semicolon ends it."
+      ],
+      "source": "examples/ReadingRules.java",
+      "pdfBreakBeforeTable": "Run, predict and explain the four checks",
+      "table": {
+        "headers": [
+          "Pages; sessions",
+          "pagesValid; sessionsValid",
+          "inputsValid; targetMet"
+        ],
+        "rows": [
+          [
+            "10; 2",
+            "true; true",
+            "true; true"
+          ],
+          [
+            "9; 2",
+            "true; true",
+            "true; false"
+          ],
+          [
+            "11; 2",
+            "true; true",
+            "true; true"
+          ],
+          [
+            "0; 2",
+            "true; true",
+            "true; false"
+          ],
+          [
+            "10; 0",
+            "true; false",
+            "false; false"
+          ],
+          [
+            "-1; 2",
+            "false; true",
+            "false; false"
+          ]
+        ]
+      },
+      "after": [
+        "In the downloaded examples folder, run javac ReadingRules.java, then java ReadingRules. Type the pages count at Pages read: and the session count at Reading sessions:, pressing Enter after each. For 10 then 2, the program prints Reading checks: followed by four true lines. The semicolons in the table separate answers; do not type them.",
+        "Run each table row without editing the source. For 10 then 0, sessionsValid and inputsValid are false, so && skips the average and targetMet is false. Unit 06's unguarded average would have produced Infinity; here it is not evaluated.",
+        "The program reports rule results. It does not retry bad input or print a custom rejection message. A word such as ten still fails during Integer.parseInt before these checks can run. Conditions on parsed values do not catch parsing failures; exception handling comes later."
+      ],
+      "question": {
+        "prompt": "Why does ReadingRules avoid calculating an average when sessions is zero?",
+        "options": [
+          "Integer.parseInt refuses zero",
+          "Printing false automatically stops the program",
+          "inputsValid is false, so && skips its right-hand calculation"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Zero parses successfully. The sessionsValid comparison identifies the task-rule failure.",
+          "Printing a boolean does not control the following statements.",
+          "Correct. Short-circuit evaluation prevents the guarded calculation from running."
+        ]
+      },
+      "takeaway": "Separate the individual rules, their combined answer and the operation that needs valid inputs."
+    },
+    {
+      "id": "booleans-build",
+      "shortTitle": "Build parcel checks",
+      "title": "Translate a fresh requirement independently",
+      "goal": "Write boolean expressions from a specification and test both boundaries.",
+      "paragraphs": [
+        "A small delivery service accepts a parcel weighing from 1 through 2000 grams, inclusive. It supports exactly local or nearby destinations in lowercase, without surrounding spaces. A parcel can be sent only when the weight AND destination requirements pass. Otherwise it needs a change.",
+        "Open practice/ParcelCheck.java. The import, class, main and Scanner are supplied. Prompt with Weight in grams:, read and parse an int, then prompt with Destination: and read one complete String. Trim only the numeric line. Name the four answers weightInRange, destinationSupported, canSend and needsChange.",
+        "Print Parcel checks: followed by those four booleans, each on its own line in that order. Derive the answers from the input. Do not print hard-coded true/false answers, and do not add if/else or loops to your solution. Write the expressions yourself before revealing hints."
+      ],
+      "table": {
+        "headers": [
+          "Weight; destination",
+          "weightInRange; destinationSupported",
+          "canSend; needsChange"
+        ],
+        "rows": [
+          [
+            "1; local",
+            "true; true",
+            "true; false"
+          ],
+          [
+            "2000; nearby",
+            "true; true",
+            "true; false"
+          ],
+          [
+            "0; local",
+            "false; true",
+            "false; true"
+          ],
+          [
+            "2001; nearby",
+            "false; true",
+            "false; true"
+          ],
+          [
+            "500; far",
+            "true; false",
+            "false; true"
+          ],
+          [
+            "500; Local",
+            "true; false",
+            "false; true"
+          ],
+          [
+            "-1; far",
+            "false; false",
+            "false; true"
+          ]
+        ]
+      },
+      "pdfBreakBeforeAfter": "Test your rules and explain a changed requirement",
+      "after": [
+        "In practice, run javac ParcelCheck.java CheckParcel.java, then java ParcelCheck. Enter each table row as two separate lines at the prompts. A completed run prints both prompts, the heading and four boolean lines; the terminal also echoes what you type.",
+        "After your attempt, run java CheckParcel. This supplied checker feeds all seven cases automatically; do not type into it. It reports the first mismatch and exits with status 1, or reports all seven matches and exits with status 0. Its arrays, loop and stream handling are supplied test infrastructure, not concepts you must reproduce yet.",
+        "Make fresh predictions for 1999/local, 1/nearby, and 500 with an empty destination. Also try spaces around the weight, then spaces around the destination. Explain which input is trimmed and why the other spaces matter.",
+        "Close the reference. Change the maximum to 1500 and test 1499, 1500 and 1501 with local. Recompile after changing the source. For this version, adapt your expected results instead of running the original fixed-rule checker. Restore the original rule before using CheckParcel again."
+      ],
+      "hints": [
+        "Write the weight condition as two complete comparisons joined by &&. Both 1 and 2000 must pass.",
+        "Compare destination contents with equals. Join the two permitted destinations with ||; an input cannot equal both different words at once.",
+        "canSend needs both named requirements. needsChange is the opposite of canSend. Print the four variables in the specified order."
+      ],
+      "reference": "solutions/ParcelCheck.java",
+      "referenceNote": "For 1/local and 2000/nearby, the outputs are true, true, true, false. The seven-case checker catches common endpoint, AND/OR and text-equality mistakes; it does not establish independent understanding. Compile this same-named reference in its own folder.",
+      "takeaway": "Translate each requirement, test counterexamples, then explain a fresh rule change."
+    },
+    {
+      "id": "booleans-review",
+      "shortTitle": "Trace & revisit",
+      "title": "Check what was stored and what is evaluated now",
+      "goal": "Distinguish an earlier stored answer from a newly evaluated expression.",
+      "paragraphs": [
+        "Predict the two outputs without running the code. Annotate the value stored after every assignment and explain each comparison in words.",
+        "Revisit after 1, 7 and 30 calendar days. Ask a teacher to change the starting count, update and limit, then trace a fresh version. Also explain one short-circuit case and test a new parcel boundary without your reference."
+      ],
+      "code": "int seats = 1;\nboolean hasSpace = seats > 0;\nseats = 0;\nSystem.out.println(hasSpace);\nSystem.out.println(seats > 0 && seats <= 4);",
+      "takeaway": "Read the current stored values and evaluate only the expressions that actually run."
+    }
+  ],
+  "review": {
+    "answer": "true,false",
+    "label": "Enter the two boolean outputs, separated by a comma",
+    "explanation": "The first output is true: hasSpace stores the answer obtained when seats was 1. The second is false: seats is now 0, so seats > 0 is false and && skips the second comparison.",
+    "incorrect": "Trace the stored hasSpace separately from seats. Updating seats does not reassign hasSpace. Then evaluate the new comparison using seats equal to 0."
+  },
+  "completionChecks": [
+    "I wrote and ran ParcelCheck before opening the reference.",
+    "I tested both endpoints, values outside them, and accepted/rejected destination text.",
+    "I can explain = versus ==, equals, &&/||/!, short-circuiting and stored boolean values."
+  ],
+  "teacherNote": "Ask for the maximum-1500 parcel change and watch the learner predict 1499, 1500 and 1501. Ask why || is wrong inside a numeric range and && is wrong between two alternative destination words. Require an explanation of a stored boolean after an input changes and of a skipped division. If they struggle, return to one comparison, then two separately named answers. Record assistance and revisit a fresh task after a delay. Do not assess writing loops, arrays, custom methods or exception handlers through the supplied checker.",
+  "next": "Next in Block 1: Decisions with if/else is ready. Open Unit 08 to use boolean answers to choose statements and display useful messages.",
+  "pdfAnswerBreakBefore": [
+    "booleans-or-not"
+  ],
+  "nextRoute": "decisions"
+}

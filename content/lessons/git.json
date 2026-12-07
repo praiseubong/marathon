@@ -1,0 +1,345 @@
+{
+  "id": "git",
+  "number": "18",
+  "title": "Save meaningful versions with Git",
+  "subtitle": "Inspect a change, select its exact contents and save a version you can explain.",
+  "pdf": "save-meaningful-versions-with-git.pdf",
+  "introduction": "Your Java source changes as you experiment and repair faults. Git lets you save named points in that work and inspect what changed between them. Learn the local workflow in a small, separate practice folder, then apply the habit to your own exercises.",
+  "studyAdvice": "Study steps 1-3 for setup, 4-6 for saving and inspection, and 7-10 for the staging model, independent task and review. Allow about 2-4 hours of active work with breaks. This is a provisional estimate awaiting beginner-pilot evidence. Git works locally after installation; this lesson needs no online account.",
+  "previous": {
+    "route": "console-integration",
+    "label": "the console program"
+  },
+  "prerequisites": [
+    "Create and find a folder, extract a ZIP and open a terminal in the intended folder.",
+    "Edit and save a Java source file, compile it with javac and run it with java on JDK 21.",
+    "Predict a changed output and compare the actual result with the requirement."
+  ],
+  "readiness": "Run a small Java program, change one displayed message and recompile. Explain the difference between the source .java file and the generated .class file. Revisit setup if locating the file or opening a terminal is still difficult.",
+  "outcomes": [
+    "Create a local repository in a dedicated practice folder and identify its root.",
+    "Distinguish edited files, the selected next snapshot and saved commits.",
+    "Use status, diff, add, commit, log and show to inspect and explain actual versions.",
+    "Ignore generated .class files, while keeping Java source and useful notes.",
+    "Save and verify two meaningful changes independently, with a written record."
+  ],
+  "supportPrompt": "Try each command in your practice folder before opening the reference sequence. Record help and explain an unseen edit with the reference closed.",
+  "explanationPrompt": "What is saved in the editor, what is selected for the next commit and what is already in history? Use status, both diffs and a saved commit as evidence.",
+  "steps": [
+    {
+      "id": "git-purpose",
+      "shortTitle": "Why save a version?",
+      "title": "Name a working point in your progress",
+      "goal": "Distinguish saving a file from saving a version in Git.",
+      "paragraphs": [
+        "Saving in your editor writes the latest text to a file. If you later replace that text, the current file alone does not explain the earlier version. A Git commit records a snapshot of selected files, a message and a connection to the preceding commit.",
+        "A useful commit has one purpose you can explain: a verified starting program, a new output or a focused repair. It need not contain the entire finished application. Make several small working milestones rather than one unexplained final upload.",
+        "Your working folder contains the current files. Git keeps local history in a hidden .git folder. The staging area, also called the index, holds the file contents selected for the next commit. Saving a file does not automatically stage or commit it. A local repository is on this computer; keep a separate backup of the whole folder including .git. Remote sharing comes in later practice."
+      ],
+      "table": {
+        "headers": [
+          "Action",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "Save in the editor",
+            "Writes the current source file."
+          ],
+          [
+            "git add a named file",
+            "Copies its current saved contents into the staging area."
+          ],
+          [
+            "git commit",
+            "Records the staged snapshot in local history."
+          ],
+          [
+            "javac then java",
+            "Compiles and runs the source; Git does neither."
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "You save a changed Java file. What has happened to Git history?",
+        "options": [
+          "A new commit exists automatically",
+          "No new commit exists until you explicitly commit",
+          "Git compiled the program"
+        ],
+        "answer": 1,
+        "feedback": [
+          "An editor save changes the file, not Git history.",
+          "Correct. Save, stage and commit are separate actions.",
+          "Use javac and java to compile and run."
+        ]
+      },
+      "takeaway": "A commit is a deliberate saved version with a purpose."
+    },
+    {
+      "id": "git-setup",
+      "shortTitle": "Prepare the practice folder",
+      "title": "Install Git and locate one small project",
+      "goal": "Run commands in the correct folder with Git and Java available.",
+      "paragraphs": [
+        "Install Git from https://git-scm.com/downloads if needed. On Windows, choose the installer option that makes Git available from the command line and other software. Close and reopen your terminal after installation. Use PowerShell for the Windows commands in this lesson; Git commands also work in other terminals.",
+        "Download and extract the Java practice ZIP. Copy its version-control folder to a new, separate location you can find, for example Documents/JavaGitPractice. Keep HelloVersions.java, README.md, GitRecord.md and the supplied .gitignore together. Do not initialize the entire Downloads folder, your home folder or the course website as this exercise's repository. In File Explorer enable View > Show > Hidden items and File name extensions so you can see .gitignore and avoid .gitignore.txt.",
+        "Open PowerShell in that copied folder. Get-Location displays the current folder; Get-ChildItem -Force lists files including hidden ones. git --version, javac -version and java -version verify the tools. The supplied HelloVersions prints Hello, Java! after compiling. If a command is not recognized, correct installation/PATH or reopen the terminal; if javac cannot find the file, verify your current folder."
+      ],
+      "commands": "Get-Location\nGet-ChildItem -Force\ngit --version\njavac -version\njava -version\njavac HelloVersions.java\njava HelloVersions",
+      "source": "version-control/HelloVersions.java",
+      "after": [
+        "The output is exactly Hello, Java! on one line. .class files are generated by compilation; source and notes are your authored work. Shell commands are typed at the terminal prompt, never inside the Java file."
+      ],
+      "practiceDownload": true,
+      "takeaway": "Check the current folder before any repository command."
+    },
+    {
+      "id": "git-init",
+      "shortTitle": "Create local history",
+      "title": "Initialize and check the repository root",
+      "goal": "Create one repository and set its local commit identity.",
+      "paragraphs": [
+        "Before initializing, run git rev-parse --show-toplevel. In an ordinary new folder outside any repository, it reports not a git repository. That is expected. If it prints a parent folder, stop and choose a new location outside that existing repository for this exercise. This prevents accidentally working inside someone else's project.",
+        "Run git init in your practice folder. It creates .git and does not commit any files. Run git rev-parse --show-toplevel again and confirm that it prints this practice folder. The default branch may be main or master; the commands here do not depend on its name.",
+        "Set your author name and email locally in this repository. Replace Student Name and student@example.test with values you choose. These values are commit metadata, not a login and not proof of identity. Anyone who later receives the repository may see them; choose an address appropriate for sharing. Omitting --global keeps these settings limited to this practice repository. Verify the values, then run status."
+      ],
+      "commands": "git init\ngit rev-parse --show-toplevel\ngit config user.name \"Student Name\"\ngit config user.email \"student@example.test\"\ngit config --get user.name\ngit config --get user.email\ngit status --short",
+      "after": [
+        "Before the first add, status --short shows authored files with ??, meaning untracked. The supplied .gitignore contains *.class, so HelloVersions.class is omitted. The pattern means any filename ending in .class. It does not remove files from disk and does not hide .java source. An already tracked file remains tracked even if a later ignore rule matches it; keep generated files out of the first commit.",
+        "If Git says Author identity unknown on commit, set the two local values above and retry. If it opens a long scrollable view, press q to exit; this lesson uses --no-pager for inspection commands to avoid that view."
+      ],
+      "question": {
+        "prompt": "What does git init save?",
+        "options": [
+          "A first commit of all files",
+          "A repository structure; no commit yet",
+          "An online copy"
+        ],
+        "answer": 1,
+        "feedback": [
+          "You still need add and commit.",
+          "Correct. Initialization creates the local repository.",
+          "No remote service is contacted."
+        ]
+      },
+      "takeaway": "Initialization starts the repository; authored files still need deliberate selection."
+    },
+    {
+      "id": "git-first",
+      "shortTitle": "Save a verified starting point",
+      "title": "Select named files and inspect the first snapshot",
+      "goal": "Make a first commit containing source, ignore rules and useful notes.",
+      "paragraphs": [
+        "Check the program's one-line output, then add HelloVersions.java, .gitignore, README.md and GitRecord.md by name. add selects their current saved contents. Named paths let you see what you are including. If a path contains spaces, put quotes around that path.",
+        "Run status --short. A in the left column means a new file is staged for addition. Run git --no-pager diff --cached to inspect the exact selected contents before committing. --cached means compare the staging area with the latest commit; before the first commit it shows all selected file contents. Plain git diff compares tracked working files with staging, and does not display untracked files.",
+        "Commit with the supplied descriptive message. -m supplies a message without opening a commit-message editor. The first commit is the verified baseline, not a claim of independent mastery. Afterward, status --short should print nothing: all authored changes were committed, and the generated class file is ignored. A clean status says nothing about whether the Java program is correct."
+      ],
+      "commands": "git add HelloVersions.java .gitignore README.md GitRecord.md\ngit status --short\ngit --no-pager diff --cached\ngit commit -m \"Add verified greeting baseline and practice notes\"\ngit status --short\ngit --no-pager log --oneline",
+      "after": [
+        "If Git reports nothing to commit, inspect status and the relevant diff. You may have no saved changes, or you may not have staged them. If a .class file is selected, pause before committing and use the focused correction in step 9. Inspect the path and selected contents first."
+      ],
+      "takeaway": "Inspect the selected snapshot before recording it."
+    },
+    {
+      "id": "git-change",
+      "shortTitle": "Make and verify one change",
+      "title": "Connect a commit to a tested requirement",
+      "goal": "Inspect and save one meaningful edit from beginning to end.",
+      "paragraphs": [
+        "New requirement: change the one-line greeting to Hello, Git! Keep the class name and filename HelloVersions. Save the edit, predict the output, compile and run. Record the command and actual result in GitRecord.md. A failed compile or wrong output is useful evidence, but repair it and rerun before marking the milestone verified.",
+        "Run status --short and plain diff. A space followed by M for HelloVersions.java means its working contents changed after the staged/committed version. A diff line beginning with - shows removed text; + shows added text. The --- and +++ header lines identify files, not Java statements. The @@ marker locates the changed section. Plus and minus symbols are diff notation and are not part of the Java source.",
+        "Stage the saved source and record, inspect diff --cached, then commit with a message describing the new behavior. Recompile after each source edit. Git records what you select even if you forget testing; testing remains your responsibility."
+      ],
+      "commands": "javac HelloVersions.java\njava HelloVersions\ngit status --short\ngit --no-pager diff\ngit add HelloVersions.java GitRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Change greeting to welcome Git practice\"\ngit status --short",
+      "table": {
+        "headers": [
+          "Short status for a tracked file",
+          "Interpretation"
+        ],
+        "rows": [
+          [
+            "[space]M HelloVersions.java",
+            "Working file changed; no new change selected."
+          ],
+          [
+            "M[space] HelloVersions.java",
+            "A modification is staged; working matches that selection."
+          ],
+          [
+            "MM HelloVersions.java",
+            "Staged modification and further unstaged modification."
+          ],
+          [
+            "No line for this tracked file",
+            "Working and staged contents match the latest commit."
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "Which command inspects the contents selected for the next commit?",
+        "options": [
+          "git --no-pager diff --cached",
+          "java HelloVersions",
+          "git init"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. It compares the staged snapshot with the latest commit.",
+          "This runs the current compiled program.",
+          "Initialization does not inspect selected changes."
+        ]
+      },
+      "takeaway": "A meaningful version connects a requirement, tested behavior and an inspected change.",
+      "after": [
+        "In the table, [space] represents one blank character. Short status has two columns: the first describes staging versus the latest commit; the second describes working files versus staging. The terminal preserves those spaces."
+      ]
+    },
+    {
+      "id": "git-inspect",
+      "shortTitle": "Read the saved history",
+      "title": "Use a commit message and its actual contents",
+      "goal": "Find an earlier version and explain what was recorded.",
+      "paragraphs": [
+        "log --oneline lists commit identifiers and messages, newest first. Identifiers vary between learners; do not expect the sample's exact hash. A message should explain intent, but inspect the contents when you need evidence. git show HEAD displays the latest commit and its changes. HEAD normally identifies the latest commit on your current branch.",
+        "git show HEAD:HelloVersions.java displays that file's contents in the latest commit without changing your working file. HEAD~1 means the preceding commit on this simple one-branch history. After the greeting commit, HEAD~1 contains Hello, Java! while HEAD contains Hello, Git!. This notation requires an earlier commit; it will fail when there is only one.",
+        "Inspect both versions and compare them with your written test record. Viewing history does not compile it or restore it into your working folder. Keep current work intact while you learn inspection. Save milestones after every exercise; a later remote-sharing lesson adds GitHub, remote, push and pull. Local history alone will not protect you if the disk fails."
+      ],
+      "commands": "git --no-pager log --oneline\ngit --no-pager show HEAD\ngit --no-pager show HEAD:HelloVersions.java\ngit --no-pager show HEAD~1:HelloVersions.java",
+      "takeaway": "Use the actual snapshot to check what a commit message claims."
+    },
+    {
+      "id": "git-model",
+      "shortTitle": "Watch staging preserve contents",
+      "title": "An edit after add is still a new edit",
+      "goal": "Predict which version a commit records after another saved edit.",
+      "paragraphs": [
+        "Consider a fresh repository whose baseline greeting is Hello, Java!. Save Hello, Git! and add the file. Now save another edit, Hello, version history!, without adding again. Working and staged contents differ: the working file is the newest greeting, but the next commit still selects Hello, Git!.",
+        "Commit records the staged version. It does not automatically include the latest editor save. After that commit, the second edit remains in the working folder, and status still reports it. You can inspect the difference, recompile and test it, add again and make a separate meaningful commit. If you want both edits in one snapshot, inspect and add the newest saved file before committing.",
+        "Try both paths in the model. Start with the baseline, choose a greeting and save the edit, stage it, choose another greeting and save again, then commit. Read the three displayed contents and the remaining working diff. Reset, repeat and stage again before committing; compare the results. An empty staged difference creates no new commit."
+      ],
+      "lab": "git-trace",
+      "labPaper": "Draw columns for working file, staging area and latest commit. Begin with Hello, Java! in all three. Save Hello, Git!; add; save Hello, version history!; commit. After each action write all three greetings. Final values: working Hello, version history!; staged and committed Hello, Git!. There are two commits including the baseline and an unstaged working change. Repeat with a second add before commit: all three become Hello, version history! with two commits and a clean status.",
+      "question": {
+        "prompt": "You add greeting B, then save greeting C without adding again. What does commit record?",
+        "options": [
+          "Greeting C automatically",
+          "Greeting B; C remains a working change",
+          "Both as two separate commits"
+        ],
+        "answer": 1,
+        "feedback": [
+          "An edit after staging does not update the selected snapshot.",
+          "Correct. Commit saves B and leaves the later working edit visible.",
+          "One commit records one selected snapshot."
+        ]
+      },
+      "takeaway": "add selects saved contents at that moment; later edits need another selection."
+    },
+    {
+      "id": "git-build",
+      "shortTitle": "Save two changes independently",
+      "title": "Build a history someone else can understand",
+      "goal": "Perform the workflow in a fresh folder with the reference closed.",
+      "paragraphs": [
+        "Use a new copy of the supplied version-control starter in another folder outside any repository. Initialize, configure a local identity and save the verified baseline with the four authored files. The initial Java output is Hello, Java!. Then complete two new requirements as separate commits.",
+        "First requirement: display Hello, practice! as the sole line. Predict, edit, save, compile and run; update GitRecord.md; inspect and stage the source and record; save a useful commit. Second requirement: keep that greeting and display One step at a time on a second line. Repeat verification and commit selection. There should be three commits total: baseline, greeting change and extra output.",
+        "Use log and show to demonstrate the baseline's output, the first change's output and the final two-line source. Confirm .class files are ignored, no .class file is tracked, all four authored files are tracked and short status is clean. git ls-files lists tracked file paths; git check-ignore HelloVersions.class prints the path if an ignore rule matches. Commit your updated record with each source change, so the test notes correspond to the version they describe.",
+        "A useful record includes the root folder, each change's purpose, prediction, compile/run commands, actual output, staged-diff observations, commit identifier, remaining status and assistance. Explain why the final commit contains both source and evidence. A helper or teacher may inspect the repository and ask for an unseen third edit; a checkbox or the model alone does not establish Git competency."
+      ],
+      "commands": "git ls-files\ngit check-ignore HelloVersions.class\ngit status --short\ngit --no-pager log --oneline\ngit --no-pager show HEAD:HelloVersions.java\ngit --no-pager show HEAD~1:HelloVersions.java\ngit --no-pager show HEAD~2:HelloVersions.java",
+      "practiceDownload": true,
+      "hints": [
+        "Start in a copied folder outside any repository. Check the root, verify the baseline and commit the four authored files before changing the greeting.",
+        "Complete one requirement at a time. Save source and record, compile/run, inspect diff, add the two named files and inspect diff --cached.",
+        "For the second change, keep the first greeting and add another println. Inspect HEAD, HEAD~1 and HEAD~2 after the third commit; do not guess which snapshot is being shown."
+      ],
+      "referenceCommands": "git init\ngit config user.name \"Student Name\"\ngit config user.email \"student@example.test\"\njavac HelloVersions.java\njava HelloVersions\ngit add HelloVersions.java .gitignore README.md GitRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Add verified greeting baseline and practice notes\"\n\n# After saving the first source change and its test record:\njavac HelloVersions.java\njava HelloVersions\ngit --no-pager diff\ngit add HelloVersions.java GitRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Welcome independent Java practice\"\n\n# After saving the second source change and its test record:\njavac HelloVersions.java\njava HelloVersions\ngit --no-pager diff\ngit add HelloVersions.java GitRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Add encouragement as a second output line\"\ngit status --short\ngit --no-pager log --oneline",
+      "referenceText": "First change: replace the existing println text with Hello, practice!. Second change: retain that statement and add System.out.println(\"One step at a time\"); underneath it inside main. Update the record before each add. Commit IDs and name/email metadata will differ. The final three tracked source snapshots print Hello, Java!; Hello, practice!; and Hello, practice! followed by One step at a time. Close this reference and complete an unseen change before recording independent evidence.",
+      "pdfReferenceBreakBeforeCode": true,
+      "takeaway": "Independent evidence is a real repository, inspected versions, tested changes and an explanation."
+    },
+    {
+      "id": "git-recovery",
+      "shortTitle": "Diagnose a missing edit",
+      "title": "Find which part of the workflow is incomplete",
+      "goal": "Use status and diffs to recover from common mistakes.",
+      "paragraphs": [
+        "If a changed message is missing from the saved version, inspect the file, plain diff and diff --cached before making another commit. An unsaved editor buffer is invisible to Git. A saved but unstaged edit appears in the working diff. A staged edit followed by another saved edit can appear in both diffs; status may show MM. Compare HEAD's source with the working file to identify the actual gap.",
+        "If Java still prints the earlier message, recompile the saved source and run from the same folder. Git does not rebuild .class files. A clean repository can still have an old compiled file, and ignored files do not appear in normal status. If .class appears as ??, check that the file is named exactly .gitignore and contains *.class. If it appears in ls-files, it was already tracked; adding an ignore rule alone does not remove it from history or tracking. The focused corrections below keep the working file on disk. They do not remove a file from older commits.",
+        "On Windows, Git may warn about LF and CRLF line endings. These describe newline encodings; inspect the diff and output, and keep the repository's existing policy. You do not need to change global Git settings for this task. If a named file is missing, check its spelling and your current folder. If no staged change exists, commit reports nothing to commit. Inspect and select the intended new contents before retrying."
+      ],
+      "takeaway": "Inspect the current files, selected contents and saved version to locate the gap.",
+      "pdfBreakBeforeAfter": "Safe local Git corrections",
+      "after": [
+        "To undo the staging of an existing tracked source edit after at least one commit, inspect status and both diffs, then run git restore --staged -- HelloVersions.java. --staged changes only the selected snapshot; the saved working source remains intact. The -- separates options from the named path. An unstaged M afterward is expected. Reinspect the working diff, test the intended source and stage it again when ready. This command needs an existing HEAD and is not the first-commit correction.",
+        "If HelloVersions.class was accidentally staged before the first commit or is already tracked, first verify that it is this generated file and that *.class is in .gitignore. Run git rm --cached -- HelloVersions.class. --cached removes the named path from staging/tracking while leaving its working file on disk. If it was tracked in a previous commit, this selects a tracking removal for your next commit; inspect diff --cached and commit that focused correction. Earlier commits still contain the old file.",
+        "After the correction, git ls-files -- HelloVersions.class should print nothing, git check-ignore HelloVersions.class should print the path, and Get-Item HelloVersions.class should show the existing generated file. Recompile and run to verify the program. Git ignores generated output; it does not compile it.",
+        "If either command refuses because the saved and selected contents conflict, retain both versions and inspect their diffs before seeking focused help. Do not add force options or replace the command with a broad reset, a file delete or history rewriting. Both corrections above name one known file; preserve other selected work.",
+        "Fresh ownership task: ask someone to choose one new greeting. Predict the output, save it, stage it, then add an extra output line without restaging. Predict what the proposed commit would contain and demonstrate both diffs. Decide whether the two edits belong in one or two milestones, test and save them deliberately. Explain that decision with the reference closed."
+      ],
+      "table": {
+        "headers": [
+          "Need",
+          "Focused command",
+          "Working file"
+        ],
+        "rows": [
+          [
+            "Unstage a tracked source edit after a commit",
+            "git restore --staged -- HelloVersions.java",
+            "Preserved; the selected edit is removed"
+          ],
+          [
+            "Stop selecting/tracking generated output",
+            "git rm --cached -- HelloVersions.class",
+            "Preserved; inspect the tracking removal"
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "After a baseline commit, you stage a source edit and then run git restore --staged -- HelloVersions.java. What remains?",
+        "options": [
+          "The saved source edit remains, but is no longer selected.",
+          "The saved source is deleted.",
+          "All earlier commits are erased."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Only the selected snapshot changes; the saved source and history remain.",
+          "The --staged correction preserves the working source.",
+          "This command does not rewrite commits."
+        ]
+      }
+    },
+    {
+      "id": "git-review",
+      "shortTitle": "Retrieve and explain",
+      "title": "Predict the saved version after a second edit",
+      "goal": "Recall the workflow and demonstrate a fresh change after a delay.",
+      "paragraphs": [
+        "Fresh trace: a committed file contains greeting A. You save B, add that file, save C and commit without adding again. Enter the greeting letters for the saved commit and current working file, in that order, separated by a comma. Explain which diff would show the remaining change.",
+        "Revisit after 1, 7 and 30 calendar days. In a fresh practice repository, repeat the baseline and two verified changes without copying the command sequence. Explain what init, add and commit each do, inspect an earlier version and demonstrate the difference between save and stage.",
+        "Use this habit on new programming exercises. Keep source and useful evidence in commits, ignore generated outputs and keep a separate backup. GitHub accounts, remote repositories, push/pull and collaboration require later hands-on practice. This lesson completes the local workflow, while the remaining Block 1 language inventory, algorithm practice, full independent gate/retry, beginner pilot and hours reconciliation remain outstanding."
+      ],
+      "takeaway": "Retained skill is deliberate selection and explainable versions on a fresh task."
+    }
+  ],
+  "review": {
+    "answer": "B,C",
+    "placeholder": "Commit letter, working-file letter",
+    "label": "Enter the committed greeting and the working greeting, separated by a comma",
+    "explanation": "B is committed because add selected B. C remains in the working file. Plain git diff shows B to C; diff --cached is empty immediately after that commit.",
+    "incorrect": "Follow the staging area: add selects B before the working edit C. Commit uses the selection, while C stays in the file."
+  },
+  "completionChecks": [
+    "I created a real practice repository, verified its root and kept generated class files out of tracking.",
+    "I saved a tested baseline and two independently verified changes, inspected all three snapshots and kept GitRecord.md with the evidence.",
+    "I explained save, stage and commit, demonstrated an edit after add and completed a fresh change with the reference closed."
+  ],
+  "teacherNote": "Inspect the learner's actual practice repository, not just a screenshot or browser checklist. Verify its root, the four authored tracked files, ignored class output, three meaningful commits, exact source snapshots and corresponding GitRecord predictions/results. Ask for a fresh greeting and an edit made after staging; require both diffs and a prediction of the selected snapshot before committing. Compare the actual commit with that prediction and require recompilation. Commit messages, clean status and a checker pass alone cannot establish understanding. Recover one gap at a time: locating the root, saving versus staging, selected contents or old compiled output. The interactive model is a simulation with an existing baseline; initialization and first-commit work must be done in real Git. Remote sharing and history repair remain later practice. Block 1 is still open. Ask for a mistaken selection to be corrected while preserving the saved source and another staged file. Check recovery commands are used on the named file with their stated preconditions. Observe this separately from the three-commit independent task; extra recovery commits do not invalidate that task's original evidence.",
+  "next": "Next: Unit 19, readable updates and menu choices. Remote sharing, algorithm practice and the full Block 1 gate remain ahead.",
+  "pdfReviewLabel": "Your predicted commit and working greetings: __________ , __________",
+  "pdfBreakBeforeTeacher": true,
+  "nextRoute": "choices"
+}

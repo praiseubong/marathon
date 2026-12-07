@@ -1,0 +1,482 @@
+{
+  "id": "input",
+  "number": "06",
+  "title": "Keyboard input",
+  "subtitle": "Ask for a value, read what a person types, and turn it into information your program can use.",
+  "introduction": "Your reading summary currently needs a source-code edit whenever the name or page count changes. A useful next step is to ask the person using the program for those values. The same compiled program can then handle another reading session.",
+  "pdf": "keyboard-input.pdf",
+  "previous": {
+    "route": "types",
+    "label": "Types and conversions"
+  },
+  "readiness": "Explain why the text \"11\" is different from the number 11, and why (double) 11 / 2 produces 5.5. Revisit Unit 05 if either step is unclear.",
+  "prerequisites": [
+    "Use String for text and int for whole-number counts.",
+    "Explain conversion before division when a fractional average is needed.",
+    "Run a compiled Java program in a terminal that accepts typing."
+  ],
+  "outcomes": [
+    "Explain the difference between a prompt, typed input and printed output.",
+    "Use explained Scanner setup to read a complete line of text.",
+    "Convert a line of whole-number text into an int.",
+    "Run the same program with different answers without editing its source.",
+    "Recognise waiting for input, malformed number text and input ending too early."
+  ],
+  "studyAdvice": "Use three study parts: steps 1-3 make input and waiting visible; steps 4-6 convert and diagnose; steps 7-8 build and revisit. Take breaks as needed. These first programs expect valid task inputs. Automatic validation and repeated prompts require comparisons, decisions and loops, which come later.",
+  "explanationPrompt": "Which statement reads a line, which converts it, and which uses the result? Explain a new run with different answers.",
+  "pdfBreakBeforeTeacher": true,
+  "steps": [
+    {
+      "id": "input-purpose",
+      "shortTitle": "Ask, read, use",
+      "title": "Let the person supply the value",
+      "goal": "Distinguish changing source code from giving a running program input.",
+      "paragraphs": [
+        "Previously, int pagesRead = 11; put the starting value in your source file. To change it you edited the file, compiled it again and ran it again. Keyboard input lets the running program obtain a value from a person instead.",
+        "A prompt is a message telling the person what to enter. The program prints the prompt, reads an answer, stores it, and uses it in later instructions. Printing a question does not read an answer by itself.",
+        "The terminal is the text area where you run java commands and where the program can receive typing. An output-only panel may display messages without accepting input; use a terminal for this lesson."
+      ],
+      "table": {
+        "headers": [
+          "Action",
+          "Who does it?",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Print a prompt",
+            "The program",
+            "Reader name:"
+          ],
+          [
+            "Type an answer and press Enter",
+            "The person",
+            "Ada Okafor"
+          ],
+          [
+            "Read and store the line",
+            "The program",
+            "readerName receives the text"
+          ],
+          [
+            "Use the stored value",
+            "The program",
+            "Print the name in a summary"
+          ]
+        ]
+      },
+      "after": [
+        "When a running program is waiting for an answer, type that answer in its terminal. Do not type a new java command as the answer. When the program finishes, the terminal returns to its usual command prompt.",
+        "The program cannot infer what the person meant. First make the question and expected answer clear; later lessons will teach how to reject invalid answers and ask again."
+      ],
+      "question": {
+        "prompt": "What does System.out.println(\"Reader name:\"); do by itself?",
+        "options": [
+          "Displays a prompt",
+          "Reads the person's name",
+          "Creates a variable containing the answer"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Yes. It displays text. A separate input instruction must read the answer.",
+          "println displays output. It does not read from the keyboard.",
+          "No input variable is declared or assigned by this print statement."
+        ]
+      },
+      "takeaway": "Prompt, read, store and use are separate actions."
+    },
+    {
+      "id": "input-scanner",
+      "shortTitle": "Set up the reader",
+      "title": "Give the program a way to read input",
+      "pdfBreakBeforeTable": "Understand the reader setup",
+      "goal": "Understand the purpose of each piece of the supplied Scanner setup.",
+      "paragraphs": [
+        "Scanner is a reader supplied by Java. We will create one reader connected to System.in, Java's standard input. In a normal terminal run, standard input receives what you type. It can also come from another source, which our supplied tests use.",
+        "The setup introduces an object before the full objects unit. Treat it as an explained tool: Scanner is the tool's type, input is the name we choose for this reader, and new Scanner(System.in) creates it connected to standard input. Reuse that one reader throughout the program."
+      ],
+      "source": "examples/NameEcho.java",
+      "table": {
+        "headers": [
+          "Piece",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "import java.util.Scanner;",
+            "Makes Java's Scanner class available by its short name. Put this before the class."
+          ],
+          [
+            "Scanner input",
+            "Declares a variable named input referring to the reader."
+          ],
+          [
+            "new Scanner(System.in)",
+            "Creates the reader connected to standard input."
+          ],
+          [
+            "input.nextLine()",
+            "Asks this reader for the next complete line and returns it as a String."
+          ],
+          [
+            "String readerName = ...",
+            "Stores the returned text under a useful name."
+          ]
+        ]
+      },
+      "after": [
+        "A method is a named operation. The dot in input.nextLine() selects an operation on this reader, and the parentheses call it. There is nothing between these parentheses because this call needs no extra argument. You will learn to write your own methods later.",
+        "System.out is for output and System.in is for input. The matching words help you remember the direction. The class and main wrapper work as in the earlier lessons; keep their structure while practising the statements inside main.",
+        "Keep one Scanner for standard input in these small standalone programs. Detailed resource ownership and closing readers belong to later lessons; this example does not close System.in during the run."
+      ],
+      "question": {
+        "prompt": "What does the name input refer to in this program?",
+        "options": [
+          "The reader connected to System.in",
+          "Every future answer at once",
+          "A Java keyword that cannot be renamed"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. input is the chosen name for the Scanner reader.",
+          "The reader supplies lines when requested. It does not store all future answers in readerName.",
+          "You chose this variable name. If you rename it, update its uses consistently."
+        ]
+      },
+      "takeaway": "Create one reader, then call its operations when the program needs an answer."
+    },
+    {
+      "id": "input-lines",
+      "shortTitle": "Watch it wait",
+      "title": "Reading a line can pause the program",
+      "goal": "Explain what happens before and after a person presses Enter.",
+      "paragraphs": [
+        "In the terminal, nextLine() normally waits until a complete line is available. Type the name and press Enter to finish the line. The program then stores that line and continues to the next statement.",
+        "A complete line includes spaces inside the answer. Ada Okafor is one answer to nextLine(). The line-ending character from Enter is consumed but is not included in the returned String. An empty line returns empty text; it does not automatically ask the question again.",
+        "A terminal may show the characters as you type them. That echo is not an extra println statement in your Java program. Separate the program's output from the answer supplied by the person."
+      ],
+      "code": "System.out.println(\"Reader name:\");\nString readerName = input.nextLine();\nSystem.out.println(readerName);",
+      "after": [
+        "This fragment goes inside main after the Scanner setup. Download the Java pack, open its examples folder, run javac NameEcho.java, then java NameEcho. When Reader name: appears, type Ada Okafor and press Enter. The program prints Ada Okafor on the next line and finishes.",
+        "Run java NameEcho again and enter Tobi. The same compiled program now prints Tobi. No source edit or recompilation is needed because only the input changed.",
+        "The model below runs one read, like NameEcho.java. It shows waiting explicitly. If you type without submitting, the read has not completed yet."
+      ],
+      "lab": "console",
+      "labPaper": "Trace NameEcho using the answer Ada Okafor. Before Enter, the prompt is visible and the program waits. After Enter, readerName contains Ada Okafor and the program prints it. Repeat with Tobi and then an empty line. The empty line produces an empty String, not an automatic retry.",
+      "question": {
+        "prompt": "The program has printed its prompt and is waiting at input.nextLine(). What normally lets this terminal read finish?",
+        "options": [
+          "Typing a line and pressing Enter",
+          "Recompiling while it is waiting",
+          "Changing the font in the editor"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Yes. Enter completes the submitted line so nextLine can return it.",
+          "The current process is waiting for input. Recompiling a source file does not provide that line.",
+          "The editor's appearance does not supply input to the running program."
+        ]
+      },
+      "takeaway": "A read waits for a line, returns its text, and only then lets the next instruction run."
+    },
+    {
+      "id": "input-numbers",
+      "shortTitle": "Turn text into a number",
+      "title": "The text 11 is not yet the number 11",
+      "pdfBreakBeforeTable": "Read, trim, parse and store",
+      "goal": "Read numeric text and convert it into an int deliberately.",
+      "paragraphs": [
+        "nextLine() returns String text even when the person types digits. To do integer arithmetic, convert the text into an int. This is called parsing: interpreting text according to the required numeric format.",
+        "Integer.parseInt(...) is a Java library operation that parses whole-number text into an int. Integer is a Java class name with a capital I; int is the primitive numeric type in the resulting declaration. You do not need to create an Integer object or write this parser yourself.",
+        "The expression pagesText.trim() returns text with leading and trailing ordinary whitespace removed. This lets a line such as \" 11 \" be parsed. It does not change pagesText itself and does not turn spaces inside \"1 1\" into the number 11."
+      ],
+      "code": "System.out.println(\"Pages read:\");\nString pagesText = input.nextLine();\nint pagesRead = Integer.parseInt(pagesText.trim());\nSystem.out.println(pagesRead);",
+      "table": {
+        "headers": [
+          "Stage",
+          "Kind of value",
+          "Example"
+        ],
+        "rows": [
+          [
+            "nextLine returns",
+            "String",
+            "\" 11 \""
+          ],
+          [
+            "trim returns",
+            "String",
+            "\"11\""
+          ],
+          [
+            "parseInt returns",
+            "int",
+            "11"
+          ],
+          [
+            "A later calculation uses",
+            "A number",
+            "11 + 1 gives 12"
+          ]
+        ]
+      },
+      "after": [
+        "Read the nested expression from the inside: first obtain trimmed text, then pass that text to parseInt, then store the returned number. Splitting reading and parsing into separate lines makes this sequence easier to trace.",
+        "For these exercises, enter ordinary whole-number text within the int range. A leading plus or minus sign is accepted by parseInt, but a negative page count does not meet our task's requirements. Parsing checks the numeric form and range; it does not know what counts make sense for a reading log.",
+        "Blank text, seven, 7.5, 1 1 and 2147483648 cannot be parsed as int by this code. It stops with NumberFormatException when parsing runs. We will learn how to handle invalid input after decisions and loops; for now, diagnose the message and rerun with a valid answer.",
+        "This unit consistently reads complete lines. You do not need Scanner's token-reading methods such as nextInt yet. Follow the line-reading pattern shown here when names and numbers appear together."
+      ],
+      "question": {
+        "prompt": "After nextLine returns \"11\", which value can be used as an int in arithmetic?",
+        "options": [
+          "The String returned by nextLine, without conversion",
+          "The int returned by Integer.parseInt",
+          "The prompt text Pages read:"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The digits are still text. A read does not automatically parse a number.",
+          "Correct. The parser returns the numeric int value 11.",
+          "The prompt tells the person what to enter; it is not their numeric answer."
+        ]
+      },
+      "takeaway": "Read a line as text, parse the numeric text, then calculate with the resulting number."
+    },
+    {
+      "id": "input-run",
+      "shortTitle": "Run a full conversation",
+      "title": "Ask for a name and two counts",
+      "goal": "Trace the order of prompts, reads, parsing and calculation in a complete program.",
+      "paragraphs": [
+        "This program asks for a name, pages read and completed reading sessions. It reads one full line for each answer and calculates the fractional average using Unit 05's conversion before division.",
+        "For this task, use a non-empty name, a non-negative page count and a positive session count. Keep the counts small. These are stated input requirements; this first version does not yet contain code to enforce them."
+      ],
+      "source": "examples/InteractiveReadingSummary.java",
+      "pdfBreakBeforeTable": "Follow the terminal conversation",
+      "table": {
+        "headers": [
+          "Event",
+          "Text or value",
+          "Who supplies it?"
+        ],
+        "rows": [
+          [
+            "Prompt",
+            "Reader name:",
+            "Program output"
+          ],
+          [
+            "Answer + Enter",
+            "Ada Okafor",
+            "Person's input"
+          ],
+          [
+            "Prompt",
+            "Pages read:",
+            "Program output"
+          ],
+          [
+            "Answer + Enter",
+            "11",
+            "Person's input"
+          ],
+          [
+            "Prompt",
+            "Reading sessions:",
+            "Program output"
+          ],
+          [
+            "Answer + Enter",
+            "2",
+            "Person's input"
+          ],
+          [
+            "Result heading",
+            "Reading summary:",
+            "Program output"
+          ],
+          [
+            "Name",
+            "Ada Okafor",
+            "Program output"
+          ],
+          [
+            "Average",
+            "5.5",
+            "Program output"
+          ]
+        ]
+      },
+      "after": [
+        "In examples, run javac InteractiveReadingSummary.java, then java InteractiveReadingSummary. Answer each prompt in the displayed order, pressing Enter after each answer.",
+        "Run the same program again with Tobi, 12 and 2. It prints the new name and an average of 6.0. Try Mina, 11 and 4 for 2.75, then Mina, 0 and 2 for 0.0. Do not edit the source for these runs.",
+        "A name with spaces remains one line. Numeric answers may have leading or trailing spaces because this code trims them before parsing. Internal spaces and fractional text are not valid int answers.",
+        "The program waits at each nextLine call if another complete line is not available. Calculation happens only after both counts have been read and parsed. If lines are supplied in advance, reads can use them immediately instead of visibly pausing."
+      ],
+      "question": {
+        "prompt": "You want another run for 11 pages over 4 sessions. What should you do?",
+        "options": [
+          "Edit the calculation to contain 11 and 4",
+          "Run the compiled program again and enter the new answers",
+          "Type both numbers into the reader's name answer"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The calculation already uses variables supplied by input. Changing the source is unnecessary.",
+          "Yes. The same compiled program can use a different set of input lines.",
+          "Each prompt expects one answer for a specific variable. Put the counts on their own lines when requested."
+        ]
+      },
+      "takeaway": "The same source and compiled program can work with different input on each run."
+    },
+    {
+      "id": "input-errors",
+      "shortTitle": "Diagnose what happened",
+      "title": "Waiting, bad text and invalid task values are different",
+      "pdfBreakBeforeAfter": "Parsing is not task validation",
+      "goal": "Identify the stage that failed before changing the code.",
+      "paragraphs": [
+        "A quiet terminal after a prompt often means the program is waiting for input. Type the requested answer and press Enter. If you cannot type there, use an interactive terminal rather than an output-only panel.",
+        "NumberFormatException means the parsing step could not turn the supplied text into the requested number. Check the answer, whitespace inside it and the int range. With this first version, correct the input on a new run; the program has no automatic retry yet.",
+        "NoSuchElementException can occur when nextLine is asked for a line after the input has ended. Our tests can reproduce this with too few supplied lines. In an ordinary terminal, waiting for you to press Enter is different from the input source being closed.",
+        "A missing import or a misspelled Scanner name is a compile-time problem. Check import java.util.Scanner; above the class and consistent capitalisation. The program must compile before it can ask any questions."
+      ],
+      "table": {
+        "headers": [
+          "Observation",
+          "Likely stage",
+          "Next action"
+        ],
+        "rows": [
+          [
+            "Prompt visible, no result yet",
+            "Waiting at a read",
+            "Enter the requested line."
+          ],
+          [
+            "NumberFormatException",
+            "Parsing numeric text",
+            "Rerun with valid whole-number text."
+          ],
+          [
+            "NoSuchElementException",
+            "Reading after input ended",
+            "Supply all requested lines on a new run."
+          ],
+          [
+            "cannot find symbol: Scanner",
+            "Compilation",
+            "Check the import and spelling."
+          ]
+        ]
+      },
+      "after": [
+        "A number can parse successfully and still be wrong for the task. Zero sessions is a valid int but not a valid denominator for this average. Because the calculation is floating-point division, 11 pages over 0 sessions displays Infinity, and 0 over 0 displays NaN. Those are not meaningful reading averages. Do not describe them as int-division exceptions.",
+        "Negative pages can also parse, but they violate the reading-log requirement. The upcoming comparisons and decisions lessons will let us check such rules in code. For this unit, use valid task values for the independent solution and explain what the current program does with invalid ones."
+      ],
+      "question": {
+        "prompt": "Why is successfully parsing the text \"0\" insufficient for a session count?",
+        "options": [
+          "0 is not an int",
+          "Parsing checks numeric form, but the average requires a positive session count",
+          "Scanner always changes zero into one"
+        ],
+        "answer": 1,
+        "feedback": [
+          "0 is a valid int. The problem is whether it makes sense in this task.",
+          "Correct. A valid numeric representation is not the same as a valid value for the requirement.",
+          "Scanner does not apply that rule. The program needs explicit validation later."
+        ]
+      },
+      "takeaway": "Distinguish reading, parsing and task validation. Repair the stage that actually failed."
+    },
+    {
+      "id": "input-build",
+      "shortTitle": "Build independently",
+      "title": "Plan baskets from answers supplied at runtime",
+      "goal": "Write prompts and reads yourself, then test new answers without changing the source.",
+      "paragraphs": [
+        "A stall packs fruit into equal-sized baskets. Ask for a fruit label such as Red apples, the total fruit count and the number of fruit per basket. Print the label, the number of complete baskets and the fruit left over. This counts full baskets; it does not calculate an extra partially filled basket.",
+        "Open practice/BasketPlanner.java. The import, class, main and Scanner setup are supplied. Write the prompts, line reads, numeric parsing, calculations and output. Use / for complete baskets and % for leftovers.",
+        "Use these exact prompt lines, in order: Fruit label:, Number of fruit:, Fruit per basket:. After reading all answers, print Basket plan:, then the label, full-basket count and leftover count on separate lines. The fixed wording lets the supplied checker compare the complete output."
+      ],
+      "table": {
+        "headers": [
+          "Input lines in order",
+          "Full baskets",
+          "Fruit left"
+        ],
+        "rows": [
+          [
+            "Red apples; 17; 5",
+            "3",
+            "2"
+          ],
+          [
+            "Green pears; 20; 5",
+            "4",
+            "0"
+          ],
+          [
+            "Plums; 3; 5",
+            "0",
+            "3"
+          ],
+          [
+            "Oranges; 0; 5",
+            "0",
+            "0"
+          ],
+          [
+            "Mangoes; 29; 4",
+            "7",
+            "1"
+          ]
+        ]
+      },
+      "pdfBreakBeforeAfter": "Run new conversations and explain the data flow",
+      "after": [
+        "The semicolons in this table separate three answers; do not type the semicolons. Type each answer on its own line when prompted. Use a non-empty label, non-negative fruit count and positive basket size, with small counts that fit int.",
+        "Compile with javac BasketPlanner.java CheckBasketPlanner.java. Run java BasketPlanner and answer its prompts. For the first row, the program's output is Fruit label:, Number of fruit:, Fruit per basket:, Basket plan:, Red apples, 3, 2, each on a separate line. The terminal also echoes the answers you type between prompts.",
+        "After your first attempt, run java CheckBasketPlanner. It supplies the original three input lines automatically and checks the program's output. Do not type answers into this checker. Its stream-management code is supplied infrastructure, not something you must reproduce yet.",
+        "Run java BasketPlanner separately for the other table rows. You should not edit or recompile between runs unless you change the source. Try a two-word label and spaces around a numeric answer. Explain which read receives each line.",
+        "The checker does not establish understanding and checks only the original case. Close the reference, run a fresh input case and explain the reads, parsing and calculation before claiming independent ownership."
+      ],
+      "hints": [
+        "List the three facts and write a prompt before each read. Read the label as String text.",
+        "Read each numeric answer as its own line, then use Integer.parseInt on the trimmed text. Keep the two counts in int variables.",
+        "Compute fruitCount / fruitPerBasket and fruitCount % fruitPerBasket. After all inputs, print the required heading, label and two calculated values in that order."
+      ],
+      "reference": "solutions/BasketPlanner.java",
+      "referenceNote": "Red apples, 17 and 5 produce 3 full baskets and 2 fruit left. Mangoes, 29 and 4 produce 7 and 1. These are new input lines for the same compiled program, not edits to its source.",
+      "takeaway": "New input should change the result through your variables and calculations, without hard-coded answers."
+    },
+    {
+      "id": "input-review",
+      "shortTitle": "Trace & revisit",
+      "title": "Follow the values from text to output",
+      "goal": "Predict what a new input sequence does before running it.",
+      "paragraphs": [
+        "Assume the Scanner named input is already set up inside main. Supply two separate lines: 9, then 2. Trace each line into text, then into an int, then into the final calculation.",
+        "Predict the two printed values in order. Explain why the first is a whole-number division result and the second retains a fraction. Neither read automatically performs that calculation.",
+        "Revisit after 1, 7 and 30 calendar days. Ask a teacher for new valid answers and a new name or label. Demonstrate a complete run without source edits, then identify what changes when numeric text is malformed or the input source ends early."
+      ],
+      "code": "String countText = input.nextLine();\nint count = Integer.parseInt(countText.trim());\nString groupsText = input.nextLine();\nint groups = Integer.parseInt(groupsText.trim());\nSystem.out.println(count / groups);\nSystem.out.println((double) count / groups);",
+      "takeaway": "Trace the whole path: supplied line, stored text, parsed number, calculation and printed result."
+    }
+  ],
+  "review": {
+    "answer": "4,4.5",
+    "label": "For input lines 9 then 2, enter the two printed values separated by a comma",
+    "explanation": "The reads obtain text 9 and 2, parsing creates two int values, integer division prints 4 and conversion before division prints 4.5.",
+    "incorrect": "Trace the two input lines in order. Parsing produces int values; the last statement converts an operand before division. Enter the whole-number result first, then the fractional result."
+  },
+  "completionChecks": [
+    "I wrote and ran the basket planner before opening its reference.",
+    "I tested all five input cases without changing the source between runs.",
+    "I can explain prompts, waiting, parsing and the current limits of input validation."
+  ],
+  "teacherNote": "Ask the learner to run the same compiled basket program with a two-word label and a fresh item count. Have them point to each prompt, line read, parse and calculation. Then supply seven instead of a number and ask which stage failed. Ask why zero can parse while violating a positive-group-size requirement. Record independence and hint use, and revisit with a fresh run after a delay. Do not assess exception handling, loops or object design before those topics are taught.",
+  "next": "Next in Block 1: Comparisons & boolean expressions is ready. Open Unit 07 to turn requirements such as a positive session count into conditions the program can evaluate.",
+  "nextRoute": "booleans"
+}

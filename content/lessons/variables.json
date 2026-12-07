@@ -1,0 +1,207 @@
+{
+  "id": "variables",
+  "number": "03",
+  "title": "Variables & assignment",
+  "subtitle": "Teach a quiz to remember its score. Start with one value, understand each instruction, then build it yourself.",
+  "duration": "Three small parts · take breaks as needed",
+  "outcomes": [
+    "Explain why a program needs a named value it can read and update.",
+    "Create, display and update one whole-number variable.",
+    "Read a declaration and identify its type, name and initial value.",
+    "Trace a variable's value after each statement.",
+    "Explain why assigning a calculation does not create a live formula.",
+    "Write and check a small Java program independently."
+  ],
+  "prerequisites": [
+    "Create and save a .java file with a matching public class name.",
+    "Compile and run a program using javac and java.",
+    "Recognise System.out.println as a statement that displays a value."
+  ],
+  "sections": [
+    {
+      "id": "understand",
+      "title": "Use two facts to calculate a third",
+      "paragraphs": [
+        "You have now created, displayed and updated one quiz score. In this part we use the same actions with several named values. Take a break first if you need one.",
+        "A library started with 8 books available to borrow. Then 3 books were borrowed. We want to calculate how many remain. The minus sign means subtraction: 8 - 3 gives 5.",
+        "We give the two inputs the names availableBooks and borrowedBooks, and store their difference in remainingBooks. Each name refers to its own current value.",
+        "Remember the order you practised with score: read the values on the right, calculate, then store the result on the left. The next example shows why a previously stored result needs a new assignment if we want to recalculate it."
+      ],
+      "callout": "Use the quiz-score steps again if declaration, printing or updating a single variable is still unclear. Several variables use the same actions; each just has a different name."
+    },
+    {
+      "id": "example",
+      "title": "Follow one working program",
+      "paragraphs": [
+        "Our library starts with 8 available books and 3 borrowed books. We calculate the remaining books. Then the available count changes to 10. Does the earlier result change automatically?",
+        "Save the example as BookCounter.java. The class and main wrapper make this a runnable program. You only change the statements inside main in this lesson; writing your own methods comes later.",
+        "The calculation stores the number 5 in remainingBooks. It does not store a live connection to availableBooks and borrowedBooks. Updating availableBooks later leaves remainingBooks unchanged. To get a new result, assign the calculation again."
+      ]
+    },
+    {
+      "id": "guided",
+      "title": "Finish a small calculation",
+      "paragraphs": [
+        "You have 12 pages to read and have read 4. Complete the expression for pagesLeft using both variable names and subtraction. Avoid typing 8 directly: the expression should still work if the starting values change."
+      ],
+      "hints": [
+        "Name the total first, then subtract the number already read.",
+        "Use totalPages on the left of the subtraction and pagesRead on the right.",
+        "The expression is totalPages - pagesRead. Now explain why a fixed value of 8 would be less useful."
+      ]
+    },
+    {
+      "id": "independent",
+      "title": "Build a reading tracker",
+      "paragraphs": [
+        "Download the Java practice pack and open practice/ReadingTracker.java. It supplies the class and main wrapper, plus totalPages = 24 and pagesRead = 7. Add the statements yourself.",
+        "First declare pagesLeft using a calculation and print it. Next assign 9 to pagesRead and print pagesLeft again without recalculating. Finally recalculate pagesLeft from the current values and print it. The program must output three lines: 17, 17, 15.",
+        "Run the supplied checks only after your first attempt. They compare the output, not the quality of your reasoning. You must also be able to explain why the middle line is 17 and the last line is 15.",
+        "The CheckPractice helper is supplied infrastructure. It captures the program's output and compares it with the three required values. You do not need to write or understand its imports and output-capture implementation yet.",
+        "After this works, change totalPages to 30. Predict all three results before running: 23, 23, 21. The fixed-value checker is for the original 24-page task; restore 24 before using it again.",
+        "When the tracker passes your own predictions and the checker, commit it: git add ReadingTracker.java, then git commit -m with a message that says what you built. One commit per exercise, every time."
+      ],
+      "hints": [
+        "Start with int pagesLeft = totalPages - pagesRead; and print that variable.",
+        "After pagesRead = 9;, print pagesLeft without changing it. Its stored value is still the earlier result.",
+        "Recalculate using pagesLeft = totalPages - pagesRead; without declaring int again, then print it."
+      ],
+      "expected": [
+        "17",
+        "17",
+        "15"
+      ]
+    },
+    {
+      "id": "debug",
+      "title": "Diagnose a mistake",
+      "paragraphs": [
+        "A learner writes int score = 5; followed by score = score + 2; and says: 'That cannot be true: 5 is not equal to 7.' Explain the misunderstanding. An assignment is an action: evaluate the old score plus 2, then replace the stored value with 7.",
+        "A different learner writes int pagesLeft; and immediately prints pagesLeft. A local variable must be assigned before Java lets you read it. Unlike some object fields, a local int does not automatically become 0.",
+        "If a compiler reports cannot find symbol, compare the spelling and capitalisation of the name with its declaration. Java treats pagesLeft and pagesleft as different names. Start with the first reported error and recompile after fixing it."
+      ]
+    },
+    {
+      "id": "explain",
+      "title": "Explain it without looking",
+      "paragraphs": [
+        "Say aloud what Java does when it executes pagesLeft = totalPages - pagesRead;. Include when the right-hand side is evaluated and what is stored.",
+        "Explain the difference between int pagesLeft = 17; and pagesLeft = 15;. The first declares and initialises; the second updates an existing variable.",
+        "Write one sentence explaining why changing pagesRead does not update pagesLeft automatically. Then write the statement that would update it.",
+        "Do not call this skill mastered after one correct attempt. Revisit a fresh variation after a delay and explain it again without solution help."
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "line": 0,
+      "values": {},
+      "output": "",
+      "explanation": "Before the statements run, none of these local variables has been declared."
+    },
+    {
+      "line": 3,
+      "values": {
+        "availableBooks": 8
+      },
+      "output": "",
+      "explanation": "Declare availableBooks as an int and store 8."
+    },
+    {
+      "line": 4,
+      "values": {
+        "availableBooks": 8,
+        "borrowedBooks": 3
+      },
+      "output": "",
+      "explanation": "Declare borrowedBooks and store 3. The first variable stays 8."
+    },
+    {
+      "line": 5,
+      "values": {
+        "availableBooks": 8,
+        "borrowedBooks": 3,
+        "remainingBooks": 5
+      },
+      "output": "",
+      "explanation": "Evaluate 8 - 3 now, then store the result 5 in remainingBooks."
+    },
+    {
+      "line": 6,
+      "values": {
+        "availableBooks": 10,
+        "borrowedBooks": 3,
+        "remainingBooks": 5
+      },
+      "output": "",
+      "explanation": "Replace availableBooks with 10. remainingBooks still holds its earlier result, 5."
+    },
+    {
+      "line": 7,
+      "values": {
+        "availableBooks": 10,
+        "borrowedBooks": 3,
+        "remainingBooks": 5
+      },
+      "output": "5",
+      "explanation": "Print the current value of remainingBooks: 5. No calculation is repeated here."
+    }
+  ],
+  "questions": [
+    {
+      "id": "declaration",
+      "prompt": "Which statement updates an already-declared variable named score?",
+      "options": [
+        "score = 7;",
+        "int score = 7;",
+        "7 = score;"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Correct. Assignment updates the existing variable; its type is not written again.",
+        "This declares a variable. Re-declaring score in the same scope would be an error.",
+        "The target variable belongs on the left. A literal such as 7 cannot receive an assignment."
+      ]
+    },
+    {
+      "id": "copy",
+      "prompt": "int a = 4; int b = a; a = 9; What value does b hold now?",
+      "options": [
+        "9",
+        "4",
+        "It has no value"
+      ],
+      "answer": 1,
+      "feedback": [
+        "b received the value 4 when the assignment ran. It is not a live link to a.",
+        "Correct. b keeps the copied value 4 when a later changes.",
+        "b was initialised by copying a's value at that moment, which was 4."
+      ]
+    },
+    {
+      "id": "initialise",
+      "prompt": "Inside main: int count; System.out.println(count); What happens?",
+      "options": [
+        "It prints 0",
+        "It prints a random number",
+        "Compilation fails"
+      ],
+      "answer": 2,
+      "feedback": [
+        "A local variable does not receive an automatic default value. Assign it before reading it.",
+        "Java rejects this read at compile time rather than letting you use an uninitialised local value.",
+        "Correct. The local variable must be definitely assigned before it is read."
+      ]
+    }
+  ],
+  "review": {
+    "code": "int apples = 10;\nint packed = 4;\nint loose = apples - packed;\npacked = 6;\nSystem.out.println(loose);\nloose = apples - packed;\nSystem.out.println(loose);",
+    "answer": "6,4",
+    "explanation": "The first calculation stored 6. Changing packed did not change loose. The later assignment recalculates 10 - 6 and stores 4."
+  },
+  "completionChecks": [
+    "I ran the worked example on my computer.",
+    "I attempted the reading tracker before opening its solution.",
+    "I can explain the three outputs and how to recalculate a value."
+  ]
+}

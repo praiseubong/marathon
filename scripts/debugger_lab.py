@@ -1,0 +1,13 @@
+"""Render the recorded JDK 21 debugger walkthrough with matching source lines."""
+from html import escape
+from pathlib import Path
+
+def render_debugger_lab(data):
+    uid=data['id'];root=Path(__file__).resolve().parents[1]
+    sources=''
+    for mode,model in data['debuggerModel'].items():
+        code=(root/'java'/model['source']).read_text(encoding='utf-8').strip()
+        lines=''.join(f'<span class="code-line" data-pause-line="{n}"><span class="line-number" aria-hidden="true">{n:02}</span><span>{escape(line)}</span></span>' for n,line in enumerate(code.splitlines(),1))
+        sources+=f'<div class="code-box" data-pause-source="{mode}" hidden><div class="code-toolbar"><span>{escape(model["className"])}.java</span></div><pre><code>{lines}</code></pre></div>'
+    rows=''.join(f'<tr><td><code>{key}</code></td><td id="{uid}-pause-{key}"></td></tr>' for key in ['days','minutesPerDay','day','total'])
+    return f'''<div class="score-lab" id="{uid}-pause-lab"><h3>Predict the next debugger pause</h3><form id="{uid}-pause-form"><label for="{uid}-pause-version">Version for the next run</label><div class="input-row"><select id="{uid}-pause-version"><option value="bug">Faulty: reset each day</option><option value="fixed">Repaired: preserve earlier days</option></select><button class="button button-green" type="submit">Start / restart at breakpoint</button></div></form><p id="{uid}-pause-feedback" class="feedback" aria-live="polite">Start to pause before the first breakpoint statement.</p><div id="{uid}-pause-results" hidden><p id="{uid}-pause-snapshot"></p>{sources}<p id="{uid}-pause-location" aria-live="polite"></p><div class="teaching-table-wrap"><table class="teaching-table"><thead><tr><th>Local variable</th><th>Stored value at this pause</th></tr></thead><tbody>{rows}</tbody></table></div><p id="{uid}-pause-action" aria-live="polite"></p><h4>Program output so far</h4><pre id="{uid}-pause-output" class="terminal console-output" aria-live="polite"></pre></div><div class="foundation-buttons"><button id="{uid}-pause-next" class="button button-outline" type="button" disabled>Next: step over</button><button id="{uid}-pause-continue" class="button button-outline" type="button" disabled>Continue: next breakpoint</button></div><button id="{uid}-pause-inspect" class="button button-outline" type="button" disabled>Inspect total + minutesPerDay</button><p id="{uid}-pause-expression" aria-live="polite"></p><p class="small-note">This replays pause states checked with JDK 21 jdb; it does not execute Java in your browser. Start includes running to the first breakpoint. Editing the version selector affects the next restart. Complete the real debugger walkthrough too.</p></div>'''

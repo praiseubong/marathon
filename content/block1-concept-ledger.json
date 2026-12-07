@@ -1,0 +1,392 @@
+{
+  "status": "Authored locations mapped; learner evidence pending",
+  "items": [
+    {
+      "concept": "English planning and tracing",
+      "requiredLevel": "Master",
+      "bankIds": [],
+      "introduction": "#setup/thinking-sequence",
+      "guided": "#setup/thinking-selection",
+      "independent": "#setup/thinking-repetition",
+      "review": "#block1-gate/gate-write"
+    },
+    {
+      "concept": "Runtime chain",
+      "requiredLevel": "Master model; Apply commands",
+      "bankIds": [
+        "B1-01-1",
+        "B1-01-2",
+        "B1-01-3",
+        "B1-01-4",
+        "B1-01-5",
+        "B1-01-6"
+      ],
+      "introduction": "#setup",
+      "guided": "#block1-gate/gate-runtime",
+      "independent": "#block1-gate/gate-ide",
+      "review": "#block1-gate/gate-delayed"
+    },
+    {
+      "concept": "Main and command identity",
+      "requiredLevel": "Master model; Apply commands",
+      "bankIds": [
+        "B1-02-1",
+        "B1-02-2",
+        "B1-02-3",
+        "B1-02-4",
+        "B1-02-5",
+        "B1-02-6"
+      ],
+      "introduction": "#setup/output",
+      "guided": "#block1-gate/gate-runtime",
+      "independent": "#block1-gate/gate-write",
+      "review": "#block1-gate/gate-delayed"
+    },
+    {
+      "concept": "IDE and diagnostics",
+      "requiredLevel": "Master error reading; Apply IDE",
+      "bankIds": [
+        "B1-03-1",
+        "B1-03-2",
+        "B1-03-3",
+        "B1-03-4",
+        "B1-03-5",
+        "B1-03-6"
+      ],
+      "introduction": "#setup/output",
+      "guided": "#block1-gate/gate-ide",
+      "independent": "#block1-gate/gate-repair",
+      "review": "#block1-gate/gate-delayed"
+    },
+    {
+      "concept": "Variables and names",
+      "requiredLevel": "Master",
+      "bankIds": [
+        "B1-04-1",
+        "B1-04-2",
+        "B1-04-3",
+        "B1-04-4",
+        "B1-04-5",
+        "B1-04-6"
+      ],
+      "introduction": "#lesson/why",
+      "guided": "#lesson/example",
+      "independent": "#lesson/independent",
+      "review": "#block1-gate/gate-write"
+    },
+    {
+      "concept": "Primitive ranges",
+      "requiredLevel": "Master",
+      "bankIds": [
+        "B1-05-1",
+        "B1-05-2",
+        "B1-05-3",
+        "B1-05-4",
+        "B1-05-5",
+        "B1-05-6"
+      ],
+      "introduction": "#types/types-values",
+      "guided": "#primitive-output/primitive-types",
+      "independent": "#primitive-output/primitive-build",
+      "review": "#block1-gate/gate-signals"
+    },
+    {
+      "concept": "Literals and text",
+      "requiredLevel": "Master; introductory null",
+      "bankIds": [
+        "B1-06-1",
+        "B1-06-2",
+        "B1-06-3",
+        "B1-06-4",
+        "B1-06-5",
+        "B1-06-6"
+      ],
+      "introduction": "#types/types-text",
+      "guided": "#primitive-output/primitive-literals",
+      "independent": "#primitive-output/primitive-build",
+      "review": "#block1-gate/gate-bank"
+    },
+    {
+      "concept": "Division and narrowing",
+      "requiredLevel": "Master hazards; Apply casts",
+      "bankIds": [
+        "B1-07-1",
+        "B1-07-2",
+        "B1-07-3",
+        "B1-07-4",
+        "B1-07-5",
+        "B1-07-6"
+      ],
+      "introduction": "#arithmetic/arithmetic-divide",
+      "guided": "#types/types-casts",
+      "independent": "#types/types-build",
+      "review": "#block1-gate/gate-signals"
+    },
+    {
+      "concept": "Overflow and precision",
+      "requiredLevel": "Master hazards",
+      "bankIds": [
+        "B1-08-1",
+        "B1-08-2",
+        "B1-08-3",
+        "B1-08-4",
+        "B1-08-5",
+        "B1-08-6"
+      ],
+      "introduction": "#types/types-limits",
+      "guided": "#primitive-output/primitive-wide",
+      "independent": "#primitive-output/primitive-build",
+      "review": "#block1-gate/gate-bank"
+    },
+    {
+      "concept": "Arithmetic and precedence",
+      "requiredLevel": "Master",
+      "bankIds": [],
+      "introduction": "#arithmetic/arithmetic-purpose",
+      "guided": "#arithmetic/arithmetic-order",
+      "independent": "#arithmetic/arithmetic-build",
+      "review": "#arithmetic/arithmetic-review"
+    },
+    {
+      "concept": "Boolean logic",
+      "requiredLevel": "Master",
+      "bankIds": [
+        "B1-09-1",
+        "B1-09-2",
+        "B1-09-3",
+        "B1-09-4",
+        "B1-09-5",
+        "B1-09-6"
+      ],
+      "introduction": "#setup/thinking-selection",
+      "guided": "#booleans/booleans-short-circuit",
+      "independent": "#booleans/booleans-build",
+      "review": "#block1-gate/gate-bank"
+    },
+    {
+      "concept": "Updates and bits",
+      "requiredLevel": "Master updates; first-look bits",
+      "bankIds": [
+        "B1-10-1",
+        "B1-10-2",
+        "B1-10-3",
+        "B1-10-4",
+        "B1-10-5",
+        "B1-10-6"
+      ],
+      "introduction": "#choices/choices-compound",
+      "guided": "#primitive-output/primitive-bits",
+      "independent": "#choices/choices-build",
+      "review": "#primitive-output/primitive-review"
+    },
+    {
+      "concept": "Loop choice and boundaries",
+      "requiredLevel": "Master",
+      "bankIds": [
+        "B1-11-1",
+        "B1-11-2",
+        "B1-11-3",
+        "B1-11-4",
+        "B1-11-5",
+        "B1-11-6"
+      ],
+      "introduction": "#setup/thinking-repetition",
+      "guided": "#for-loops/for-trace",
+      "independent": "#input-loops/until-build",
+      "review": "#block1-gate/gate-signals"
+    },
+    {
+      "concept": "Nesting and jumps",
+      "requiredLevel": "Master",
+      "bankIds": [
+        "B1-12-1",
+        "B1-12-2",
+        "B1-12-3",
+        "B1-12-4",
+        "B1-12-5",
+        "B1-12-6"
+      ],
+      "introduction": "#nested-loops/nested-anatomy",
+      "guided": "#algorithm-practice/algorithm-exit",
+      "independent": "#nested-loops/nested-build",
+      "review": "#block1-gate/gate-trace"
+    },
+    {
+      "concept": "Methods and state",
+      "requiredLevel": "Required helper use after approved prerequisite move",
+      "bankIds": [
+        "B1-13-1",
+        "B1-13-2",
+        "B1-13-3",
+        "B1-13-4",
+        "B1-13-5",
+        "B1-13-6"
+      ],
+      "introduction": "#methods/methods-name",
+      "guided": "#methods/methods-trace",
+      "independent": "#console-integration/console-build",
+      "review": "#block1-gate/gate-retry-write"
+    },
+    {
+      "concept": "Numeric algorithms",
+      "requiredLevel": "Required independent bounded practice",
+      "bankIds": [
+        "B1-14-1",
+        "B1-14-2",
+        "B1-14-3",
+        "B1-14-4",
+        "B1-14-5",
+        "B1-14-6"
+      ],
+      "introduction": "#algorithm-practice/algorithm-plan",
+      "guided": "#algorithm-practice/algorithm-gcd",
+      "independent": "#algorithm-practice/algorithm-build",
+      "review": "#block1-gate/gate-gcd"
+    },
+    {
+      "concept": "Input lines",
+      "requiredLevel": "Apply",
+      "bankIds": [
+        "B1-15-1",
+        "B1-15-2",
+        "B1-15-3",
+        "B1-15-4",
+        "B1-15-5",
+        "B1-15-6"
+      ],
+      "introduction": "#input/input-scanner",
+      "guided": "#primitive-output/primitive-input",
+      "independent": "#input/input-build",
+      "review": "#block1-gate/gate-write"
+    },
+    {
+      "concept": "Output and comments",
+      "requiredLevel": "Apply",
+      "bankIds": [
+        "B1-16-1",
+        "B1-16-2",
+        "B1-16-3",
+        "B1-16-4",
+        "B1-16-5",
+        "B1-16-6"
+      ],
+      "introduction": "#setup/output",
+      "guided": "#choices/choices-names",
+      "independent": "#primitive-output/primitive-build",
+      "review": "#block1-gate/gate-retry-write"
+    },
+    {
+      "concept": "If and String selection",
+      "requiredLevel": "Master",
+      "bankIds": [
+        "B1-17-1",
+        "B1-17-2",
+        "B1-17-3",
+        "B1-17-4",
+        "B1-17-5",
+        "B1-17-6"
+      ],
+      "introduction": "#decisions/decisions-if",
+      "guided": "#booleans/booleans-text",
+      "independent": "#decisions/decisions-build",
+      "review": "#block1-gate/gate-bank"
+    },
+    {
+      "concept": "Switch forms",
+      "requiredLevel": "Master",
+      "bankIds": [
+        "B1-18-1",
+        "B1-18-2",
+        "B1-18-3",
+        "B1-18-4",
+        "B1-18-5",
+        "B1-18-6"
+      ],
+      "introduction": "#choices/choices-classic",
+      "guided": "#choices/choices-values",
+      "independent": "#choices/choices-build",
+      "review": "#choices/choices-review"
+    },
+    {
+      "concept": "Work counts",
+      "requiredLevel": "Required intuition; formal notation deferred",
+      "bankIds": [
+        "B1-19-1",
+        "B1-19-2",
+        "B1-19-3",
+        "B1-19-4",
+        "B1-19-5",
+        "B1-19-6"
+      ],
+      "introduction": "#loops/loops-trace",
+      "guided": "#algorithm-practice/algorithm-nested",
+      "independent": "#algorithm-practice/algorithm-build",
+      "review": "#block1-gate/gate-retry-trace"
+    },
+    {
+      "concept": "Git snapshots",
+      "requiredLevel": "Apply; habit from early exercises",
+      "bankIds": [
+        "B1-20-1",
+        "B1-20-2",
+        "B1-20-3",
+        "B1-20-4",
+        "B1-20-5",
+        "B1-20-6"
+      ],
+      "introduction": "#git/git-purpose",
+      "guided": "#git/git-model",
+      "independent": "#git/git-build",
+      "review": "#block1-gate/gate-sharing"
+    },
+    {
+      "concept": "Remote sharing",
+      "requiredLevel": "Apply; actual hosted evidence",
+      "bankIds": [
+        "B1-21-1",
+        "B1-21-2",
+        "B1-21-3",
+        "B1-21-4",
+        "B1-21-5",
+        "B1-21-6"
+      ],
+      "introduction": "#git-sharing/sharing-purpose",
+      "guided": "#git-sharing/sharing-rehearse",
+      "independent": "#git-sharing/sharing-build",
+      "review": "#block1-gate/gate-sharing"
+    },
+    {
+      "concept": "Debugging and source identity",
+      "requiredLevel": "Master source errors; Apply debugger",
+      "bankIds": [],
+      "introduction": "#boundaries/boundaries-purpose",
+      "guided": "#debugger/debug-pause",
+      "independent": "#debugger/debug-build",
+      "review": "#block1-gate/gate-repair"
+    },
+    {
+      "concept": "Full fresh gate and recovery",
+      "requiredLevel": "All original essential dimensions",
+      "bankIds": [],
+      "introduction": "#checkpoint/checkpoint-prepare",
+      "guided": "#block1-gate/gate-prepare",
+      "independent": "#block1-gate/gate-write",
+      "review": "#block1-gate/gate-retry-write"
+    },
+    {
+      "concept": "Delayed transfer and workload",
+      "requiredLevel": "Actual fresh evidence and measured time",
+      "bankIds": [],
+      "introduction": "#block1-gate/gate-compare",
+      "guided": "#block1-gate/gate-recover",
+      "independent": "#block1-gate/gate-delayed",
+      "review": "#teacher/block1-pilot-guide"
+    }
+  ],
+  "deferred": [
+    "Array/sequence reversal and naive duplicate detection after arrays/strings in Block 2.",
+    "Enhanced for after arrays in Block 2.",
+    "Formal complexity and notation in Block 2.",
+    "Checker arrays/streams/reflection/processes are supplied infrastructure, not assessed writing."
+  ]
+}

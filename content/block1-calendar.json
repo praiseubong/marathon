@@ -1,0 +1,5217 @@
+{
+ "title": "Block 1: 120-day plan",
+ "days": [
+  {
+   "day": 1,
+   "week": 1,
+   "kind": "learn",
+   "title": "Day 1: Thinking before Java",
+   "focus": "Plan and hand-trace small tasks in plain English before touching any Java.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Before Java: inputs, steps and state",
+     "route": "setup/thinking-sequence",
+     "build": false
+    },
+    {
+     "text": "Before Java: choose a path",
+     "route": "setup/thinking-selection",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "You can explain each step above in your own words, without looking."
+   ],
+   "drills": [],
+   "units": [
+    "00"
+   ],
+   "next": 2
+  },
+  {
+   "day": 2,
+   "week": 1,
+   "kind": "learn",
+   "title": "Day 2: Thinking before Java and Unit 01: How Java runs",
+   "focus": "Plan and hand-trace small tasks in plain English before touching any Java. Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Before Java: repeat and stop",
+     "route": "setup/thinking-repetition",
+     "build": false
+    },
+    {
+     "text": "Unit 01 · People write source code; the computer needs instructions",
+     "route": "runtime/runtime-why",
+     "build": false
+    },
+    {
+     "text": "Unit 01 · Three names you will hear: JVM, JRE and JDK",
+     "route": "runtime/runtime-tools",
+     "build": false
+    },
+    {
+     "text": "Unit 01 · Install JDK 21 and check which Java your terminal finds",
+     "route": "runtime/runtime-install",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Source code is for people. javac checks and translates it into bytecode. The JVM runs the bytecode.",
+    "JVM runs bytecode. JRE = JVM + libraries. JDK = runtime + developer tools. Programmers install the JDK.",
+    "PATH decides which java and javac the terminal runs. JAVA_HOME tells other tools where a JDK lives. Check both; do not guess."
+   ],
+   "drills": [],
+   "units": [
+    "00",
+    "01"
+   ],
+   "next": 3
+  },
+  {
+   "day": 3,
+   "week": 1,
+   "kind": "learn",
+   "title": "Day 3: Unit 01: How Java runs",
+   "focus": "Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 01 · Compile and run by hand, and watch the files change",
+     "route": "runtime/runtime-compile",
+     "build": false
+    },
+    {
+     "text": "Unit 01 · Look inside a .class file",
+     "route": "runtime/runtime-bytecode",
+     "build": false
+    },
+    {
+     "text": "Unit 01 · Read every word of the main method",
+     "route": "runtime/runtime-main",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Send your first signal (write it in your own file and run it)",
+     "route": "runtime/runtime-main",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Save, compile, run. javac reads Name.java and writes Name.class. java reads Name.class, but you type only the class name.",
+    "Bytecode is real, simple instructions for the JVM. Each operating system has its own JVM, so one .class file runs on all of them.",
+    "public class Name { public static void main(String[] args) { ... } } is the entry point the JVM looks for. Every word has a reason."
+   ],
+   "drills": [],
+   "units": [
+    "01"
+   ],
+   "next": 4
+  },
+  {
+   "day": 4,
+   "week": 1,
+   "kind": "learn",
+   "title": "Day 4: Unit 01: How Java runs",
+   "focus": "Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 01 · Read a compiler error, and fix only the first one",
+     "route": "runtime/runtime-errors",
+     "build": false
+    },
+    {
+     "text": "Unit 01 · Write, compile and run a program from an empty file",
+     "route": "runtime/runtime-build",
+     "build": true
+    },
+    {
+     "text": "Main mission: DayOnePlan (write it in your own file and run it)",
+     "route": "runtime/runtime-build",
+     "build": true,
+     "extra": true
+    },
+    {
+     "text": "Set up Git with steps 1-6 of the early Git guide, then commit DayOnePlan.java as your first commit",
+     "route": "git/git-setup",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Location, description, pointer. Fix the first error, compile again, then read the new list.",
+    "You can write a complete Java program from nothing and build it with the JDK's own tools. The IDE in the next unit will automate these same steps."
+   ],
+   "drills": [],
+   "units": [
+    "01"
+   ],
+   "next": 5
+  },
+  {
+   "day": 5,
+   "week": 1,
+   "kind": "learn",
+   "title": "Day 5: Unit 01: How Java runs and Unit 02: IntelliJ, compiler errors & the debugger",
+   "focus": "Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors. Create an IntelliJ project, check run configurations, read errors in the IDE and step through a program.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 01 · Explain it without looking",
+     "route": "runtime/runtime-review",
+     "build": false
+    },
+    {
+     "text": "Unit 02 · An IDE does the steps you already know, faster",
+     "route": "ide/ide-why",
+     "build": false
+    },
+    {
+     "text": "Unit 02 · Install IntelliJ IDEA and create a project",
+     "route": "ide/ide-project",
+     "build": false
+    },
+    {
+     "text": "Unit 02 · Find your source, your bytecode and the IDE's settings",
+     "route": "ide/ide-structure",
+     "build": false
+    },
+    {
+     "text": "Unit 02 · Run a class and check what actually ran",
+     "route": "ide/ide-run",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "The IDE is a convenience, not magic. Underneath it are the same source file, compiler, bytecode and JVM.",
+    "The IDE automates save, compile and run with your JDK, and adds the debugger. Nothing about Java changes.",
+    "New Project: Java, IntelliJ build system, JDK 21, no sample code. Then confirm the SDK in Project Structure.",
+    "src holds what you write; out holds the bytecode the IDE builds; .idea and .iml are IDE settings. Edit only src."
+   ],
+   "drills": [],
+   "units": [
+    "01",
+    "02"
+   ],
+   "next": 6
+  },
+  {
+   "day": 6,
+   "week": 1,
+   "kind": "review",
+   "title": "Day 6: Revision of week 1",
+   "focus": "Bring back everything from days 1-5 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: People write source code; the computer needs instructions",
+     "route": "runtime/runtime-why",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Three names you will hear: JVM, JRE and JDK",
+     "route": "runtime/runtime-tools",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Install JDK 21 and check which Java your terminal finds",
+     "route": "runtime/runtime-install",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Compile and run by hand, and watch the files change",
+     "route": "runtime/runtime-compile",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Look inside a .class file",
+     "route": "runtime/runtime-bytecode",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Read every word of the main method",
+     "route": "runtime/runtime-main",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 01): the changed task from an empty file, with the lesson and reference closed",
+     "route": "runtime/runtime-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [],
+   "units": [
+    "00",
+    "01",
+    "02"
+   ],
+   "next": 7
+  },
+  {
+   "day": 7,
+   "week": 1,
+   "kind": "challenge",
+   "title": "Day 7: Algorithm day 1",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "No-code challenge: redo the three thinking-first tasks with new numbers of your own, tracing every value in a table",
+     "route": "setup/thinking-repetition",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [],
+   "units": [
+    "00",
+    "01",
+    "02"
+   ],
+   "next": 8
+  },
+  {
+   "day": 8,
+   "week": 2,
+   "kind": "learn",
+   "title": "Day 8: Unit 02: IntelliJ, compiler errors & the debugger",
+   "focus": "Create an IntelliJ project, check run configurations, read errors in the IDE and step through a program.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 02 · Read compiler errors inside IntelliJ",
+     "route": "ide/ide-errors",
+     "build": false
+    },
+    {
+     "text": "Unit 02 · Pause a program and watch a value change",
+     "route": "ide/ide-debug",
+     "build": false
+    },
+    {
+     "text": "Unit 02 · The shortcuts worth learning now",
+     "route": "ide/ide-shortcuts",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Rescue the launch console (write it in your own file and run it)",
+     "route": "ide/ide-debug",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Red marks and the Build window show javac's messages. Fix the first cause, rebuild, re-read. Use Alt+Enter only for fixes you can explain.",
+    "Breakpoint, Debug, then Step Over one line at a time. The highlighted line has not run yet. Predict before every step.",
+    "Run, Debug, breakpoint, Step Over, Resume, quick fix, reformat, comment, search. Nine shortcuts are enough for now."
+   ],
+   "drills": [],
+   "units": [
+    "02"
+   ],
+   "next": 9
+  },
+  {
+   "day": 9,
+   "week": 2,
+   "kind": "learn",
+   "title": "Day 9: Unit 02: IntelliJ, compiler errors & the debugger",
+   "focus": "Create an IntelliJ project, check run configurations, read errors in the IDE and step through a program.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 02 · Build, break, repair and debug in your own project",
+     "route": "ide/ide-build",
+     "build": true
+    },
+    {
+     "text": "Unit 02 · Explain it without looking",
+     "route": "ide/ide-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: ToolCheck (write it in your own file and run it)",
+     "route": "ide/ide-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "You can drive the whole cycle in the IDE and explain each step in terms of the JDK underneath.",
+    "The IDE is the JDK with a better view. The debugger shows the state just before the highlighted line runs."
+   ],
+   "drills": [],
+   "units": [
+    "02"
+   ],
+   "next": 10
+  },
+  {
+   "day": 10,
+   "week": 2,
+   "kind": "learn",
+   "title": "Day 10: Unit 03: Variables & assignment",
+   "focus": "Start with one quiz score. Learn why variables help and how to read, change and use them.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 03 · Why does a program need a variable?",
+     "route": "lesson/why",
+     "build": false
+    },
+    {
+     "text": "Unit 03 · Give that value a name in Java",
+     "route": "lesson/create",
+     "build": false
+    },
+    {
+     "text": "Unit 03 · Read the value and show it",
+     "route": "lesson/read-value",
+     "build": false
+    },
+    {
+     "text": "Unit 03 · Replace the current value",
+     "route": "lesson/replace",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A variable lets instructions refer to a value by a meaningful name.",
+    "Read int score = 0; as: create a whole-number variable named score and start it at zero.",
+    "A variable stores a value; println displays a value. Those are separate actions.",
+    "Assignment replaces a variable's current value with the value supplied on the right."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "03"
+   ],
+   "next": 11
+  },
+  {
+   "day": 11,
+   "week": 2,
+   "kind": "learn",
+   "title": "Day 11: Unit 03: Variables & assignment",
+   "focus": "Start with one quiz score. Learn why variables help and how to read, change and use them.",
+   "minutes": 30,
+   "tasks": [
+    {
+     "text": "Unit 03 · Use the old value to calculate the next one",
+     "route": "lesson/increase",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Keep the arcade hearts (write it in your own file and run it)",
+     "route": "lesson/increase",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Read the old value, calculate the new value, then store the result."
+   ],
+   "drills": [
+    "d003",
+    "d004"
+   ],
+   "units": [
+    "03"
+   ],
+   "next": 12
+  },
+  {
+   "day": 12,
+   "week": 2,
+   "kind": "learn",
+   "title": "Day 12: Unit 03: Variables & assignment",
+   "focus": "Start with one quiz score. Learn why variables help and how to read, change and use them.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 03 · Put the idea into a real program",
+     "route": "lesson/first-build",
+     "build": true
+    },
+    {
+     "text": "Unit 03 · Use two facts to calculate a third",
+     "route": "lesson/understand",
+     "build": false
+    },
+    {
+     "text": "Unit 03 · Follow one working program",
+     "route": "lesson/example",
+     "build": false
+    },
+    {
+     "text": "Main mission: QuizPractice (write it in your own file and run it)",
+     "route": "lesson/first-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "You can now turn a changing piece of information into a named value, update it and show the result."
+   ],
+   "drills": [
+    "d005",
+    "d006"
+   ],
+   "units": [
+    "03"
+   ],
+   "next": 13
+  },
+  {
+   "day": 13,
+   "week": 2,
+   "kind": "review",
+   "title": "Day 13: Revision of week 2",
+   "focus": "Bring back everything from days 8-12 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Read compiler errors inside IntelliJ",
+     "route": "ide/ide-errors",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Pause a program and watch a value change",
+     "route": "ide/ide-debug",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: The shortcuts worth learning now",
+     "route": "ide/ide-shortcuts",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Build, break, repair and debug in your own project",
+     "route": "ide/ide-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Explain it without looking",
+     "route": "ide/ide-review",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Why does a program need a variable?",
+     "route": "lesson/why",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 02): the changed task from an empty file, with the lesson and reference closed",
+     "route": "ide/ide-review",
+     "build": true
+    },
+    {
+     "text": "Prove it (Unit 03): the changed task from an empty file, with the lesson and reference closed",
+     "route": "lesson/explain",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d007",
+    "d008",
+    "d009",
+    "d010"
+   ],
+   "units": [
+    "02",
+    "03"
+   ],
+   "next": 14
+  },
+  {
+   "day": 14,
+   "week": 2,
+   "kind": "challenge",
+   "title": "Day 14: Algorithm day 2",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d011",
+    "d161",
+    "d162",
+    "d163",
+    "d164",
+    "d165"
+   ],
+   "units": [
+    "02",
+    "03"
+   ],
+   "next": 15
+  },
+  {
+   "day": 15,
+   "week": 3,
+   "kind": "learn",
+   "title": "Day 15: Unit 03: Variables & assignment",
+   "focus": "Start with one quiz score. Learn why variables help and how to read, change and use them.",
+   "minutes": 75,
+   "tasks": [
+    {
+     "text": "Unit 03 · Finish a small calculation",
+     "route": "lesson/guided",
+     "build": true
+    },
+    {
+     "text": "Unit 03 · Build a reading tracker",
+     "route": "lesson/independent",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You can explain each step above in your own words, without looking."
+   ],
+   "drills": [
+    "d166",
+    "d167"
+   ],
+   "units": [
+    "03"
+   ],
+   "next": 16
+  },
+  {
+   "day": 16,
+   "week": 3,
+   "kind": "learn",
+   "title": "Day 16: Unit 03: Variables & assignment and Unit 04: Arithmetic & integer division",
+   "focus": "Start with one quiz score. Learn why variables help and how to read, change and use them. Choose a calculation, count full groups and explain leftovers with tested Java programs.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 03 · Diagnose a mistake",
+     "route": "lesson/debug",
+     "build": false
+    },
+    {
+     "text": "Unit 03 · Explain it without looking",
+     "route": "lesson/explain",
+     "build": false
+    },
+    {
+     "text": "Unit 04 · Start with the question, then choose the operation",
+     "route": "arithmetic/arithmetic-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 04 · Java follows an order inside a calculation",
+     "route": "arithmetic/arithmetic-order",
+     "build": false
+    },
+    {
+     "text": "Unit 04 · Integer division counts the full groups",
+     "route": "arithmetic/arithmetic-divide",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Choose the operation from the story. Use meaningful names for the facts and the result.",
+    "Work out multiplication before addition. Use parentheses to show the grouping you intend.",
+    "For non-negative item counts and a positive group size, / gives the number of complete groups."
+   ],
+   "drills": [
+    "d012",
+    "d013"
+   ],
+   "units": [
+    "03",
+    "04"
+   ],
+   "next": 17
+  },
+  {
+   "day": 17,
+   "week": 3,
+   "kind": "learn",
+   "title": "Day 17: Unit 04: Arithmetic & integer division",
+   "focus": "Choose a calculation, count full groups and explain leftovers with tested Java programs.",
+   "minutes": 45,
+   "tasks": [
+    {
+     "text": "Unit 04 · Remainder answers the second question",
+     "route": "arithmetic/arithmetic-remainder",
+     "build": false
+    },
+    {
+     "text": "Unit 04 · Read a complete packing program",
+     "route": "arithmetic/arithmetic-run",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Pack the loot pouch (write it in your own file and run it)",
+     "route": "arithmetic/arithmetic-remainder",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "/ counts the complete groups. % counts the leftover items.",
+    "Trace first, then use Java to check your prediction. Change an input to test your reasoning."
+   ],
+   "drills": [
+    "d014",
+    "d015"
+   ],
+   "units": [
+    "04"
+   ],
+   "next": 18
+  },
+  {
+   "day": 18,
+   "week": 3,
+   "kind": "learn",
+   "title": "Day 18: Unit 04: Arithmetic & integer division",
+   "focus": "Choose a calculation, count full groups and explain leftovers with tested Java programs.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 04 · Plan bracelets from a written requirement",
+     "route": "arithmetic/arithmetic-build",
+     "build": true
+    },
+    {
+     "text": "Unit 04 · Explain the mistake, then try a fresh problem",
+     "route": "arithmetic/arithmetic-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: BraceletPlanner (write it in your own file and run it)",
+     "route": "arithmetic/arithmetic-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "A reusable calculation answers the requirement even when the starting numbers change.",
+    "Check what each answer means, explain mistakes, and solve a changed problem after a break."
+   ],
+   "drills": [
+    "d016",
+    "d017"
+   ],
+   "units": [
+    "04"
+   ],
+   "next": 19
+  },
+  {
+   "day": 19,
+   "week": 3,
+   "kind": "learn",
+   "title": "Day 19: Unit 05: Types, names & conversions",
+   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 05 · The kind of value matters",
+     "route": "types/types-values",
+     "build": false
+    },
+    {
+     "text": "Unit 05 · Names and yes-or-no facts are different kinds of values",
+     "route": "types/types-text",
+     "build": false
+    },
+    {
+     "text": "Unit 05 · A useful name helps another person read the code",
+     "route": "types/types-names",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Choose the type from the information you need to preserve.",
+    "Use String for text and boolean for a true-or-false fact. Quotation marks change the kind of value.",
+    "Choose a name that explains the value's purpose, then use the same spelling everywhere."
+   ],
+   "drills": [
+    "d036",
+    "d037"
+   ],
+   "units": [
+    "05"
+   ],
+   "next": 20
+  },
+  {
+   "day": 20,
+   "week": 3,
+   "kind": "review",
+   "title": "Day 20: Revision of week 3",
+   "focus": "Bring back everything from days 15-19 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Finish a small calculation",
+     "route": "lesson/guided",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Build a reading tracker",
+     "route": "lesson/independent",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Diagnose a mistake",
+     "route": "lesson/debug",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Explain it without looking",
+     "route": "lesson/explain",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Start with the question, then choose the operation",
+     "route": "arithmetic/arithmetic-purpose",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Java follows an order inside a calculation",
+     "route": "arithmetic/arithmetic-order",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 03): the changed task from an empty file, with the lesson and reference closed",
+     "route": "lesson/explain",
+     "build": true
+    },
+    {
+     "text": "Prove it (Unit 04): the changed task from an empty file, with the lesson and reference closed",
+     "route": "arithmetic/arithmetic-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d018",
+    "d019",
+    "d020",
+    "d021"
+   ],
+   "units": [
+    "03",
+    "04",
+    "05"
+   ],
+   "next": 21
+  },
+  {
+   "day": 21,
+   "week": 3,
+   "kind": "challenge",
+   "title": "Day 21: Algorithm day 3",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d296",
+    "d297",
+    "d022",
+    "d023",
+    "d024",
+    "d025"
+   ],
+   "units": [
+    "03",
+    "04",
+    "05"
+   ],
+   "next": 22
+  },
+  {
+   "day": 22,
+   "week": 4,
+   "kind": "learn",
+   "title": "Day 22: Unit 05: Types, names & conversions",
+   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 05 · The destination cannot recover a discarded fraction",
+     "route": "types/types-division",
+     "build": false
+    },
+    {
+     "text": "Unit 05 · A cast can discard information",
+     "route": "types/types-casts",
+     "build": false
+    },
+    {
+     "text": "Unit 05 · Numeric types have limits",
+     "route": "types/types-limits",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Measure the training average (write it in your own file and run it)",
+     "route": "types/types-division",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Work out the expression's types first. Converting after information was lost cannot bring it back.",
+    "A cast is a deliberate conversion, not a universal way to fix a compiler error.",
+    "Choose a suitable representation and test its limits; compilation alone does not prove correctness."
+   ],
+   "drills": [
+    "d038",
+    "d039"
+   ],
+   "units": [
+    "05"
+   ],
+   "next": 23
+  },
+  {
+   "day": 23,
+   "week": 4,
+   "kind": "learn",
+   "title": "Day 23: Unit 05: Types, names & conversions",
+   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 05 · Build a small learning summary",
+     "route": "types/types-run",
+     "build": false
+    },
+    {
+     "text": "Unit 05 · Write a reading-session summary",
+     "route": "types/types-build",
+     "build": true
+    },
+    {
+     "text": "Main mission: ReadingSummary (write it in your own file and run it)",
+     "route": "types/types-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "The type states what can be stored; the name explains its purpose; the expression determines its value.",
+    "Demonstrate understanding by choosing the representation and adapting the program, not by copying its output."
+   ],
+   "drills": [
+    "d040",
+    "d041"
+   ],
+   "units": [
+    "05"
+   ],
+   "next": 24
+  },
+  {
+   "day": 24,
+   "week": 4,
+   "kind": "learn",
+   "title": "Day 24: Unit 05: Types, names & conversions and Unit 06: Keyboard input",
+   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards. Prompt, read complete lines, parse whole-number text and rerun a program with new answers.",
+   "minutes": 45,
+   "tasks": [
+    {
+     "text": "Unit 05 · Explain where the fraction was lost",
+     "route": "types/types-review",
+     "build": false
+    },
+    {
+     "text": "Unit 06 · Let the person supply the value",
+     "route": "input/input-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 06 · Give the program a way to read input",
+     "route": "input/input-scanner",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Locate the operation that lost information. A later conversion cannot undo it.",
+    "Prompt, read, store and use are separate actions.",
+    "Create one reader, then call its operations when the program needs an answer."
+   ],
+   "drills": [
+    "d042",
+    "d043"
+   ],
+   "units": [
+    "05",
+    "06"
+   ],
+   "next": 25
+  },
+  {
+   "day": 25,
+   "week": 4,
+   "kind": "learn",
+   "title": "Day 25: Unit 06: Keyboard input",
+   "focus": "Prompt, read complete lines, parse whole-number text and rerun a program with new answers.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 06 · Reading a line can pause the program",
+     "route": "input/input-lines",
+     "build": false
+    },
+    {
+     "text": "Unit 06 · The text 11 is not yet the number 11",
+     "route": "input/input-numbers",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Build a player check-in (write it in your own file and run it)",
+     "route": "input/input-numbers",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "A read waits for a line, returns its text, and only then lets the next instruction run.",
+    "Read a line as text, parse the numeric text, then calculate with the resulting number."
+   ],
+   "drills": [
+    "d026",
+    "d027"
+   ],
+   "units": [
+    "06"
+   ],
+   "next": 26
+  },
+  {
+   "day": 26,
+   "week": 4,
+   "kind": "learn",
+   "title": "Day 26: Unit 06: Keyboard input",
+   "focus": "Prompt, read complete lines, parse whole-number text and rerun a program with new answers.",
+   "minutes": 35,
+   "tasks": [
+    {
+     "text": "Unit 06 · Ask for a name and two counts",
+     "route": "input/input-run",
+     "build": false
+    },
+    {
+     "text": "Unit 06 · Waiting, bad text and invalid task values are different",
+     "route": "input/input-errors",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "The same source and compiled program can work with different input on each run.",
+    "Distinguish reading, parsing and task validation. Repair the stage that actually failed."
+   ],
+   "drills": [
+    "d028",
+    "d029"
+   ],
+   "units": [
+    "06"
+   ],
+   "next": 27
+  },
+  {
+   "day": 27,
+   "week": 4,
+   "kind": "review",
+   "title": "Day 27: Revision of week 4",
+   "focus": "Bring back everything from days 22-26 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: The destination cannot recover a discarded fraction",
+     "route": "types/types-division",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: A cast can discard information",
+     "route": "types/types-casts",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Numeric types have limits",
+     "route": "types/types-limits",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Build a small learning summary",
+     "route": "types/types-run",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Write a reading-session summary",
+     "route": "types/types-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Explain where the fraction was lost",
+     "route": "types/types-review",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 05): the changed task from an empty file, with the lesson and reference closed",
+     "route": "types/types-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d044",
+    "d045",
+    "d046",
+    "d047",
+    "d030",
+    "d031"
+   ],
+   "units": [
+    "05",
+    "06"
+   ],
+   "next": 28
+  },
+  {
+   "day": 28,
+   "week": 4,
+   "kind": "challenge",
+   "title": "Day 28: Algorithm day 4",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d190",
+    "d191",
+    "d192",
+    "d193",
+    "d194",
+    "d195"
+   ],
+   "units": [
+    "05",
+    "06"
+   ],
+   "next": 29
+  },
+  {
+   "day": 29,
+   "week": 5,
+   "kind": "learn",
+   "title": "Day 29: Unit 06: Keyboard input",
+   "focus": "Prompt, read complete lines, parse whole-number text and rerun a program with new answers.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 06 · Plan baskets from answers supplied at runtime",
+     "route": "input/input-build",
+     "build": true
+    },
+    {
+     "text": "Unit 06 · Follow the values from text to output",
+     "route": "input/input-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: BasketPlanner (write it in your own file and run it)",
+     "route": "input/input-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "New input should change the result through your variables and calculations, without hard-coded answers.",
+    "Trace the whole path: supplied line, stored text, parsed number, calculation and printed result."
+   ],
+   "drills": [
+    "d032",
+    "d033"
+   ],
+   "units": [
+    "06"
+   ],
+   "next": 30
+  },
+  {
+   "day": 30,
+   "week": 5,
+   "kind": "learn",
+   "title": "Day 30: Unit 07: Comparisons & boolean expressions",
+   "focus": "Translate rules into comparisons, combine boolean answers, trace short-circuiting and test boundaries.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 07 · Let an expression answer a question",
+     "route": "booleans/booleans-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 07 · Translate the exact words of the rule",
+     "route": "booleans/booleans-boundaries",
+     "build": false
+    },
+    {
+     "text": "Unit 07 · Equality asks; assignment stores",
+     "route": "booleans/booleans-store",
+     "build": false
+    },
+    {
+     "text": "Unit 07 · Use && when every requirement must hold",
+     "route": "booleans/booleans-and",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A comparison turns a question about values into a boolean answer.",
+    "Test just below, exactly at and just above a boundary.",
+    "Use == to ask equality and = to store; stored answers change only when assigned again.",
+    "For an inclusive range, require both the lower and upper conditions."
+   ],
+   "drills": [
+    "d050",
+    "d051"
+   ],
+   "units": [
+    "07"
+   ],
+   "next": 31
+  },
+  {
+   "day": 31,
+   "week": 5,
+   "kind": "learn",
+   "title": "Day 31: Unit 07: Comparisons & boolean expressions",
+   "focus": "Translate rules into comparisons, combine boolean answers, trace short-circuiting and test boundaries.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 07 · Express alternatives and reverse an answer",
+     "route": "booleans/booleans-or-not",
+     "build": false
+    },
+    {
+     "text": "Unit 07 · Sometimes the left answer is enough",
+     "route": "booleans/booleans-short-circuit",
+     "build": false
+    },
+    {
+     "text": "Unit 07 · Ask whether two strings have the same contents",
+     "route": "booleans/booleans-text",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Check the challenge pass (write it in your own file and run it)",
+     "route": "booleans/booleans-short-circuit",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Use || for at least one requirement and ! to reverse a boolean answer.",
+    "Trace left to right; place a necessary guard before the operation it protects.",
+    "For text-content equality, use equals and make case/space requirements explicit."
+   ],
+   "drills": [
+    "d052",
+    "d053"
+   ],
+   "units": [
+    "07"
+   ],
+   "next": 32
+  },
+  {
+   "day": 32,
+   "week": 5,
+   "kind": "learn",
+   "title": "Day 32: Unit 07: Comparisons & boolean expressions",
+   "focus": "Translate rules into comparisons, combine boolean answers, trace short-circuiting and test boundaries.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 07 · Explain each answer in a complete program",
+     "route": "booleans/booleans-run",
+     "build": false
+    },
+    {
+     "text": "Unit 07 · Translate a fresh requirement independently",
+     "route": "booleans/booleans-build",
+     "build": true
+    },
+    {
+     "text": "Main mission: ParcelCheck (write it in your own file and run it)",
+     "route": "booleans/booleans-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Separate the individual rules, their combined answer and the operation that needs valid inputs.",
+    "Translate each requirement, test counterexamples, then explain a fresh rule change."
+   ],
+   "drills": [
+    "d054",
+    "d055"
+   ],
+   "units": [
+    "07"
+   ],
+   "next": 33
+  },
+  {
+   "day": 33,
+   "week": 5,
+   "kind": "learn",
+   "title": "Day 33: Unit 07: Comparisons & boolean expressions and Unit 08: Decisions with if/else",
+   "focus": "Translate rules into comparisons, combine boolean answers, trace short-circuiting and test boundaries. Choose actions with if/else, trace branches and write ordered advice from input rules.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 07 · Check what was stored and what is evaluated now",
+     "route": "booleans/booleans-review",
+     "build": false
+    },
+    {
+     "text": "Unit 08 · Run a block only when its condition is true",
+     "route": "decisions/decisions-if",
+     "build": false
+    },
+    {
+     "text": "Unit 08 · Give the false case its own action",
+     "route": "decisions/decisions-else",
+     "build": false
+    },
+    {
+     "text": "Unit 08 · Follow a run one action at a time",
+     "route": "decisions/decisions-trace",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Read the current stored values and evaluate only the expressions that actually run.",
+    "Evaluate the condition, run or skip its block, then continue after the block.",
+    "An if/else selects one alternative, then execution continues after the entire choice.",
+    "Trace evaluation, selected statements and the common continuation in their actual order."
+   ],
+   "drills": [
+    "d056",
+    "d057"
+   ],
+   "units": [
+    "07",
+    "08"
+   ],
+   "next": 34
+  },
+  {
+   "day": 34,
+   "week": 5,
+   "kind": "review",
+   "title": "Day 34: Revision of week 5",
+   "focus": "Bring back everything from days 29-33 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Plan baskets from answers supplied at runtime",
+     "route": "input/input-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Follow the values from text to output",
+     "route": "input/input-review",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Let an expression answer a question",
+     "route": "booleans/booleans-purpose",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Translate the exact words of the rule",
+     "route": "booleans/booleans-boundaries",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Equality asks; assignment stores",
+     "route": "booleans/booleans-store",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Use && when every requirement must hold",
+     "route": "booleans/booleans-and",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 06): the changed task from an empty file, with the lesson and reference closed",
+     "route": "input/input-review",
+     "build": true
+    },
+    {
+     "text": "Prove it (Unit 07): the changed task from an empty file, with the lesson and reference closed",
+     "route": "booleans/booleans-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d058",
+    "d059",
+    "d060",
+    "d061",
+    "d034",
+    "d035"
+   ],
+   "units": [
+    "06",
+    "07",
+    "08"
+   ],
+   "next": 35
+  },
+  {
+   "day": 35,
+   "week": 5,
+   "kind": "challenge",
+   "title": "Day 35: Algorithm day 5",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d298",
+    "d062",
+    "d063",
+    "d064",
+    "d065",
+    "d066"
+   ],
+   "units": [
+    "06",
+    "07",
+    "08"
+   ],
+   "next": 36
+  },
+  {
+   "day": 36,
+   "week": 6,
+   "kind": "learn",
+   "title": "Day 36: Unit 08: Decisions with if/else",
+   "focus": "Choose actions with if/else, trace branches and write ordered advice from input rules.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 08 · Assign a value that is needed after the choice",
+     "route": "decisions/decisions-values",
+     "build": false
+    },
+    {
+     "text": "Unit 08 · Put overlapping conditions in the right order",
+     "route": "decisions/decisions-chain",
+     "build": false
+    },
+    {
+     "text": "Unit 08 · Know when more than one action may run",
+     "route": "decisions/decisions-independent",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Open the potion stall (write it in your own file and run it)",
+     "route": "decisions/decisions-chain",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Declare a result where it will be used, and provide a meaningful value on every required path.",
+    "For overlapping alternatives, order conditions to match the intended priority.",
+    "One chain selects an alternative; separate if statements can select multiple actions."
+   ],
+   "drills": [
+    "d067",
+    "d068"
+   ],
+   "units": [
+    "08"
+   ],
+   "next": 37
+  },
+  {
+   "day": 37,
+   "week": 6,
+   "kind": "learn",
+   "title": "Day 37: Unit 08: Decisions with if/else",
+   "focus": "Choose actions with if/else, trace branches and write ordered advice from input rules.",
+   "minutes": 40,
+   "tasks": [
+    {
+     "text": "Unit 08 · Find a decision that compiles but behaves incorrectly",
+     "route": "decisions/decisions-debug",
+     "build": false
+    },
+    {
+     "text": "Unit 08 · Handle an invalid count before classifying progress",
+     "route": "decisions/decisions-run",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Braces and statement endings control execution; a plausible indentation is not enough.",
+    "Handle invalid values deliberately, then classify valid ones in the required order."
+   ],
+   "drills": [
+    "d069",
+    "d070"
+   ],
+   "units": [
+    "08"
+   ],
+   "next": 38
+  },
+  {
+   "day": 38,
+   "week": 6,
+   "kind": "learn",
+   "title": "Day 38: Unit 08: Decisions with if/else",
+   "focus": "Choose actions with if/else, trace branches and write ordered advice from input rules.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 08 · Choose one message when several rules may fail",
+     "route": "decisions/decisions-build",
+     "build": true
+    },
+    {
+     "text": "Unit 08 · A chosen branch can change a value without choosing again",
+     "route": "decisions/decisions-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: ParcelDecision (write it in your own file and run it)",
+     "route": "decisions/decisions-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Make priority explicit, select one response, and test the case where requirements overlap or fail together.",
+    "Select the branch when its condition is reached; later changes do not reselect that same if/else."
+   ],
+   "drills": [
+    "d071",
+    "d072"
+   ],
+   "units": [
+    "08"
+   ],
+   "next": 39
+  },
+  {
+   "day": 39,
+   "week": 6,
+   "kind": "learn",
+   "title": "Day 39: Unit 09: Boundaries & debugging",
+   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 09 · Write the expected result before looking at the actual one",
+     "route": "boundaries/boundaries-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 09 · Test the regions and the places where the answer changes",
+     "route": "boundaries/boundaries-partitions",
+     "build": false
+    },
+    {
+     "text": "Unit 09 · Keep other requirements satisfied while testing one condition",
+     "route": "boundaries/boundaries-isolate",
+     "build": false
+    },
+    {
+     "text": "Unit 09 · Run an intentionally faulty program with a revealing input",
+     "route": "boundaries/boundaries-reproduce",
+     "build": false
+    },
+    {
+     "text": "Unit 09 · Find the first wrong condition, not just the final wrong message",
+     "route": "boundaries/boundaries-trace",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Requirement first, expected result second, actual run third.",
+    "Test representative regions and exact boundaries; one does not replace the other.",
+    "Reach the rule you intend to test; test competing failures separately.",
+    "Make a failure repeatable before trying to fix it."
+   ],
+   "drills": [
+    "d168",
+    "d169"
+   ],
+   "units": [
+    "09"
+   ],
+   "next": 40
+  },
+  {
+   "day": 40,
+   "week": 6,
+   "kind": "learn",
+   "title": "Day 40: Unit 09: Boundaries & debugging",
+   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.",
+   "minutes": 30,
+   "tasks": [
+    {
+     "text": "Unit 09 · Keep earlier cases so a repair cannot quietly break them",
+     "route": "boundaries/boundaries-regression",
+     "build": false
+    },
+    {
+     "text": "Unit 09 · Separate source, build, input and logic problems",
+     "route": "boundaries/boundaries-environment",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Catch the missing last seat (write it in your own file and run it)",
+     "route": "boundaries/boundaries-regression",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Keep the failing case and earlier correct cases in the test set after a repair.",
+    "Verify what was saved, compiled, run and supplied before blaming a condition."
+   ],
+   "drills": [
+    "d170",
+    "d171"
+   ],
+   "units": [
+    "09"
+   ],
+   "next": 41
+  },
+  {
+   "day": 41,
+   "week": 6,
+   "kind": "review",
+   "title": "Day 41: Revision of week 6",
+   "focus": "Bring back everything from days 36-40 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Assign a value that is needed after the choice",
+     "route": "decisions/decisions-values",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Put overlapping conditions in the right order",
+     "route": "decisions/decisions-chain",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Know when more than one action may run",
+     "route": "decisions/decisions-independent",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Find a decision that compiles but behaves incorrectly",
+     "route": "decisions/decisions-debug",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Handle an invalid count before classifying progress",
+     "route": "decisions/decisions-run",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Choose one message when several rules may fail",
+     "route": "decisions/decisions-build",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 08): the changed task from an empty file, with the lesson and reference closed",
+     "route": "decisions/decisions-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d210",
+    "d211",
+    "d212",
+    "d213",
+    "d172",
+    "d173"
+   ],
+   "units": [
+    "08",
+    "09"
+   ],
+   "next": 42
+  },
+  {
+   "day": 42,
+   "week": 6,
+   "kind": "challenge",
+   "title": "Day 42: Algorithm day 6",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Build 1: Unit converter. Write your expected outputs first, then build, check and commit.",
+     "route": "builds/build-converter",
+     "build": true
+    },
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d214",
+    "d215",
+    "d216",
+    "d217",
+    "d218",
+    "d219"
+   ],
+   "units": [
+    "08",
+    "09"
+   ],
+   "next": 43
+  },
+  {
+   "day": 43,
+   "week": 7,
+   "kind": "learn",
+   "title": "Day 43: Unit 09: Boundaries & debugging",
+   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 09 · Find three defects in workshop booking",
+     "route": "boundaries/boundaries-build",
+     "build": true
+    },
+    {
+     "text": "Unit 09 · Leave a useful debugging record and test a new limit",
+     "route": "boundaries/boundaries-evidence",
+     "build": false
+    },
+    {
+     "text": "Main mission: WorkshopBooking (write it in your own file and run it)",
+     "route": "boundaries/boundaries-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Use counterexamples to justify each repair, then keep those cases as regression tests.",
+    "Keep code, requirements and expected results aligned, and explain the evidence for a repair."
+   ],
+   "drills": [
+    "d174",
+    "d175"
+   ],
+   "units": [
+    "09"
+   ],
+   "next": 44
+  },
+  {
+   "day": 44,
+   "week": 7,
+   "kind": "learn",
+   "title": "Day 44: Unit 09: Boundaries & debugging and Unit 10: Your first independent checkpoint",
+   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs. Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 09 · Distinguish a passing middle value from a correct boundary",
+     "route": "boundaries/boundaries-review",
+     "build": false
+    },
+    {
+     "text": "Unit 10 · Keep evidence of what you can do before getting help",
+     "route": "checkpoint/checkpoint-prepare",
+     "build": false
+    },
+    {
+     "text": "Unit 10 · Predict KitTrace without running it first",
+     "route": "checkpoint/checkpoint-read",
+     "build": false
+    },
+    {
+     "text": "Unit 10 · Plan practice sessions from three input lines",
+     "route": "checkpoint/checkpoint-build",
+     "build": false
+    },
+    {
+     "text": "Main mission: Independent checkpoint (write it in your own file and run it)",
+     "route": "checkpoint/checkpoint-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "A passing middle value cannot tell you whether either endpoint is correct.",
+    "An honest unsupported or supported attempt is more useful than a copied perfect answer.",
+    "A trace explains the values a program stores, not only the message it eventually prints.",
+    "Build from the input rules and required outputs; keep calculations on a path where they are valid."
+   ],
+   "drills": [
+    "d176",
+    "d177"
+   ],
+   "units": [
+    "09",
+    "10"
+   ],
+   "next": 45
+  },
+  {
+   "day": 45,
+   "week": 7,
+   "kind": "learn",
+   "title": "Day 45: Unit 10: Your first independent checkpoint",
+   "focus": "Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 10 · Repair AccessDecision using a concrete failure",
+     "route": "checkpoint/checkpoint-debug",
+     "build": false
+    },
+    {
+     "text": "Unit 10 · Use hints and references after saving tasks A-C",
+     "route": "checkpoint/checkpoint-compare",
+     "build": true
+    },
+    {
+     "text": "Unit 10 · Judge each skill separately and practise the gap",
+     "route": "checkpoint/checkpoint-recover",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A repair needs a failing case, a reason and retest evidence.",
+    "Use feedback to identify a skill to practise, not just a line to copy.",
+    "Recover the specific missing skill, then collect fresh evidence."
+   ],
+   "drills": [
+    "d178",
+    "d179"
+   ],
+   "units": [
+    "10"
+   ],
+   "next": 46
+  },
+  {
+   "day": 46,
+   "week": 7,
+   "kind": "learn",
+   "title": "Day 46: Unit 10: Your first independent checkpoint and Unit 11: Repetition with while",
+   "focus": "Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence. Trace repeated tests and updates, accumulate values and read a requested number of records.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 10 · Change the planner limit and the review threshold",
+     "route": "checkpoint/checkpoint-change",
+     "build": false
+    },
+    {
+     "text": "Unit 10 · Schedule review without turning completion into certification",
+     "route": "checkpoint/checkpoint-review",
+     "build": false
+    },
+    {
+     "text": "Unit 11 · Replace repeated statements with a repeatable rule",
+     "route": "loops/loops-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 11 · Identify setup, test, body, update and continuation",
+     "route": "loops/loops-anatomy",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Design the bonus round (write it in your own file and run it)",
+     "route": "checkpoint/checkpoint-change",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "A changed requirement tests ownership of the reasoning.",
+    "Completion, independence and retention are different records.",
+    "A loop repeats one body by testing a condition again.",
+    "Read the braces: setup happens once, the body repeats, and continuation follows exit."
+   ],
+   "drills": [
+    "d073",
+    "d074"
+   ],
+   "units": [
+    "10",
+    "11"
+   ],
+   "next": 47
+  },
+  {
+   "day": 47,
+   "week": 7,
+   "kind": "learn",
+   "title": "Day 47: Unit 11: Repetition with while",
+   "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 11 · Include the final false test and the zero-iteration case",
+     "route": "loops/loops-trace",
+     "build": false
+    },
+    {
+     "text": "Unit 11 · Explain how the loop reaches a false condition",
+     "route": "loops/loops-stop",
+     "build": false
+    },
+    {
+     "text": "Unit 11 · Give the counter and the total different jobs",
+     "route": "loops/loops-sum",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Count the treasure ladder (write it in your own file and run it)",
+     "route": "loops/loops-sum",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Count successful body entries and the extra false test that ends this loop.",
+    "Name the changing value and show how it makes the next test eventually false.",
+    "Initialise a running total once before the loop; update it inside."
+   ],
+   "drills": [
+    "d075",
+    "d076"
+   ],
+   "units": [
+    "11"
+   ],
+   "next": 48
+  },
+  {
+   "day": 48,
+   "week": 7,
+   "kind": "review",
+   "title": "Day 48: Revision of week 7",
+   "focus": "Bring back everything from days 43-47 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Find three defects in workshop booking",
+     "route": "boundaries/boundaries-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Leave a useful debugging record and test a new limit",
+     "route": "boundaries/boundaries-evidence",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Distinguish a passing middle value from a correct boundary",
+     "route": "boundaries/boundaries-review",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Keep evidence of what you can do before getting help",
+     "route": "checkpoint/checkpoint-prepare",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Predict KitTrace without running it first",
+     "route": "checkpoint/checkpoint-read",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Plan practice sessions from three input lines",
+     "route": "checkpoint/checkpoint-build",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 09): the changed task from an empty file, with the lesson and reference closed",
+     "route": "boundaries/boundaries-review",
+     "build": true
+    },
+    {
+     "text": "Prove it (Unit 10): the changed task from an empty file, with the lesson and reference closed",
+     "route": "checkpoint/checkpoint-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d077",
+    "d078",
+    "d079",
+    "d080",
+    "d180",
+    "d181"
+   ],
+   "units": [
+    "09",
+    "10",
+    "11"
+   ],
+   "next": 49
+  },
+  {
+   "day": 49,
+   "week": 7,
+   "kind": "challenge",
+   "title": "Day 49: Algorithm day 7",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Build 2: Grade calculator. Write your expected outputs first, then build, check and commit.",
+     "route": "builds/build-grades",
+     "build": true
+    },
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d154",
+    "d155",
+    "d159",
+    "d081",
+    "d082",
+    "d220"
+   ],
+   "units": [
+    "09",
+    "10",
+    "11"
+   ],
+   "next": 50
+  },
+  {
+   "day": 50,
+   "week": 8,
+   "kind": "learn",
+   "title": "Day 50: Unit 11: Repetition with while",
+   "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records.",
+   "minutes": 40,
+   "tasks": [
+    {
+     "text": "Unit 11 · Use each new line as the next contribution",
+     "route": "loops/loops-input",
+     "build": false
+    },
+    {
+     "text": "Unit 11 · Decide whether to add a record, then advance",
+     "route": "loops/loops-choose",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Read inside the body to obtain a new value for each requested record.",
+    "Process each requested record once, even when its contribution is rejected."
+   ],
+   "drills": [
+    "d221",
+    "d222"
+   ],
+   "units": [
+    "11"
+   ],
+   "next": 51
+  },
+  {
+   "day": 51,
+   "week": 8,
+   "kind": "learn",
+   "title": "Day 51: Unit 11: Repetition with while",
+   "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 11 · Add valid minutes across a requested number of sessions",
+     "route": "loops/loops-build",
+     "build": true
+    },
+    {
+     "text": "Unit 11 · Use zero, one, many and skipped records to expose faults",
+     "route": "loops/loops-test",
+     "build": false
+    },
+    {
+     "text": "Main mission: PracticeMinutes (write it in your own file and run it)",
+     "route": "loops/loops-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Separate the input count, current record, accepted contribution and running total.",
+    "Check the number of visits, the contributions and the exit path separately."
+   ],
+   "drills": [
+    "d223",
+    "d224"
+   ],
+   "units": [
+    "11"
+   ],
+   "next": 52
+  },
+  {
+   "day": 52,
+   "week": 8,
+   "kind": "learn",
+   "title": "Day 52: Unit 11: Repetition with while and Unit 12: Counted loops with for",
+   "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records. Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 11 · Explain a loop that counts down",
+     "route": "loops/loops-review",
+     "build": false
+    },
+    {
+     "text": "Unit 12 · Group the three parts of a counting loop",
+     "route": "for-loops/for-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 12 · Read setup; condition; update",
+     "route": "for-loops/for-header",
+     "build": false
+    },
+    {
+     "text": "Unit 12 · Watch setup once and the final false test",
+     "route": "for-loops/for-trace",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A stopping explanation connects the update with the condition.",
+    "A for header makes a counting rule easy to inspect.",
+    "Written position is not execution order: the header update follows the body.",
+    "Include setup, each update, and the final false test in your trace."
+   ],
+   "drills": [
+    "d083",
+    "d084"
+   ],
+   "units": [
+    "11",
+    "12"
+   ],
+   "next": 53
+  },
+  {
+   "day": 53,
+   "week": 8,
+   "kind": "learn",
+   "title": "Day 53: Unit 12: Counted loops with for",
+   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 12 · Match the starting value to the endpoint",
+     "route": "for-loops/for-bounds",
+     "build": false
+    },
+    {
+     "text": "Unit 12 · Give the counter and the accumulated result their own scope",
+     "route": "for-loops/for-scope",
+     "build": false
+    },
+    {
+     "text": "Unit 12 · Count down and move in steps",
+     "route": "for-loops/for-patterns",
+     "build": false
+    },
+    {
+     "text": "Unit 12 · Preserve the reading log behaviour",
+     "route": "for-loops/for-input",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Light the even beacons (write it in your own file and run it)",
+     "route": "for-loops/for-bounds",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "A start value and comparison work as a pair.",
+    "A header counter ends with the loop; a result needed afterwards belongs outside.",
+    "Reason about the next stored value, not only the first printed value.",
+    "A translation must preserve reads, updates, output and the zero-visit path."
+   ],
+   "drills": [
+    "d085",
+    "d086"
+   ],
+   "units": [
+    "12"
+   ],
+   "next": 54
+  },
+  {
+   "day": 54,
+   "week": 8,
+   "kind": "learn",
+   "title": "Day 54: Unit 12: Counted loops with for",
+   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 12 · Print the balance after every planned week",
+     "route": "for-loops/for-build",
+     "build": true
+    },
+    {
+     "text": "Unit 12 · Expose wrong bounds, order and repeated updates",
+     "route": "for-loops/for-test",
+     "build": false
+    },
+    {
+     "text": "Main mission: SavingsPlan (write it in your own file and run it)",
+     "route": "for-loops/for-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Keep the weekly update, weekly display and final summary in their correct positions.",
+    "A passing total alone is insufficient; inspect every weekly row and rejected case."
+   ],
+   "drills": [
+    "d087",
+    "d088"
+   ],
+   "units": [
+    "12"
+   ],
+   "next": 55
+  },
+  {
+   "day": 55,
+   "week": 8,
+   "kind": "review",
+   "title": "Day 55: Revision of week 8",
+   "focus": "Bring back everything from days 50-54 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Use each new line as the next contribution",
+     "route": "loops/loops-input",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Decide whether to add a record, then advance",
+     "route": "loops/loops-choose",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Add valid minutes across a requested number of sessions",
+     "route": "loops/loops-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Use zero, one, many and skipped records to expose faults",
+     "route": "loops/loops-test",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Explain a loop that counts down",
+     "route": "loops/loops-review",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Group the three parts of a counting loop",
+     "route": "for-loops/for-purpose",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 11): the changed task from an empty file, with the lesson and reference closed",
+     "route": "loops/loops-review",
+     "build": true
+    },
+    {
+     "text": "Prove it (Unit 12): the changed task from an empty file, with the lesson and reference closed",
+     "route": "for-loops/for-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d089",
+    "d090",
+    "d091",
+    "d092",
+    "d182",
+    "d183"
+   ],
+   "units": [
+    "11",
+    "12"
+   ],
+   "next": 56
+  },
+  {
+   "day": 56,
+   "week": 8,
+   "kind": "challenge",
+   "title": "Day 56: Algorithm day 8",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d093",
+    "d094",
+    "d095",
+    "d096",
+    "d151",
+    "d152"
+   ],
+   "units": [
+    "11",
+    "12"
+   ],
+   "next": 57
+  },
+  {
+   "day": 57,
+   "week": 9,
+   "kind": "learn",
+   "title": "Day 57: Unit 12: Counted loops with for and Unit 13: Input loops and stopping rules",
+   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule. Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 12 · Explain an unfamiliar step-size total",
+     "route": "for-loops/for-review",
+     "build": false
+    },
+    {
+     "text": "Unit 13 · Decide what ends the repetition",
+     "route": "input-loops/until-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 13 · Give the first condition a value to inspect",
+     "route": "input-loops/until-first",
+     "build": false
+    },
+    {
+     "text": "Unit 13 · Watch a new input change the next test",
+     "route": "input-loops/until-trace",
+     "build": false
+    },
+    {
+     "text": "Unit 13 · Make every continuing path reach another read",
+     "route": "input-loops/until-refresh",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Explain the sequence and each update, then check the output.",
+    "Write the stopping rule in words before choosing a condition.",
+    "Read once before the first test, then refresh the tested value after processing.",
+    "Count consumed input lines separately from accepted records."
+   ],
+   "drills": [
+    "d097",
+    "d098"
+   ],
+   "units": [
+    "12",
+    "13"
+   ],
+   "next": 58
+  },
+  {
+   "day": 58,
+   "week": 9,
+   "kind": "learn",
+   "title": "Day 58: Unit 13: Input loops and stopping rules",
+   "focus": "Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 13 · Ask again until a parsed value is acceptable",
+     "route": "input-loops/until-retry",
+     "build": false
+    },
+    {
+     "text": "Unit 13 · Put the test after a body that must run once",
+     "route": "input-loops/until-do",
+     "build": false
+    },
+    {
+     "text": "Unit 13 · Check for the stop signal before accepting data",
+     "route": "input-loops/until-combine",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Keep the expedition log (write it in your own file and run it)",
+     "route": "input-loops/until-combine",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Retry while the current value is invalid; continue after a valid value arrives.",
+    "do/while executes its body before its first condition test.",
+    "Stopping, rejecting and accepting are three different outcomes."
+   ],
+   "drills": [
+    "d100",
+    "d101"
+   ],
+   "units": [
+    "13"
+   ],
+   "next": 59
+  },
+  {
+   "day": 59,
+   "week": 9,
+   "kind": "learn",
+   "title": "Day 59: Unit 13: Input loops and stopping rules",
+   "focus": "Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.",
+   "minutes": 75,
+   "tasks": [
+    {
+     "text": "Unit 13 · Record valid minutes until the learner finishes",
+     "route": "input-loops/until-build",
+     "build": true
+    },
+    {
+     "text": "Unit 13 · Use inputs that distinguish a signal from data",
+     "route": "input-loops/until-test",
+     "build": false
+    },
+    {
+     "text": "Unit 13 · Trace a body before its condition",
+     "route": "input-loops/until-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: PracticeLog (write it in your own file and run it)",
+     "route": "input-loops/until-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Exclude the stop signal, preserve earlier work, and refresh input on both paths.",
+    "A stopping-rule change affects the condition, prompt, accepted policy and tests.",
+    "For do/while, execute the body once before deciding whether to repeat."
+   ],
+   "drills": [
+    "d102",
+    "d103"
+   ],
+   "units": [
+    "13"
+   ],
+   "next": 60
+  },
+  {
+   "day": 60,
+   "week": 9,
+   "kind": "learn",
+   "title": "Day 60: Unit 14: Nested loops and loop control",
+   "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 14 · List seats one row at a time",
+     "route": "nested-loops/nested-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 14 · Follow one complete inner loop",
+     "route": "nested-loops/nested-anatomy",
+     "build": false
+    },
+    {
+     "text": "Unit 14 · Watch setup, tests and updates at both levels",
+     "route": "nested-loops/nested-trace",
+     "build": false
+    },
+    {
+     "text": "Unit 14 · Separate a row count from the whole total",
+     "route": "nested-loops/nested-scope",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Label the arena seats (write it in your own file and run it)",
+     "route": "nested-loops/nested-scope",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Describe one outer task, then the smaller task repeated inside it.",
+    "Finish the current inner run before advancing the outer counter.",
+    "Count body visits, setups and condition tests separately.",
+    "Reset a value at the level whose work it measures."
+   ],
+   "drills": [
+    "d048",
+    "d049"
+   ],
+   "units": [
+    "14"
+   ],
+   "next": 61
+  },
+  {
+   "day": 61,
+   "week": 9,
+   "kind": "learn",
+   "title": "Day 61: Unit 14: Nested loops and loop control",
+   "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 14 · Use continue to skip the rest of one body visit",
+     "route": "nested-loops/nested-continue",
+     "build": false
+    },
+    {
+     "text": "Unit 14 · Use break when one loop has done its job",
+     "route": "nested-loops/nested-break",
+     "build": false
+    },
+    {
+     "text": "Unit 14 · Keep inner control separate from outer progress",
+     "route": "nested-loops/nested-nearest",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "continue skips the remainder of this body visit; the loop may run again.",
+    "break leaves one loop immediately; the code after that loop still runs.",
+    "An inner break or continue does not automatically control the outer loop."
+   ],
+   "drills": [
+    "d106",
+    "d107"
+   ],
+   "units": [
+    "14"
+   ],
+   "next": 62
+  },
+  {
+   "day": 62,
+   "week": 9,
+   "kind": "review",
+   "title": "Day 62: Revision of week 9",
+   "focus": "Bring back everything from days 57-61 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Explain an unfamiliar step-size total",
+     "route": "for-loops/for-review",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Decide what ends the repetition",
+     "route": "input-loops/until-purpose",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Give the first condition a value to inspect",
+     "route": "input-loops/until-first",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Watch a new input change the next test",
+     "route": "input-loops/until-trace",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Make every continuing path reach another read",
+     "route": "input-loops/until-refresh",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Ask again until a parsed value is acceptable",
+     "route": "input-loops/until-retry",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 13): the changed task from an empty file, with the lesson and reference closed",
+     "route": "input-loops/until-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d099",
+    "d104",
+    "d105",
+    "d108",
+    "d184",
+    "d185"
+   ],
+   "units": [
+    "12",
+    "13",
+    "14"
+   ],
+   "next": 63
+  },
+  {
+   "day": 63,
+   "week": 9,
+   "kind": "challenge",
+   "title": "Day 63: Algorithm day 9",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Build 3: Number-guessing game. Write your expected outputs first, then build, check and commit.",
+     "route": "builds/build-guessing",
+     "build": true
+    },
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d109",
+    "d110",
+    "d111",
+    "d153",
+    "d156",
+    "d157"
+   ],
+   "units": [
+    "12",
+    "13",
+    "14"
+   ],
+   "next": 64
+  },
+  {
+   "day": 64,
+   "week": 10,
+   "kind": "learn",
+   "title": "Day 64: Unit 14: Nested loops and loop control",
+   "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 14 · Assign seats while respecting two rules",
+     "route": "nested-loops/nested-build",
+     "build": true
+    },
+    {
+     "text": "Unit 14 · Choose cases that expose nesting mistakes",
+     "route": "nested-loops/nested-test",
+     "build": false
+    },
+    {
+     "text": "Main mission: WorkshopSeats (write it in your own file and run it)",
+     "route": "nested-loops/nested-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Keep each row independent while preserving the whole-plan total.",
+    "Test the path that is skipped or stopped, as well as the final number."
+   ],
+   "drills": [
+    "d112",
+    "d113"
+   ],
+   "units": [
+    "14"
+   ],
+   "next": 65
+  },
+  {
+   "day": 65,
+   "week": 10,
+   "kind": "learn",
+   "title": "Day 65: Unit 14: Nested loops and loop control and Unit 15: Debugging loops with breakpoints",
+   "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan. Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 14 · Trace skipped work on a fresh fragment",
+     "route": "nested-loops/nested-review",
+     "build": false
+    },
+    {
+     "text": "Unit 15 · Reproduce a small failing run",
+     "route": "debugger/debug-reproduce",
+     "build": false
+    },
+    {
+     "text": "Unit 15 · Compile information the debugger can inspect",
+     "route": "debugger/debug-setup",
+     "build": false
+    },
+    {
+     "text": "Unit 15 · The indicated statement has not executed yet",
+     "route": "debugger/debug-pause",
+     "build": false
+    },
+    {
+     "text": "Unit 15 · Compare Next with Continue",
+     "route": "debugger/debug-model",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Trace the next executed statement; do not infer it from a keyword's name.",
+    "Write the expected result before inspecting the actual execution.",
+    "Compile with -g, choose the right class and folder, then wait for a real pause.",
+    "A paused value is the value before the indicated statement executes."
+   ],
+   "drills": [
+    "d114",
+    "d115"
+   ],
+   "units": [
+    "14",
+    "15"
+   ],
+   "next": 66
+  },
+  {
+   "day": 66,
+   "week": 10,
+   "kind": "learn",
+   "title": "Day 66: Unit 15: Debugging loops with breakpoints",
+   "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+   "minutes": 40,
+   "tasks": [
+    {
+     "text": "Unit 15 · Inspect without changing the experiment",
+     "route": "debugger/debug-actions",
+     "build": false
+    },
+    {
+     "text": "Unit 15 · Remove the incorrect reset and test the explanation",
+     "route": "debugger/debug-repair",
+     "build": false
+    },
+    {
+     "text": "Unit 15 · Resolve missing variables and misleading pauses",
+     "route": "debugger/debug-identity",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Find the disappearing supplies (write it in your own file and run it)",
+     "route": "debugger/debug-repair",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Inspect a value first, then deliberately choose how much code to execute.",
+    "A repair needs fresh compilation, the original failing case and changed cases.",
+    "Check the file, compilation, running class and variable scope before blaming the debugger."
+   ],
+   "drills": [
+    "d116",
+    "d160"
+   ],
+   "units": [
+    "15"
+   ],
+   "next": 67
+  },
+  {
+   "day": 67,
+   "week": 10,
+   "kind": "learn",
+   "title": "Day 67: Unit 15: Debugging loops with breakpoints",
+   "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 15 · Repair a fresh program using debugger evidence",
+     "route": "debugger/debug-build",
+     "build": true
+    },
+    {
+     "text": "Unit 15 · Use an explanation that can be tested again",
+     "route": "debugger/debug-evidence",
+     "build": false
+    },
+    {
+     "text": "Main mission: WeekTotals (write it in your own file and run it)",
+     "route": "debugger/debug-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Repair the value at the level whose work it measures, using observed evidence.",
+    "A useful explanation predicts another configuration or requirement before you run it."
+   ],
+   "drills": [
+    "d186",
+    "d187"
+   ],
+   "units": [
+    "15"
+   ],
+   "next": 68
+  },
+  {
+   "day": 68,
+   "week": 10,
+   "kind": "learn",
+   "title": "Day 68: Unit 15: Debugging loops with breakpoints and Unit 16: Simple methods and parameters",
+   "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence. Trace calls, pass values, return results and write a tested workshop booking using helpers.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 15 · Separate evaluation from assignment",
+     "route": "debugger/debug-review",
+     "build": false
+    },
+    {
+     "text": "Unit 16 · A declaration describes work; a call requests it",
+     "route": "methods/methods-name",
+     "build": false
+    },
+    {
+     "text": "Unit 16 · Keep method bodies beside main",
+     "route": "methods/methods-place",
+     "build": false
+    },
+    {
+     "text": "Unit 16 · An argument supplies a parameter's starting value",
+     "route": "methods/methods-arguments",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Inspection supplies evidence; an assignment changes stored state.",
+    "A method body runs when execution calls it.",
+    "Declarations live in the class; calls live where that work is needed.",
+    "Evaluate the argument now; use that value to start this call's parameter."
+   ],
+   "drills": [
+    "d188",
+    "d189"
+   ],
+   "units": [
+    "15",
+    "16"
+   ],
+   "next": 69
+  },
+  {
+   "day": 69,
+   "week": 10,
+   "kind": "review",
+   "title": "Day 69: Revision of week 10",
+   "focus": "Bring back everything from days 64-68 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Assign seats while respecting two rules",
+     "route": "nested-loops/nested-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Choose cases that expose nesting mistakes",
+     "route": "nested-loops/nested-test",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Trace skipped work on a fresh fragment",
+     "route": "nested-loops/nested-review",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Reproduce a small failing run",
+     "route": "debugger/debug-reproduce",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Compile information the debugger can inspect",
+     "route": "debugger/debug-setup",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: The indicated statement has not executed yet",
+     "route": "debugger/debug-pause",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 14): the changed task from an empty file, with the lesson and reference closed",
+     "route": "nested-loops/nested-review",
+     "build": true
+    },
+    {
+     "text": "Prove it (Unit 15): the changed task from an empty file, with the lesson and reference closed",
+     "route": "debugger/debug-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d250",
+    "d251",
+    "d252",
+    "d253",
+    "d196",
+    "d197"
+   ],
+   "units": [
+    "14",
+    "15",
+    "16"
+   ],
+   "next": 70
+  },
+  {
+   "day": 70,
+   "week": 10,
+   "kind": "challenge",
+   "title": "Day 70: Algorithm day 10",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Build 4: Multiplication-table printer. Write your expected outputs first, then build, check and commit.",
+     "route": "builds/build-table",
+     "build": true
+    },
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d254",
+    "d255",
+    "d300",
+    "d228",
+    "d229",
+    "d230"
+   ],
+   "units": [
+    "14",
+    "15",
+    "16"
+   ],
+   "next": 71
+  },
+  {
+   "day": 71,
+   "week": 11,
+   "kind": "learn",
+   "title": "Day 71: Unit 16: Simple methods and parameters",
+   "focus": "Trace calls, pass values, return results and write a tested workshop booking using helpers.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 16 · Keep main's value separate from a parameter",
+     "route": "methods/methods-trace",
+     "build": false
+    },
+    {
+     "text": "Unit 16 · Parameter order and local visibility matter",
+     "route": "methods/methods-scope",
+     "build": false
+    },
+    {
+     "text": "Unit 16 · Printing and returning do different jobs",
+     "route": "methods/methods-return",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Give the reward one job (write it in your own file and run it)",
+     "route": "methods/methods-return",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "The caller waits while the helper runs, then resumes after its call.",
+    "Match values by position and type; pass what a helper needs.",
+    "Return supplies a result to code; println supplies text to the screen."
+   ],
+   "drills": [
+    "d198",
+    "d199"
+   ],
+   "units": [
+    "16"
+   ],
+   "next": 72
+  },
+  {
+   "day": 72,
+   "week": 11,
+   "kind": "learn",
+   "title": "Day 72: Unit 16: Simple methods and parameters",
+   "focus": "Trace calls, pass values, return results and write a tested workshop booking using helpers.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 16 · Calculate first, display second",
+     "route": "methods/methods-worked",
+     "build": false
+    },
+    {
+     "text": "Unit 16 · Write main and its helpers from a fresh requirement",
+     "route": "methods/methods-build",
+     "build": true
+    },
+    {
+     "text": "Main mission: WorkshopCost (write it in your own file and run it)",
+     "route": "methods/methods-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "A small helper can contain a loop while its caller concentrates on the next job.",
+    "A program needs both correct behavior and calls that use its intended helpers."
+   ],
+   "drills": [
+    "d200",
+    "d201"
+   ],
+   "units": [
+    "16"
+   ],
+   "next": 73
+  },
+  {
+   "day": 73,
+   "week": 11,
+   "kind": "learn",
+   "title": "Day 73: Unit 16: Simple methods and parameters and Unit 17: Build a console program with methods",
+   "focus": "Trace calls, pass values, return results and write a tested workshop booking using helpers. Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 16 · Use boundaries and a new cost rule",
+     "route": "methods/methods-change",
+     "build": false
+    },
+    {
+     "text": "Unit 16 · Retrieve the call model without a reference",
+     "route": "methods/methods-review",
+     "build": false
+    },
+    {
+     "text": "Unit 17 · Decide what the application must do",
+     "route": "console-integration/console-requirement",
+     "build": false
+    },
+    {
+     "text": "Unit 17 · Write pseudocode for a complete menu visit",
+     "route": "console-integration/console-plan",
+     "build": false
+    },
+    {
+     "text": "Unit 17 · Keep persistent totals in the coordinating method",
+     "route": "console-integration/console-state",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Test a helper's returned rule and the behavior that uses it.",
+    "A returned value reaches the caller; an assignment decides where it is stored.",
+    "Make observable rules precise before translating them into code.",
+    "Every continuing path must eventually read the next menu choice."
+   ],
+   "drills": [
+    "d202",
+    "d203"
+   ],
+   "units": [
+    "16",
+    "17"
+   ],
+   "next": 74
+  },
+  {
+   "day": 74,
+   "week": 11,
+   "kind": "learn",
+   "title": "Day 74: Unit 17: Build a console program with methods",
+   "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 17 · Keep input and state coordination visible in main",
+     "route": "console-integration/console-helpers",
+     "build": false
+    },
+    {
+     "text": "Unit 17 · Make each edit small enough to verify",
+     "route": "console-integration/console-milestones",
+     "build": false
+    },
+    {
+     "text": "Unit 17 · See what one menu action changes",
+     "route": "console-integration/console-trace",
+     "build": false
+    },
+    {
+     "text": "Unit 17 · Compare your milestones with ReadingClub",
+     "route": "console-integration/console-worked",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Build the training desk (write it in your own file and run it)",
+     "route": "console-integration/console-milestones",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Let main coordinate the journey; let each helper perform a named small job.",
+    "A small working milestone gives the next change a reliable starting point.",
+    "The meaning of an input depends on the prompt and the current action.",
+    "Read the implementation against your plan and actual input/output evidence."
+   ],
+   "drills": [
+    "d204",
+    "d205"
+   ],
+   "units": [
+    "17"
+   ],
+   "next": 75
+  },
+  {
+   "day": 75,
+   "week": 11,
+   "kind": "learn",
+   "title": "Day 75: Unit 17: Build a console program with methods",
+   "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 17 · Apply the same reasoning to a fresh application",
+     "route": "console-integration/console-build",
+     "build": true
+    },
+    {
+     "text": "Main mission: WorkshopSales (write it in your own file and run it)",
+     "route": "console-integration/console-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Independent evidence includes a plan, working source, meaningful tests and an explanation."
+   ],
+   "drills": [
+    "d206",
+    "d207"
+   ],
+   "units": [
+    "17"
+   ],
+   "next": 76
+  },
+  {
+   "day": 76,
+   "week": 11,
+   "kind": "review",
+   "title": "Day 76: Revision of week 11",
+   "focus": "Bring back everything from days 71-75 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Keep main's value separate from a parameter",
+     "route": "methods/methods-trace",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Parameter order and local visibility matter",
+     "route": "methods/methods-scope",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Printing and returning do different jobs",
+     "route": "methods/methods-return",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Calculate first, display second",
+     "route": "methods/methods-worked",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Write main and its helpers from a fresh requirement",
+     "route": "methods/methods-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Use boundaries and a new cost rule",
+     "route": "methods/methods-change",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 16): the changed task from an empty file, with the lesson and reference closed",
+     "route": "methods/methods-review",
+     "build": true
+    },
+    {
+     "text": "Prove it (Unit 17): the changed task from an empty file, with the lesson and reference closed",
+     "route": "console-integration/console-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d208",
+    "d209"
+   ],
+   "units": [
+    "16",
+    "17"
+   ],
+   "next": 77
+  },
+  {
+   "day": 77,
+   "week": 11,
+   "kind": "challenge",
+   "title": "Day 77: Algorithm day 11",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d231",
+    "d232",
+    "d233",
+    "d234",
+    "d235",
+    "d236"
+   ],
+   "units": [
+    "16",
+    "17"
+   ],
+   "next": 78
+  },
+  {
+   "day": 78,
+   "week": 12,
+   "kind": "learn",
+   "title": "Day 78: Unit 17: Build a console program with methods and Unit 18: Save meaningful versions with Git",
+   "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log. Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 17 · Find the first divergent value, then test a new rule",
+     "route": "console-integration/console-debug",
+     "build": false
+    },
+    {
+     "text": "Unit 17 · Predict accumulation after a helper returns",
+     "route": "console-integration/console-review",
+     "build": false
+    },
+    {
+     "text": "Unit 18 · Name a working point in your progress",
+     "route": "git/git-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 18 · Install Git and locate one small project",
+     "route": "git/git-setup",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "One successful path cannot establish accumulation, recovery or ownership.",
+    "Retained skill means predicting, changing and verifying fresh work after a delay.",
+    "A commit is a deliberate saved version with a purpose.",
+    "Check the current folder before any repository command."
+   ],
+   "drills": [
+    "d225",
+    "d226"
+   ],
+   "units": [
+    "17",
+    "18"
+   ],
+   "next": 79
+  },
+  {
+   "day": 79,
+   "week": 12,
+   "kind": "learn",
+   "title": "Day 79: Unit 18: Save meaningful versions with Git",
+   "focus": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "minutes": 75,
+   "tasks": [
+    {
+     "text": "Unit 18 · Initialize and check the repository root",
+     "route": "git/git-init",
+     "build": false
+    },
+    {
+     "text": "Unit 18 · Select named files and inspect the first snapshot",
+     "route": "git/git-first",
+     "build": false
+    },
+    {
+     "text": "Unit 18 · Connect a commit to a tested requirement",
+     "route": "git/git-change",
+     "build": false
+    },
+    {
+     "text": "Unit 18 · Use a commit message and its actual contents",
+     "route": "git/git-inspect",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Save your first tested snapshot (write it in your own file and run it)",
+     "route": "git/git-first",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Initialization starts the repository; authored files still need deliberate selection.",
+    "Inspect the selected snapshot before recording it.",
+    "A meaningful version connects a requirement, tested behavior and an inspected change.",
+    "Use the actual snapshot to check what a commit message claims."
+   ],
+   "drills": [
+    "d227",
+    "d237"
+   ],
+   "units": [
+    "18"
+   ],
+   "next": 80
+  },
+  {
+   "day": 80,
+   "week": 12,
+   "kind": "learn",
+   "title": "Day 80: Unit 18: Save meaningful versions with Git",
+   "focus": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 18 · An edit after add is still a new edit",
+     "route": "git/git-model",
+     "build": false
+    },
+    {
+     "text": "Unit 18 · Build a history someone else can understand",
+     "route": "git/git-build",
+     "build": true
+    },
+    {
+     "text": "Main mission: Two independently tested commits (write it in your own file and run it)",
+     "route": "git/git-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "add selects saved contents at that moment; later edits need another selection.",
+    "Independent evidence is a real repository, inspected versions, tested changes and an explanation."
+   ],
+   "drills": [
+    "d238",
+    "d239"
+   ],
+   "units": [
+    "18"
+   ],
+   "next": 81
+  },
+  {
+   "day": 81,
+   "week": 12,
+   "kind": "learn",
+   "title": "Day 81: Unit 18: Save meaningful versions with Git",
+   "focus": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "minutes": 40,
+   "tasks": [
+    {
+     "text": "Unit 18 · Find which part of the workflow is incomplete",
+     "route": "git/git-recovery",
+     "build": false
+    },
+    {
+     "text": "Unit 18 · Predict the saved version after a second edit",
+     "route": "git/git-review",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Inspect the current files, selected contents and saved version to locate the gap.",
+    "Retained skill is deliberate selection and explainable versions on a fresh task."
+   ],
+   "drills": [
+    "d240",
+    "d241"
+   ],
+   "units": [
+    "18"
+   ],
+   "next": 82
+  },
+  {
+   "day": 82,
+   "week": 12,
+   "kind": "learn",
+   "title": "Day 82: Unit 19: Readable updates and menu choices",
+   "focus": "Trace shorthand, compare switch forms and write an independently tested ticket menu.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 19 · Make the intention easy to read",
+     "route": "choices/choices-names",
+     "build": false
+    },
+    {
+     "text": "Unit 19 · Read the old value, then store the new one",
+     "route": "choices/choices-compound",
+     "build": false
+    },
+    {
+     "text": "Unit 19 · Separate the value used from the value stored",
+     "route": "choices/choices-increments",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Use names for meaning and comments for reasons.",
+    "Shorthand changes a stored value using its current value.",
+    "Postfix supplies the old value; prefix supplies the updated value."
+   ],
+   "drills": [
+    "d117",
+    "d118"
+   ],
+   "units": [
+    "19"
+   ],
+   "next": 83
+  },
+  {
+   "day": 83,
+   "week": 12,
+   "kind": "review",
+   "title": "Day 83: Revision of week 12",
+   "focus": "Bring back everything from days 78-82 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Find the first divergent value, then test a new rule",
+     "route": "console-integration/console-debug",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Predict accumulation after a helper returns",
+     "route": "console-integration/console-review",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Name a working point in your progress",
+     "route": "git/git-purpose",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Install Git and locate one small project",
+     "route": "git/git-setup",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Initialize and check the repository root",
+     "route": "git/git-init",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Select named files and inspect the first snapshot",
+     "route": "git/git-first",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 18): the changed task from an empty file, with the lesson and reference closed",
+     "route": "git/git-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d119",
+    "d120",
+    "d121",
+    "d122",
+    "d242",
+    "d243"
+   ],
+   "units": [
+    "17",
+    "18",
+    "19"
+   ],
+   "next": 84
+  },
+  {
+   "day": 84,
+   "week": 12,
+   "kind": "challenge",
+   "title": "Day 84: Algorithm day 12",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d130",
+    "d131",
+    "d299",
+    "d123",
+    "d124",
+    "d125"
+   ],
+   "units": [
+    "17",
+    "18",
+    "19"
+   ],
+   "next": 85
+  },
+  {
+   "day": 85,
+   "week": 13,
+   "kind": "learn",
+   "title": "Day 85: Unit 19: Readable updates and menu choices",
+   "focus": "Trace shorthand, compare switch forms and write an independently tested ticket menu.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 19 · Choose a value without hiding the decision",
+     "route": "choices/choices-ternary",
+     "build": false
+    },
+    {
+     "text": "Unit 19 · Follow a matching label and every statement after it",
+     "route": "choices/choices-classic",
+     "build": false
+    },
+    {
+     "text": "Unit 19 · Run one selected action group",
+     "route": "choices/choices-arrows",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A ternary selects one value; parentheses make grouping explicit.",
+    "A colon case is an entry label; break determines where its execution stops.",
+    "Arrow cases execute one selected group without fall-through."
+   ],
+   "drills": [
+    "d126",
+    "d127"
+   ],
+   "units": [
+    "19"
+   ],
+   "next": 86
+  },
+  {
+   "day": 86,
+   "week": 13,
+   "kind": "learn",
+   "title": "Day 86: Unit 19: Readable updates and menu choices",
+   "focus": "Trace shorthand, compare switch forms and write an independently tested ticket menu.",
+   "minutes": 45,
+   "tasks": [
+    {
+     "text": "Unit 19 · Produce one result on every normal path",
+     "route": "choices/choices-values",
+     "build": false
+    },
+    {
+     "text": "Unit 19 · Apply the choices without losing the running state",
+     "route": "choices/choices-worked",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Choose a daily quest (write it in your own file and run it)",
+     "route": "choices/choices-values",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "A switch expression supplies a value; a block arm uses yield to supply it.",
+    "Selection changes one action; the shared next read keeps repetition moving."
+   ],
+   "drills": [
+    "d128",
+    "d129"
+   ],
+   "units": [
+    "19"
+   ],
+   "next": 87
+  },
+  {
+   "day": 87,
+   "week": 13,
+   "kind": "learn",
+   "title": "Day 87: Unit 19: Readable updates and menu choices",
+   "focus": "Trace shorthand, compare switch forms and write an independently tested ticket menu.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 19 · Write TicketMenu from the requirement",
+     "route": "choices/choices-build",
+     "build": true
+    },
+    {
+     "text": "Unit 19 · Keep a repair and a fresh prediction",
+     "route": "choices/choices-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: TicketMenu (write it in your own file and run it)",
+     "route": "choices/choices-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Build from the rule, then explain both the output and the code that produces it.",
+    "A changed requirement and explanation give stronger evidence than a repeated answer."
+   ],
+   "drills": [
+    "d261",
+    "d262"
+   ],
+   "units": [
+    "19"
+   ],
+   "next": 88
+  },
+  {
+   "day": 88,
+   "week": 13,
+   "kind": "learn",
+   "title": "Day 88: Unit 20: Primitive details and output reference",
+   "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
+   "minutes": 75,
+   "tasks": [
+    {
+     "text": "Unit 20 · Choose a type from the values it must hold",
+     "route": "primitive-output/primitive-types",
+     "build": false
+    },
+    {
+     "text": "Unit 20 · Make a literal's type and base visible",
+     "route": "primitive-output/primitive-literals",
+     "build": false
+    },
+    {
+     "text": "Unit 20 · A large destination cannot repair an earlier overflow",
+     "route": "primitive-output/primitive-wide",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Choose a type for the required range and meaning, then verify its operations.",
+    "The written literal has its own type and base before assignment.",
+    "Determine operand types before the operation; then consider the destination."
+   ],
+   "drills": [
+    "d132",
+    "d133"
+   ],
+   "units": [
+    "20"
+   ],
+   "next": 89
+  },
+  {
+   "day": 89,
+   "week": 13,
+   "kind": "learn",
+   "title": "Day 89: Unit 20: Primitive details and output reference",
+   "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 20 · Separate a stored value from its displayed rounding",
+     "route": "primitive-output/primitive-precision",
+     "build": false
+    },
+    {
+     "text": "Unit 20 · Distinguish one code unit, text and an absent reference",
+     "route": "primitive-output/primitive-text",
+     "build": false
+    },
+    {
+     "text": "Unit 20 · Match each format code to its argument",
+     "route": "primitive-output/primitive-format",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Count the enormous shipment (write it in your own file and run it)",
+     "route": "primitive-output/primitive-format",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Floating-point range, precision and displayed rounding are different questions.",
+    "A char is one code unit; String text and null are different reference values.",
+    "Formatting describes presentation; the argument types still matter."
+   ],
+   "drills": [
+    "d134",
+    "d135"
+   ],
+   "units": [
+    "20"
+   ],
+   "next": 90
+  },
+  {
+   "day": 90,
+   "week": 13,
+   "kind": "review",
+   "title": "Day 90: Revision of week 13",
+   "focus": "Bring back everything from days 85-89 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Choose a value without hiding the decision",
+     "route": "choices/choices-ternary",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Follow a matching label and every statement after it",
+     "route": "choices/choices-classic",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Run one selected action group",
+     "route": "choices/choices-arrows",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Produce one result on every normal path",
+     "route": "choices/choices-values",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Apply the choices without losing the running state",
+     "route": "choices/choices-worked",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Write TicketMenu from the requirement",
+     "route": "choices/choices-build",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 19): the changed task from an empty file, with the lesson and reference closed",
+     "route": "choices/choices-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d136",
+    "d137",
+    "d138",
+    "d139",
+    "d244",
+    "d245"
+   ],
+   "units": [
+    "19",
+    "20"
+   ],
+   "next": 91
+  },
+  {
+   "day": 91,
+   "week": 13,
+   "kind": "challenge",
+   "title": "Day 91: Algorithm day 13",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d140",
+    "d263",
+    "d264",
+    "d265",
+    "d266",
+    "d267"
+   ],
+   "units": [
+    "19",
+    "20"
+   ],
+   "next": 92
+  },
+  {
+   "day": 92,
+   "week": 14,
+   "kind": "learn",
+   "title": "Day 92: Unit 20: Primitive details and output reference",
+   "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 20 · Write line breaks and quotation marks deliberately",
+     "route": "primitive-output/primitive-escapes",
+     "build": false
+    },
+    {
+     "text": "Unit 20 · Explain what a read consumes and what remains",
+     "route": "primitive-output/primitive-input",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Source escapes and text-block layout determine the characters actually displayed.",
+    "A token read and a line read consume different portions of the input."
+   ],
+   "drills": [
+    "d271",
+    "d272"
+   ],
+   "units": [
+    "20"
+   ],
+   "next": 93
+  },
+  {
+   "day": 93,
+   "week": 14,
+   "kind": "learn",
+   "title": "Day 93: Unit 20: Primitive details and output reference",
+   "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 20 · Combine individual 0/1 positions",
+     "route": "primitive-output/primitive-bits",
+     "build": false
+    },
+    {
+     "text": "Unit 20 · Build DispatchSummary from typed inputs",
+     "route": "primitive-output/primitive-worked",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Work one bit position at a time, then read the signed result correctly.",
+    "Validate the input contract and calculate in the right type before formatting."
+   ],
+   "drills": [
+    "d273",
+    "d274"
+   ],
+   "units": [
+    "20"
+   ],
+   "next": 94
+  },
+  {
+   "day": 94,
+   "week": 14,
+   "kind": "learn",
+   "title": "Day 94: Unit 20: Primitive details and output reference",
+   "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
+   "minutes": 55,
+   "tasks": [
+    {
+     "text": "Unit 20 · Write StockReport from a fresh requirement",
+     "route": "primitive-output/primitive-build",
+     "build": true
+    },
+    {
+     "text": "Main mission: StockReport (write it in your own file and run it)",
+     "route": "primitive-output/primitive-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Choose the types, derive expected output, then verify the complete report."
+   ],
+   "drills": [
+    "d275",
+    "d276"
+   ],
+   "units": [
+    "20"
+   ],
+   "next": 95
+  },
+  {
+   "day": 95,
+   "week": 14,
+   "kind": "learn",
+   "title": "Day 95: Unit 20: Primitive details and output reference and Unit 21: Algorithm design and bounded practice",
+   "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags. Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 20 · Check a new bound without losing the value model",
+     "route": "primitive-output/primitive-review",
+     "build": false
+    },
+    {
+     "text": "Unit 21 · Turn a requirement into a precise algorithm",
+     "route": "algorithm-practice/algorithm-plan",
+     "build": false
+    },
+    {
+     "text": "Unit 21 · Process each value while keeping only needed state",
+     "route": "algorithm-practice/algorithm-stream",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Use a fresh bound and explanation to test understanding beyond the visible example.",
+    "Make the contract, state, progress and stopping rule visible before coding.",
+    "A running sum and a conditional count describe different facts."
+   ],
+   "drills": [
+    "d141",
+    "d142"
+   ],
+   "units": [
+    "20",
+    "21"
+   ],
+   "next": 96
+  },
+  {
+   "day": 96,
+   "week": 14,
+   "kind": "learn",
+   "title": "Day 96: Unit 21: Algorithm design and bounded practice",
+   "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 21 · Seed comparisons from actual data",
+     "route": "algorithm-practice/algorithm-compare",
+     "build": false
+    },
+    {
+     "text": "Unit 21 · Check the combined case before single cases",
+     "route": "algorithm-practice/algorithm-labels",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Seed from data, update the current best, and save a value before overwriting it.",
+    "Resolve overlap explicitly before selecting a single-rule result."
+   ],
+   "drills": [
+    "d143",
+    "d144"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 97
+  },
+  {
+   "day": 97,
+   "week": 14,
+   "kind": "review",
+   "title": "Day 97: Revision of week 14",
+   "focus": "Bring back everything from days 92-96 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Write line breaks and quotation marks deliberately",
+     "route": "primitive-output/primitive-escapes",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Explain what a read consumes and what remains",
+     "route": "primitive-output/primitive-input",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Combine individual 0/1 positions",
+     "route": "primitive-output/primitive-bits",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Build DispatchSummary from typed inputs",
+     "route": "primitive-output/primitive-worked",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Write StockReport from a fresh requirement",
+     "route": "primitive-output/primitive-build",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Check a new bound without losing the value model",
+     "route": "primitive-output/primitive-review",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 20): the changed task from an empty file, with the lesson and reference closed",
+     "route": "primitive-output/primitive-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d145",
+    "d146",
+    "d147",
+    "d148",
+    "d246",
+    "d247"
+   ],
+   "units": [
+    "20",
+    "21"
+   ],
+   "next": 98
+  },
+  {
+   "day": 98,
+   "week": 14,
+   "kind": "challenge",
+   "title": "Day 98: Algorithm day 14",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d149",
+    "d150",
+    "d158",
+    "d277",
+    "d278",
+    "d279"
+   ],
+   "units": [
+    "20",
+    "21"
+   ],
+   "next": 99
+  },
+  {
+   "day": 99,
+   "week": 15,
+   "kind": "learn",
+   "title": "Day 99: Unit 21: Algorithm design and bounded practice",
+   "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 21 · Remove one decimal digit at a time",
+     "route": "algorithm-practice/algorithm-digits",
+     "build": false
+    },
+    {
+     "text": "Unit 21 · Start a repeated product with one",
+     "route": "algorithm-practice/algorithm-factorial",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Reverse the vault number (write it in your own file and run it)",
+     "route": "algorithm-practice/algorithm-digits",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Extract with % 10, remove with / 10, and handle zero deliberately.",
+    "Use the multiplicative identity and justify the entire result range."
+   ],
+   "drills": [
+    "d280",
+    "d281"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 100
+  },
+  {
+   "day": 100,
+   "week": 15,
+   "kind": "learn",
+   "title": "Day 100: Unit 21: Algorithm design and bounded practice",
+   "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 21 · Reject non-primes and stop when evidence is enough",
+     "route": "algorithm-practice/algorithm-prime",
+     "build": false
+    },
+    {
+     "text": "Unit 21 · Replace a pair with a smaller remainder problem",
+     "route": "algorithm-practice/algorithm-gcd",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A factor proves false early; true requires exhausting the justified candidate range.",
+    "Preserve common divisors while the second value decreases to zero."
+   ],
+   "drills": [
+    "d282",
+    "d283"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 101
+  },
+  {
+   "day": 101,
+   "week": 15,
+   "kind": "learn",
+   "title": "Day 101: Unit 21: Algorithm design and bounded practice",
+   "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 21 · Derive a triangular output from row and column rules",
+     "route": "algorithm-practice/algorithm-pattern",
+     "build": false
+    },
+    {
+     "text": "Unit 21 · Stop the whole search at the first matching pair",
+     "route": "algorithm-practice/algorithm-exit",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Derive the inner bound from the required positions and keep line endings separate.",
+    "Name the enclosing statement you intend to exit and trace what remains reachable."
+   ],
+   "drills": [
+    "d284",
+    "d285"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 102
+  },
+  {
+   "day": 102,
+   "week": 15,
+   "kind": "learn",
+   "title": "Day 102: Unit 21: Algorithm design and bounded practice",
+   "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 21 · Count body visits and every condition test",
+     "route": "algorithm-practice/algorithm-sequential",
+     "build": false
+    },
+    {
+     "text": "Unit 21 · Compare square work when the input doubles",
+     "route": "algorithm-practice/algorithm-nested",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Sequential loops add their work; include their separate final false tests.",
+    "Repeated inner work multiplies fixed bounds; derive other shapes separately."
+   ],
+   "drills": [
+    "d286",
+    "d287"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 103
+  },
+  {
+   "day": 103,
+   "week": 15,
+   "kind": "learn",
+   "title": "Day 103: Unit 21: Algorithm design and bounded practice",
+   "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+   "minutes": 75,
+   "tasks": [
+    {
+     "text": "Unit 21 · Implement the contracts from your own pseudocode",
+     "route": "algorithm-practice/algorithm-build",
+     "build": true
+    },
+    {
+     "text": "Unit 21 · Use a fresh bound and a different loop shape",
+     "route": "algorithm-practice/algorithm-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: AlgorithmTasks (write it in your own file and run it)",
+     "route": "algorithm-practice/algorithm-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Use a precise contract, a state argument and fresh evidence for each method.",
+    "Derive a changed requirement instead of replaying a memorised answer."
+   ],
+   "drills": [
+    "d288",
+    "d289"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 104
+  },
+  {
+   "day": 104,
+   "week": 15,
+   "kind": "review",
+   "title": "Day 104: Revision of week 15",
+   "focus": "Bring back everything from days 99-103 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Remove one decimal digit at a time",
+     "route": "algorithm-practice/algorithm-digits",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Start a repeated product with one",
+     "route": "algorithm-practice/algorithm-factorial",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Reject non-primes and stop when evidence is enough",
+     "route": "algorithm-practice/algorithm-prime",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Replace a pair with a smaller remainder problem",
+     "route": "algorithm-practice/algorithm-gcd",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Derive a triangular output from row and column rules",
+     "route": "algorithm-practice/algorithm-pattern",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Stop the whole search at the first matching pair",
+     "route": "algorithm-practice/algorithm-exit",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 21): the changed task from an empty file, with the lesson and reference closed",
+     "route": "algorithm-practice/algorithm-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d290",
+    "d291",
+    "d292",
+    "d293",
+    "d248",
+    "d249"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 105
+  },
+  {
+   "day": 105,
+   "week": 15,
+   "kind": "challenge",
+   "title": "Day 105: Algorithm day 15",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d294",
+    "d295",
+    "d301",
+    "d256",
+    "d257",
+    "d258"
+   ],
+   "units": [
+    "21"
+   ],
+   "next": 106
+  },
+  {
+   "day": 106,
+   "week": 16,
+   "kind": "learn",
+   "title": "Day 106: Unit 22: Share a repository with Git remotes",
+   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 22 · Send a version you can explain",
+     "route": "git-sharing/sharing-purpose",
+     "build": false
+    },
+    {
+     "text": "Unit 22 · Prepare a tested local baseline",
+     "route": "git-sharing/sharing-prepare",
+     "build": false
+    },
+    {
+     "text": "Unit 22 · Make a real remote without networking",
+     "route": "git-sharing/sharing-rehearse",
+     "build": false
+    },
+    {
+     "text": "Unit 22 · Create and inspect a hosted destination",
+     "route": "git-sharing/sharing-host",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Deliver a local rehearsal (write it in your own file and run it)",
+     "route": "git-sharing/sharing-rehearse",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Know which repository and which version an action affects.",
+    "A remote workflow starts from a tested local commit.",
+    "A real local-path push is rehearsal for a hosted push.",
+    "Inspect the destination and the shared commit, not just a success message."
+   ],
+   "drills": [
+    "d259",
+    "d260"
+   ],
+   "units": [
+    "22"
+   ],
+   "next": 107
+  },
+  {
+   "day": 107,
+   "week": 16,
+   "kind": "learn",
+   "title": "Day 107: Unit 22: Share a repository with Git remotes",
+   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "minutes": 65,
+   "tasks": [
+    {
+     "text": "Unit 22 · Prove another working copy can run it",
+     "route": "git-sharing/sharing-clone",
+     "build": false
+    },
+    {
+     "text": "Unit 22 · Send one meaningful source change",
+     "route": "git-sharing/sharing-change",
+     "build": false
+    },
+    {
+     "text": "Unit 22 · Inspect the update before integrating it",
+     "route": "git-sharing/sharing-receive",
+     "build": false
+    },
+    {
+     "text": "Unit 22 · Predict a cached reference",
+     "route": "git-sharing/sharing-model",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A fresh clone and successful build demonstrate a usable shared source version.",
+    "A tested commit is the unit of sharing.",
+    "Fetch changes knowledge; a permitted pull changes the checked-out version.",
+    "Remote-tracking references can be stale, and divergence needs inspection."
+   ],
+   "drills": [
+    "d268",
+    "d269"
+   ],
+   "units": [
+    "22"
+   ],
+   "next": 108
+  },
+  {
+   "day": 108,
+   "week": 16,
+   "kind": "learn",
+   "title": "Day 108: Unit 22: Share a repository with Git remotes",
+   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "minutes": 45,
+   "tasks": [
+    {
+     "text": "Unit 22 · Preserve work when sharing fails",
+     "route": "git-sharing/sharing-recover",
+     "build": false
+    },
+    {
+     "text": "Unit 22 · Observe a controlled recovery",
+     "route": "git-sharing/sharing-integrate",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Read the error, root, refs and diffs before choosing a recovery.",
+    "An integration must preserve intended work and pass fresh tests."
+   ],
+   "drills": [
+    "d270",
+    "d001"
+   ],
+   "units": [
+    "22"
+   ],
+   "next": 109
+  },
+  {
+   "day": 109,
+   "week": 16,
+   "kind": "learn",
+   "title": "Day 109: Unit 22: Share a repository with Git remotes",
+   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "minutes": 50,
+   "tasks": [
+    {
+     "text": "Unit 22 · Complete a round trip with references closed",
+     "route": "git-sharing/sharing-build",
+     "build": true
+    },
+    {
+     "text": "Unit 22 · Explain sharing after a delay",
+     "route": "git-sharing/sharing-review",
+     "build": false
+    },
+    {
+     "text": "Main mission: Independent hosted delivery (write it in your own file and run it)",
+     "route": "git-sharing/sharing-build",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "The evidence is a tested two-way history and an independent explanation.",
+    "A received change and a clear explanation are stronger than a completion tick."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "22"
+   ],
+   "next": 110
+  },
+  {
+   "day": 110,
+   "week": 16,
+   "kind": "learn",
+   "title": "Day 110: Unit 23: Block 1 independent gate and recovery",
+   "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
+   "minutes": 75,
+   "tasks": [
+    {
+     "text": "Unit 23 · Get ready for your Block 1 test",
+     "route": "block1-gate/gate-prepare",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · Make the runtime visible",
+     "route": "block1-gate/gate-runtime",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · Use the IDE deliberately",
+     "route": "block1-gate/gate-ide",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · Bridge: subtraction GCD",
+     "route": "block1-gate/gate-gcd",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Rehearse a real debugger trace (write it in your own file and run it)",
+     "route": "block1-gate/gate-gcd",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "The test shows what you can do on your own today. Help is fine while preparing; during the attempt, write down any help you use.",
+    "Show the actual source/compiler/runtime path before explaining a failed run.",
+    "An IDE coordinates tools; inspect its source, JDK and run target.",
+    "An algorithm needs both a preserved fact and a reason it progresses."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 111
+  },
+  {
+   "day": 111,
+   "week": 16,
+   "kind": "review",
+   "title": "Day 111: Revision of week 16",
+   "focus": "Bring back everything from days 106-110 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Send a version you can explain",
+     "route": "git-sharing/sharing-purpose",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Prepare a tested local baseline",
+     "route": "git-sharing/sharing-prepare",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Make a real remote without networking",
+     "route": "git-sharing/sharing-rehearse",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Create and inspect a hosted destination",
+     "route": "git-sharing/sharing-host",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Prove another working copy can run it",
+     "route": "git-sharing/sharing-clone",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Send one meaningful source change",
+     "route": "git-sharing/sharing-change",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 22): the changed task from an empty file, with the lesson and reference closed",
+     "route": "git-sharing/sharing-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "22",
+    "23"
+   ],
+   "next": 112
+  },
+  {
+   "day": 112,
+   "week": 16,
+   "kind": "challenge",
+   "title": "Day 112: Algorithm day 16",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d001",
+    "d002",
+    "d003",
+    "d004",
+    "d005",
+    "d006"
+   ],
+   "units": [
+    "22",
+    "23"
+   ],
+   "next": 113
+  },
+  {
+   "day": 113,
+   "week": 17,
+   "kind": "learn",
+   "title": "Day 113: Unit 23: Block 1 independent gate and recovery",
+   "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
+   "minutes": 70,
+   "tasks": [
+    {
+     "text": "Unit 23 · A: Write SessionAudit",
+     "route": "block1-gate/gate-write",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · A: Hand-trace twenty lines",
+     "route": "block1-gate/gate-trace",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · A: Repair four deliberate defects",
+     "route": "block1-gate/gate-repair",
+     "build": false
+    },
+    {
+     "text": "Main mission: Independent Block 1 gate (write it in your own file and run it)",
+     "route": "block1-gate/gate-write",
+     "build": true,
+     "extra": true
+    }
+   ],
+   "doneWhen": [
+    "Own the plan, complete source and tests before comparing.",
+    "Trace the executed path, including actions skipped by a jump.",
+    "Compiler success does not prove the loop computes the intended result."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 114
+  },
+  {
+   "day": 114,
+   "week": 17,
+   "kind": "learn",
+   "title": "Day 114: Unit 23: Block 1 independent gate and recovery",
+   "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
+   "minutes": 35,
+   "tasks": [
+    {
+     "text": "Unit 23 · A: Solve and justify a fresh rule",
+     "route": "block1-gate/gate-signals",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · Show your Git history and share one change",
+     "route": "block1-gate/gate-sharing",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "A choice is justified by the property and constraints that decide it.",
+    "Your history should tell the story of your work: many small, clear commits, each one a tested step."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 115
+  },
+  {
+   "day": 115,
+   "week": 17,
+   "kind": "learn",
+   "title": "Day 115: Unit 23: Block 1 independent gate and recovery",
+   "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 23 · Compare your attempt honestly",
+     "route": "block1-gate/gate-compare",
+     "build": true
+    },
+    {
+     "text": "Unit 23 · Recover one gap at a time",
+     "route": "block1-gate/gate-recover",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Check each skill separately. Several correct outputs cannot hide one missing skill.",
+    "Recovery targets the cause, and fresh observation tests the repair."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 116
+  },
+  {
+   "day": 116,
+   "week": 17,
+   "kind": "learn",
+   "title": "Day 116: Unit 23: Block 1 independent gate and recovery",
+   "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Unit 23 · B: Fresh ParcelAudit",
+     "route": "block1-gate/gate-retry-write",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · B: Fresh nested trace",
+     "route": "block1-gate/gate-retry-trace",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · B: Fresh errors and rule",
+     "route": "block1-gate/gate-retry-repair",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "Equivalent retry preserves skill demand while changing the evidence.",
+    "Transfer the tracing method, not the previous answer.",
+    "A fresh retry tests whether the corrected idea transfers."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 117
+  },
+  {
+   "day": 117,
+   "week": 17,
+   "kind": "learn",
+   "title": "Day 117: Unit 23: Block 1 independent gate and recovery",
+   "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
+   "minutes": 35,
+   "tasks": [
+    {
+     "text": "Unit 23 · Use the six-form reasoning bank",
+     "route": "block1-gate/gate-bank",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · Check it stays: come back after 1, 7 and 30 days",
+     "route": "block1-gate/gate-delayed",
+     "build": false
+    },
+    {
+     "text": "Unit 23 · Decide your next step",
+     "route": "block1-gate/gate-review",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "An answer names what decides the choice, not just the chosen syntax.",
+    "Learning that lasts is the goal. A skill you can only do on the day you learned it is not finished yet.",
+    "Being ready means you can do it alone, on something new, more than once."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 118
+  },
+  {
+   "day": 118,
+   "week": 17,
+   "kind": "review",
+   "title": "Day 118: Revision of week 17",
+   "focus": "Bring back everything from days 113-117 without notes, and repair anything that has slipped.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: A: Write SessionAudit",
+     "route": "block1-gate/gate-write",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: A: Hand-trace twenty lines",
+     "route": "block1-gate/gate-trace",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: A: Repair four deliberate defects",
+     "route": "block1-gate/gate-repair",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: A: Solve and justify a fresh rule",
+     "route": "block1-gate/gate-signals",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Show your Git history and share one change",
+     "route": "block1-gate/gate-sharing",
+     "build": false
+    },
+    {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Compare your attempt honestly",
+     "route": "block1-gate/gate-compare",
+     "build": false
+    },
+    {
+     "text": "Prove it (Unit 23): the changed task from an empty file, with the lesson and reference closed",
+     "route": "block1-gate/gate-review",
+     "build": true
+    }
+   ],
+   "doneWhen": [
+    "You answered the recall questions without looking, or went back to the step you missed.",
+    "You predicted every drill before checking, and can say why any wrong prediction was wrong.",
+    "You rebuilt a task from an empty file without opening the reference."
+   ],
+   "drills": [
+    "d001",
+    "d002"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 119
+  },
+  {
+   "day": 119,
+   "week": 17,
+   "kind": "challenge",
+   "title": "Day 119: Algorithm day 17",
+   "focus": "Use everything learned so far to count work, find off-by-one mistakes and design small algorithms.",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Design before code: write the plan for one drill below in plain English (input, steps, output), then trace it.",
+     "route": "setup/thinking-sequence",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "For every drill you wrote the answer before opening it.",
+    "For each count drill you can say what happens when the loop limit doubles.",
+    "Any build listed above passes its checker and is committed."
+   ],
+   "drills": [
+    "d001",
+    "d002",
+    "d003",
+    "d004",
+    "d005",
+    "d006"
+   ],
+   "units": [
+    "23"
+   ],
+   "next": 120
+  },
+  {
+   "day": 120,
+   "week": 18,
+   "kind": "finish",
+   "title": "Day 120: Block 1 finish line",
+   "focus": "Check you are truly ready for Block 2: every gate skill, on fresh problems, with everything closed.",
+   "minutes": 90,
+   "tasks": [
+    {
+     "text": "Redo the gate review with everything closed",
+     "route": "block1-gate/gate-review",
+     "build": true
+    },
+    {
+     "text": "Write DayOnePlan again from an empty file in under five minutes",
+     "route": "runtime/runtime-build",
+     "build": true
+    },
+    {
+     "text": "Hand-trace a nested loop and predict its exact output before running it",
+     "route": "nested-loops/nested-trace",
+     "build": false
+    }
+   ],
+   "doneWhen": [
+    "You can trace code by hand exactly. This is the one skill Block 2 assumes completely.",
+    "You can write, compile, run, debug and commit a program from a plain-English description.",
+    "You can say which loop and which type you chose for a problem, and why."
+   ],
+   "drills": [
+    "d001",
+    "d002",
+    "d003",
+    "d004",
+    "d005",
+    "d006",
+    "d007",
+    "d008"
+   ],
+   "units": [],
+   "next": null
+  }
+ ],
+ "unitDays": {
+  "00": [
+   1,
+   2
+  ],
+  "01": [
+   2,
+   5
+  ],
+  "02": [
+   5,
+   9
+  ],
+  "03": [
+   10,
+   16
+  ],
+  "04": [
+   16,
+   18
+  ],
+  "05": [
+   19,
+   24
+  ],
+  "06": [
+   24,
+   29
+  ],
+  "07": [
+   30,
+   33
+  ],
+  "08": [
+   33,
+   38
+  ],
+  "09": [
+   39,
+   44
+  ],
+  "10": [
+   44,
+   46
+  ],
+  "11": [
+   46,
+   52
+  ],
+  "12": [
+   52,
+   57
+  ],
+  "13": [
+   57,
+   59
+  ],
+  "14": [
+   60,
+   65
+  ],
+  "15": [
+   65,
+   68
+  ],
+  "16": [
+   68,
+   73
+  ],
+  "17": [
+   73,
+   78
+  ],
+  "18": [
+   78,
+   81
+  ],
+  "19": [
+   82,
+   87
+  ],
+  "20": [
+   88,
+   95
+  ],
+  "21": [
+   95,
+   103
+  ],
+  "22": [
+   106,
+   109
+  ],
+  "23": [
+   110,
+   117
+  ]
+ },
+ "rhythm": "Five learning days, then a revision day and an algorithm day. About one hour a day.",
+ "stepsScheduled": 240
+}

@@ -1,0 +1,406 @@
+{
+  "id": "ide",
+  "number": "02",
+  "title": "IntelliJ, compiler errors & the debugger",
+  "subtitle": "Use an IDE as a convenience you understand: the same JDK, the same compiler messages, plus a way to pause a program and watch it.",
+  "introduction": "In Unit 01 you compiled and ran Java by hand. An IDE (integrated development environment) does those same steps for you with one click, marks errors as you type, and lets you pause a running program. In this unit you set up IntelliJ IDEA, find your files and the compiled output inside a project, read errors in the IDE, and take your first steps with the debugger. From now on you will usually work in the IDE, but you will know what it is doing underneath.",
+  "pdf": "intellij-errors-and-debugger.pdf",
+  "previous": {
+    "route": "runtime",
+    "label": "Unit 01: How Java runs"
+  },
+  "readiness": "You should be able to compile and run a program with javac and java, and explain what each command reads and writes. If not, finish Unit 01 first.",
+  "prerequisites": [
+    "Compile and run a program with javac and java from the command line.",
+    "Explain source code, bytecode and the JVM.",
+    "Read the location, description and pointer of a compiler error, and fix only the first one."
+  ],
+  "outcomes": [
+    "Install IntelliJ IDEA and create a plain Java project that uses JDK 21.",
+    "Find the source folder, the compiled .class output and the IDE's own settings files in a project.",
+    "Run a program and check which class and JDK its run configuration uses.",
+    "Read compiler errors inside the IDE and apply the first-error rule there.",
+    "Set a breakpoint, pause a program, read values in the Variables panel and step one line at a time.",
+    "Use the essential shortcuts for running, debugging, stepping and quick fixes."
+  ],
+  "studyAdvice": "Work in three parts: steps 1-3 install the IDE and explore a project; steps 4-6 run, read errors and debug; steps 7-9 practise the shortcuts, do the independent task and review. Menus and labels move a little between IntelliJ versions. If a label differs, look for the nearest match and note it in your record.",
+  "steps": [
+    {
+      "id": "ide-why",
+      "shortTitle": "What an IDE adds",
+      "title": "An IDE does the steps you already know, faster",
+      "goal": "Name what the IDE automates and what stays exactly the same.",
+      "paragraphs": [
+        "An IDE combines an editor, the JDK's tools and several helpers in one window. IntelliJ IDEA is the IDE used in this course. Everything it does to build your program, it does with the JDK you installed in Unit 01.",
+        "When you click Run, IntelliJ saves your file, compiles it with javac and starts a JVM, just as you did by hand. The output appears in a Run window instead of your terminal.",
+        "IntelliJ also checks your code while you type. A red underline means the compiler would reject that code. These marks are the same compiler rules you learned to read, shown earlier.",
+        "The IDE adds one thing the terminal does not make easy: the debugger. It lets you freeze a running program on a line and look at its values. Step 6 introduces it."
+      ],
+      "table": {
+        "headers": [
+          "You did this by hand in Unit 01",
+          "In IntelliJ"
+        ],
+        "rows": [
+          [
+            "Save the .java file",
+            "Saved automatically"
+          ],
+          [
+            "javac Name.java",
+            "Done when you Run or Build"
+          ],
+          [
+            "java Name",
+            "Run button or Shift+F10"
+          ],
+          [
+            "Read javac's error text",
+            "Red marks in the editor, plus the same text in the Build window"
+          ],
+          [
+            "Add println lines to see values",
+            "Pause with the debugger and read the Variables panel"
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "You click Run in IntelliJ. What actually compiles your code?",
+        "options": [
+          "The javac compiler from the JDK the project is set to use.",
+          "IntelliJ's own private language, which is not Java.",
+          "Nothing. The IDE runs the .java text directly."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. The IDE uses a JDK's compiler and JVM. That is why the project's JDK setting matters.",
+          "IntelliJ compiles real Java with a real JDK. The .class files it produces are ordinary bytecode.",
+          "The JVM never runs .java text. Source is always compiled into bytecode first."
+        ]
+      },
+      "takeaway": "The IDE automates save, compile and run with your JDK, and adds the debugger. Nothing about Java changes."
+    },
+    {
+      "id": "ide-project",
+      "shortTitle": "Install & new project",
+      "title": "Install IntelliJ IDEA and create a project",
+      "goal": "Create a plain Java project that uses JDK 21, with nothing extra you have not chosen.",
+      "paragraphs": [
+        "Download IntelliJ IDEA from jetbrains.com/idea and install it using the instructions there. The free edition is enough for this whole course; older releases call it Community Edition. You do not need a paid licence or an account to start.",
+        "Open IntelliJ and choose New Project. Fill in the form as in the table below. Then click Create. A project is simply a folder that the IDE manages, plus a few settings files."
+      ],
+      "table": {
+        "headers": [
+          "Field",
+          "Choose",
+          "Why"
+        ],
+        "rows": [
+          [
+            "Name",
+            "Unit02",
+            "A short name for this practice project."
+          ],
+          [
+            "Location",
+            "A folder inside JavaPractice",
+            "Keep course work together, away from the Unit 01 files."
+          ],
+          [
+            "Language",
+            "Java",
+            "The language for this course."
+          ],
+          [
+            "Build system",
+            "IntelliJ",
+            "The simplest option. Maven arrives in Block 3."
+          ],
+          [
+            "JDK",
+            "21 (the one you installed)",
+            "Same JDK as the command line. If it is missing, use Add JDK and select its folder; do not download a random version."
+          ],
+          [
+            "Add sample code",
+            "Unticked",
+            "You will write the code yourself."
+          ]
+        ]
+      },
+      "after": [
+        "If the JDK list does not show 21, IntelliJ has not found it. Choose Add JDK and select the JDK folder you recorded as JAVA_HOME in Unit 01, the folder that contains bin. Afterwards check File > Project Structure > Project: SDK should be 21 and Language level 21."
+      ],
+      "question": {
+        "prompt": "Why should the project's JDK be the same version 21 you used on the command line?",
+        "options": [
+          "So the IDE and the terminal compile and run your code the same way, and course examples behave as described.",
+          "Because IntelliJ cannot run any other version.",
+          "It does not matter; all versions produce identical results."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Different JDKs can accept different language features. Using one version removes a whole class of confusing differences.",
+          "IntelliJ supports many JDK versions. The choice is about consistency, not ability.",
+          "Newer versions add language features and bytecode versions. Code can compile on one and not another."
+        ]
+      },
+      "takeaway": "New Project: Java, IntelliJ build system, JDK 21, no sample code. Then confirm the SDK in Project Structure."
+    },
+    {
+      "id": "ide-structure",
+      "shortTitle": "Project structure",
+      "title": "Find your source, your bytecode and the IDE's settings",
+      "goal": "Point to where each kind of file lives inside a project, and recognise which ones you edit.",
+      "paragraphs": [
+        "Open the Project panel on the left (Alt+1 on Windows/Linux, Cmd+1 on macOS). A new project looks roughly like the layout below. The src folder is shown in blue because IntelliJ has marked it as a Sources root: the place it looks for .java files to compile."
+      ],
+      "code": "Unit02/\n  .idea/          IDE settings (do not edit by hand)\n  src/            your .java source files go here\n  out/            appears after the first build: compiled .class files\n  Unit02.iml      module settings file (do not edit by hand)",
+      "after": [
+        "After you run a program for the first time, open out/production/Unit02. You will find the .class files, the same bytecode javac produced for you in Unit 01. The IDE just keeps it in a separate folder from your source.",
+        "You edit only the files in src. The out folder is rebuilt automatically, so it is never committed to Git. The .idea folder and .iml file hold IDE settings; teams decide case by case whether to share them. In this course, keep out of Git and leave the settings files alone.",
+        "A file placed outside src, for example directly in Unit02, is not compiled. If a class 'does nothing' or has no Run button, check that it is inside src."
+      ],
+      "question": {
+        "prompt": "You save Planner.java directly in the Unit02 folder, not in src. What happens when you look for a Run button?",
+        "options": [
+          "There is none, because the IDE only compiles files under a Sources root such as src.",
+          "It runs normally; location never matters.",
+          "IntelliJ deletes the file."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Move the file into src (drag it in the Project panel) and the Run button appears.",
+          "Location matters. The IDE compiles only the folders marked as source roots.",
+          "Nothing is deleted. The file is simply ignored by the build."
+        ]
+      },
+      "takeaway": "src holds what you write; out holds the bytecode the IDE builds; .idea and .iml are IDE settings. Edit only src."
+    },
+    {
+      "id": "ide-run",
+      "shortTitle": "Run & configurations",
+      "title": "Run a class and check what actually ran",
+      "goal": "Run a program from the editor and read its run configuration so you never run the wrong class.",
+      "paragraphs": [
+        "Right-click src, choose New > Java Class and name it MachineTour. IntelliJ creates the file and the class braces. Type the main method yourself, the way you did in Unit 01. (IntelliJ can expand main or psvm into the full line, but type it by hand for the first few weeks so the wrapper stays in your memory.) Add the same two println lines.",
+        "A green triangle appears in the left margin (the gutter) beside main. Click it and choose Run 'MachineTour.main()'. The Run window opens at the bottom with the two lines of output, followed by Process finished with exit code 0, which means the program ended normally.",
+        "That click created a run configuration: a saved recipe that says which class to start and which JDK to use. Open Run > Edit Configurations to see it. Check three fields: the main class is MachineTour, the module is Unit02, and the JDK is 21.",
+        "The toolbar's Run button reruns the currently selected configuration, not necessarily the file you are looking at. If you edit one class but the toolbar still points to another, you will see the other class's output and wonder why your change did nothing. Use the gutter triangle for the class in front of you, or check the configuration name beside the Run button."
+      ],
+      "question": {
+        "prompt": "You edit ClassB, press the toolbar Run button and see ClassA's output. What is the most likely reason?",
+        "options": [
+          "The selected run configuration still starts ClassA.",
+          "ClassB failed to save.",
+          "The JVM always runs the first class in src."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. The toolbar button runs the selected configuration. Use the gutter icon beside ClassB's main, or switch the configuration.",
+          "IntelliJ saves automatically. The output belongs to a different class, which points to the configuration.",
+          "The JVM runs whichever class the configuration names. There is no 'first class' rule."
+        ]
+      },
+      "takeaway": "Run with the gutter icon beside the main you mean. A run configuration names the class and JDK; check it when output surprises you."
+    },
+    {
+      "id": "ide-errors",
+      "shortTitle": "Errors in the IDE",
+      "title": "Read compiler errors inside IntelliJ",
+      "goal": "Find the first real error in the IDE and use quick fixes only when you understand them.",
+      "paragraphs": [
+        "Delete the semicolon at the end of the first println in MachineTour. A red mark appears at that spot and a red stripe appears in the right margin. Hover over the red mark: the tooltip says ';' expected, the same description javac gave you.",
+        "Now restore it, and instead delete the { at the end of the main line. Several red marks appear further down. This is the same cascade you saw in Unit 01: one cause, several symptoms. Press Build > Build Project. The Build window lists the errors with file and line, exactly like javac's output. Click the first one; the editor jumps to it.",
+        "Apply the same rule as before: fix the first error, rebuild, then read the list again. The red marks lower in the file should disappear on their own."
+      ],
+      "code": "public class MachineTour {\n    public static void main(String[] args)\n        System.out.println(\"Source is for people.\");\n        System.out.println(\"Bytecode is for the JVM.\");\n    }\n}",
+      "after": [
+        "Quick fixes are suggestions that appear when you put the cursor on a red mark and press Alt+Enter (Option+Enter on macOS). Sometimes the suggestion is exactly right, such as adding a missing import. Sometimes it is a guess that compiles but changes what the program means. Apply a quick fix only when you can say in a sentence what it changes and why that is correct.",
+        "The Problems window (Alt+6, or Cmd+6 on macOS) lists the issues in the current file. Yellow highlights are warnings: the code compiles, but something looks suspicious. Red means it will not compile."
+      ],
+      "question": {
+        "prompt": "The code above has one mistake. Which change fixes it?",
+        "options": [
+          "Add { at the end of the main line.",
+          "Delete the final } on the last line.",
+          "Add a semicolon after the main line."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. The main method body has no opening brace, so everything after it confuses the compiler.",
+          "That brace closes the class. Deleting it adds a second mistake instead of fixing the first.",
+          "javac's first message does say ';' expected here, but a method declaration needs a body in braces. Read the message, then check the line against the main wrapper you know."
+        ]
+      },
+      "takeaway": "Red marks and the Build window show javac's messages. Fix the first cause, rebuild, re-read. Use Alt+Enter only for fixes you can explain."
+    },
+    {
+      "id": "ide-debug",
+      "shortTitle": "Pause & step",
+      "title": "Pause a program and watch a value change",
+      "goal": "Set a breakpoint, read the Variables panel and step one line at a time, predicting each value first.",
+      "paragraphs": [
+        "Create a class named StepThrough in src and type the program below. It uses a variable called points: a named box that holds a whole number. Unit 03 teaches variables properly. For now, you only need to read its value as the program changes it.",
+        "Click in the gutter just to the right of the line number 3. A red dot appears: a breakpoint. Then click the green triangle beside main and choose Debug 'StepThrough.main()' (not Run). The program starts and freezes at line 3. That line is highlighted."
+      ],
+      "source": "examples/StepThrough.java",
+      "sourceNumbered": true,
+      "after": [
+        "The most important fact about the debugger: the highlighted line has NOT run yet. The program has stopped just before it. At line 3, points does not exist yet, so the Variables panel does not list it.",
+        "Press Step Over (F8). Line 3 runs and the highlight moves to line 4. The Variables panel now shows points = 0. Before each further F8, say aloud what the next line will do and what points will be afterwards. Then press F8 and compare.",
+        "Lines 5 and 6 change points to 5 and then 8. Line 7 prints 8 in the Console tab. Line 8 doubles it to 16. Press Resume (F9, or Cmd+Option+R on macOS) to let the program run to the end, or the red square to stop it.",
+        "This replaces guessing and adding println lines. In Unit 15 you will use breakpoints to hunt real bugs inside loops."
+      ],
+      "question": {
+        "prompt": "The debugger is paused with line 8 (points = points * 2;) highlighted. What does the Variables panel show for points?",
+        "options": [
+          "8, because line 8 has not run yet.",
+          "16, because the highlighted line has just run.",
+          "0, because the debugger resets values."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. A highlighted line is the next line to run. After one Step Over, points becomes 16.",
+          "This is the most common debugger mistake. The highlight marks the line about to run, not the one just finished.",
+          "Pausing never resets values. You see exactly what the program has stored so far."
+        ]
+      },
+      "takeaway": "Breakpoint, Debug, then Step Over one line at a time. The highlighted line has not run yet. Predict before every step."
+    },
+    {
+      "id": "ide-shortcuts",
+      "shortTitle": "Shortcuts",
+      "title": "The shortcuts worth learning now",
+      "goal": "Use a small set of shortcuts for the actions you repeat most.",
+      "paragraphs": [
+        "You do not need hundreds of shortcuts. Learn these nine; they cover almost everything in Block 1. They are the default keymaps. If one does nothing, look the action up in the menus, which show the shortcut for your system beside each item."
+      ],
+      "table": {
+        "headers": [
+          "Action",
+          "Windows / Linux",
+          "macOS"
+        ],
+        "rows": [
+          [
+            "Run the selected configuration",
+            "Shift+F10",
+            "Ctrl+R"
+          ],
+          [
+            "Debug the selected configuration",
+            "Shift+F9",
+            "Ctrl+D"
+          ],
+          [
+            "Toggle a breakpoint on this line",
+            "Ctrl+F8",
+            "Cmd+F8"
+          ],
+          [
+            "Step Over (debugger)",
+            "F8",
+            "F8"
+          ],
+          [
+            "Resume program (debugger)",
+            "F9",
+            "Cmd+Option+R"
+          ],
+          [
+            "Show quick fixes and actions",
+            "Alt+Enter",
+            "Option+Enter"
+          ],
+          [
+            "Reformat the file's indentation",
+            "Ctrl+Alt+L",
+            "Cmd+Option+L"
+          ],
+          [
+            "Comment or uncomment a line",
+            "Ctrl+/",
+            "Cmd+/"
+          ],
+          [
+            "Search everywhere (files, actions, settings)",
+            "Shift twice",
+            "Shift twice"
+          ]
+        ]
+      },
+      "after": [
+        "Practise them on StepThrough now: toggle the breakpoint off and on, Debug, Step Over to line 7, Resume. Then reformat the file. Messy indentation hides mistakes, and reformatting is free."
+      ],
+      "question": {
+        "prompt": "Your indentation is uneven and you can no longer see which braces match. What is the quickest correct action?",
+        "options": [
+          "Reformat the file (Ctrl+Alt+L / Cmd+Option+L), then read the structure again.",
+          "Delete braces until the red marks disappear.",
+          "Press Alt+Enter and accept the first suggestion."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Reformatting changes only spacing, never meaning, and makes the brace structure visible.",
+          "Removing braces at random changes the program's structure and adds errors.",
+          "A quick fix you cannot explain may change what the program means."
+        ]
+      },
+      "takeaway": "Run, Debug, breakpoint, Step Over, Resume, quick fix, reformat, comment, search. Nine shortcuts are enough for now."
+    },
+    {
+      "id": "ide-build",
+      "shortTitle": "Your IDE task",
+      "title": "Build, break, repair and debug in your own project",
+      "goal": "Use the IDE independently for the whole cycle: write, run, read an error, debug, record.",
+      "paragraphs": [
+        "In your Unit02 project, create a class named ToolCheck in src and type the whole program yourself. It must print exactly these three lines: Built by IntelliJ / Compiled by javac / Run by the JVM (each on its own line, without the slashes).",
+        "Run it with the gutter icon and check its run configuration. Then copy CheckToolCheck.java from the practice pack into src and run CheckToolCheck the same way. It compares your output with the requirement.",
+        "Next, break ToolCheck on purpose, one mistake at a time: remove a semicolon, misspell println as printn, and remove the main method's {. For each one, record the first error's description and line from the Build window, and how many errors appeared in total. Repair each mistake before making the next.",
+        "Finally, debug StepThrough. Put a breakpoint on line 5. Before you press Debug, write down what points will show when the program pauses there and after each of the next three Step Overs. Then check your predictions against the Variables panel."
+      ],
+      "practiceDownload": true,
+      "after": [
+        "Record everything in practice/IdeRecord.md, including any label that differed in your IntelliJ version and any help you used. Commit ToolCheck.java with a message such as 'Add ToolCheck run in IntelliJ'. Keep the out folder out of your commits."
+      ],
+      "hints": [
+        "Right-click src > New > Java Class gives you public class ToolCheck { }. Type public static void main(String[] args) { } inside it, then three println statements.",
+        "If CheckToolCheck is red, check that it and ToolCheck are both inside src, in the same folder, and that ToolCheck's class name is spelled exactly.",
+        "For the debugger predictions, remember that the paused line has not run yet. Paused at line 5, points is still 0."
+      ],
+      "reference": "solutions/ToolCheck.java",
+      "referenceNote": "The output check is the easy part. The evidence that matters is in IdeRecord.md: three first-error descriptions you read yourself, and debugger predictions written before you pressed Debug.",
+      "takeaway": "You can drive the whole cycle in the IDE and explain each step in terms of the JDK underneath."
+    },
+    {
+      "id": "ide-review",
+      "shortTitle": "Review",
+      "title": "Explain it without looking",
+      "goal": "Retrieve the IDE model and the debugger's key rule from memory.",
+      "paragraphs": [
+        "Without looking back, explain: what the IDE does when you press Run; where source and compiled files live in a project; why the toolbar Run button can show another class's output; what to do with a list of several red errors; and what the highlighted line means while debugging.",
+        "Then answer the review question for StepThrough below, using the numbered program from step 6. In about a week, create a fresh project with a new class, check its SDK and run configuration, and step through a program you have not seen, predicting every value first.",
+        "Next is Unit 03, Variables and assignment. You have already watched points change in the debugger; Unit 03 explains exactly what each of those lines did."
+      ],
+      "takeaway": "The IDE is the JDK with a better view. The debugger shows the state just before the highlighted line runs."
+    }
+  ],
+  "review": {
+    "label": "StepThrough is paused on line 8 (points = points * 2; is highlighted). Enter the value of points now, then after one Step Over (separate with a comma)",
+    "placeholder": "now, after one step",
+    "answer": "8,16",
+    "explanation": "Line 8 has not run yet, so points is still 8. One Step Over runs it, doubling points to 16.",
+    "incorrect": "The highlighted line is the next line to run. Read points as stored after lines 3-6, then apply line 8 once. Enter both numbers, separated by a comma."
+  },
+  "completionChecks": [
+    "I created a JDK 21 project and checked its SDK and run configuration.",
+    "I broke and repaired ToolCheck three times and recorded the first error each time.",
+    "I stepped through StepThrough, predicting points before every step."
+  ],
+  "explanationPrompt": "In your own words, what is the difference between the highlighted line and the line that just ran?",
+  "teacherNote": "Ask the learner to show Project Structure (SDK 21), the src and out folders and the run configuration's class and JDK. Ask why the toolbar Run can show stale output. During the error drill, check they act on the first Build message and can say what an Alt+Enter fix would change. At a breakpoint, ask what the highlighted line means and for a prediction before each Step Over; a learner who reads the value after the line has run is the commonest misconception. IDE installation and licence screens are setup time; record them separately. Recover by returning to the command line in Unit 01 and comparing one step at a time.",
+  "next": "Next in Block 1: Unit 03, Variables and assignment. You will learn exactly what each line of StepThrough did.",
+  "nextRoute": "lesson",
+  "pdfReviewLabel": "Review: StepThrough paused with line 8 highlighted. points now: __________ ; after one Step Over: __________"
+}

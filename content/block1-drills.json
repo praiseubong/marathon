@@ -1,0 +1,3036 @@
+{
+ "title": "Block 1 micro-drills",
+ "generatedWith": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+ "units": {
+  "03": "Variables & assignment",
+  "04": "Arithmetic & integer division",
+  "05": "Types & conversions",
+  "07": "Comparisons & booleans",
+  "08": "Decisions with if/else",
+  "11": "Repetition with while",
+  "12": "Counted loops with for",
+  "13": "Input loops & do/while",
+  "14": "Nested loops & loop control",
+  "19": "Updates, ++ and switch",
+  "20": "Primitives, chars & bits",
+  "21": "Algorithm traces"
+ },
+ "kinds": {
+  "predict": "Predict the output",
+  "count": "Count the work",
+  "bug": "Find the off-by-one"
+ },
+ "note": "Every answer was produced by compiling and running the fragment (or a copy instrumented to count work) on JDK 21.",
+ "drills": [
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 3;\nint b = a;\na = a + 4;\nb = b * 2;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "b received a copy of 3 when it was declared. Changing a later does not change b, so b doubles the copy.",
+   "answerPrefix": "",
+   "answer": "7\n6",
+   "id": "d001"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 5;\nint b = a;\na = a + 2;\nb = b * 2;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "b received a copy of 5 when it was declared. Changing a later does not change b, so b doubles the copy.",
+   "answerPrefix": "",
+   "answer": "7\n10",
+   "id": "d002"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 7;\nint b = a;\na = a + 10;\nb = b * 2;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "b received a copy of 7 when it was declared. Changing a later does not change b, so b doubles the copy.",
+   "answerPrefix": "",
+   "answer": "17\n14",
+   "id": "d003"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 0;\nint b = a;\na = a + 6;\nb = b * 2;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "b received a copy of 0 when it was declared. Changing a later does not change b, so b doubles the copy.",
+   "answerPrefix": "",
+   "answer": "6\n0",
+   "id": "d004"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 12;\nint b = a;\na = a + 1;\nb = b * 2;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "b received a copy of 12 when it was declared. Changing a later does not change b, so b doubles the copy.",
+   "answerPrefix": "",
+   "answer": "13\n24",
+   "id": "d005"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int x = 4;\nint y = 9;\nx = y;\ny = x;\nSystem.out.println(x);\nSystem.out.println(y);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "x = y replaces 4 with 9, so the original 4 is gone before y = x runs. Both end as 9. A swap needs a third variable to keep the old value.",
+   "answerPrefix": "",
+   "answer": "9\n9",
+   "id": "d006"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int x = 1;\nint y = 2;\nx = y;\ny = x;\nSystem.out.println(x);\nSystem.out.println(y);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "x = y replaces 1 with 2, so the original 1 is gone before y = x runs. Both end as 2. A swap needs a third variable to keep the old value.",
+   "answerPrefix": "",
+   "answer": "2\n2",
+   "id": "d007"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int x = 8;\nint y = 3;\nx = y;\ny = x;\nSystem.out.println(x);\nSystem.out.println(y);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "x = y replaces 8 with 3, so the original 8 is gone before y = x runs. Both end as 3. A swap needs a third variable to keep the old value.",
+   "answerPrefix": "",
+   "answer": "3\n3",
+   "id": "d008"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int total = 10;\ntotal = total + (3);\ntotal = total + (-5);\ntotal = total + (2);\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each assignment reads the current total, adds, and stores the result. Trace it in a value table one line at a time.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d009"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int total = 0;\ntotal = total + (7);\ntotal = total + (7);\ntotal = total + (-1);\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each assignment reads the current total, adds, and stores the result. Trace it in a value table one line at a time.",
+   "answerPrefix": "",
+   "answer": "13",
+   "id": "d010"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int total = 4;\ntotal = total + (-4);\ntotal = total + (10);\ntotal = total + (1);\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each assignment reads the current total, adds, and stores the result. Trace it in a value table one line at a time.",
+   "answerPrefix": "",
+   "answer": "11",
+   "id": "d011"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(17 / 5);",
+   "prompt": "What does this print?",
+   "explanation": "Both operands are int, so the fraction is discarded: 17 / 5 is 3.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d012"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(17 % 5);",
+   "prompt": "What does this print?",
+   "explanation": "Remainder: 5 fits 3 times into 17 (15), leaving 2.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d013"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(5 / 2);",
+   "prompt": "What does this print?",
+   "explanation": "int division discards the .5.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d014"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(2 / 5);",
+   "prompt": "What does this print?",
+   "explanation": "5 does not fit into 2 at all, so int division gives 0.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d015"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(20 % 4);",
+   "prompt": "What does this print?",
+   "explanation": "An exact fit leaves remainder 0.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d016"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(3 % 7);",
+   "prompt": "What does this print?",
+   "explanation": "When the left value is smaller, the remainder is the left value itself.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d017"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(2 + 3 * 4);",
+   "prompt": "What does this print?",
+   "explanation": "* is done before +: 3 * 4 is 12, then 2 + 12.",
+   "answerPrefix": "",
+   "answer": "14",
+   "id": "d018"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println((2 + 3) * 4);",
+   "prompt": "What does this print?",
+   "explanation": "Parentheses first: 5 * 4.",
+   "answerPrefix": "",
+   "answer": "20",
+   "id": "d019"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(10 - 4 - 3);",
+   "prompt": "What does this print?",
+   "explanation": "Same-level operators run left to right: (10 - 4) - 3.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d020"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(20 / 2 * 5);",
+   "prompt": "What does this print?",
+   "explanation": "/ and * share a level and run left to right: (20 / 2) * 5.",
+   "answerPrefix": "",
+   "answer": "50",
+   "id": "d021"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(20 / (2 * 5));",
+   "prompt": "What does this print?",
+   "explanation": "Parentheses first: 20 / 10.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d022"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(29 / 4 * 4);",
+   "prompt": "What does this print?",
+   "explanation": "29 / 4 is 7 (int), then 7 * 4 is 28, not 29.",
+   "answerPrefix": "",
+   "answer": "28",
+   "id": "d023"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(29 - 29 / 4 * 4);",
+   "prompt": "What does this print?",
+   "explanation": "This rebuilds the remainder by hand: 29 - 28.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d024"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println((29 + 4 - 1) / 4);",
+   "prompt": "What does this print?",
+   "explanation": "Adding (divisor - 1) before int division rounds up: full groups needed for 29 items is 8.",
+   "answerPrefix": "",
+   "answer": "8",
+   "id": "d025"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(7 + 8 / 2);",
+   "prompt": "What does this print?",
+   "explanation": "/ before +: 8 / 2 is 4, then 7 + 4.",
+   "answerPrefix": "",
+   "answer": "11",
+   "id": "d026"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println((7 + 8) / 2);",
+   "prompt": "What does this print?",
+   "explanation": "Parentheses first: 15 / 2 in int division is 7.",
+   "answerPrefix": "",
+   "answer": "7",
+   "id": "d027"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(100 % 10 + 100 / 10);",
+   "prompt": "What does this print?",
+   "explanation": "100 % 10 is 0 and 100 / 10 is 10.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d028"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(365 / 7);",
+   "prompt": "What does this print?",
+   "explanation": "52 full weeks in 365 days.",
+   "answerPrefix": "",
+   "answer": "52",
+   "id": "d029"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(365 % 7);",
+   "prompt": "What does this print?",
+   "explanation": "365 days is 52 weeks and 1 extra day.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d030"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(-7 / 2);",
+   "prompt": "What does this print?",
+   "explanation": "Java int division truncates toward zero, so -3.5 becomes -3.",
+   "answerPrefix": "",
+   "answer": "-3",
+   "id": "d031"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "int beads = 29;\nint perBracelet = 6;\nSystem.out.println(beads / perBracelet);\nSystem.out.println(beads % perBracelet);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "/ gives the number of full bracelets and % the beads left over. Check: full * 6 + leftover = 29.",
+   "answerPrefix": "",
+   "answer": "4\n5",
+   "id": "d032"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "int beads = 24;\nint perBracelet = 6;\nSystem.out.println(beads / perBracelet);\nSystem.out.println(beads % perBracelet);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "/ gives the number of full bracelets and % the beads left over. Check: full * 6 + leftover = 24.",
+   "answerPrefix": "",
+   "answer": "4\n0",
+   "id": "d033"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "int beads = 5;\nint perBracelet = 6;\nSystem.out.println(beads / perBracelet);\nSystem.out.println(beads % perBracelet);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "/ gives the number of full bracelets and % the beads left over. Check: full * 6 + leftover = 5.",
+   "answerPrefix": "",
+   "answer": "0\n5",
+   "id": "d034"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "int beads = 0;\nint perBracelet = 6;\nSystem.out.println(beads / perBracelet);\nSystem.out.println(beads % perBracelet);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "/ gives the number of full bracelets and % the beads left over. Check: full * 6 + leftover = 0.",
+   "answerPrefix": "",
+   "answer": "0\n0",
+   "id": "d035"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "double average = 7 / 2;\nSystem.out.println(average);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "7 / 2 is int division (3) BEFORE the result is stored, then widened to 3.0.",
+   "answerPrefix": "",
+   "answer": "3.0",
+   "id": "d036"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "double average = (double) 7 / 2;\nSystem.out.println(average);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The cast converts 7 first, so the division is done in double: 3.5.",
+   "answerPrefix": "",
+   "answer": "3.5",
+   "id": "d037"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "double average = (double) (7 / 2);\nSystem.out.println(average);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The parentheses force int division first (3); the cast only widens 3 to 3.0.",
+   "answerPrefix": "",
+   "answer": "3.0",
+   "id": "d038"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "double average = 7.0 / 2;\nSystem.out.println(average);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "7.0 is a double literal, so the division keeps the fraction.",
+   "answerPrefix": "",
+   "answer": "3.5",
+   "id": "d039"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int whole = (int) 3.99;\nSystem.out.println(whole);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A cast to int truncates; it does not round.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d040"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int whole = (int) -3.99;\nSystem.out.println(whole);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Truncation goes toward zero, so -3.99 becomes -3.",
+   "answerPrefix": "",
+   "answer": "-3",
+   "id": "d041"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "System.out.println(0.1 + 0.2);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Most decimal fractions cannot be stored exactly in binary, so the sum is very slightly off.",
+   "answerPrefix": "",
+   "answer": "0.30000000000000004",
+   "id": "d042"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "System.out.println(0.1 + 0.2 == 0.3);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Because of the tiny representation error, == on doubles is unreliable. Compare with a tolerance instead.",
+   "answerPrefix": "",
+   "answer": "false",
+   "id": "d043"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int big = 2147483647;\nbig = big + 1;\nSystem.out.println(big);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "int cannot hold more than 2147483647. Adding 1 wraps around to the most negative int, silently.",
+   "answerPrefix": "",
+   "answer": "-2147483648",
+   "id": "d044"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int area = 50000 * 50000;\nSystem.out.println(area);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The true answer, 2,500,000,000, is larger than int allows, so it overflows and wraps.",
+   "answerPrefix": "",
+   "answer": "-1794967296",
+   "id": "d045"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "long area = 50000 * 50000;\nSystem.out.println(area);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Storing into long is too late: the multiplication was already done in int and overflowed.",
+   "answerPrefix": "",
+   "answer": "-1794967296",
+   "id": "d046"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "long area = 50000L * 50000;\nSystem.out.println(area);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The L makes one operand long, so the multiplication is done in long and fits.",
+   "answerPrefix": "",
+   "answer": "2500000000",
+   "id": "d047"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "String text = \"11\";\nint number = 11;\nSystem.out.println(text + 1);\nSystem.out.println(number + 1);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "With a String, + joins text (\"111\"). With an int, + adds (12).",
+   "answerPrefix": "",
+   "answer": "111\n12",
+   "id": "d048"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "System.out.println(1 + 2 + \"3\");\nSystem.out.println(\"1\" + 2 + 3);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "+ runs left to right. 1 + 2 is 3, then joins \"3\". In the second line text comes first, so everything after it is joined.",
+   "answerPrefix": "",
+   "answer": "33\n123",
+   "id": "d049"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int pages = 9;\nboolean inRange = pages >= 10 && pages <= 20;\nSystem.out.println(inRange);\nSystem.out.println(!inRange);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Both limits are inclusive (>= and <=). Test the values just below, at and just above each limit.",
+   "answerPrefix": "",
+   "answer": "false\ntrue",
+   "id": "d050"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int pages = 10;\nboolean inRange = pages >= 10 && pages <= 20;\nSystem.out.println(inRange);\nSystem.out.println(!inRange);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Both limits are inclusive (>= and <=). Test the values just below, at and just above each limit.",
+   "answerPrefix": "",
+   "answer": "true\nfalse",
+   "id": "d051"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int pages = 20;\nboolean inRange = pages >= 10 && pages <= 20;\nSystem.out.println(inRange);\nSystem.out.println(!inRange);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Both limits are inclusive (>= and <=). Test the values just below, at and just above each limit.",
+   "answerPrefix": "",
+   "answer": "true\nfalse",
+   "id": "d052"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int pages = 21;\nboolean inRange = pages >= 10 && pages <= 20;\nSystem.out.println(inRange);\nSystem.out.println(!inRange);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Both limits are inclusive (>= and <=). Test the values just below, at and just above each limit.",
+   "answerPrefix": "",
+   "answer": "false\ntrue",
+   "id": "d053"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int weight = 500;\nString place = \"local\";\nboolean accepted = weight <= 2000 && place.equals(\"local\");\nboolean flagged = weight > 2000 || place.equals(\"far\");\nSystem.out.println(accepted);\nSystem.out.println(flagged);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "&& is true only when both sides are true; || is true when at least one side is true. Use equals, not ==, to compare String contents.",
+   "answerPrefix": "",
+   "answer": "true\nfalse",
+   "id": "d054"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int weight = 2500;\nString place = \"local\";\nboolean accepted = weight <= 2000 && place.equals(\"local\");\nboolean flagged = weight > 2000 || place.equals(\"far\");\nSystem.out.println(accepted);\nSystem.out.println(flagged);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "&& is true only when both sides are true; || is true when at least one side is true. Use equals, not ==, to compare String contents.",
+   "answerPrefix": "",
+   "answer": "false\ntrue",
+   "id": "d055"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int weight = 500;\nString place = \"far\";\nboolean accepted = weight <= 2000 && place.equals(\"local\");\nboolean flagged = weight > 2000 || place.equals(\"far\");\nSystem.out.println(accepted);\nSystem.out.println(flagged);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "&& is true only when both sides are true; || is true when at least one side is true. Use equals, not ==, to compare String contents.",
+   "answerPrefix": "",
+   "answer": "false\ntrue",
+   "id": "d056"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int sessions = 0;\nboolean good = sessions > 0 && 30 / sessions >= 5;\nSystem.out.println(good);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "&& stops as soon as the left side is false, so 30 / sessions is never evaluated and no division by zero happens. This is short-circuit evaluation.",
+   "answerPrefix": "",
+   "answer": "false",
+   "id": "d057"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int sessions = 0;\nboolean good = 30 / sessions >= 5 && sessions > 0;\nSystem.out.println(good);",
+   "prompt": "What happens when this runs?",
+   "explanation": "Order matters. The division is on the left, so it runs first and divides by zero before the guard is checked. Put the guard first.",
+   "answerPrefix": "",
+   "answer": "It stops with ArithmeticException: / by zero",
+   "id": "d058"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int a = 5;\nint b = 5;\nSystem.out.println(a == b);\nSystem.out.println(a != b);\nSystem.out.println(a < b || a > b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "== compares values; != is its opposite. a < b || a > b means \"different\", so it always matches !=.",
+   "answerPrefix": "",
+   "answer": "true\nfalse\nfalse",
+   "id": "d059"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int a = 5;\nint b = 6;\nSystem.out.println(a == b);\nSystem.out.println(a != b);\nSystem.out.println(a < b || a > b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "== compares values; != is its opposite. a < b || a > b means \"different\", so it always matches !=.",
+   "answerPrefix": "",
+   "answer": "false\ntrue\ntrue",
+   "id": "d060"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 80;\nif (score >= 80) {\n    System.out.println(\"A\");\n} else if (score >= 60) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "An else-if chain runs only the FIRST true branch, then continues after the whole chain. \"done\" always prints.",
+   "answerPrefix": "",
+   "answer": "A\ndone",
+   "id": "d061"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 79;\nif (score >= 80) {\n    System.out.println(\"A\");\n} else if (score >= 60) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "An else-if chain runs only the FIRST true branch, then continues after the whole chain. \"done\" always prints.",
+   "answerPrefix": "",
+   "answer": "B\ndone",
+   "id": "d062"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 60;\nif (score >= 80) {\n    System.out.println(\"A\");\n} else if (score >= 60) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "An else-if chain runs only the FIRST true branch, then continues after the whole chain. \"done\" always prints.",
+   "answerPrefix": "",
+   "answer": "B\ndone",
+   "id": "d063"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 59;\nif (score >= 80) {\n    System.out.println(\"A\");\n} else if (score >= 60) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "An else-if chain runs only the FIRST true branch, then continues after the whole chain. \"done\" always prints.",
+   "answerPrefix": "",
+   "answer": "C\ndone",
+   "id": "d064"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 100;\nif (score >= 80) {\n    System.out.println(\"A\");\n} else if (score >= 60) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "An else-if chain runs only the FIRST true branch, then continues after the whole chain. \"done\" always prints.",
+   "answerPrefix": "",
+   "answer": "A\ndone",
+   "id": "d065"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 85;\nif (score >= 80) {\n    System.out.println(\"A\");\n}\nif (score >= 60) {\n    System.out.println(\"B\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "These are two separate ifs, not a chain. Each is tested on its own, so a high score can print both letters.",
+   "answerPrefix": "",
+   "answer": "A\nB\ndone",
+   "id": "d066"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 65;\nif (score >= 80) {\n    System.out.println(\"A\");\n}\nif (score >= 60) {\n    System.out.println(\"B\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "These are two separate ifs, not a chain. Each is tested on its own, so a high score can print both letters.",
+   "answerPrefix": "",
+   "answer": "B\ndone",
+   "id": "d067"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int score = 40;\nif (score >= 80) {\n    System.out.println(\"A\");\n}\nif (score >= 60) {\n    System.out.println(\"B\");\n}\nSystem.out.println(\"done\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "These are two separate ifs, not a chain. Each is tested on its own, so a high score can print both letters.",
+   "answerPrefix": "",
+   "answer": "done",
+   "id": "d068"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int n = 3;\nif (n > 5)\n    System.out.println(\"big\");\n    System.out.println(\"checked\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Without braces, only the ONE statement after if belongs to it. The indentation of \"checked\" is misleading; it always runs.",
+   "answerPrefix": "",
+   "answer": "checked",
+   "id": "d069"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int n = 8;\nif (n > 5)\n    System.out.println(\"big\");\n    System.out.println(\"checked\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Without braces, only the ONE statement after if belongs to it. The indentation of \"checked\" is misleading; it always runs.",
+   "answerPrefix": "",
+   "answer": "big\nchecked",
+   "id": "d070"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int n = 3;\nif (n > 5); {\n    System.out.println(\"big\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The semicolon after the condition is an empty statement and is the whole body of the if. The block underneath is not part of it, so \"big\" always prints.",
+   "answerPrefix": "",
+   "answer": "big",
+   "id": "d071"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int n = 8;\nif (n > 5); {\n    System.out.println(\"big\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The semicolon after the condition is an empty statement and is the whole body of the if. The block underneath is not part of it, so \"big\" always prints.",
+   "answerPrefix": "",
+   "answer": "big",
+   "id": "d072"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int i = 0;\nwhile (i < 3) {\n    System.out.println(i);\n    i = i + 1;\n}\nSystem.out.println(\"after the loop:\");\nSystem.out.println(i);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Test, body, update, test again. When the test is false the body is skipped and the loop ends. A loop whose first test is false runs zero times.",
+   "answerPrefix": "",
+   "answer": "0\n1\n2\nafter the loop:\n3",
+   "id": "d073"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int i = 1;\nwhile (i < 10) {\n    System.out.println(i);\n    i = i + 3;\n}\nSystem.out.println(\"after the loop:\");\nSystem.out.println(i);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Test, body, update, test again. When the test is false the body is skipped and the loop ends. A loop whose first test is false runs zero times.",
+   "answerPrefix": "",
+   "answer": "1\n4\n7\nafter the loop:\n10",
+   "id": "d074"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int i = 5;\nwhile (i < 5) {\n    System.out.println(i);\n    i = i + 1;\n}\nSystem.out.println(\"after the loop:\");\nSystem.out.println(i);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Test, body, update, test again. When the test is false the body is skipped and the loop ends. A loop whose first test is false runs zero times.",
+   "answerPrefix": "",
+   "answer": "after the loop:\n5",
+   "id": "d075"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int i = 2;\nwhile (i < 9) {\n    System.out.println(i);\n    i = i + 2;\n}\nSystem.out.println(\"after the loop:\");\nSystem.out.println(i);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Test, body, update, test again. When the test is false the body is skipped and the loop ends. A loop whose first test is false runs zero times.",
+   "answerPrefix": "",
+   "answer": "2\n4\n6\n8\nafter the loop:\n10",
+   "id": "d076"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int i = 10;\nwhile (i < 4) {\n    System.out.println(i);\n    i = i + 1;\n}\nSystem.out.println(\"after the loop:\");\nSystem.out.println(i);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Test, body, update, test again. When the test is false the body is skipped and the loop ends. A loop whose first test is false runs zero times.",
+   "answerPrefix": "",
+   "answer": "after the loop:\n10",
+   "id": "d077"
+  },
+  {
+   "unit": "11",
+   "kind": "count",
+   "code": "int i = 0;\nwhile (i <= 4) {\n    i = i + 1;\n}",
+   "prompt": "How many times does the body run, and how many times is the condition tested?",
+   "explanation": "The condition is tested once before every body visit, plus one final time when it is false. So tests = visits + 1.",
+   "answerPrefix": "",
+   "answer": "body visits: 5\ncondition tests: 6",
+   "id": "d078"
+  },
+  {
+   "unit": "11",
+   "kind": "count",
+   "code": "int i = 3;\nwhile (i <= 3) {\n    i = i + 1;\n}",
+   "prompt": "How many times does the body run, and how many times is the condition tested?",
+   "explanation": "The condition is tested once before every body visit, plus one final time when it is false. So tests = visits + 1.",
+   "answerPrefix": "",
+   "answer": "body visits: 1\ncondition tests: 2",
+   "id": "d079"
+  },
+  {
+   "unit": "11",
+   "kind": "count",
+   "code": "int i = 1;\nwhile (i <= 6) {\n    i = i + 1;\n}",
+   "prompt": "How many times does the body run, and how many times is the condition tested?",
+   "explanation": "The condition is tested once before every body visit, plus one final time when it is false. So tests = visits + 1.",
+   "answerPrefix": "",
+   "answer": "body visits: 6\ncondition tests: 7",
+   "id": "d080"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int day = 1;\nint total = 0;\nwhile (day <= 3) {\n    total = total + 10;\n    day = day + 1;\n}\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The body runs once for each day from 1 through 3, adding 10 each time.",
+   "answerPrefix": "",
+   "answer": "30",
+   "id": "d081"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int day = 1;\nint total = 0;\nwhile (day <= 4) {\n    total = total + 10;\n    day = day + 1;\n}\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The body runs once for each day from 1 through 4, adding 10 each time.",
+   "answerPrefix": "",
+   "answer": "40",
+   "id": "d082"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 5; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0, stops before 5: exactly 5 visits. This is the most common counted loop.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d083"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i <= 5; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0 and includes 5: one extra visit. This is the classic off-by-one.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d084"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i <= 5; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 and includes 5: exactly 5 visits.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d085"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i < 5; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 but stops before 5: one visit short.",
+   "answerPrefix": "",
+   "answer": "4",
+   "id": "d086"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 5; i > 0; i = i - 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Counts down from 5 to 1: 5 visits.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d087"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 5; i = i + 2) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Steps of 2 visit 0, 2, 4, ... while below 5.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d088"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 5; i < 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "The first test is already false, so the body never runs.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d089"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 8; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0, stops before 8: exactly 8 visits. This is the most common counted loop.",
+   "answerPrefix": "",
+   "answer": "8",
+   "id": "d090"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i <= 8; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0 and includes 8: one extra visit. This is the classic off-by-one.",
+   "answerPrefix": "",
+   "answer": "9",
+   "id": "d091"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i <= 8; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 and includes 8: exactly 8 visits.",
+   "answerPrefix": "",
+   "answer": "8",
+   "id": "d092"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i < 8; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 but stops before 8: one visit short.",
+   "answerPrefix": "",
+   "answer": "7",
+   "id": "d093"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 8; i > 0; i = i - 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Counts down from 8 to 1: 8 visits.",
+   "answerPrefix": "",
+   "answer": "8",
+   "id": "d094"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 8; i = i + 2) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Steps of 2 visit 0, 2, 4, ... while below 8.",
+   "answerPrefix": "",
+   "answer": "4",
+   "id": "d095"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 8; i < 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "The first test is already false, so the body never runs.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d096"
+  },
+  {
+   "unit": "12",
+   "kind": "predict",
+   "code": "int total = 0;\nfor (int week = 1; week <= 4; week = week + 1) {\n    total = total + week;\n    System.out.println(total);\n}\nSystem.out.println(\"final total:\");\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "total is declared outside the loop, so it keeps growing and survives after it. week exists only inside the loop.",
+   "answerPrefix": "",
+   "answer": "1\n3\n6\n10\nfinal total:\n10",
+   "id": "d097"
+  },
+  {
+   "unit": "12",
+   "kind": "predict",
+   "code": "int total = 0;\nfor (int week = 1; week <= 1; week = week + 1) {\n    total = total + week;\n    System.out.println(total);\n}\nSystem.out.println(\"final total:\");\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "total is declared outside the loop, so it keeps growing and survives after it. week exists only inside the loop.",
+   "answerPrefix": "",
+   "answer": "1\nfinal total:\n1",
+   "id": "d098"
+  },
+  {
+   "unit": "12",
+   "kind": "predict",
+   "code": "int total = 0;\nfor (int week = 1; week <= 0; week = week + 1) {\n    total = total + week;\n    System.out.println(total);\n}\nSystem.out.println(\"final total:\");\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "total is declared outside the loop, so it keeps growing and survives after it. week exists only inside the loop.",
+   "answerPrefix": "",
+   "answer": "final total:\n0",
+   "id": "d099"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int n = 3;\ndo {\n    System.out.println(n);\n    n = n - 1;\n} while (n > 0);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "do/while runs the body first and tests afterwards, so it always runs at least once, even when the condition starts false.",
+   "answerPrefix": "",
+   "answer": "3\n2\n1",
+   "id": "d100"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int n = 3;\nwhile (n > 0) {\n    System.out.println(n);\n    n = n - 1;\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A while loop tests first. Compare with the do/while version of the same numbers: they differ only when the first test is false.",
+   "answerPrefix": "",
+   "answer": "3\n2\n1",
+   "id": "d101"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int n = 0;\ndo {\n    System.out.println(n);\n    n = n - 1;\n} while (n > 0);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "do/while runs the body first and tests afterwards, so it always runs at least once, even when the condition starts false.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d102"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int n = 0;\nwhile (n > 0) {\n    System.out.println(n);\n    n = n - 1;\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A while loop tests first. Compare with the do/while version of the same numbers: they differ only when the first test is false.",
+   "answerPrefix": "",
+   "answer": "(nothing is printed)",
+   "id": "d103"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int n = 5;\ndo {\n    System.out.println(n);\n    n = n - 1;\n} while (n > 4);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "do/while runs the body first and tests afterwards, so it always runs at least once, even when the condition starts false.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d104"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int n = 5;\nwhile (n > 4) {\n    System.out.println(n);\n    n = n - 1;\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A while loop tests first. Compare with the do/while version of the same numbers: they differ only when the first test is false.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d105"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 3; r = r + 1) {\n    for (int c = 0; c < 4; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "The inner loop restarts completely for every outer visit: rows times cols. If either is 0, the inner body never runs.",
+   "answerPrefix": "",
+   "answer": "12",
+   "id": "d106"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 2; r = r + 1) {\n    for (int c = 0; c < 5; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "The inner loop restarts completely for every outer visit: rows times cols. If either is 0, the inner body never runs.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d107"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 0; r = r + 1) {\n    for (int c = 0; c < 4; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "The inner loop restarts completely for every outer visit: rows times cols. If either is 0, the inner body never runs.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d108"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 4; r = r + 1) {\n    for (int c = 0; c < 0; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "The inner loop restarts completely for every outer visit: rows times cols. If either is 0, the inner body never runs.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d109"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 4; r = r + 1) {\n    for (int c = 0; c < r; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "The inner bound depends on r: 0, then 1, then 2 ... visits. The total is 0 + 1 + ... + (n - 1), a triangle, not n * n.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d110"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 6; r = r + 1) {\n    for (int c = 0; c < r; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "The inner bound depends on r: 0, then 1, then 2 ... visits. The total is 0 + 1 + ... + (n - 1), a triangle, not n * n.",
+   "answerPrefix": "",
+   "answer": "15",
+   "id": "d111"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "for (int r = 1; r <= 3; r = r + 1) {\n    for (int c = 1; c <= r; c = c + 1) {\n        System.out.print(\"*\");\n    }\n    System.out.println();\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Row r prints r stars, then println ends the line. print does not end the line; println() with nothing inside does.",
+   "answerPrefix": "",
+   "answer": "*\n**\n***",
+   "id": "d112"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "for (int r = 1; r <= 2; r = r + 1) {\n    for (int c = 1; c <= r; c = c + 1) {\n        System.out.print(\"*\");\n    }\n    System.out.println();\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Row r prints r stars, then println ends the line. print does not end the line; println() with nothing inside does.",
+   "answerPrefix": "",
+   "answer": "*\n**",
+   "id": "d113"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "for (int seat = 1; seat <= 5; seat = seat + 1) {\n    if (seat == 3) {\n        continue;\n    }\n    System.out.println(seat);\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "continue skips the rest of this visit only. The loop goes on to the next seat.",
+   "answerPrefix": "",
+   "answer": "1\n2\n4\n5",
+   "id": "d114"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "for (int seat = 1; seat <= 5; seat = seat + 1) {\n    if (seat == 3) {\n        break;\n    }\n    System.out.println(seat);\n}\nSystem.out.println(\"end\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "break leaves the loop completely. Execution continues after the loop.",
+   "answerPrefix": "",
+   "answer": "1\n2\nend",
+   "id": "d115"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "for (int row = 1; row <= 2; row = row + 1) {\n    for (int seat = 1; seat <= 3; seat = seat + 1) {\n        if (seat == 2) {\n            break;\n        }\n        System.out.println(row + \"-\" + seat);\n    }\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "An unlabelled break leaves only the innermost loop. The outer loop carries on with the next row.",
+   "answerPrefix": "",
+   "answer": "1-1\n2-1",
+   "id": "d116"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int a = 5;\nint b = a++;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Postfix a++ gives the OLD value (5) to b, then increases a.",
+   "answerPrefix": "",
+   "answer": "6\n5",
+   "id": "d117"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int a = 5;\nint b = ++a;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Prefix ++a increases a first, then gives the NEW value (6) to b.",
+   "answerPrefix": "",
+   "answer": "6\n6",
+   "id": "d118"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int x = 7;\nx += 3;\nx *= 2;\nSystem.out.println(x);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "x += 3 means x = x + 3 (10); x *= 2 doubles it.",
+   "answerPrefix": "",
+   "answer": "20",
+   "id": "d119"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int x = 7;\nx /= 2;\nSystem.out.println(x);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "x /= 2 is int division: 7 / 2 is 3.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d120"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int x = 10;\nx -= 3 + 2;\nSystem.out.println(x);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The whole right side is computed first: x = x - (3 + 2).",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d121"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int count = 3;\ncount--;\ncount--;\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each count-- subtracts 1.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d122"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int seats = 0;\nString label = seats > 0 ? \"open\" : \"full\";\nSystem.out.println(label);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The ternary picks the first value when the condition is true, otherwise the second.",
+   "answerPrefix": "",
+   "answer": "full",
+   "id": "d123"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int day = 1;\nswitch (day) {\n    case 1:\n        System.out.println(\"one\");\n    case 2:\n        System.out.println(\"two\");\n        break;\n    case 3:\n        System.out.println(\"three\");\n    default:\n        System.out.println(\"other\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "In a classic switch, execution falls through into the following cases until a break. case 1 has no break, so it continues into case 2.",
+   "answerPrefix": "",
+   "answer": "one\ntwo",
+   "id": "d124"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int day = 2;\nswitch (day) {\n    case 1:\n        System.out.println(\"one\");\n    case 2:\n        System.out.println(\"two\");\n        break;\n    case 3:\n        System.out.println(\"three\");\n    default:\n        System.out.println(\"other\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "In a classic switch, execution falls through into the following cases until a break. case 1 has no break, so it continues into case 2.",
+   "answerPrefix": "",
+   "answer": "two",
+   "id": "d125"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int day = 3;\nswitch (day) {\n    case 1:\n        System.out.println(\"one\");\n    case 2:\n        System.out.println(\"two\");\n        break;\n    case 3:\n        System.out.println(\"three\");\n    default:\n        System.out.println(\"other\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "In a classic switch, execution falls through into the following cases until a break. case 1 has no break, so it continues into case 2.",
+   "answerPrefix": "",
+   "answer": "three\nother",
+   "id": "d126"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int day = 4;\nswitch (day) {\n    case 1:\n        System.out.println(\"one\");\n    case 2:\n        System.out.println(\"two\");\n        break;\n    case 3:\n        System.out.println(\"three\");\n    default:\n        System.out.println(\"other\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "In a classic switch, execution falls through into the following cases until a break. case 1 has no break, so it continues into case 2.",
+   "answerPrefix": "",
+   "answer": "other",
+   "id": "d127"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int day = 2;\nString kind = switch (day) {\n    case 6, 7 -> \"weekend\";\n    default -> \"weekday\";\n};\nSystem.out.println(kind);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Arrow cases never fall through. The switch expression produces exactly one value.",
+   "answerPrefix": "",
+   "answer": "weekday",
+   "id": "d128"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int day = 6;\nString kind = switch (day) {\n    case 6, 7 -> \"weekend\";\n    default -> \"weekday\";\n};\nSystem.out.println(kind);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Arrow cases never fall through. The switch expression produces exactly one value.",
+   "answerPrefix": "",
+   "answer": "weekend",
+   "id": "d129"
+  },
+  {
+   "unit": "19",
+   "kind": "count",
+   "code": "for (int i = 1; i <= 10; i++) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "i++ adds 1 after each visit. Count the values from the start up to and including 10.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d130"
+  },
+  {
+   "unit": "19",
+   "kind": "count",
+   "code": "for (int i = 4; i <= 10; i++) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "i++ adds 1 after each visit. Count the values from the start up to and including 10.",
+   "answerPrefix": "",
+   "answer": "7",
+   "id": "d131"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "char c = 'A';\nint code = c + 1;\nSystem.out.println(code);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A char is stored as a number. 'A' is 65, so c + 1 is the int 66.",
+   "answerPrefix": "",
+   "answer": "66",
+   "id": "d132"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "char c = 'A';\nSystem.out.println((char) (c + 1));",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Casting 66 back to char gives the next letter.",
+   "answerPrefix": "",
+   "answer": "B",
+   "id": "d133"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "char digit = '7';\nSystem.out.println(digit - '0');",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Digit characters are consecutive, so '7' - '0' is the number 7.",
+   "answerPrefix": "",
+   "answer": "7",
+   "id": "d134"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(6 & 3);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "6 is 110 and 3 is 011 in binary. & keeps bits set in both: 010.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d135"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(6 | 3);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "| keeps bits set in either: 111.",
+   "answerPrefix": "",
+   "answer": "7",
+   "id": "d136"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(6 ^ 3);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "^ keeps bits set in exactly one: 101.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d137"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(1 << 4);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Shifting left by 4 multiplies by 2 four times.",
+   "answerPrefix": "",
+   "answer": "16",
+   "id": "d138"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(40 >> 2);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Shifting right by 2 divides by 4 (for non-negative values).",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d139"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "long big = 3_000_000_000L;\nSystem.out.println(big);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Underscores make long literals readable; they are ignored by the compiler.",
+   "answerPrefix": "",
+   "answer": "3000000000",
+   "id": "d140"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 4096;\nint sum = 0;\nwhile (n > 0) {\n    sum = sum + n % 10;\n    n = n / 10;\n}\nSystem.out.println(sum);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "n % 10 takes the last digit and n / 10 removes it. For 0 the loop never runs, so the sum stays 0.",
+   "answerPrefix": "",
+   "answer": "19",
+   "id": "d141"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 907;\nint sum = 0;\nwhile (n > 0) {\n    sum = sum + n % 10;\n    n = n / 10;\n}\nSystem.out.println(sum);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "n % 10 takes the last digit and n / 10 removes it. For 0 the loop never runs, so the sum stays 0.",
+   "answerPrefix": "",
+   "answer": "16",
+   "id": "d142"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 0;\nint sum = 0;\nwhile (n > 0) {\n    sum = sum + n % 10;\n    n = n / 10;\n}\nSystem.out.println(sum);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "n % 10 takes the last digit and n / 10 removes it. For 0 the loop never runs, so the sum stays 0.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d143"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 48;\nint b = 18;\nwhile (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n    System.out.println(a + \" \" + b);\n}\nSystem.out.println(\"gcd \" + a);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each step replaces (a, b) with (b, a % b). Common divisors are preserved, and b shrinks until it is 0.",
+   "answerPrefix": "",
+   "answer": "18 12\n12 6\n6 0\ngcd 6",
+   "id": "d144"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 17;\nint b = 5;\nwhile (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n    System.out.println(a + \" \" + b);\n}\nSystem.out.println(\"gcd \" + a);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each step replaces (a, b) with (b, a % b). Common divisors are preserved, and b shrinks until it is 0.",
+   "answerPrefix": "",
+   "answer": "5 2\n2 1\n1 0\ngcd 1",
+   "id": "d145"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 12;\nint b = 12;\nwhile (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n    System.out.println(a + \" \" + b);\n}\nSystem.out.println(\"gcd \" + a);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each step replaces (a, b) with (b, a % b). Common divisors are preserved, and b shrinks until it is 0.",
+   "answerPrefix": "",
+   "answer": "12 0\ngcd 12",
+   "id": "d146"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 6;\nint count = 0;\nfor (int d = 1; d <= n; d++) {\n    if (n % d == 0) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "This counts the divisors of n. A prime has exactly 2: 1 and itself.",
+   "answerPrefix": "",
+   "answer": "4",
+   "id": "d147"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 7;\nint count = 0;\nfor (int d = 1; d <= n; d++) {\n    if (n % d == 0) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "This counts the divisors of n. A prime has exactly 2: 1 and itself.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d148"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "long product = 1;\nfor (int k = 2; k <= 4; k++) {\n    product = product * k;\n}\nSystem.out.println(product);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Factorial starts the product at 1, not 0. For n below 2 the loop never runs, so the result is 1.",
+   "answerPrefix": "",
+   "answer": "24",
+   "id": "d149"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "long product = 1;\nfor (int k = 2; k <= 1; k++) {\n    product = product * k;\n}\nSystem.out.println(product);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Factorial starts the product at 1, not 0. For n below 2 the loop never runs, so the result is 1.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d150"
+  },
+  {
+   "unit": "12",
+   "kind": "bug",
+   "code": "for (int i = 1; i < 5; i = i + 1) {\n    System.out.println(i);\n}",
+   "prompt": "Requirement: Print the numbers 1 to 5. What does this code actually print, and what is the smallest fix?",
+   "explanation": "< 5 stops before 5. Fix: i <= 5. Always test the last value the requirement names.",
+   "answerPrefix": "",
+   "answer": "1\n2\n3\n4",
+   "id": "d151"
+  },
+  {
+   "unit": "12",
+   "kind": "bug",
+   "code": "for (int i = 0; i <= 3; i = i + 1) {\n    System.out.println(\"-\");\n}",
+   "prompt": "Requirement: Print exactly 3 lines of \"-\". What does this code actually print, and what is the smallest fix?",
+   "explanation": "Starting at 0 and including 3 gives 4 visits. Fix: i < 3 (or start at 1 with <= 3).",
+   "answerPrefix": "",
+   "answer": "-\n-\n-\n-",
+   "id": "d152"
+  },
+  {
+   "unit": "12",
+   "kind": "bug",
+   "code": "for (int i = 3; i >= 0; i = i - 1) {\n    System.out.println(i);\n}",
+   "prompt": "Requirement: Print the countdown 3, 2, 1. What does this code actually print, and what is the smallest fix?",
+   "explanation": ">= 0 also prints 0. Fix: i > 0, or i >= 1.",
+   "answerPrefix": "",
+   "answer": "3\n2\n1\n0",
+   "id": "d153"
+  },
+  {
+   "unit": "11",
+   "kind": "bug",
+   "code": "int day = 1;\nint total = 0;\nwhile (day < 4) {\n    total = total + day;\n    day = day + 1;\n}\nSystem.out.println(total);",
+   "prompt": "Requirement: Add the days 1 through 4 (should be 10). What does this code actually print, and what is the smallest fix?",
+   "explanation": "day 4 is never added. Fix: day <= 4. Check the endpoint with a tiny case you can add by hand.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d154"
+  },
+  {
+   "unit": "11",
+   "kind": "bug",
+   "code": "int n = 3;\nwhile (n >= 0) {\n    System.out.println(n);\n    n = n - 1;\n}\nSystem.out.println(\"Go\");",
+   "prompt": "Requirement: Count down from 3 and print \"Go\" once at the end. What does this code actually print, and what is the smallest fix?",
+   "explanation": "The loop also prints 0. Fix: n > 0. Write the expected output first, then compare line by line.",
+   "answerPrefix": "",
+   "answer": "3\n2\n1\n0\nGo",
+   "id": "d155"
+  },
+  {
+   "unit": "12",
+   "kind": "bug",
+   "code": "for (int i = 2; i < 10; i = i + 2) {\n    System.out.println(i);\n}",
+   "prompt": "Requirement: Print the even numbers from 2 to 10. What does this code actually print, and what is the smallest fix?",
+   "explanation": "Stops before 10. Fix: i <= 10. The last even value must pass the test.",
+   "answerPrefix": "",
+   "answer": "2\n4\n6\n8",
+   "id": "d156"
+  },
+  {
+   "unit": "14",
+   "kind": "bug",
+   "code": "for (int r = 0; r < 2; r = r + 1) {\n    for (int s = 0; s <= 3; s = s + 1) {\n        System.out.print(\"#\");\n    }\n    System.out.println();\n}",
+   "prompt": "Requirement: Print a 2-row by 3-seat grid of \"#\", one row per line. What does this code actually print, and what is the smallest fix?",
+   "explanation": "The inner loop runs 4 times per row. Fix: s < 3. Off-by-one errors in the inner loop are multiplied by the number of rows.",
+   "answerPrefix": "",
+   "answer": "####\n####",
+   "id": "d157"
+  },
+  {
+   "unit": "21",
+   "kind": "bug",
+   "code": "int n = 5;\nint sum = 0;\nfor (int k = 0; k < n; k++) {\n    sum = sum + k;\n}\nSystem.out.println(sum);",
+   "prompt": "Requirement: Sum the numbers 1 to n for n = 5 (should be 15). What does this code actually print, and what is the smallest fix?",
+   "explanation": "k runs 0 to 4, so 5 is missing and 0 is added for nothing. Fix: k = 1; k <= n.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d158"
+  },
+  {
+   "unit": "11",
+   "kind": "bug",
+   "code": "int attempts = 0;\nwhile (attempts <= 3) {\n    System.out.println(attempts);\n    attempts = attempts + 1;\n}",
+   "prompt": "Requirement: Read until the counter reaches 3 attempts (3 lines). What does this code actually print, and what is the smallest fix?",
+   "explanation": "Starting at 0 with <= 3 visits 0, 1, 2, 3: four attempts. Fix: < 3, or start at 1 with <= 3. Decide what the counter means first.",
+   "answerPrefix": "",
+   "answer": "0\n1\n2\n3",
+   "id": "d159"
+  },
+  {
+   "unit": "14",
+   "kind": "bug",
+   "code": "for (int r = 1; r <= 3; r = r + 1) {\n    for (int c = 1; c < r; c = c + 1) {\n        System.out.print(\"*\");\n    }\n    System.out.println();\n}",
+   "prompt": "Requirement: Print a triangle of 3 rows: *, **, ***. What does this code actually print, and what is the smallest fix?",
+   "explanation": "c < r prints one star too few on every row, so row 1 is empty. Fix: c <= r.",
+   "answerPrefix": "",
+   "answer": "\n*\n**",
+   "id": "d160"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 2;\nint b = 9;\na = a + b;\nb = a - b;\na = a - b;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Trace a and b in a table. Each line uses the values stored at that moment, so after three lines the two values have swapped without a third variable.",
+   "answerPrefix": "",
+   "answer": "9\n2",
+   "id": "d161"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 6;\nint b = 6;\na = a + b;\nb = a - b;\na = a - b;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Trace a and b in a table. Each line uses the values stored at that moment, so after three lines the two values have swapped without a third variable.",
+   "answerPrefix": "",
+   "answer": "6\n6",
+   "id": "d162"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 10;\nint b = 1;\na = a + b;\nb = a - b;\na = a - b;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Trace a and b in a table. Each line uses the values stored at that moment, so after three lines the two values have swapped without a third variable.",
+   "answerPrefix": "",
+   "answer": "1\n10",
+   "id": "d163"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 0;\nint b = 4;\na = a + b;\nb = a - b;\na = a - b;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Trace a and b in a table. Each line uses the values stored at that moment, so after three lines the two values have swapped without a third variable.",
+   "answerPrefix": "",
+   "answer": "4\n0",
+   "id": "d164"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int a = 15;\nint b = 5;\na = a + b;\nb = a - b;\na = a - b;\nSystem.out.println(a);\nSystem.out.println(b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Trace a and b in a table. Each line uses the values stored at that moment, so after three lines the two values have swapped without a third variable.",
+   "answerPrefix": "",
+   "answer": "5\n15",
+   "id": "d165"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int x = 1;\nint y = 2;\nint z = 3;\nint keep = x;\nx = y;\ny = z;\nz = keep;\nSystem.out.println(x);\nSystem.out.println(y);\nSystem.out.println(z);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "keep saves the old x before it is overwritten, so the values rotate one place: x gets y, y gets z, z gets the old x.",
+   "answerPrefix": "",
+   "answer": "2\n3\n1",
+   "id": "d166"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int x = 7;\nint y = 0;\nint z = 4;\nint keep = x;\nx = y;\ny = z;\nz = keep;\nSystem.out.println(x);\nSystem.out.println(y);\nSystem.out.println(z);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "keep saves the old x before it is overwritten, so the values rotate one place: x gets y, y gets z, z gets the old x.",
+   "answerPrefix": "",
+   "answer": "0\n4\n7",
+   "id": "d167"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int x = 5;\nint y = 5;\nint z = 9;\nint keep = x;\nx = y;\ny = z;\nz = keep;\nSystem.out.println(x);\nSystem.out.println(y);\nSystem.out.println(z);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "keep saves the old x before it is overwritten, so the values rotate one place: x gets y, y gets z, z gets the old x.",
+   "answerPrefix": "",
+   "answer": "5\n9\n5",
+   "id": "d168"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int score = 5;\nscore = score * 2;\nscore = score - 1;\nscore = score * score;\nSystem.out.println(score);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each line reads the current score, calculates, then replaces it. score * score squares the value stored at that moment.",
+   "answerPrefix": "",
+   "answer": "81",
+   "id": "d169"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int score = 0;\nscore = score * 2;\nscore = score - 1;\nscore = score * score;\nSystem.out.println(score);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each line reads the current score, calculates, then replaces it. score * score squares the value stored at that moment.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d170"
+  },
+  {
+   "unit": "03",
+   "kind": "predict",
+   "code": "int score = -3;\nscore = score * 2;\nscore = score - 1;\nscore = score * score;\nSystem.out.println(score);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each line reads the current score, calculates, then replaces it. score * score squares the value stored at that moment.",
+   "answerPrefix": "",
+   "answer": "49",
+   "id": "d171"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(14 % 2);",
+   "prompt": "What does this print?",
+   "explanation": "An even number leaves remainder 0 when divided by 2.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d172"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(15 % 2);",
+   "prompt": "What does this print?",
+   "explanation": "An odd number leaves remainder 1 when divided by 2. This is how a program tests for odd and even.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d173"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(4096 % 10);",
+   "prompt": "What does this print?",
+   "explanation": "% 10 gives the last digit of a whole number.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d174"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(4096 / 10);",
+   "prompt": "What does this print?",
+   "explanation": "/ 10 removes the last digit.",
+   "answerPrefix": "",
+   "answer": "409",
+   "id": "d175"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(4096 / 100 % 10);",
+   "prompt": "What does this print?",
+   "explanation": "/ 100 drops two digits (40), then % 10 takes the last of those: the hundreds digit.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d176"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(3725 / 60);",
+   "prompt": "What does this print?",
+   "explanation": "3725 seconds hold 62 full minutes.",
+   "answerPrefix": "",
+   "answer": "62",
+   "id": "d177"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(3725 % 60);",
+   "prompt": "What does this print?",
+   "explanation": "After 62 full minutes, 5 seconds are left.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d178"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(100 / 7 * 7 + 100 % 7);",
+   "prompt": "What does this print?",
+   "explanation": "(a / b) * b + a % b always rebuilds a: 98 + 2.",
+   "answerPrefix": "",
+   "answer": "100",
+   "id": "d179"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(1 + 2 * 3 - 4 / 2);",
+   "prompt": "What does this print?",
+   "explanation": "* and / first: 2 * 3 = 6 and 4 / 2 = 2, then left to right: 1 + 6 - 2.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d180"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println((1 + 2) * (3 - 4) / 2);",
+   "prompt": "What does this print?",
+   "explanation": "Parentheses first: 3 * -1 = -3, then -3 / 2 truncates toward zero to -1.",
+   "answerPrefix": "",
+   "answer": "-1",
+   "id": "d181"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(8 / 3 + 8 % 3);",
+   "prompt": "What does this print?",
+   "explanation": "8 / 3 is 2 and 8 % 3 is 2.",
+   "answerPrefix": "",
+   "answer": "4",
+   "id": "d182"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(0 % 5);",
+   "prompt": "What does this print?",
+   "explanation": "0 divided by 5 leaves nothing over.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d183"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(17 % 1);",
+   "prompt": "What does this print?",
+   "explanation": "Everything divides exactly by 1.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d184"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(2 * 3 % 4);",
+   "prompt": "What does this print?",
+   "explanation": "* and % share a level and run left to right: 6 % 4.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d185"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "System.out.println(2 * (3 % 4));",
+   "prompt": "What does this print?",
+   "explanation": "Parentheses first: 3 % 4 is 3, then 2 * 3.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d186"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "int seats = 26;\nint perRow = 4;\nint fullRows = seats / perRow;\nint extra = seats % perRow;\nint rowsNeeded = (seats + perRow - 1) / perRow;\nSystem.out.println(fullRows);\nSystem.out.println(extra);\nSystem.out.println(rowsNeeded);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Full rows round down; rows needed rounds up. They differ only when there is a part-filled row (extra is not 0).",
+   "answerPrefix": "",
+   "answer": "6\n2\n7",
+   "id": "d187"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "int seats = 30;\nint perRow = 6;\nint fullRows = seats / perRow;\nint extra = seats % perRow;\nint rowsNeeded = (seats + perRow - 1) / perRow;\nSystem.out.println(fullRows);\nSystem.out.println(extra);\nSystem.out.println(rowsNeeded);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Full rows round down; rows needed rounds up. They differ only when there is a part-filled row (extra is not 0).",
+   "answerPrefix": "",
+   "answer": "5\n0\n5",
+   "id": "d188"
+  },
+  {
+   "unit": "04",
+   "kind": "predict",
+   "code": "int seats = 3;\nint perRow = 10;\nint fullRows = seats / perRow;\nint extra = seats % perRow;\nint rowsNeeded = (seats + perRow - 1) / perRow;\nSystem.out.println(fullRows);\nSystem.out.println(extra);\nSystem.out.println(rowsNeeded);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Full rows round down; rows needed rounds up. They differ only when there is a part-filled row (extra is not 0).",
+   "answerPrefix": "",
+   "answer": "0\n3\n1",
+   "id": "d189"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int whole = 5;\ndouble wide = whole;\nSystem.out.println(wide);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "int widens to double automatically, and a double always prints with a decimal point.",
+   "answerPrefix": "",
+   "answer": "5.0",
+   "id": "d190"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "double price = 0.29;\nint cents = (int) (price * 100);\nSystem.out.println(cents);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "0.29 * 100 is stored as 28.999999999999996, and the cast truncates it to 28, so a cent is lost. Money is unsafe in double.",
+   "answerPrefix": "",
+   "answer": "28",
+   "id": "d191"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int total = 10;\nint count = 4;\ndouble average = total / count;\nSystem.out.println(average);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Both operands are int, so 10 / 4 is 2 before widening to 2.0.",
+   "answerPrefix": "",
+   "answer": "2.0",
+   "id": "d192"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int total = 10;\nint count = 4;\ndouble average = (double) total / count;\nSystem.out.println(average);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Converting one operand first keeps the fraction: 2.5.",
+   "answerPrefix": "",
+   "answer": "2.5",
+   "id": "d193"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "double d = 7.9;\nint i = (int) d;\ndouble back = i;\nSystem.out.println(back);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The cast threw away .9 for good. Widening back gives 7.0, not 7.9.",
+   "answerPrefix": "",
+   "answer": "7.0",
+   "id": "d194"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "long big = 3_000_000_000L;\nint small = (int) big;\nSystem.out.println(small);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Narrowing keeps only the low 32 bits, so a value too big for int comes out as an unrelated, even negative, number.",
+   "answerPrefix": "",
+   "answer": "-1294967296",
+   "id": "d195"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "int min = -2147483648;\nmin = min - 1;\nSystem.out.println(min);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Overflow works downwards too: one below the smallest int wraps to the largest.",
+   "answerPrefix": "",
+   "answer": "2147483647",
+   "id": "d196"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "System.out.println(1.0 / 3 * 3);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "This one happens to come out exact. Do not rely on luck: the next drill shows a case that does not.",
+   "answerPrefix": "",
+   "answer": "1.0",
+   "id": "d197"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "System.out.println(0.1 * 3);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "0.1 cannot be stored exactly, and multiplying shows the error.",
+   "answerPrefix": "",
+   "answer": "0.30000000000000004",
+   "id": "d198"
+  },
+  {
+   "unit": "05",
+   "kind": "predict",
+   "code": "System.out.println(10 / 4 * 1.0);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Left to right: 10 / 4 is int division (2), then 2 * 1.0 is 2.0. The double arrived too late.",
+   "answerPrefix": "",
+   "answer": "2.0",
+   "id": "d199"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int temp = -5;\nboolean comfortable = temp >= 18 && temp <= 35;\nboolean extreme = temp < 0 || temp > 35;\nSystem.out.println(comfortable);\nSystem.out.println(extreme);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Work each comparison out separately, then combine. A value can be neither comfortable nor extreme.",
+   "answerPrefix": "",
+   "answer": "false\ntrue",
+   "id": "d200"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int temp = 0;\nboolean comfortable = temp >= 18 && temp <= 35;\nboolean extreme = temp < 0 || temp > 35;\nSystem.out.println(comfortable);\nSystem.out.println(extreme);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Work each comparison out separately, then combine. A value can be neither comfortable nor extreme.",
+   "answerPrefix": "",
+   "answer": "false\nfalse",
+   "id": "d201"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int temp = 18;\nboolean comfortable = temp >= 18 && temp <= 35;\nboolean extreme = temp < 0 || temp > 35;\nSystem.out.println(comfortable);\nSystem.out.println(extreme);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Work each comparison out separately, then combine. A value can be neither comfortable nor extreme.",
+   "answerPrefix": "",
+   "answer": "true\nfalse",
+   "id": "d202"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int temp = 35;\nboolean comfortable = temp >= 18 && temp <= 35;\nboolean extreme = temp < 0 || temp > 35;\nSystem.out.println(comfortable);\nSystem.out.println(extreme);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Work each comparison out separately, then combine. A value can be neither comfortable nor extreme.",
+   "answerPrefix": "",
+   "answer": "true\nfalse",
+   "id": "d203"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int temp = 36;\nboolean comfortable = temp >= 18 && temp <= 35;\nboolean extreme = temp < 0 || temp > 35;\nSystem.out.println(comfortable);\nSystem.out.println(extreme);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Work each comparison out separately, then combine. A value can be neither comfortable nor extreme.",
+   "answerPrefix": "",
+   "answer": "false\ntrue",
+   "id": "d204"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "boolean a = true;\nboolean b = true;\nSystem.out.println(!(a && b));\nSystem.out.println(!a || !b);\nSystem.out.println(!(a || b));\nSystem.out.println(!a && !b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "De Morgan's laws: NOT (a AND b) equals (NOT a) OR (NOT b), and NOT (a OR b) equals (NOT a) AND (NOT b). Lines 1-2 always match, and so do lines 3-4.",
+   "answerPrefix": "",
+   "answer": "false\nfalse\nfalse\nfalse",
+   "id": "d205"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "boolean a = true;\nboolean b = false;\nSystem.out.println(!(a && b));\nSystem.out.println(!a || !b);\nSystem.out.println(!(a || b));\nSystem.out.println(!a && !b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "De Morgan's laws: NOT (a AND b) equals (NOT a) OR (NOT b), and NOT (a OR b) equals (NOT a) AND (NOT b). Lines 1-2 always match, and so do lines 3-4.",
+   "answerPrefix": "",
+   "answer": "true\ntrue\nfalse\nfalse",
+   "id": "d206"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "boolean a = false;\nboolean b = false;\nSystem.out.println(!(a && b));\nSystem.out.println(!a || !b);\nSystem.out.println(!(a || b));\nSystem.out.println(!a && !b);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "De Morgan's laws: NOT (a AND b) equals (NOT a) OR (NOT b), and NOT (a OR b) equals (NOT a) AND (NOT b). Lines 1-2 always match, and so do lines 3-4.",
+   "answerPrefix": "",
+   "answer": "true\ntrue\ntrue\ntrue",
+   "id": "d207"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int n = 4;\nboolean even = n % 2 == 0;\nboolean small = n < 5;\nSystem.out.println(even && small);\nSystem.out.println(even || small);\nSystem.out.println(even != small);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Compute each boolean first. != between two booleans is true exactly when they differ.",
+   "answerPrefix": "",
+   "answer": "true\ntrue\nfalse",
+   "id": "d208"
+  },
+  {
+   "unit": "07",
+   "kind": "predict",
+   "code": "int n = 7;\nboolean even = n % 2 == 0;\nboolean small = n < 5;\nSystem.out.println(even && small);\nSystem.out.println(even || small);\nSystem.out.println(even != small);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Compute each boolean first. != between two booleans is true exactly when they differ.",
+   "answerPrefix": "",
+   "answer": "false\nfalse\nfalse",
+   "id": "d209"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int x = 5;\nint y = 5;\nif (x > 0) {\n    if (y > 0) {\n        System.out.println(\"both positive\");\n    } else {\n        System.out.println(\"only x\");\n    }\n} else if (y > 0) {\n    System.out.println(\"only y\");\n} else {\n    System.out.println(\"neither\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Follow one path: the outer test chooses a branch, and only then is the inner test checked.",
+   "answerPrefix": "",
+   "answer": "both positive",
+   "id": "d210"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int x = 5;\nint y = -1;\nif (x > 0) {\n    if (y > 0) {\n        System.out.println(\"both positive\");\n    } else {\n        System.out.println(\"only x\");\n    }\n} else if (y > 0) {\n    System.out.println(\"only y\");\n} else {\n    System.out.println(\"neither\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Follow one path: the outer test chooses a branch, and only then is the inner test checked.",
+   "answerPrefix": "",
+   "answer": "only x",
+   "id": "d211"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int x = -2;\nint y = 3;\nif (x > 0) {\n    if (y > 0) {\n        System.out.println(\"both positive\");\n    } else {\n        System.out.println(\"only x\");\n    }\n} else if (y > 0) {\n    System.out.println(\"only y\");\n} else {\n    System.out.println(\"neither\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Follow one path: the outer test chooses a branch, and only then is the inner test checked.",
+   "answerPrefix": "",
+   "answer": "only y",
+   "id": "d212"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int x = -2;\nint y = -3;\nif (x > 0) {\n    if (y > 0) {\n        System.out.println(\"both positive\");\n    } else {\n        System.out.println(\"only x\");\n    }\n} else if (y > 0) {\n    System.out.println(\"only y\");\n} else {\n    System.out.println(\"neither\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Follow one path: the outer test chooses a branch, and only then is the inner test checked.",
+   "answerPrefix": "",
+   "answer": "neither",
+   "id": "d213"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int x = 5;\nint y = -1;\nif (x > 0)\n    if (y > 0)\n        System.out.println(\"A\");\nelse\n    System.out.println(\"B\");\nSystem.out.println(\"end\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Dangling else: without braces, an else belongs to the nearest if, here (y > 0), whatever the indentation suggests. Braces remove the doubt.",
+   "answerPrefix": "",
+   "answer": "B\nend",
+   "id": "d214"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int x = -5;\nint y = -1;\nif (x > 0)\n    if (y > 0)\n        System.out.println(\"A\");\nelse\n    System.out.println(\"B\");\nSystem.out.println(\"end\");",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Dangling else: without braces, an else belongs to the nearest if, here (y > 0), whatever the indentation suggests. Braces remove the doubt.",
+   "answerPrefix": "",
+   "answer": "end",
+   "id": "d215"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int age = 12;\nString group;\nif (age < 13) {\n    group = \"child\";\n} else if (age <= 19) {\n    group = \"teen\";\n} else {\n    group = \"adult\";\n}\nSystem.out.println(group);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Check both edges of the middle band: 13 and 19 are teen; 12 and 20 are not.",
+   "answerPrefix": "",
+   "answer": "child",
+   "id": "d216"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int age = 13;\nString group;\nif (age < 13) {\n    group = \"child\";\n} else if (age <= 19) {\n    group = \"teen\";\n} else {\n    group = \"adult\";\n}\nSystem.out.println(group);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Check both edges of the middle band: 13 and 19 are teen; 12 and 20 are not.",
+   "answerPrefix": "",
+   "answer": "teen",
+   "id": "d217"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int age = 19;\nString group;\nif (age < 13) {\n    group = \"child\";\n} else if (age <= 19) {\n    group = \"teen\";\n} else {\n    group = \"adult\";\n}\nSystem.out.println(group);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Check both edges of the middle band: 13 and 19 are teen; 12 and 20 are not.",
+   "answerPrefix": "",
+   "answer": "teen",
+   "id": "d218"
+  },
+  {
+   "unit": "08",
+   "kind": "predict",
+   "code": "int age = 20;\nString group;\nif (age < 13) {\n    group = \"child\";\n} else if (age <= 19) {\n    group = \"teen\";\n} else {\n    group = \"adult\";\n}\nSystem.out.println(group);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Check both edges of the middle band: 13 and 19 are teen; 12 and 20 are not.",
+   "answerPrefix": "",
+   "answer": "adult",
+   "id": "d219"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int n = 10;\nint steps = 0;\nwhile (n > 1) {\n    n = n / 2;\n    steps = steps + 1;\n}\nSystem.out.println(steps);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Halving until 1 counts how many times n can be divided by 2. Doubling n adds only about one more step: the idea behind binary search in Block 2.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d220"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int n = 7;\nint steps = 0;\nwhile (n > 1) {\n    n = n / 2;\n    steps = steps + 1;\n}\nSystem.out.println(steps);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Halving until 1 counts how many times n can be divided by 2. Doubling n adds only about one more step: the idea behind binary search in Block 2.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d221"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int n = 1;\nint steps = 0;\nwhile (n > 1) {\n    n = n / 2;\n    steps = steps + 1;\n}\nSystem.out.println(steps);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Halving until 1 counts how many times n can be divided by 2. Doubling n adds only about one more step: the idea behind binary search in Block 2.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d222"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int total = 0;\nint next = 1;\nwhile (total < 10) {\n    total = total + next;\n    next = next + 1;\n}\nSystem.out.println(total);\nSystem.out.println(next);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The loop stops the first time total reaches the target. Trace total and next together, and remember the final false test.",
+   "answerPrefix": "",
+   "answer": "10\n5",
+   "id": "d223"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int total = 0;\nint next = 1;\nwhile (total < 1) {\n    total = total + next;\n    next = next + 1;\n}\nSystem.out.println(total);\nSystem.out.println(next);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The loop stops the first time total reaches the target. Trace total and next together, and remember the final false test.",
+   "answerPrefix": "",
+   "answer": "1\n2",
+   "id": "d224"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int total = 0;\nint next = 1;\nwhile (total < 0) {\n    total = total + next;\n    next = next + 1;\n}\nSystem.out.println(total);\nSystem.out.println(next);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The loop stops the first time total reaches the target. Trace total and next together, and remember the final false test.",
+   "answerPrefix": "",
+   "answer": "0\n1",
+   "id": "d225"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int left = 20;\nwhile (left > 0) {\n    System.out.println(left);\n    left = left - 3;\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The loop stops as soon as left is 0 or below, so the last printed value is the last positive one.",
+   "answerPrefix": "",
+   "answer": "20\n17\n14\n11\n8\n5\n2",
+   "id": "d226"
+  },
+  {
+   "unit": "11",
+   "kind": "predict",
+   "code": "int left = 9;\nwhile (left > 0) {\n    System.out.println(left);\n    left = left - 9;\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The loop stops as soon as left is 0 or below, so the last printed value is the last positive one.",
+   "answerPrefix": "",
+   "answer": "9",
+   "id": "d227"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0, stops before 3: exactly 3 visits. This is the most common counted loop.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d228"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i <= 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0 and includes 3: one extra visit. This is the classic off-by-one.",
+   "answerPrefix": "",
+   "answer": "4",
+   "id": "d229"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i <= 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 and includes 3: exactly 3 visits.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d230"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i < 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 but stops before 3: one visit short.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d231"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 3; i > 0; i = i - 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Counts down from 3 to 1: 3 visits.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d232"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 3; i = i + 2) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Steps of 2 visit 0, 2, 4, ... while below 3.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d233"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 3; i < 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "The first test is already false, so the body never runs.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d234"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 10; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0, stops before 10: exactly 10 visits. This is the most common counted loop.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d235"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i <= 10; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 0 and includes 10: one extra visit. This is the classic off-by-one.",
+   "answerPrefix": "",
+   "answer": "11",
+   "id": "d236"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i <= 10; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 and includes 10: exactly 10 visits.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d237"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 1; i < 10; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Starts at 1 but stops before 10: one visit short.",
+   "answerPrefix": "",
+   "answer": "9",
+   "id": "d238"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 10; i > 0; i = i - 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Counts down from 10 to 1: 10 visits.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d239"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 0; i < 10; i = i + 2) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "Steps of 2 visit 0, 2, 4, ... while below 10.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d240"
+  },
+  {
+   "unit": "12",
+   "kind": "count",
+   "code": "for (int i = 10; i < 3; i = i + 1) {\n    // body\n}",
+   "prompt": "How many times does the body run?",
+   "explanation": "The first test is already false, so the body never runs.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d241"
+  },
+  {
+   "unit": "12",
+   "kind": "predict",
+   "code": "int product = 1;\nfor (int k = 1; k <= 5; k = k + 1) {\n    product = product * 2;\n}\nSystem.out.println(product);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Doubling n times starting from 1 gives 2 to the power n.",
+   "answerPrefix": "",
+   "answer": "32",
+   "id": "d242"
+  },
+  {
+   "unit": "12",
+   "kind": "predict",
+   "code": "for (int k = 5; k >= 1; k = k - 1) {\n    System.out.println(k * k);\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A countdown visits the same values as a count-up, in reverse order.",
+   "answerPrefix": "",
+   "answer": "25\n16\n9\n4\n1",
+   "id": "d243"
+  },
+  {
+   "unit": "12",
+   "kind": "predict",
+   "code": "int product = 1;\nfor (int k = 1; k <= 3; k = k + 1) {\n    product = product * 2;\n}\nSystem.out.println(product);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Doubling n times starting from 1 gives 2 to the power n.",
+   "answerPrefix": "",
+   "answer": "8",
+   "id": "d244"
+  },
+  {
+   "unit": "12",
+   "kind": "predict",
+   "code": "for (int k = 3; k >= 1; k = k - 1) {\n    System.out.println(k * k);\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A countdown visits the same values as a count-up, in reverse order.",
+   "answerPrefix": "",
+   "answer": "9\n4\n1",
+   "id": "d245"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int value = 0;\nint count = 0;\nwhile (value != 0) {\n    count = count + 1;\n    value = value - 1;\n}\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A loop that tests before the body runs zero times when the first value is already the stop value.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d246"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int value = 0;\nint count = 0;\ndo {\n    count = count + 1;\n    value = value - 1;\n} while (value > 0);\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "do/while counts at least once, even when the first value should stop it. Choose do/while only when one visit is always correct.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d247"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int value = 4;\nint count = 0;\nwhile (value != 0) {\n    count = count + 1;\n    value = value - 1;\n}\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "A loop that tests before the body runs zero times when the first value is already the stop value.",
+   "answerPrefix": "",
+   "answer": "4",
+   "id": "d248"
+  },
+  {
+   "unit": "13",
+   "kind": "predict",
+   "code": "int value = 4;\nint count = 0;\ndo {\n    count = count + 1;\n    value = value - 1;\n} while (value > 0);\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "do/while counts at least once, even when the first value should stop it. Choose do/while only when one visit is always correct.",
+   "answerPrefix": "",
+   "answer": "4",
+   "id": "d249"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 3; r = r + 1) {\n    for (int c = 0; c <= r; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "Row r runs r times: 1 + 2 + ... + n.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d250"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 3; r = r + 1) {\n    for (int c = 0; c < 3; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "Every row runs n times: n * n.",
+   "answerPrefix": "",
+   "answer": "9",
+   "id": "d251"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 3; r = r + 1) {\n    for (int c = r; c < 3; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "Row r starts at c = r, so it runs n - r times: n + (n - 1) + ... + 1.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d252"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 4; r = r + 1) {\n    for (int c = 0; c <= r; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "Row r runs r times: 1 + 2 + ... + n.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d253"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 4; r = r + 1) {\n    for (int c = 0; c < 4; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "Every row runs n times: n * n.",
+   "answerPrefix": "",
+   "answer": "16",
+   "id": "d254"
+  },
+  {
+   "unit": "14",
+   "kind": "count",
+   "code": "for (int r = 0; r < 4; r = r + 1) {\n    for (int c = r; c < 4; c = c + 1) {\n        // body\n    }\n}",
+   "prompt": "How many times does the inner body run?",
+   "explanation": "Row r starts at c = r, so it runs n - r times: n + (n - 1) + ... + 1.",
+   "answerPrefix": "",
+   "answer": "10",
+   "id": "d255"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "for (int r = 1; r <= 3; r = r + 1) {\n    String line = \"\";\n    for (int c = 1; c <= r; c = c + 1) {\n        line = line + c;\n    }\n    System.out.println(line);\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "line starts empty on every row and joins one number per inner visit. + with a String joins rather than adds.",
+   "answerPrefix": "",
+   "answer": "1\n12\n123",
+   "id": "d256"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "for (int r = 1; r <= 2; r = r + 1) {\n    String line = \"\";\n    for (int c = 1; c <= r; c = c + 1) {\n        line = line + c;\n    }\n    System.out.println(line);\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "line starts empty on every row and joins one number per inner visit. + with a String joins rather than adds.",
+   "answerPrefix": "",
+   "answer": "1\n12",
+   "id": "d257"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "int total = 0;\nfor (int k = 1; k <= 5; k = k + 1) {\n    if (k % 2 == 0) {\n        continue;\n    }\n    total = total + k;\n}\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "continue skips the addition for multiples, but the loop still visits every k.",
+   "answerPrefix": "",
+   "answer": "9",
+   "id": "d258"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "int total = 0;\nfor (int k = 1; k <= 5; k = k + 1) {\n    if (k % 4 == 0) {\n        continue;\n    }\n    total = total + k;\n}\nSystem.out.println(total);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "continue skips the addition for multiples, but the loop still visits every k.",
+   "answerPrefix": "",
+   "answer": "11",
+   "id": "d259"
+  },
+  {
+   "unit": "14",
+   "kind": "predict",
+   "code": "int found = -1;\nfor (int k = 1; k <= 10; k = k + 1) {\n    if (k * k > 20) {\n        found = k;\n        break;\n    }\n}\nSystem.out.println(found);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "break stops at the FIRST match, so later matches are never seen. found keeps that first value.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d260"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int i = 3;\nint j = i++ + i;\nSystem.out.println(j);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "i++ gives 3 and then i becomes 4, so the right operand is 4: 3 + 4. Avoid writing this in real code.",
+   "answerPrefix": "",
+   "answer": "7",
+   "id": "d261"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int i = 3;\nint j = ++i + i;\nSystem.out.println(j);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "++i makes i 4 first, then both operands read 4.",
+   "answerPrefix": "",
+   "answer": "8",
+   "id": "d262"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int x = 5;\nx *= 2 + 3;\nSystem.out.println(x);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The whole right side is evaluated first: x = x * (2 + 3).",
+   "answerPrefix": "",
+   "answer": "25",
+   "id": "d263"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int x = 17;\nx %= 5;\nSystem.out.println(x);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "x %= 5 means x = x % 5.",
+   "answerPrefix": "",
+   "answer": "2",
+   "id": "d264"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int count = 0;\nfor (int k = 0; k < 4; k++) {\n    count += k;\n}\nSystem.out.println(count);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "k is 0, 1, 2, 3, and += adds each.",
+   "answerPrefix": "",
+   "answer": "6",
+   "id": "d265"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int a = 4;\nint b = 9;\nint larger = a > b ? a : b;\nSystem.out.println(larger);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The ternary picks a if a > b is true, otherwise b.",
+   "answerPrefix": "",
+   "answer": "9",
+   "id": "d266"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int n = 0;\nString word = n == 1 ? \"item\" : \"items\";\nSystem.out.println(n);\nSystem.out.println(word);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Only exactly 1 is singular; 0 is plural in English.",
+   "answerPrefix": "",
+   "answer": "0\nitems",
+   "id": "d267"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int level = 2;\nswitch (level) {\n    case 1:\n    case 2:\n        System.out.println(\"strong\");\n        break;\n    case 3:\n    case 4:\n        System.out.println(\"pass\");\n    default:\n        System.out.println(\"check\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Stacked cases share one body. The body for 3 and 4 has no break, so it falls through into default as well.",
+   "answerPrefix": "",
+   "answer": "strong",
+   "id": "d268"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int level = 4;\nswitch (level) {\n    case 1:\n    case 2:\n        System.out.println(\"strong\");\n        break;\n    case 3:\n    case 4:\n        System.out.println(\"pass\");\n    default:\n        System.out.println(\"check\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Stacked cases share one body. The body for 3 and 4 has no break, so it falls through into default as well.",
+   "answerPrefix": "",
+   "answer": "pass\ncheck",
+   "id": "d269"
+  },
+  {
+   "unit": "19",
+   "kind": "predict",
+   "code": "int level = 5;\nswitch (level) {\n    case 1:\n    case 2:\n        System.out.println(\"strong\");\n        break;\n    case 3:\n    case 4:\n        System.out.println(\"pass\");\n    default:\n        System.out.println(\"check\");\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Stacked cases share one body. The body for 3 and 4 has no break, so it falls through into default as well.",
+   "answerPrefix": "",
+   "answer": "check",
+   "id": "d270"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "char c = 'a';\nSystem.out.println((char) (c - 32));",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Lower-case letters are 32 code units after upper-case ones in the basic Latin range, so 'a' - 32 is 'A'.",
+   "answerPrefix": "",
+   "answer": "A",
+   "id": "d271"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "char c = 'z';\nSystem.out.println(c - 'a' + 1);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "'z' - 'a' is 25, so this gives the letter's position in the alphabet: 26.",
+   "answerPrefix": "",
+   "answer": "26",
+   "id": "d272"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println('A' + 'B');",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Two chars added with + are numbers (65 + 66), not text.",
+   "answerPrefix": "",
+   "answer": "131",
+   "id": "d273"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(5 & 1);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "x & 1 keeps only the lowest bit: 1 for odd numbers, 0 for even.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d274"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(12 & 1);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "12 is even, so its lowest bit is 0.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d275"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(~0);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "~ flips every bit; all ones in two's complement is -1.",
+   "answerPrefix": "",
+   "answer": "-1",
+   "id": "d276"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "System.out.println(3 << 2);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Shifting left by 2 multiplies by 4.",
+   "answerPrefix": "",
+   "answer": "12",
+   "id": "d277"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "int flags = 0;\nflags = flags | 4;\nflags = flags | 1;\nSystem.out.println(flags);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "| switches bits on: 100 | 001 = 101, which is 5.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d278"
+  },
+  {
+   "unit": "20",
+   "kind": "predict",
+   "code": "int flags = 7;\nflags = flags & ~2;\nSystem.out.println(flags);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "& ~2 switches bit 2 off: 111 becomes 101.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d279"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 1234;\nint reversed = 0;\nwhile (n > 0) {\n    reversed = reversed * 10 + n % 10;\n    n = n / 10;\n}\nSystem.out.println(reversed);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each step moves the last digit of n onto the end of reversed. This reverses a sequence without storing it. A trailing zero disappears, because 0709 is just 709.",
+   "answerPrefix": "",
+   "answer": "4321",
+   "id": "d280"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 907;\nint reversed = 0;\nwhile (n > 0) {\n    reversed = reversed * 10 + n % 10;\n    n = n / 10;\n}\nSystem.out.println(reversed);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each step moves the last digit of n onto the end of reversed. This reverses a sequence without storing it. A trailing zero disappears, because 0709 is just 709.",
+   "answerPrefix": "",
+   "answer": "709",
+   "id": "d281"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 5;\nint reversed = 0;\nwhile (n > 0) {\n    reversed = reversed * 10 + n % 10;\n    n = n / 10;\n}\nSystem.out.println(reversed);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Each step moves the last digit of n onto the end of reversed. This reverses a sequence without storing it. A trailing zero disappears, because 0709 is just 709.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d282"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 0;\nint digits = 1;\nwhile (n >= 10) {\n    n = n / 10;\n    digits++;\n}\nSystem.out.println(digits);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Starting at 1 handles 0, which has one digit. Each division removes one more digit.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d283"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 9;\nint digits = 1;\nwhile (n >= 10) {\n    n = n / 10;\n    digits++;\n}\nSystem.out.println(digits);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Starting at 1 handles 0, which has one digit. Each division removes one more digit.",
+   "answerPrefix": "",
+   "answer": "1",
+   "id": "d284"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 10000;\nint digits = 1;\nwhile (n >= 10) {\n    n = n / 10;\n    digits++;\n}\nSystem.out.println(digits);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Starting at 1 handles 0, which has one digit. Each division removes one more digit.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d285"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 9;\nboolean prime = n >= 2;\nfor (int d = 2; d * d <= n; d++) {\n    if (n % d == 0) {\n        prime = false;\n        break;\n    }\n}\nSystem.out.println(prime);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Only divisors up to the square root need checking. d * d <= n (not <) matters for squares such as 9 and 25.",
+   "answerPrefix": "",
+   "answer": "false",
+   "id": "d286"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 13;\nboolean prime = n >= 2;\nfor (int d = 2; d * d <= n; d++) {\n    if (n % d == 0) {\n        prime = false;\n        break;\n    }\n}\nSystem.out.println(prime);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Only divisors up to the square root need checking. d * d <= n (not <) matters for squares such as 9 and 25.",
+   "answerPrefix": "",
+   "answer": "true",
+   "id": "d287"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int n = 25;\nboolean prime = n >= 2;\nfor (int d = 2; d * d <= n; d++) {\n    if (n % d == 0) {\n        prime = false;\n        break;\n    }\n}\nSystem.out.println(prime);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Only divisors up to the square root need checking. d * d <= n (not <) matters for squares such as 9 and 25.",
+   "answerPrefix": "",
+   "answer": "false",
+   "id": "d288"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 12;\nint b = 18;\nint steps = 0;\nwhile (a != b) {\n    if (a > b) {\n        a = a - b;\n    } else {\n        b = b - a;\n    }\n    steps++;\n}\nSystem.out.println(a);\nSystem.out.println(steps);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "GCD by subtraction: replace the larger value with the difference. It gives the same answer as the modulo version, in more steps.",
+   "answerPrefix": "",
+   "answer": "6\n2",
+   "id": "d289"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 7;\nint b = 21;\nint steps = 0;\nwhile (a != b) {\n    if (a > b) {\n        a = a - b;\n    } else {\n        b = b - a;\n    }\n    steps++;\n}\nSystem.out.println(a);\nSystem.out.println(steps);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "GCD by subtraction: replace the larger value with the difference. It gives the same answer as the modulo version, in more steps.",
+   "answerPrefix": "",
+   "answer": "7\n2",
+   "id": "d290"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 9;\nint b = 4;\nint steps = 0;\nwhile (a != b) {\n    if (a > b) {\n        a = a - b;\n    } else {\n        b = b - a;\n    }\n    steps++;\n}\nSystem.out.println(a);\nSystem.out.println(steps);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "GCD by subtraction: replace the larger value with the difference. It gives the same answer as the modulo version, in more steps.",
+   "answerPrefix": "",
+   "answer": "1\n5",
+   "id": "d291"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "for (int k = 9; k <= 15; k++) {\n    if (k % 15 == 0) {\n        System.out.println(\"FizzBuzz\");\n    } else if (k % 3 == 0) {\n        System.out.println(\"Fizz\");\n    } else if (k % 5 == 0) {\n        System.out.println(\"Buzz\");\n    } else {\n        System.out.println(k);\n    }\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The 15 test must come first. If the 3 test came first, 15 would print Fizz and the FizzBuzz branch would never run.",
+   "answerPrefix": "",
+   "answer": "Fizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+   "id": "d292"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "for (int k = 1; k <= 5; k++) {\n    if (k % 15 == 0) {\n        System.out.println(\"FizzBuzz\");\n    } else if (k % 3 == 0) {\n        System.out.println(\"Fizz\");\n    } else if (k % 5 == 0) {\n        System.out.println(\"Buzz\");\n    } else {\n        System.out.println(k);\n    }\n}",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "The 15 test must come first. If the 3 test came first, 15 would print Fizz and the FizzBuzz branch would never run.",
+   "answerPrefix": "",
+   "answer": "1\n2\nFizz\n4\nBuzz",
+   "id": "d293"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 4;\nint b = 9;\nint c = 2;\nint max = a;\nif (b > max) {\n    max = b;\n}\nif (c > max) {\n    max = c;\n}\nSystem.out.println(max);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Start with the first value as the best so far, then let each later value replace it only if it is larger.",
+   "answerPrefix": "",
+   "answer": "9",
+   "id": "d294"
+  },
+  {
+   "unit": "21",
+   "kind": "predict",
+   "code": "int a = 5;\nint b = 5;\nint c = 1;\nint max = a;\nif (b > max) {\n    max = b;\n}\nif (c > max) {\n    max = c;\n}\nSystem.out.println(max);",
+   "prompt": "What does this print? Write every line before you check.",
+   "explanation": "Start with the first value as the best so far, then let each later value replace it only if it is larger.",
+   "answerPrefix": "",
+   "answer": "5",
+   "id": "d295"
+  },
+  {
+   "unit": "04",
+   "kind": "bug",
+   "code": "int eggs = 20;\nint boxes = eggs / 6;\nSystem.out.println(boxes);",
+   "prompt": "Requirement: Print the number of full boxes of 6 needed for 20 eggs, rounding up (should be 4). What does this code actually print, and what is the smallest fix?",
+   "explanation": "Integer division rounds down to 3. Rounding up needs (eggs + 6 - 1) / 6.",
+   "answerPrefix": "",
+   "answer": "3",
+   "id": "d296"
+  },
+  {
+   "unit": "05",
+   "kind": "bug",
+   "code": "int a = 7;\nint b = 8;\ndouble average = (a + b) / 2;\nSystem.out.println(average);",
+   "prompt": "Requirement: Print the average of 7 and 8 (should be 7.5). What does this code actually print, and what is the smallest fix?",
+   "explanation": "(a + b) / 2 is int division before the result is stored. Fix: (a + b) / 2.0, or cast one operand first.",
+   "answerPrefix": "",
+   "answer": "7.0",
+   "id": "d297"
+  },
+  {
+   "unit": "08",
+   "kind": "bug",
+   "code": "int score = 50;\nif (score > 50) {\n    System.out.println(\"pass\");\n} else {\n    System.out.println(\"fail\");\n}",
+   "prompt": "Requirement: Print \"pass\" for 50 or more and \"fail\" otherwise. What does this code actually print, and what is the smallest fix?",
+   "explanation": "> 50 rejects exactly 50. Fix: >= 50. Always test the boundary value the requirement names.",
+   "answerPrefix": "",
+   "answer": "fail",
+   "id": "d298"
+  },
+  {
+   "unit": "12",
+   "kind": "bug",
+   "code": "for (int k = 1; k < 10; k = k + 1) {\n    System.out.println(7 * k);\n}",
+   "prompt": "Requirement: Print the 7 times table from 7 x 1 to 7 x 10 (ten lines). What does this code actually print, and what is the smallest fix?",
+   "explanation": "Only nine lines: 70 is missing. Fix: k <= 10.",
+   "answerPrefix": "",
+   "answer": "7\n14\n21\n28\n35\n42\n49\n56\n63",
+   "id": "d299"
+  },
+  {
+   "unit": "14",
+   "kind": "bug",
+   "code": "for (int r = 1; r <= 3; r = r + 1) {\n    for (int c = 1; c <= 4; c = c + 1) {\n        System.out.print(\"*\");\n    }\n}\nSystem.out.println();",
+   "prompt": "Requirement: Print 3 rows of exactly 4 stars. What does this code actually print, and what is the smallest fix?",
+   "explanation": "The println is outside the outer loop, so all 12 stars land on one line. Move it inside the outer loop, after the inner loop.",
+   "answerPrefix": "",
+   "answer": "************",
+   "id": "d300"
+  },
+  {
+   "unit": "21",
+   "kind": "bug",
+   "code": "int n = 0;\nint digits = 0;\nwhile (n > 0) {\n    n = n / 10;\n    digits++;\n}\nSystem.out.println(digits);",
+   "prompt": "Requirement: Count the digits of 0 (should be 1). What does this code actually print, and what is the smallest fix?",
+   "explanation": "The loop never runs for 0. Fix: start digits at 1 and loop while n >= 10.",
+   "answerPrefix": "",
+   "answer": "0",
+   "id": "d301"
+  }
+ ]
+}

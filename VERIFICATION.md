@@ -1,0 +1,6963 @@
+# Verification
+
+Passed 6903 Java/content/download checks across 189 standalone Java sources. Browser results are recorded separately.
+
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)
+
+- PASS: Published website matches the current lesson content and renderer.
+- PASS: Published teacher notes match their source.
+- PASS: Published missions.css matches the tested source.
+- PASS: Published missions.js matches the tested source.
+- PASS: Published theme.js matches the tested source.
+- PASS: Published app.js matches the tested source.
+- PASS: Published arithmetic.js matches the tested source.
+- PASS: Published lesson-unit.js matches the tested source.
+- PASS: Published boundaries-lab.js matches the tested source.
+- PASS: Published loops-lab.js matches the tested source.
+- PASS: Published for-lab.js matches the tested source.
+- PASS: Published input-loop-lab.js matches the tested source.
+- PASS: Published nested-lab.js matches the tested source.
+- PASS: Published debugger-lab.js matches the tested source.
+- PASS: Published method-lab.js matches the tested source.
+- PASS: Published menu-lab.js matches the tested source.
+- PASS: Published git-lab.js matches the tested source.
+- PASS: Published choices-lab.js matches the tested source.
+- PASS: Published primitive-lab.js matches the tested source.
+- PASS: Published algorithm-lab.js matches the tested source.
+- PASS: Published remote-lab.js matches the tested source.
+- PASS: Published gate-lab.js matches the tested source.
+- PASS: Published style.css matches the tested source.
+- PASS: Published favicon.svg matches the tested source.
+- PASS: Stage 1 hours reconcile to four 120-hour blocks.
+- PASS: Download or asset exists: assets/favicon.svg
+- PASS: Download or asset exists: assets/theme.js
+- PASS: Download or asset exists: assets/style.css
+- PASS: Download or asset exists: assets/missions.css
+- PASS: Navigation target exists: #main
+- PASS: Navigation target exists: #home
+- PASS: Navigation target exists: #home
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #runtime
+- PASS: Navigation target exists: #ide
+- PASS: Navigation target exists: #lesson
+- PASS: Navigation target exists: #arithmetic
+- PASS: Navigation target exists: #types
+- PASS: Navigation target exists: #input
+- PASS: Navigation target exists: #booleans
+- PASS: Navigation target exists: #decisions
+- PASS: Navigation target exists: #boundaries
+- PASS: Navigation target exists: #checkpoint
+- PASS: Navigation target exists: #loops
+- PASS: Navigation target exists: #for-loops
+- PASS: Navigation target exists: #input-loops
+- PASS: Navigation target exists: #nested-loops
+- PASS: Navigation target exists: #debugger
+- PASS: Navigation target exists: #methods
+- PASS: Navigation target exists: #console-integration
+- PASS: Navigation target exists: #git
+- PASS: Navigation target exists: #choices
+- PASS: Navigation target exists: #primitive-output
+- PASS: Navigation target exists: #algorithm-practice
+- PASS: Navigation target exists: #git-sharing
+- PASS: Navigation target exists: #block1-gate
+- PASS: Navigation target exists: #practice
+- PASS: Navigation target exists: #drills
+- PASS: Navigation target exists: #builds
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #downloads
+- PASS: Navigation target exists: #teacher
+- PASS: Navigation target exists: #lesson
+- PASS: Navigation target exists: #setup
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #arithmetic
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #downloads
+- PASS: Navigation target exists: #runtime
+- PASS: Navigation target exists: #ide
+- PASS: Navigation target exists: #lesson
+- PASS: Navigation target exists: #arithmetic
+- PASS: Navigation target exists: #types
+- PASS: Navigation target exists: #input
+- PASS: Navigation target exists: #booleans
+- PASS: Navigation target exists: #decisions
+- PASS: Navigation target exists: #boundaries
+- PASS: Navigation target exists: #checkpoint
+- PASS: Navigation target exists: #loops
+- PASS: Navigation target exists: #for-loops
+- PASS: Navigation target exists: #input-loops
+- PASS: Navigation target exists: #nested-loops
+- PASS: Navigation target exists: #debugger
+- PASS: Navigation target exists: #methods
+- PASS: Navigation target exists: #console-integration
+- PASS: Navigation target exists: #git
+- PASS: Navigation target exists: #choices
+- PASS: Navigation target exists: #primitive-output
+- PASS: Navigation target exists: #algorithm-practice
+- PASS: Navigation target exists: #git-sharing
+- PASS: Navigation target exists: #block1-gate
+- PASS: Navigation target exists: #plan/day-10
+- PASS: Lesson anchor exists: #plan/day-10
+- PASS: Navigation target exists: #plan/day-17
+- PASS: Lesson anchor exists: #plan/day-17
+- PASS: Download or asset exists: downloads/variables-and-assignment-revised.pdf
+- PASS: Navigation target exists: #setup
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #lesson/why
+- PASS: Lesson anchor exists: #lesson/why
+- PASS: Navigation target exists: #lesson/create
+- PASS: Lesson anchor exists: #lesson/create
+- PASS: Navigation target exists: #lesson/read-value
+- PASS: Lesson anchor exists: #lesson/read-value
+- PASS: Navigation target exists: #lesson/replace
+- PASS: Lesson anchor exists: #lesson/replace
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Navigation target exists: #setup
+- PASS: Navigation target exists: #lesson/create
+- PASS: Lesson anchor exists: #lesson/create
+- PASS: Navigation target exists: #lesson/why
+- PASS: Lesson anchor exists: #lesson/why
+- PASS: Navigation target exists: #lesson/read-value
+- PASS: Lesson anchor exists: #lesson/read-value
+- PASS: Navigation target exists: #lesson/create
+- PASS: Lesson anchor exists: #lesson/create
+- PASS: Navigation target exists: #lesson/replace
+- PASS: Lesson anchor exists: #lesson/replace
+- PASS: Navigation target exists: #lesson/read-value
+- PASS: Lesson anchor exists: #lesson/read-value
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #lesson/replace
+- PASS: Lesson anchor exists: #lesson/replace
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #lesson/understand
+- PASS: Lesson anchor exists: #lesson/understand
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #practice
+- PASS: Navigation target exists: #arithmetic
+- PASS: Navigation target exists: #lesson/why
+- PASS: Lesson anchor exists: #lesson/why
+- PASS: Navigation target exists: #lesson/create
+- PASS: Lesson anchor exists: #lesson/create
+- PASS: Navigation target exists: #lesson/read-value
+- PASS: Lesson anchor exists: #lesson/read-value
+- PASS: Navigation target exists: #lesson/replace
+- PASS: Lesson anchor exists: #lesson/replace
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Navigation target exists: #lesson/understand
+- PASS: Lesson anchor exists: #lesson/understand
+- PASS: Navigation target exists: #lesson/example
+- PASS: Lesson anchor exists: #lesson/example
+- PASS: Navigation target exists: #lesson/guided
+- PASS: Lesson anchor exists: #lesson/guided
+- PASS: Navigation target exists: #lesson/independent
+- PASS: Lesson anchor exists: #lesson/independent
+- PASS: Navigation target exists: #lesson/debug
+- PASS: Lesson anchor exists: #lesson/debug
+- PASS: Navigation target exists: #lesson/explain
+- PASS: Lesson anchor exists: #lesson/explain
+- PASS: Navigation target exists: #git/git-setup
+- PASS: Lesson anchor exists: #git/git-setup
+- PASS: Navigation target exists: #runtime
+- PASS: Navigation target exists: #lesson
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #checkpoint/checkpoint-prepare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-prepare
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #lesson/independent
+- PASS: Lesson anchor exists: #lesson/independent
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Download or asset exists: downloads/intellij-missions.md
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Navigation target exists: #arithmetic/arithmetic-remainder
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #input/input-numbers
+- PASS: Lesson anchor exists: #input/input-numbers
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #booleans/booleans-short-circuit
+- PASS: Lesson anchor exists: #booleans/booleans-short-circuit
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #boundaries/boundaries-regression
+- PASS: Lesson anchor exists: #boundaries/boundaries-regression
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #checkpoint/checkpoint-change
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-change
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Navigation target exists: #loops/loops-sum
+- PASS: Lesson anchor exists: #loops/loops-sum
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #input-loops/until-combine
+- PASS: Lesson anchor exists: #input-loops/until-combine
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #nested-loops/nested-scope
+- PASS: Lesson anchor exists: #nested-loops/nested-scope
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #debugger/debug-repair
+- PASS: Lesson anchor exists: #debugger/debug-repair
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #console-integration/console-milestones
+- PASS: Lesson anchor exists: #console-integration/console-milestones
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #primitive-output/primitive-format
+- PASS: Lesson anchor exists: #primitive-output/primitive-format
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Navigation target exists: #block1-gate/gate-gcd
+- PASS: Lesson anchor exists: #block1-gate/gate-gcd
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #arithmetic/arithmetic-review
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-review
+- PASS: Navigation target exists: #types/types-review
+- PASS: Lesson anchor exists: #types/types-review
+- PASS: Navigation target exists: #input/input-review
+- PASS: Lesson anchor exists: #input/input-review
+- PASS: Navigation target exists: #booleans/booleans-review
+- PASS: Lesson anchor exists: #booleans/booleans-review
+- PASS: Navigation target exists: #decisions/decisions-review
+- PASS: Lesson anchor exists: #decisions/decisions-review
+- PASS: Navigation target exists: #boundaries/boundaries-review
+- PASS: Lesson anchor exists: #boundaries/boundaries-review
+- PASS: Navigation target exists: #checkpoint/checkpoint-review
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-review
+- PASS: Navigation target exists: #loops/loops-review
+- PASS: Lesson anchor exists: #loops/loops-review
+- PASS: Navigation target exists: #for-loops/for-review
+- PASS: Lesson anchor exists: #for-loops/for-review
+- PASS: Navigation target exists: #input-loops/until-review
+- PASS: Lesson anchor exists: #input-loops/until-review
+- PASS: Navigation target exists: #nested-loops/nested-review
+- PASS: Lesson anchor exists: #nested-loops/nested-review
+- PASS: Navigation target exists: #methods/methods-review
+- PASS: Lesson anchor exists: #methods/methods-review
+- PASS: Navigation target exists: #debugger/debug-review
+- PASS: Lesson anchor exists: #debugger/debug-review
+- PASS: Navigation target exists: #console-integration/console-review
+- PASS: Lesson anchor exists: #console-integration/console-review
+- PASS: Navigation target exists: #git/git-review
+- PASS: Lesson anchor exists: #git/git-review
+- PASS: Navigation target exists: #choices/choices-review
+- PASS: Lesson anchor exists: #choices/choices-review
+- PASS: Navigation target exists: #primitive-output/primitive-review
+- PASS: Lesson anchor exists: #primitive-output/primitive-review
+- PASS: Navigation target exists: #algorithm-practice/algorithm-review
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-review
+- PASS: Navigation target exists: #git-sharing/sharing-review
+- PASS: Lesson anchor exists: #git-sharing/sharing-review
+- PASS: Navigation target exists: #runtime/runtime-review
+- PASS: Lesson anchor exists: #runtime/runtime-review
+- PASS: Navigation target exists: #ide/ide-review
+- PASS: Lesson anchor exists: #ide/ide-review
+- PASS: Navigation target exists: #builds
+- PASS: Navigation target exists: #drills
+- PASS: Navigation target exists: #block1-gate/gate-review
+- PASS: Lesson anchor exists: #block1-gate/gate-review
+- PASS: Navigation target exists: #setup/thinking-first
+- PASS: Lesson anchor exists: #setup/thinking-first
+- PASS: Navigation target exists: #block1-gate
+- PASS: Download or asset exists: downloads/block-1-readiness-and-pilot.pdf
+- PASS: Download or asset exists: downloads/block-1-concept-ledger.md
+- PASS: Download or asset exists: downloads/block-1-pilot-protocol.md
+- PASS: Download or asset exists: downloads/block-1-pilot-tools.zip
+- PASS: Download or asset exists: downloads/block-1-first-round.md
+- PASS: Download or asset exists: downloads/block-1-independent-gate.pdf
+- PASS: Download or asset exists: downloads/block-1-assessor-guide.pdf
+- PASS: Download or asset exists: downloads/block-1-reasoning-bank.md
+- PASS: Download or asset exists: downloads/how-java-runs.pdf
+- PASS: Download or asset exists: downloads/intellij-errors-and-debugger.pdf
+- PASS: Download or asset exists: downloads/block-1-drills.md
+- PASS: Download or asset exists: downloads/share-a-repository-with-git-remotes.pdf
+- PASS: Download or asset exists: downloads/algorithm-design-and-bounded-practice.pdf
+- PASS: Download or asset exists: downloads/primitive-details-and-output-reference.pdf
+- PASS: Download or asset exists: downloads/readable-updates-and-menu-choices.pdf
+- PASS: Download or asset exists: downloads/save-meaningful-versions-with-git.pdf
+- PASS: Download or asset exists: downloads/variables-and-assignment-revised.pdf
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-marathon-offline.zip
+- PASS: Download or asset exists: downloads/arithmetic-and-integer-division.pdf
+- PASS: Download or asset exists: downloads/types-names-and-conversions.pdf
+- PASS: Download or asset exists: downloads/keyboard-input.pdf
+- PASS: Download or asset exists: downloads/comparisons-and-boolean-expressions.pdf
+- PASS: Download or asset exists: downloads/decisions-with-if-else.pdf
+- PASS: Download or asset exists: downloads/boundaries-and-debugging.pdf
+- PASS: Download or asset exists: downloads/first-independent-checkpoint.pdf
+- PASS: Download or asset exists: downloads/repetition-with-while.pdf
+- PASS: Download or asset exists: downloads/counted-loops-with-for.pdf
+- PASS: Download or asset exists: downloads/input-loops-and-stopping-rules.pdf
+- PASS: Download or asset exists: downloads/nested-loops-and-loop-control.pdf
+- PASS: Download or asset exists: downloads/debugging-loops-with-breakpoints.pdf
+- PASS: Download or asset exists: downloads/console-program-with-methods.pdf
+- PASS: Download or asset exists: downloads/simple-methods-and-parameters.pdf
+- PASS: Navigation target exists: #lesson/why
+- PASS: Lesson anchor exists: #lesson/why
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #checkpoint/checkpoint-recover
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-recover
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Navigation target exists: #block1-gate/gate-compare
+- PASS: Lesson anchor exists: #block1-gate/gate-compare
+- PASS: Navigation target exists: #setup/thinking-first
+- PASS: Lesson anchor exists: #setup/thinking-first
+- PASS: Navigation target exists: #block1-gate
+- PASS: Download or asset exists: downloads/block-1-readiness-and-pilot.pdf
+- PASS: Download or asset exists: downloads/block-1-concept-ledger.md
+- PASS: Download or asset exists: downloads/block-1-pilot-protocol.md
+- PASS: Download or asset exists: downloads/block-1-pilot-tools.zip
+- PASS: Download or asset exists: downloads/block-1-first-round.md
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Download or asset exists: downloads/intellij-missions.md
+- PASS: Download or asset exists: downloads/curriculum-and-teacher-notes.md
+- PASS: Navigation target exists: #plan/day-2
+- PASS: Lesson anchor exists: #plan/day-2
+- PASS: Navigation target exists: #plan/day-8
+- PASS: Lesson anchor exists: #plan/day-8
+- PASS: Download or asset exists: downloads/how-java-runs.pdf
+- PASS: Navigation target exists: #setup/thinking-first
+- PASS: Lesson anchor exists: #setup/thinking-first
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #runtime/runtime-why
+- PASS: Lesson anchor exists: #runtime/runtime-why
+- PASS: Navigation target exists: #runtime/runtime-tools
+- PASS: Lesson anchor exists: #runtime/runtime-tools
+- PASS: Navigation target exists: #runtime/runtime-install
+- PASS: Lesson anchor exists: #runtime/runtime-install
+- PASS: Navigation target exists: #runtime/runtime-compile
+- PASS: Lesson anchor exists: #runtime/runtime-compile
+- PASS: Navigation target exists: #runtime/runtime-bytecode
+- PASS: Lesson anchor exists: #runtime/runtime-bytecode
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #runtime/runtime-errors
+- PASS: Lesson anchor exists: #runtime/runtime-errors
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Navigation target exists: #runtime/runtime-review
+- PASS: Lesson anchor exists: #runtime/runtime-review
+- PASS: Navigation target exists: #setup/thinking-first
+- PASS: Lesson anchor exists: #setup/thinking-first
+- PASS: Navigation target exists: #runtime/runtime-tools
+- PASS: Lesson anchor exists: #runtime/runtime-tools
+- PASS: Navigation target exists: #runtime/runtime-why
+- PASS: Lesson anchor exists: #runtime/runtime-why
+- PASS: Navigation target exists: #runtime/runtime-install
+- PASS: Lesson anchor exists: #runtime/runtime-install
+- PASS: Navigation target exists: #runtime/runtime-tools
+- PASS: Lesson anchor exists: #runtime/runtime-tools
+- PASS: Navigation target exists: #runtime/runtime-compile
+- PASS: Lesson anchor exists: #runtime/runtime-compile
+- PASS: Navigation target exists: #runtime/runtime-install
+- PASS: Lesson anchor exists: #runtime/runtime-install
+- PASS: Navigation target exists: #runtime/runtime-bytecode
+- PASS: Lesson anchor exists: #runtime/runtime-bytecode
+- PASS: Navigation target exists: #runtime/runtime-compile
+- PASS: Lesson anchor exists: #runtime/runtime-compile
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #runtime/runtime-bytecode
+- PASS: Lesson anchor exists: #runtime/runtime-bytecode
+- PASS: Navigation target exists: #runtime/runtime-errors
+- PASS: Lesson anchor exists: #runtime/runtime-errors
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #runtime/runtime-errors
+- PASS: Lesson anchor exists: #runtime/runtime-errors
+- PASS: Navigation target exists: #runtime/runtime-review
+- PASS: Lesson anchor exists: #runtime/runtime-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #ide
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-5
+- PASS: Lesson anchor exists: #plan/day-5
+- PASS: Navigation target exists: #plan/day-10
+- PASS: Lesson anchor exists: #plan/day-10
+- PASS: Download or asset exists: downloads/intellij-errors-and-debugger.pdf
+- PASS: Navigation target exists: #runtime
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #ide/ide-why
+- PASS: Lesson anchor exists: #ide/ide-why
+- PASS: Navigation target exists: #ide/ide-project
+- PASS: Lesson anchor exists: #ide/ide-project
+- PASS: Navigation target exists: #ide/ide-structure
+- PASS: Lesson anchor exists: #ide/ide-structure
+- PASS: Navigation target exists: #ide/ide-run
+- PASS: Lesson anchor exists: #ide/ide-run
+- PASS: Navigation target exists: #ide/ide-errors
+- PASS: Lesson anchor exists: #ide/ide-errors
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #ide/ide-shortcuts
+- PASS: Lesson anchor exists: #ide/ide-shortcuts
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #ide/ide-review
+- PASS: Lesson anchor exists: #ide/ide-review
+- PASS: Navigation target exists: #runtime
+- PASS: Navigation target exists: #ide/ide-project
+- PASS: Lesson anchor exists: #ide/ide-project
+- PASS: Navigation target exists: #ide/ide-why
+- PASS: Lesson anchor exists: #ide/ide-why
+- PASS: Navigation target exists: #ide/ide-structure
+- PASS: Lesson anchor exists: #ide/ide-structure
+- PASS: Navigation target exists: #ide/ide-project
+- PASS: Lesson anchor exists: #ide/ide-project
+- PASS: Navigation target exists: #ide/ide-run
+- PASS: Lesson anchor exists: #ide/ide-run
+- PASS: Navigation target exists: #ide/ide-structure
+- PASS: Lesson anchor exists: #ide/ide-structure
+- PASS: Navigation target exists: #ide/ide-errors
+- PASS: Lesson anchor exists: #ide/ide-errors
+- PASS: Navigation target exists: #ide/ide-run
+- PASS: Lesson anchor exists: #ide/ide-run
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #ide/ide-errors
+- PASS: Lesson anchor exists: #ide/ide-errors
+- PASS: Navigation target exists: #ide/ide-shortcuts
+- PASS: Lesson anchor exists: #ide/ide-shortcuts
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #ide/ide-shortcuts
+- PASS: Lesson anchor exists: #ide/ide-shortcuts
+- PASS: Navigation target exists: #ide/ide-review
+- PASS: Lesson anchor exists: #ide/ide-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #lesson
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-1
+- PASS: Lesson anchor exists: #plan/day-1
+- PASS: Navigation target exists: #plan/day-2
+- PASS: Lesson anchor exists: #plan/day-2
+- PASS: Navigation target exists: #plan/day-3
+- PASS: Lesson anchor exists: #plan/day-3
+- PASS: Navigation target exists: #plan/day-4
+- PASS: Lesson anchor exists: #plan/day-4
+- PASS: Navigation target exists: #plan/day-5
+- PASS: Lesson anchor exists: #plan/day-5
+- PASS: Navigation target exists: #plan/day-6
+- PASS: Lesson anchor exists: #plan/day-6
+- PASS: Navigation target exists: #plan/day-7
+- PASS: Lesson anchor exists: #plan/day-7
+- PASS: Navigation target exists: #plan/day-8
+- PASS: Lesson anchor exists: #plan/day-8
+- PASS: Navigation target exists: #plan/day-9
+- PASS: Lesson anchor exists: #plan/day-9
+- PASS: Navigation target exists: #plan/day-10
+- PASS: Lesson anchor exists: #plan/day-10
+- PASS: Navigation target exists: #plan/day-11
+- PASS: Lesson anchor exists: #plan/day-11
+- PASS: Navigation target exists: #plan/day-12
+- PASS: Lesson anchor exists: #plan/day-12
+- PASS: Navigation target exists: #plan/day-13
+- PASS: Lesson anchor exists: #plan/day-13
+- PASS: Navigation target exists: #plan/day-14
+- PASS: Lesson anchor exists: #plan/day-14
+- PASS: Navigation target exists: #plan/day-15
+- PASS: Lesson anchor exists: #plan/day-15
+- PASS: Navigation target exists: #plan/day-16
+- PASS: Lesson anchor exists: #plan/day-16
+- PASS: Navigation target exists: #plan/day-17
+- PASS: Lesson anchor exists: #plan/day-17
+- PASS: Navigation target exists: #plan/day-18
+- PASS: Lesson anchor exists: #plan/day-18
+- PASS: Navigation target exists: #plan/day-19
+- PASS: Lesson anchor exists: #plan/day-19
+- PASS: Navigation target exists: #plan/day-20
+- PASS: Lesson anchor exists: #plan/day-20
+- PASS: Navigation target exists: #plan/day-21
+- PASS: Lesson anchor exists: #plan/day-21
+- PASS: Navigation target exists: #plan/day-22
+- PASS: Lesson anchor exists: #plan/day-22
+- PASS: Navigation target exists: #plan/day-23
+- PASS: Lesson anchor exists: #plan/day-23
+- PASS: Navigation target exists: #plan/day-24
+- PASS: Lesson anchor exists: #plan/day-24
+- PASS: Navigation target exists: #plan/day-25
+- PASS: Lesson anchor exists: #plan/day-25
+- PASS: Navigation target exists: #plan/day-26
+- PASS: Lesson anchor exists: #plan/day-26
+- PASS: Navigation target exists: #plan/day-27
+- PASS: Lesson anchor exists: #plan/day-27
+- PASS: Navigation target exists: #plan/day-28
+- PASS: Lesson anchor exists: #plan/day-28
+- PASS: Navigation target exists: #plan/day-29
+- PASS: Lesson anchor exists: #plan/day-29
+- PASS: Navigation target exists: #plan/day-30
+- PASS: Lesson anchor exists: #plan/day-30
+- PASS: Navigation target exists: #plan/day-31
+- PASS: Lesson anchor exists: #plan/day-31
+- PASS: Navigation target exists: #plan/day-32
+- PASS: Lesson anchor exists: #plan/day-32
+- PASS: Navigation target exists: #plan/day-33
+- PASS: Lesson anchor exists: #plan/day-33
+- PASS: Navigation target exists: #plan/day-34
+- PASS: Lesson anchor exists: #plan/day-34
+- PASS: Navigation target exists: #plan/day-35
+- PASS: Lesson anchor exists: #plan/day-35
+- PASS: Navigation target exists: #plan/day-36
+- PASS: Lesson anchor exists: #plan/day-36
+- PASS: Navigation target exists: #plan/day-37
+- PASS: Lesson anchor exists: #plan/day-37
+- PASS: Navigation target exists: #plan/day-38
+- PASS: Lesson anchor exists: #plan/day-38
+- PASS: Navigation target exists: #plan/day-39
+- PASS: Lesson anchor exists: #plan/day-39
+- PASS: Navigation target exists: #plan/day-40
+- PASS: Lesson anchor exists: #plan/day-40
+- PASS: Navigation target exists: #plan/day-41
+- PASS: Lesson anchor exists: #plan/day-41
+- PASS: Navigation target exists: #plan/day-42
+- PASS: Lesson anchor exists: #plan/day-42
+- PASS: Navigation target exists: #plan/day-43
+- PASS: Lesson anchor exists: #plan/day-43
+- PASS: Navigation target exists: #plan/day-44
+- PASS: Lesson anchor exists: #plan/day-44
+- PASS: Navigation target exists: #plan/day-45
+- PASS: Lesson anchor exists: #plan/day-45
+- PASS: Navigation target exists: #plan/day-46
+- PASS: Lesson anchor exists: #plan/day-46
+- PASS: Navigation target exists: #plan/day-47
+- PASS: Lesson anchor exists: #plan/day-47
+- PASS: Navigation target exists: #plan/day-48
+- PASS: Lesson anchor exists: #plan/day-48
+- PASS: Navigation target exists: #plan/day-49
+- PASS: Lesson anchor exists: #plan/day-49
+- PASS: Navigation target exists: #plan/day-50
+- PASS: Lesson anchor exists: #plan/day-50
+- PASS: Navigation target exists: #plan/day-51
+- PASS: Lesson anchor exists: #plan/day-51
+- PASS: Navigation target exists: #plan/day-52
+- PASS: Lesson anchor exists: #plan/day-52
+- PASS: Navigation target exists: #plan/day-53
+- PASS: Lesson anchor exists: #plan/day-53
+- PASS: Navigation target exists: #plan/day-54
+- PASS: Lesson anchor exists: #plan/day-54
+- PASS: Navigation target exists: #plan/day-55
+- PASS: Lesson anchor exists: #plan/day-55
+- PASS: Navigation target exists: #plan/day-56
+- PASS: Lesson anchor exists: #plan/day-56
+- PASS: Navigation target exists: #plan/day-57
+- PASS: Lesson anchor exists: #plan/day-57
+- PASS: Navigation target exists: #plan/day-58
+- PASS: Lesson anchor exists: #plan/day-58
+- PASS: Navigation target exists: #plan/day-59
+- PASS: Lesson anchor exists: #plan/day-59
+- PASS: Navigation target exists: #plan/day-60
+- PASS: Lesson anchor exists: #plan/day-60
+- PASS: Navigation target exists: #plan/day-61
+- PASS: Lesson anchor exists: #plan/day-61
+- PASS: Navigation target exists: #plan/day-62
+- PASS: Lesson anchor exists: #plan/day-62
+- PASS: Navigation target exists: #plan/day-63
+- PASS: Lesson anchor exists: #plan/day-63
+- PASS: Navigation target exists: #plan/day-64
+- PASS: Lesson anchor exists: #plan/day-64
+- PASS: Navigation target exists: #plan/day-65
+- PASS: Lesson anchor exists: #plan/day-65
+- PASS: Navigation target exists: #plan/day-66
+- PASS: Lesson anchor exists: #plan/day-66
+- PASS: Navigation target exists: #plan/day-67
+- PASS: Lesson anchor exists: #plan/day-67
+- PASS: Navigation target exists: #plan/day-68
+- PASS: Lesson anchor exists: #plan/day-68
+- PASS: Navigation target exists: #plan/day-69
+- PASS: Lesson anchor exists: #plan/day-69
+- PASS: Navigation target exists: #plan/day-70
+- PASS: Lesson anchor exists: #plan/day-70
+- PASS: Navigation target exists: #plan/day-71
+- PASS: Lesson anchor exists: #plan/day-71
+- PASS: Navigation target exists: #plan/day-72
+- PASS: Lesson anchor exists: #plan/day-72
+- PASS: Navigation target exists: #plan/day-73
+- PASS: Lesson anchor exists: #plan/day-73
+- PASS: Navigation target exists: #plan/day-74
+- PASS: Lesson anchor exists: #plan/day-74
+- PASS: Navigation target exists: #plan/day-75
+- PASS: Lesson anchor exists: #plan/day-75
+- PASS: Navigation target exists: #plan/day-76
+- PASS: Lesson anchor exists: #plan/day-76
+- PASS: Navigation target exists: #plan/day-77
+- PASS: Lesson anchor exists: #plan/day-77
+- PASS: Navigation target exists: #plan/day-78
+- PASS: Lesson anchor exists: #plan/day-78
+- PASS: Navigation target exists: #plan/day-79
+- PASS: Lesson anchor exists: #plan/day-79
+- PASS: Navigation target exists: #plan/day-80
+- PASS: Lesson anchor exists: #plan/day-80
+- PASS: Navigation target exists: #plan/day-81
+- PASS: Lesson anchor exists: #plan/day-81
+- PASS: Navigation target exists: #plan/day-82
+- PASS: Lesson anchor exists: #plan/day-82
+- PASS: Navigation target exists: #plan/day-83
+- PASS: Lesson anchor exists: #plan/day-83
+- PASS: Navigation target exists: #plan/day-84
+- PASS: Lesson anchor exists: #plan/day-84
+- PASS: Navigation target exists: #plan/day-85
+- PASS: Lesson anchor exists: #plan/day-85
+- PASS: Navigation target exists: #plan/day-86
+- PASS: Lesson anchor exists: #plan/day-86
+- PASS: Navigation target exists: #plan/day-87
+- PASS: Lesson anchor exists: #plan/day-87
+- PASS: Navigation target exists: #plan/day-88
+- PASS: Lesson anchor exists: #plan/day-88
+- PASS: Navigation target exists: #plan/day-89
+- PASS: Lesson anchor exists: #plan/day-89
+- PASS: Navigation target exists: #plan/day-90
+- PASS: Lesson anchor exists: #plan/day-90
+- PASS: Navigation target exists: #plan/day-91
+- PASS: Lesson anchor exists: #plan/day-91
+- PASS: Navigation target exists: #plan/day-92
+- PASS: Lesson anchor exists: #plan/day-92
+- PASS: Navigation target exists: #plan/day-93
+- PASS: Lesson anchor exists: #plan/day-93
+- PASS: Navigation target exists: #plan/day-94
+- PASS: Lesson anchor exists: #plan/day-94
+- PASS: Navigation target exists: #plan/day-95
+- PASS: Lesson anchor exists: #plan/day-95
+- PASS: Navigation target exists: #plan/day-96
+- PASS: Lesson anchor exists: #plan/day-96
+- PASS: Navigation target exists: #plan/day-97
+- PASS: Lesson anchor exists: #plan/day-97
+- PASS: Navigation target exists: #plan/day-98
+- PASS: Lesson anchor exists: #plan/day-98
+- PASS: Navigation target exists: #plan/day-99
+- PASS: Lesson anchor exists: #plan/day-99
+- PASS: Navigation target exists: #plan/day-100
+- PASS: Lesson anchor exists: #plan/day-100
+- PASS: Navigation target exists: #plan/day-101
+- PASS: Lesson anchor exists: #plan/day-101
+- PASS: Navigation target exists: #plan/day-102
+- PASS: Lesson anchor exists: #plan/day-102
+- PASS: Navigation target exists: #plan/day-103
+- PASS: Lesson anchor exists: #plan/day-103
+- PASS: Navigation target exists: #plan/day-104
+- PASS: Lesson anchor exists: #plan/day-104
+- PASS: Navigation target exists: #plan/day-105
+- PASS: Lesson anchor exists: #plan/day-105
+- PASS: Navigation target exists: #plan/day-106
+- PASS: Lesson anchor exists: #plan/day-106
+- PASS: Navigation target exists: #plan/day-107
+- PASS: Lesson anchor exists: #plan/day-107
+- PASS: Navigation target exists: #plan/day-108
+- PASS: Lesson anchor exists: #plan/day-108
+- PASS: Navigation target exists: #plan/day-109
+- PASS: Lesson anchor exists: #plan/day-109
+- PASS: Navigation target exists: #plan/day-110
+- PASS: Lesson anchor exists: #plan/day-110
+- PASS: Navigation target exists: #plan/day-111
+- PASS: Lesson anchor exists: #plan/day-111
+- PASS: Navigation target exists: #plan/day-112
+- PASS: Lesson anchor exists: #plan/day-112
+- PASS: Navigation target exists: #plan/day-113
+- PASS: Lesson anchor exists: #plan/day-113
+- PASS: Navigation target exists: #plan/day-114
+- PASS: Lesson anchor exists: #plan/day-114
+- PASS: Navigation target exists: #plan/day-115
+- PASS: Lesson anchor exists: #plan/day-115
+- PASS: Navigation target exists: #plan/day-116
+- PASS: Lesson anchor exists: #plan/day-116
+- PASS: Navigation target exists: #plan/day-117
+- PASS: Lesson anchor exists: #plan/day-117
+- PASS: Navigation target exists: #plan/day-118
+- PASS: Lesson anchor exists: #plan/day-118
+- PASS: Navigation target exists: #plan/day-119
+- PASS: Lesson anchor exists: #plan/day-119
+- PASS: Navigation target exists: #plan/day-120
+- PASS: Lesson anchor exists: #plan/day-120
+- PASS: Download or asset exists: downloads/block-1-120-day-plan.md
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #setup/thinking-selection
+- PASS: Lesson anchor exists: #setup/thinking-selection
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-repetition
+- PASS: Lesson anchor exists: #setup/thinking-repetition
+- PASS: Navigation target exists: #runtime/runtime-why
+- PASS: Lesson anchor exists: #runtime/runtime-why
+- PASS: Navigation target exists: #runtime/runtime-tools
+- PASS: Lesson anchor exists: #runtime/runtime-tools
+- PASS: Navigation target exists: #runtime/runtime-install
+- PASS: Lesson anchor exists: #runtime/runtime-install
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #runtime/runtime-compile
+- PASS: Lesson anchor exists: #runtime/runtime-compile
+- PASS: Navigation target exists: #runtime/runtime-bytecode
+- PASS: Lesson anchor exists: #runtime/runtime-bytecode
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #runtime/runtime-errors
+- PASS: Lesson anchor exists: #runtime/runtime-errors
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Navigation target exists: #git/git-setup
+- PASS: Lesson anchor exists: #git/git-setup
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #runtime/runtime-review
+- PASS: Lesson anchor exists: #runtime/runtime-review
+- PASS: Navigation target exists: #ide/ide-why
+- PASS: Lesson anchor exists: #ide/ide-why
+- PASS: Navigation target exists: #ide/ide-project
+- PASS: Lesson anchor exists: #ide/ide-project
+- PASS: Navigation target exists: #ide/ide-structure
+- PASS: Lesson anchor exists: #ide/ide-structure
+- PASS: Navigation target exists: #ide/ide-run
+- PASS: Lesson anchor exists: #ide/ide-run
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #runtime/runtime-why
+- PASS: Lesson anchor exists: #runtime/runtime-why
+- PASS: Navigation target exists: #runtime/runtime-tools
+- PASS: Lesson anchor exists: #runtime/runtime-tools
+- PASS: Navigation target exists: #runtime/runtime-install
+- PASS: Lesson anchor exists: #runtime/runtime-install
+- PASS: Navigation target exists: #runtime/runtime-compile
+- PASS: Lesson anchor exists: #runtime/runtime-compile
+- PASS: Navigation target exists: #runtime/runtime-bytecode
+- PASS: Lesson anchor exists: #runtime/runtime-bytecode
+- PASS: Navigation target exists: #runtime/runtime-main
+- PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #runtime/runtime-review
+- PASS: Lesson anchor exists: #runtime/runtime-review
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-repetition
+- PASS: Lesson anchor exists: #setup/thinking-repetition
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #ide/ide-errors
+- PASS: Lesson anchor exists: #ide/ide-errors
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #ide/ide-shortcuts
+- PASS: Lesson anchor exists: #ide/ide-shortcuts
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #ide/ide-review
+- PASS: Lesson anchor exists: #ide/ide-review
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #lesson/why
+- PASS: Lesson anchor exists: #lesson/why
+- PASS: Navigation target exists: #lesson/create
+- PASS: Lesson anchor exists: #lesson/create
+- PASS: Navigation target exists: #lesson/read-value
+- PASS: Lesson anchor exists: #lesson/read-value
+- PASS: Navigation target exists: #lesson/replace
+- PASS: Lesson anchor exists: #lesson/replace
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #drills/d003
+- PASS: Lesson anchor exists: #drills/d003
+- PASS: Navigation target exists: #drills/d004
+- PASS: Lesson anchor exists: #drills/d004
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Navigation target exists: #lesson/understand
+- PASS: Lesson anchor exists: #lesson/understand
+- PASS: Navigation target exists: #lesson/example
+- PASS: Lesson anchor exists: #lesson/example
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Navigation target exists: #drills/d005
+- PASS: Lesson anchor exists: #drills/d005
+- PASS: Navigation target exists: #drills/d006
+- PASS: Lesson anchor exists: #drills/d006
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #ide/ide-errors
+- PASS: Lesson anchor exists: #ide/ide-errors
+- PASS: Navigation target exists: #ide/ide-debug
+- PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #ide/ide-shortcuts
+- PASS: Lesson anchor exists: #ide/ide-shortcuts
+- PASS: Navigation target exists: #ide/ide-build
+- PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #ide/ide-review
+- PASS: Lesson anchor exists: #ide/ide-review
+- PASS: Navigation target exists: #lesson/why
+- PASS: Lesson anchor exists: #lesson/why
+- PASS: Navigation target exists: #ide/ide-review
+- PASS: Lesson anchor exists: #ide/ide-review
+- PASS: Navigation target exists: #lesson/explain
+- PASS: Lesson anchor exists: #lesson/explain
+- PASS: Navigation target exists: #drills/d007
+- PASS: Lesson anchor exists: #drills/d007
+- PASS: Navigation target exists: #drills/d008
+- PASS: Lesson anchor exists: #drills/d008
+- PASS: Navigation target exists: #drills/d009
+- PASS: Lesson anchor exists: #drills/d009
+- PASS: Navigation target exists: #drills/d010
+- PASS: Lesson anchor exists: #drills/d010
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d011
+- PASS: Lesson anchor exists: #drills/d011
+- PASS: Navigation target exists: #drills/d161
+- PASS: Lesson anchor exists: #drills/d161
+- PASS: Navigation target exists: #drills/d162
+- PASS: Lesson anchor exists: #drills/d162
+- PASS: Navigation target exists: #drills/d163
+- PASS: Lesson anchor exists: #drills/d163
+- PASS: Navigation target exists: #drills/d164
+- PASS: Lesson anchor exists: #drills/d164
+- PASS: Navigation target exists: #drills/d165
+- PASS: Lesson anchor exists: #drills/d165
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #lesson/guided
+- PASS: Lesson anchor exists: #lesson/guided
+- PASS: Navigation target exists: #lesson/independent
+- PASS: Lesson anchor exists: #lesson/independent
+- PASS: Navigation target exists: #drills/d166
+- PASS: Lesson anchor exists: #drills/d166
+- PASS: Navigation target exists: #drills/d167
+- PASS: Lesson anchor exists: #drills/d167
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #lesson/debug
+- PASS: Lesson anchor exists: #lesson/debug
+- PASS: Navigation target exists: #lesson/explain
+- PASS: Lesson anchor exists: #lesson/explain
+- PASS: Navigation target exists: #arithmetic/arithmetic-purpose
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-purpose
+- PASS: Navigation target exists: #arithmetic/arithmetic-order
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-order
+- PASS: Navigation target exists: #arithmetic/arithmetic-divide
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-divide
+- PASS: Navigation target exists: #drills/d012
+- PASS: Lesson anchor exists: #drills/d012
+- PASS: Navigation target exists: #drills/d013
+- PASS: Lesson anchor exists: #drills/d013
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #arithmetic/arithmetic-remainder
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
+- PASS: Navigation target exists: #arithmetic/arithmetic-run
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-run
+- PASS: Navigation target exists: #arithmetic/arithmetic-remainder
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
+- PASS: Navigation target exists: #drills/d014
+- PASS: Lesson anchor exists: #drills/d014
+- PASS: Navigation target exists: #drills/d015
+- PASS: Lesson anchor exists: #drills/d015
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #arithmetic/arithmetic-review
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-review
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #drills/d016
+- PASS: Lesson anchor exists: #drills/d016
+- PASS: Navigation target exists: #drills/d017
+- PASS: Lesson anchor exists: #drills/d017
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #types/types-values
+- PASS: Lesson anchor exists: #types/types-values
+- PASS: Navigation target exists: #types/types-text
+- PASS: Lesson anchor exists: #types/types-text
+- PASS: Navigation target exists: #types/types-names
+- PASS: Lesson anchor exists: #types/types-names
+- PASS: Navigation target exists: #drills/d036
+- PASS: Lesson anchor exists: #drills/d036
+- PASS: Navigation target exists: #drills/d037
+- PASS: Lesson anchor exists: #drills/d037
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #lesson/guided
+- PASS: Lesson anchor exists: #lesson/guided
+- PASS: Navigation target exists: #lesson/independent
+- PASS: Lesson anchor exists: #lesson/independent
+- PASS: Navigation target exists: #lesson/debug
+- PASS: Lesson anchor exists: #lesson/debug
+- PASS: Navigation target exists: #lesson/explain
+- PASS: Lesson anchor exists: #lesson/explain
+- PASS: Navigation target exists: #arithmetic/arithmetic-purpose
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-purpose
+- PASS: Navigation target exists: #arithmetic/arithmetic-order
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-order
+- PASS: Navigation target exists: #lesson/explain
+- PASS: Lesson anchor exists: #lesson/explain
+- PASS: Navigation target exists: #arithmetic/arithmetic-review
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-review
+- PASS: Navigation target exists: #drills/d018
+- PASS: Lesson anchor exists: #drills/d018
+- PASS: Navigation target exists: #drills/d019
+- PASS: Lesson anchor exists: #drills/d019
+- PASS: Navigation target exists: #drills/d020
+- PASS: Lesson anchor exists: #drills/d020
+- PASS: Navigation target exists: #drills/d021
+- PASS: Lesson anchor exists: #drills/d021
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d296
+- PASS: Lesson anchor exists: #drills/d296
+- PASS: Navigation target exists: #drills/d297
+- PASS: Lesson anchor exists: #drills/d297
+- PASS: Navigation target exists: #drills/d022
+- PASS: Lesson anchor exists: #drills/d022
+- PASS: Navigation target exists: #drills/d023
+- PASS: Lesson anchor exists: #drills/d023
+- PASS: Navigation target exists: #drills/d024
+- PASS: Lesson anchor exists: #drills/d024
+- PASS: Navigation target exists: #drills/d025
+- PASS: Lesson anchor exists: #drills/d025
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Navigation target exists: #types/types-casts
+- PASS: Lesson anchor exists: #types/types-casts
+- PASS: Navigation target exists: #types/types-limits
+- PASS: Lesson anchor exists: #types/types-limits
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Navigation target exists: #drills/d038
+- PASS: Lesson anchor exists: #drills/d038
+- PASS: Navigation target exists: #drills/d039
+- PASS: Lesson anchor exists: #drills/d039
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #types/types-run
+- PASS: Lesson anchor exists: #types/types-run
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #drills/d040
+- PASS: Lesson anchor exists: #drills/d040
+- PASS: Navigation target exists: #drills/d041
+- PASS: Lesson anchor exists: #drills/d041
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #types/types-review
+- PASS: Lesson anchor exists: #types/types-review
+- PASS: Navigation target exists: #input/input-purpose
+- PASS: Lesson anchor exists: #input/input-purpose
+- PASS: Navigation target exists: #input/input-scanner
+- PASS: Lesson anchor exists: #input/input-scanner
+- PASS: Navigation target exists: #drills/d042
+- PASS: Lesson anchor exists: #drills/d042
+- PASS: Navigation target exists: #drills/d043
+- PASS: Lesson anchor exists: #drills/d043
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #input/input-lines
+- PASS: Lesson anchor exists: #input/input-lines
+- PASS: Navigation target exists: #input/input-numbers
+- PASS: Lesson anchor exists: #input/input-numbers
+- PASS: Navigation target exists: #input/input-numbers
+- PASS: Lesson anchor exists: #input/input-numbers
+- PASS: Navigation target exists: #drills/d026
+- PASS: Lesson anchor exists: #drills/d026
+- PASS: Navigation target exists: #drills/d027
+- PASS: Lesson anchor exists: #drills/d027
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #input/input-run
+- PASS: Lesson anchor exists: #input/input-run
+- PASS: Navigation target exists: #input/input-errors
+- PASS: Lesson anchor exists: #input/input-errors
+- PASS: Navigation target exists: #drills/d028
+- PASS: Lesson anchor exists: #drills/d028
+- PASS: Navigation target exists: #drills/d029
+- PASS: Lesson anchor exists: #drills/d029
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Navigation target exists: #types/types-casts
+- PASS: Lesson anchor exists: #types/types-casts
+- PASS: Navigation target exists: #types/types-limits
+- PASS: Lesson anchor exists: #types/types-limits
+- PASS: Navigation target exists: #types/types-run
+- PASS: Lesson anchor exists: #types/types-run
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #types/types-review
+- PASS: Lesson anchor exists: #types/types-review
+- PASS: Navigation target exists: #types/types-review
+- PASS: Lesson anchor exists: #types/types-review
+- PASS: Navigation target exists: #drills/d044
+- PASS: Lesson anchor exists: #drills/d044
+- PASS: Navigation target exists: #drills/d045
+- PASS: Lesson anchor exists: #drills/d045
+- PASS: Navigation target exists: #drills/d046
+- PASS: Lesson anchor exists: #drills/d046
+- PASS: Navigation target exists: #drills/d047
+- PASS: Lesson anchor exists: #drills/d047
+- PASS: Navigation target exists: #drills/d030
+- PASS: Lesson anchor exists: #drills/d030
+- PASS: Navigation target exists: #drills/d031
+- PASS: Lesson anchor exists: #drills/d031
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d190
+- PASS: Lesson anchor exists: #drills/d190
+- PASS: Navigation target exists: #drills/d191
+- PASS: Lesson anchor exists: #drills/d191
+- PASS: Navigation target exists: #drills/d192
+- PASS: Lesson anchor exists: #drills/d192
+- PASS: Navigation target exists: #drills/d193
+- PASS: Lesson anchor exists: #drills/d193
+- PASS: Navigation target exists: #drills/d194
+- PASS: Lesson anchor exists: #drills/d194
+- PASS: Navigation target exists: #drills/d195
+- PASS: Lesson anchor exists: #drills/d195
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #input/input-review
+- PASS: Lesson anchor exists: #input/input-review
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #drills/d032
+- PASS: Lesson anchor exists: #drills/d032
+- PASS: Navigation target exists: #drills/d033
+- PASS: Lesson anchor exists: #drills/d033
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #booleans/booleans-purpose
+- PASS: Lesson anchor exists: #booleans/booleans-purpose
+- PASS: Navigation target exists: #booleans/booleans-boundaries
+- PASS: Lesson anchor exists: #booleans/booleans-boundaries
+- PASS: Navigation target exists: #booleans/booleans-store
+- PASS: Lesson anchor exists: #booleans/booleans-store
+- PASS: Navigation target exists: #booleans/booleans-and
+- PASS: Lesson anchor exists: #booleans/booleans-and
+- PASS: Navigation target exists: #drills/d050
+- PASS: Lesson anchor exists: #drills/d050
+- PASS: Navigation target exists: #drills/d051
+- PASS: Lesson anchor exists: #drills/d051
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #booleans/booleans-or-not
+- PASS: Lesson anchor exists: #booleans/booleans-or-not
+- PASS: Navigation target exists: #booleans/booleans-short-circuit
+- PASS: Lesson anchor exists: #booleans/booleans-short-circuit
+- PASS: Navigation target exists: #booleans/booleans-text
+- PASS: Lesson anchor exists: #booleans/booleans-text
+- PASS: Navigation target exists: #booleans/booleans-short-circuit
+- PASS: Lesson anchor exists: #booleans/booleans-short-circuit
+- PASS: Navigation target exists: #drills/d052
+- PASS: Lesson anchor exists: #drills/d052
+- PASS: Navigation target exists: #drills/d053
+- PASS: Lesson anchor exists: #drills/d053
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #booleans/booleans-run
+- PASS: Lesson anchor exists: #booleans/booleans-run
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #drills/d054
+- PASS: Lesson anchor exists: #drills/d054
+- PASS: Navigation target exists: #drills/d055
+- PASS: Lesson anchor exists: #drills/d055
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #booleans/booleans-review
+- PASS: Lesson anchor exists: #booleans/booleans-review
+- PASS: Navigation target exists: #decisions/decisions-if
+- PASS: Lesson anchor exists: #decisions/decisions-if
+- PASS: Navigation target exists: #decisions/decisions-else
+- PASS: Lesson anchor exists: #decisions/decisions-else
+- PASS: Navigation target exists: #decisions/decisions-trace
+- PASS: Lesson anchor exists: #decisions/decisions-trace
+- PASS: Navigation target exists: #drills/d056
+- PASS: Lesson anchor exists: #drills/d056
+- PASS: Navigation target exists: #drills/d057
+- PASS: Lesson anchor exists: #drills/d057
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #input/input-review
+- PASS: Lesson anchor exists: #input/input-review
+- PASS: Navigation target exists: #booleans/booleans-purpose
+- PASS: Lesson anchor exists: #booleans/booleans-purpose
+- PASS: Navigation target exists: #booleans/booleans-boundaries
+- PASS: Lesson anchor exists: #booleans/booleans-boundaries
+- PASS: Navigation target exists: #booleans/booleans-store
+- PASS: Lesson anchor exists: #booleans/booleans-store
+- PASS: Navigation target exists: #booleans/booleans-and
+- PASS: Lesson anchor exists: #booleans/booleans-and
+- PASS: Navigation target exists: #input/input-review
+- PASS: Lesson anchor exists: #input/input-review
+- PASS: Navigation target exists: #booleans/booleans-review
+- PASS: Lesson anchor exists: #booleans/booleans-review
+- PASS: Navigation target exists: #drills/d058
+- PASS: Lesson anchor exists: #drills/d058
+- PASS: Navigation target exists: #drills/d059
+- PASS: Lesson anchor exists: #drills/d059
+- PASS: Navigation target exists: #drills/d060
+- PASS: Lesson anchor exists: #drills/d060
+- PASS: Navigation target exists: #drills/d061
+- PASS: Lesson anchor exists: #drills/d061
+- PASS: Navigation target exists: #drills/d034
+- PASS: Lesson anchor exists: #drills/d034
+- PASS: Navigation target exists: #drills/d035
+- PASS: Lesson anchor exists: #drills/d035
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d298
+- PASS: Lesson anchor exists: #drills/d298
+- PASS: Navigation target exists: #drills/d062
+- PASS: Lesson anchor exists: #drills/d062
+- PASS: Navigation target exists: #drills/d063
+- PASS: Lesson anchor exists: #drills/d063
+- PASS: Navigation target exists: #drills/d064
+- PASS: Lesson anchor exists: #drills/d064
+- PASS: Navigation target exists: #drills/d065
+- PASS: Lesson anchor exists: #drills/d065
+- PASS: Navigation target exists: #drills/d066
+- PASS: Lesson anchor exists: #drills/d066
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #decisions/decisions-values
+- PASS: Lesson anchor exists: #decisions/decisions-values
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Navigation target exists: #decisions/decisions-independent
+- PASS: Lesson anchor exists: #decisions/decisions-independent
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Navigation target exists: #drills/d067
+- PASS: Lesson anchor exists: #drills/d067
+- PASS: Navigation target exists: #drills/d068
+- PASS: Lesson anchor exists: #drills/d068
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #decisions/decisions-debug
+- PASS: Lesson anchor exists: #decisions/decisions-debug
+- PASS: Navigation target exists: #decisions/decisions-run
+- PASS: Lesson anchor exists: #decisions/decisions-run
+- PASS: Navigation target exists: #drills/d069
+- PASS: Lesson anchor exists: #drills/d069
+- PASS: Navigation target exists: #drills/d070
+- PASS: Lesson anchor exists: #drills/d070
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #decisions/decisions-review
+- PASS: Lesson anchor exists: #decisions/decisions-review
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #drills/d071
+- PASS: Lesson anchor exists: #drills/d071
+- PASS: Navigation target exists: #drills/d072
+- PASS: Lesson anchor exists: #drills/d072
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #boundaries/boundaries-purpose
+- PASS: Lesson anchor exists: #boundaries/boundaries-purpose
+- PASS: Navigation target exists: #boundaries/boundaries-partitions
+- PASS: Lesson anchor exists: #boundaries/boundaries-partitions
+- PASS: Navigation target exists: #boundaries/boundaries-isolate
+- PASS: Lesson anchor exists: #boundaries/boundaries-isolate
+- PASS: Navigation target exists: #boundaries/boundaries-reproduce
+- PASS: Lesson anchor exists: #boundaries/boundaries-reproduce
+- PASS: Navigation target exists: #boundaries/boundaries-trace
+- PASS: Lesson anchor exists: #boundaries/boundaries-trace
+- PASS: Navigation target exists: #drills/d168
+- PASS: Lesson anchor exists: #drills/d168
+- PASS: Navigation target exists: #drills/d169
+- PASS: Lesson anchor exists: #drills/d169
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #boundaries/boundaries-regression
+- PASS: Lesson anchor exists: #boundaries/boundaries-regression
+- PASS: Navigation target exists: #boundaries/boundaries-environment
+- PASS: Lesson anchor exists: #boundaries/boundaries-environment
+- PASS: Navigation target exists: #boundaries/boundaries-regression
+- PASS: Lesson anchor exists: #boundaries/boundaries-regression
+- PASS: Navigation target exists: #drills/d170
+- PASS: Lesson anchor exists: #drills/d170
+- PASS: Navigation target exists: #drills/d171
+- PASS: Lesson anchor exists: #drills/d171
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #decisions/decisions-values
+- PASS: Lesson anchor exists: #decisions/decisions-values
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Navigation target exists: #decisions/decisions-independent
+- PASS: Lesson anchor exists: #decisions/decisions-independent
+- PASS: Navigation target exists: #decisions/decisions-debug
+- PASS: Lesson anchor exists: #decisions/decisions-debug
+- PASS: Navigation target exists: #decisions/decisions-run
+- PASS: Lesson anchor exists: #decisions/decisions-run
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #decisions/decisions-review
+- PASS: Lesson anchor exists: #decisions/decisions-review
+- PASS: Navigation target exists: #drills/d210
+- PASS: Lesson anchor exists: #drills/d210
+- PASS: Navigation target exists: #drills/d211
+- PASS: Lesson anchor exists: #drills/d211
+- PASS: Navigation target exists: #drills/d212
+- PASS: Lesson anchor exists: #drills/d212
+- PASS: Navigation target exists: #drills/d213
+- PASS: Lesson anchor exists: #drills/d213
+- PASS: Navigation target exists: #drills/d172
+- PASS: Lesson anchor exists: #drills/d172
+- PASS: Navigation target exists: #drills/d173
+- PASS: Lesson anchor exists: #drills/d173
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #builds/build-converter
+- PASS: Lesson anchor exists: #builds/build-converter
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d214
+- PASS: Lesson anchor exists: #drills/d214
+- PASS: Navigation target exists: #drills/d215
+- PASS: Lesson anchor exists: #drills/d215
+- PASS: Navigation target exists: #drills/d216
+- PASS: Lesson anchor exists: #drills/d216
+- PASS: Navigation target exists: #drills/d217
+- PASS: Lesson anchor exists: #drills/d217
+- PASS: Navigation target exists: #drills/d218
+- PASS: Lesson anchor exists: #drills/d218
+- PASS: Navigation target exists: #drills/d219
+- PASS: Lesson anchor exists: #drills/d219
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #boundaries/boundaries-evidence
+- PASS: Lesson anchor exists: #boundaries/boundaries-evidence
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #drills/d174
+- PASS: Lesson anchor exists: #drills/d174
+- PASS: Navigation target exists: #drills/d175
+- PASS: Lesson anchor exists: #drills/d175
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #boundaries/boundaries-review
+- PASS: Lesson anchor exists: #boundaries/boundaries-review
+- PASS: Navigation target exists: #checkpoint/checkpoint-prepare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-prepare
+- PASS: Navigation target exists: #checkpoint/checkpoint-read
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-read
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Navigation target exists: #drills/d176
+- PASS: Lesson anchor exists: #drills/d176
+- PASS: Navigation target exists: #drills/d177
+- PASS: Lesson anchor exists: #drills/d177
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #checkpoint/checkpoint-debug
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-debug
+- PASS: Navigation target exists: #checkpoint/checkpoint-compare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-compare
+- PASS: Navigation target exists: #checkpoint/checkpoint-recover
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-recover
+- PASS: Navigation target exists: #drills/d178
+- PASS: Lesson anchor exists: #drills/d178
+- PASS: Navigation target exists: #drills/d179
+- PASS: Lesson anchor exists: #drills/d179
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #checkpoint/checkpoint-change
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-change
+- PASS: Navigation target exists: #checkpoint/checkpoint-review
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-review
+- PASS: Navigation target exists: #loops/loops-purpose
+- PASS: Lesson anchor exists: #loops/loops-purpose
+- PASS: Navigation target exists: #loops/loops-anatomy
+- PASS: Lesson anchor exists: #loops/loops-anatomy
+- PASS: Navigation target exists: #checkpoint/checkpoint-change
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-change
+- PASS: Navigation target exists: #drills/d073
+- PASS: Lesson anchor exists: #drills/d073
+- PASS: Navigation target exists: #drills/d074
+- PASS: Lesson anchor exists: #drills/d074
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #loops/loops-trace
+- PASS: Lesson anchor exists: #loops/loops-trace
+- PASS: Navigation target exists: #loops/loops-stop
+- PASS: Lesson anchor exists: #loops/loops-stop
+- PASS: Navigation target exists: #loops/loops-sum
+- PASS: Lesson anchor exists: #loops/loops-sum
+- PASS: Navigation target exists: #loops/loops-sum
+- PASS: Lesson anchor exists: #loops/loops-sum
+- PASS: Navigation target exists: #drills/d075
+- PASS: Lesson anchor exists: #drills/d075
+- PASS: Navigation target exists: #drills/d076
+- PASS: Lesson anchor exists: #drills/d076
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #boundaries/boundaries-evidence
+- PASS: Lesson anchor exists: #boundaries/boundaries-evidence
+- PASS: Navigation target exists: #boundaries/boundaries-review
+- PASS: Lesson anchor exists: #boundaries/boundaries-review
+- PASS: Navigation target exists: #checkpoint/checkpoint-prepare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-prepare
+- PASS: Navigation target exists: #checkpoint/checkpoint-read
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-read
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Navigation target exists: #boundaries/boundaries-review
+- PASS: Lesson anchor exists: #boundaries/boundaries-review
+- PASS: Navigation target exists: #checkpoint/checkpoint-review
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-review
+- PASS: Navigation target exists: #drills/d077
+- PASS: Lesson anchor exists: #drills/d077
+- PASS: Navigation target exists: #drills/d078
+- PASS: Lesson anchor exists: #drills/d078
+- PASS: Navigation target exists: #drills/d079
+- PASS: Lesson anchor exists: #drills/d079
+- PASS: Navigation target exists: #drills/d080
+- PASS: Lesson anchor exists: #drills/d080
+- PASS: Navigation target exists: #drills/d180
+- PASS: Lesson anchor exists: #drills/d180
+- PASS: Navigation target exists: #drills/d181
+- PASS: Lesson anchor exists: #drills/d181
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #builds/build-grades
+- PASS: Lesson anchor exists: #builds/build-grades
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d154
+- PASS: Lesson anchor exists: #drills/d154
+- PASS: Navigation target exists: #drills/d155
+- PASS: Lesson anchor exists: #drills/d155
+- PASS: Navigation target exists: #drills/d159
+- PASS: Lesson anchor exists: #drills/d159
+- PASS: Navigation target exists: #drills/d081
+- PASS: Lesson anchor exists: #drills/d081
+- PASS: Navigation target exists: #drills/d082
+- PASS: Lesson anchor exists: #drills/d082
+- PASS: Navigation target exists: #drills/d220
+- PASS: Lesson anchor exists: #drills/d220
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #loops/loops-input
+- PASS: Lesson anchor exists: #loops/loops-input
+- PASS: Navigation target exists: #loops/loops-choose
+- PASS: Lesson anchor exists: #loops/loops-choose
+- PASS: Navigation target exists: #drills/d221
+- PASS: Lesson anchor exists: #drills/d221
+- PASS: Navigation target exists: #drills/d222
+- PASS: Lesson anchor exists: #drills/d222
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #loops/loops-test
+- PASS: Lesson anchor exists: #loops/loops-test
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #drills/d223
+- PASS: Lesson anchor exists: #drills/d223
+- PASS: Navigation target exists: #drills/d224
+- PASS: Lesson anchor exists: #drills/d224
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #loops/loops-review
+- PASS: Lesson anchor exists: #loops/loops-review
+- PASS: Navigation target exists: #for-loops/for-purpose
+- PASS: Lesson anchor exists: #for-loops/for-purpose
+- PASS: Navigation target exists: #for-loops/for-header
+- PASS: Lesson anchor exists: #for-loops/for-header
+- PASS: Navigation target exists: #for-loops/for-trace
+- PASS: Lesson anchor exists: #for-loops/for-trace
+- PASS: Navigation target exists: #drills/d083
+- PASS: Lesson anchor exists: #drills/d083
+- PASS: Navigation target exists: #drills/d084
+- PASS: Lesson anchor exists: #drills/d084
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
+- PASS: Navigation target exists: #for-loops/for-scope
+- PASS: Lesson anchor exists: #for-loops/for-scope
+- PASS: Navigation target exists: #for-loops/for-patterns
+- PASS: Lesson anchor exists: #for-loops/for-patterns
+- PASS: Navigation target exists: #for-loops/for-input
+- PASS: Lesson anchor exists: #for-loops/for-input
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
+- PASS: Navigation target exists: #drills/d085
+- PASS: Lesson anchor exists: #drills/d085
+- PASS: Navigation target exists: #drills/d086
+- PASS: Lesson anchor exists: #drills/d086
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #for-loops/for-test
+- PASS: Lesson anchor exists: #for-loops/for-test
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #drills/d087
+- PASS: Lesson anchor exists: #drills/d087
+- PASS: Navigation target exists: #drills/d088
+- PASS: Lesson anchor exists: #drills/d088
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #loops/loops-input
+- PASS: Lesson anchor exists: #loops/loops-input
+- PASS: Navigation target exists: #loops/loops-choose
+- PASS: Lesson anchor exists: #loops/loops-choose
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #loops/loops-test
+- PASS: Lesson anchor exists: #loops/loops-test
+- PASS: Navigation target exists: #loops/loops-review
+- PASS: Lesson anchor exists: #loops/loops-review
+- PASS: Navigation target exists: #for-loops/for-purpose
+- PASS: Lesson anchor exists: #for-loops/for-purpose
+- PASS: Navigation target exists: #loops/loops-review
+- PASS: Lesson anchor exists: #loops/loops-review
+- PASS: Navigation target exists: #for-loops/for-review
+- PASS: Lesson anchor exists: #for-loops/for-review
+- PASS: Navigation target exists: #drills/d089
+- PASS: Lesson anchor exists: #drills/d089
+- PASS: Navigation target exists: #drills/d090
+- PASS: Lesson anchor exists: #drills/d090
+- PASS: Navigation target exists: #drills/d091
+- PASS: Lesson anchor exists: #drills/d091
+- PASS: Navigation target exists: #drills/d092
+- PASS: Lesson anchor exists: #drills/d092
+- PASS: Navigation target exists: #drills/d182
+- PASS: Lesson anchor exists: #drills/d182
+- PASS: Navigation target exists: #drills/d183
+- PASS: Lesson anchor exists: #drills/d183
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d093
+- PASS: Lesson anchor exists: #drills/d093
+- PASS: Navigation target exists: #drills/d094
+- PASS: Lesson anchor exists: #drills/d094
+- PASS: Navigation target exists: #drills/d095
+- PASS: Lesson anchor exists: #drills/d095
+- PASS: Navigation target exists: #drills/d096
+- PASS: Lesson anchor exists: #drills/d096
+- PASS: Navigation target exists: #drills/d151
+- PASS: Lesson anchor exists: #drills/d151
+- PASS: Navigation target exists: #drills/d152
+- PASS: Lesson anchor exists: #drills/d152
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #for-loops/for-review
+- PASS: Lesson anchor exists: #for-loops/for-review
+- PASS: Navigation target exists: #input-loops/until-purpose
+- PASS: Lesson anchor exists: #input-loops/until-purpose
+- PASS: Navigation target exists: #input-loops/until-first
+- PASS: Lesson anchor exists: #input-loops/until-first
+- PASS: Navigation target exists: #input-loops/until-trace
+- PASS: Lesson anchor exists: #input-loops/until-trace
+- PASS: Navigation target exists: #input-loops/until-refresh
+- PASS: Lesson anchor exists: #input-loops/until-refresh
+- PASS: Navigation target exists: #drills/d097
+- PASS: Lesson anchor exists: #drills/d097
+- PASS: Navigation target exists: #drills/d098
+- PASS: Lesson anchor exists: #drills/d098
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #input-loops/until-retry
+- PASS: Lesson anchor exists: #input-loops/until-retry
+- PASS: Navigation target exists: #input-loops/until-do
+- PASS: Lesson anchor exists: #input-loops/until-do
+- PASS: Navigation target exists: #input-loops/until-combine
+- PASS: Lesson anchor exists: #input-loops/until-combine
+- PASS: Navigation target exists: #input-loops/until-combine
+- PASS: Lesson anchor exists: #input-loops/until-combine
+- PASS: Navigation target exists: #drills/d100
+- PASS: Lesson anchor exists: #drills/d100
+- PASS: Navigation target exists: #drills/d101
+- PASS: Lesson anchor exists: #drills/d101
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #input-loops/until-test
+- PASS: Lesson anchor exists: #input-loops/until-test
+- PASS: Navigation target exists: #input-loops/until-review
+- PASS: Lesson anchor exists: #input-loops/until-review
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #drills/d102
+- PASS: Lesson anchor exists: #drills/d102
+- PASS: Navigation target exists: #drills/d103
+- PASS: Lesson anchor exists: #drills/d103
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #nested-loops/nested-purpose
+- PASS: Lesson anchor exists: #nested-loops/nested-purpose
+- PASS: Navigation target exists: #nested-loops/nested-anatomy
+- PASS: Lesson anchor exists: #nested-loops/nested-anatomy
+- PASS: Navigation target exists: #nested-loops/nested-trace
+- PASS: Lesson anchor exists: #nested-loops/nested-trace
+- PASS: Navigation target exists: #nested-loops/nested-scope
+- PASS: Lesson anchor exists: #nested-loops/nested-scope
+- PASS: Navigation target exists: #nested-loops/nested-scope
+- PASS: Lesson anchor exists: #nested-loops/nested-scope
+- PASS: Navigation target exists: #drills/d048
+- PASS: Lesson anchor exists: #drills/d048
+- PASS: Navigation target exists: #drills/d049
+- PASS: Lesson anchor exists: #drills/d049
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #nested-loops/nested-continue
+- PASS: Lesson anchor exists: #nested-loops/nested-continue
+- PASS: Navigation target exists: #nested-loops/nested-break
+- PASS: Lesson anchor exists: #nested-loops/nested-break
+- PASS: Navigation target exists: #nested-loops/nested-nearest
+- PASS: Lesson anchor exists: #nested-loops/nested-nearest
+- PASS: Navigation target exists: #drills/d106
+- PASS: Lesson anchor exists: #drills/d106
+- PASS: Navigation target exists: #drills/d107
+- PASS: Lesson anchor exists: #drills/d107
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #for-loops/for-review
+- PASS: Lesson anchor exists: #for-loops/for-review
+- PASS: Navigation target exists: #input-loops/until-purpose
+- PASS: Lesson anchor exists: #input-loops/until-purpose
+- PASS: Navigation target exists: #input-loops/until-first
+- PASS: Lesson anchor exists: #input-loops/until-first
+- PASS: Navigation target exists: #input-loops/until-trace
+- PASS: Lesson anchor exists: #input-loops/until-trace
+- PASS: Navigation target exists: #input-loops/until-refresh
+- PASS: Lesson anchor exists: #input-loops/until-refresh
+- PASS: Navigation target exists: #input-loops/until-retry
+- PASS: Lesson anchor exists: #input-loops/until-retry
+- PASS: Navigation target exists: #input-loops/until-review
+- PASS: Lesson anchor exists: #input-loops/until-review
+- PASS: Navigation target exists: #drills/d099
+- PASS: Lesson anchor exists: #drills/d099
+- PASS: Navigation target exists: #drills/d104
+- PASS: Lesson anchor exists: #drills/d104
+- PASS: Navigation target exists: #drills/d105
+- PASS: Lesson anchor exists: #drills/d105
+- PASS: Navigation target exists: #drills/d108
+- PASS: Lesson anchor exists: #drills/d108
+- PASS: Navigation target exists: #drills/d184
+- PASS: Lesson anchor exists: #drills/d184
+- PASS: Navigation target exists: #drills/d185
+- PASS: Lesson anchor exists: #drills/d185
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #builds/build-guessing
+- PASS: Lesson anchor exists: #builds/build-guessing
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d109
+- PASS: Lesson anchor exists: #drills/d109
+- PASS: Navigation target exists: #drills/d110
+- PASS: Lesson anchor exists: #drills/d110
+- PASS: Navigation target exists: #drills/d111
+- PASS: Lesson anchor exists: #drills/d111
+- PASS: Navigation target exists: #drills/d153
+- PASS: Lesson anchor exists: #drills/d153
+- PASS: Navigation target exists: #drills/d156
+- PASS: Lesson anchor exists: #drills/d156
+- PASS: Navigation target exists: #drills/d157
+- PASS: Lesson anchor exists: #drills/d157
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #nested-loops/nested-test
+- PASS: Lesson anchor exists: #nested-loops/nested-test
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #drills/d112
+- PASS: Lesson anchor exists: #drills/d112
+- PASS: Navigation target exists: #drills/d113
+- PASS: Lesson anchor exists: #drills/d113
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #nested-loops/nested-review
+- PASS: Lesson anchor exists: #nested-loops/nested-review
+- PASS: Navigation target exists: #debugger/debug-reproduce
+- PASS: Lesson anchor exists: #debugger/debug-reproduce
+- PASS: Navigation target exists: #debugger/debug-setup
+- PASS: Lesson anchor exists: #debugger/debug-setup
+- PASS: Navigation target exists: #debugger/debug-pause
+- PASS: Lesson anchor exists: #debugger/debug-pause
+- PASS: Navigation target exists: #debugger/debug-model
+- PASS: Lesson anchor exists: #debugger/debug-model
+- PASS: Navigation target exists: #drills/d114
+- PASS: Lesson anchor exists: #drills/d114
+- PASS: Navigation target exists: #drills/d115
+- PASS: Lesson anchor exists: #drills/d115
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #debugger/debug-actions
+- PASS: Lesson anchor exists: #debugger/debug-actions
+- PASS: Navigation target exists: #debugger/debug-repair
+- PASS: Lesson anchor exists: #debugger/debug-repair
+- PASS: Navigation target exists: #debugger/debug-identity
+- PASS: Lesson anchor exists: #debugger/debug-identity
+- PASS: Navigation target exists: #debugger/debug-repair
+- PASS: Lesson anchor exists: #debugger/debug-repair
+- PASS: Navigation target exists: #drills/d116
+- PASS: Lesson anchor exists: #drills/d116
+- PASS: Navigation target exists: #drills/d160
+- PASS: Lesson anchor exists: #drills/d160
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #debugger/debug-evidence
+- PASS: Lesson anchor exists: #debugger/debug-evidence
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #drills/d186
+- PASS: Lesson anchor exists: #drills/d186
+- PASS: Navigation target exists: #drills/d187
+- PASS: Lesson anchor exists: #drills/d187
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #debugger/debug-review
+- PASS: Lesson anchor exists: #debugger/debug-review
+- PASS: Navigation target exists: #methods/methods-name
+- PASS: Lesson anchor exists: #methods/methods-name
+- PASS: Navigation target exists: #methods/methods-place
+- PASS: Lesson anchor exists: #methods/methods-place
+- PASS: Navigation target exists: #methods/methods-arguments
+- PASS: Lesson anchor exists: #methods/methods-arguments
+- PASS: Navigation target exists: #drills/d188
+- PASS: Lesson anchor exists: #drills/d188
+- PASS: Navigation target exists: #drills/d189
+- PASS: Lesson anchor exists: #drills/d189
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #nested-loops/nested-test
+- PASS: Lesson anchor exists: #nested-loops/nested-test
+- PASS: Navigation target exists: #nested-loops/nested-review
+- PASS: Lesson anchor exists: #nested-loops/nested-review
+- PASS: Navigation target exists: #debugger/debug-reproduce
+- PASS: Lesson anchor exists: #debugger/debug-reproduce
+- PASS: Navigation target exists: #debugger/debug-setup
+- PASS: Lesson anchor exists: #debugger/debug-setup
+- PASS: Navigation target exists: #debugger/debug-pause
+- PASS: Lesson anchor exists: #debugger/debug-pause
+- PASS: Navigation target exists: #nested-loops/nested-review
+- PASS: Lesson anchor exists: #nested-loops/nested-review
+- PASS: Navigation target exists: #debugger/debug-review
+- PASS: Lesson anchor exists: #debugger/debug-review
+- PASS: Navigation target exists: #drills/d250
+- PASS: Lesson anchor exists: #drills/d250
+- PASS: Navigation target exists: #drills/d251
+- PASS: Lesson anchor exists: #drills/d251
+- PASS: Navigation target exists: #drills/d252
+- PASS: Lesson anchor exists: #drills/d252
+- PASS: Navigation target exists: #drills/d253
+- PASS: Lesson anchor exists: #drills/d253
+- PASS: Navigation target exists: #drills/d196
+- PASS: Lesson anchor exists: #drills/d196
+- PASS: Navigation target exists: #drills/d197
+- PASS: Lesson anchor exists: #drills/d197
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #builds/build-table
+- PASS: Lesson anchor exists: #builds/build-table
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d254
+- PASS: Lesson anchor exists: #drills/d254
+- PASS: Navigation target exists: #drills/d255
+- PASS: Lesson anchor exists: #drills/d255
+- PASS: Navigation target exists: #drills/d300
+- PASS: Lesson anchor exists: #drills/d300
+- PASS: Navigation target exists: #drills/d228
+- PASS: Lesson anchor exists: #drills/d228
+- PASS: Navigation target exists: #drills/d229
+- PASS: Lesson anchor exists: #drills/d229
+- PASS: Navigation target exists: #drills/d230
+- PASS: Lesson anchor exists: #drills/d230
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #methods/methods-trace
+- PASS: Lesson anchor exists: #methods/methods-trace
+- PASS: Navigation target exists: #methods/methods-scope
+- PASS: Lesson anchor exists: #methods/methods-scope
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Navigation target exists: #drills/d198
+- PASS: Lesson anchor exists: #drills/d198
+- PASS: Navigation target exists: #drills/d199
+- PASS: Lesson anchor exists: #drills/d199
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #methods/methods-worked
+- PASS: Lesson anchor exists: #methods/methods-worked
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #drills/d200
+- PASS: Lesson anchor exists: #drills/d200
+- PASS: Navigation target exists: #drills/d201
+- PASS: Lesson anchor exists: #drills/d201
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #methods/methods-change
+- PASS: Lesson anchor exists: #methods/methods-change
+- PASS: Navigation target exists: #methods/methods-review
+- PASS: Lesson anchor exists: #methods/methods-review
+- PASS: Navigation target exists: #console-integration/console-requirement
+- PASS: Lesson anchor exists: #console-integration/console-requirement
+- PASS: Navigation target exists: #console-integration/console-plan
+- PASS: Lesson anchor exists: #console-integration/console-plan
+- PASS: Navigation target exists: #console-integration/console-state
+- PASS: Lesson anchor exists: #console-integration/console-state
+- PASS: Navigation target exists: #drills/d202
+- PASS: Lesson anchor exists: #drills/d202
+- PASS: Navigation target exists: #drills/d203
+- PASS: Lesson anchor exists: #drills/d203
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #console-integration/console-helpers
+- PASS: Lesson anchor exists: #console-integration/console-helpers
+- PASS: Navigation target exists: #console-integration/console-milestones
+- PASS: Lesson anchor exists: #console-integration/console-milestones
+- PASS: Navigation target exists: #console-integration/console-trace
+- PASS: Lesson anchor exists: #console-integration/console-trace
+- PASS: Navigation target exists: #console-integration/console-worked
+- PASS: Lesson anchor exists: #console-integration/console-worked
+- PASS: Navigation target exists: #console-integration/console-milestones
+- PASS: Lesson anchor exists: #console-integration/console-milestones
+- PASS: Navigation target exists: #drills/d204
+- PASS: Lesson anchor exists: #drills/d204
+- PASS: Navigation target exists: #drills/d205
+- PASS: Lesson anchor exists: #drills/d205
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #drills/d206
+- PASS: Lesson anchor exists: #drills/d206
+- PASS: Navigation target exists: #drills/d207
+- PASS: Lesson anchor exists: #drills/d207
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #methods/methods-trace
+- PASS: Lesson anchor exists: #methods/methods-trace
+- PASS: Navigation target exists: #methods/methods-scope
+- PASS: Lesson anchor exists: #methods/methods-scope
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Navigation target exists: #methods/methods-worked
+- PASS: Lesson anchor exists: #methods/methods-worked
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #methods/methods-change
+- PASS: Lesson anchor exists: #methods/methods-change
+- PASS: Navigation target exists: #methods/methods-review
+- PASS: Lesson anchor exists: #methods/methods-review
+- PASS: Navigation target exists: #console-integration/console-review
+- PASS: Lesson anchor exists: #console-integration/console-review
+- PASS: Navigation target exists: #drills/d208
+- PASS: Lesson anchor exists: #drills/d208
+- PASS: Navigation target exists: #drills/d209
+- PASS: Lesson anchor exists: #drills/d209
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d231
+- PASS: Lesson anchor exists: #drills/d231
+- PASS: Navigation target exists: #drills/d232
+- PASS: Lesson anchor exists: #drills/d232
+- PASS: Navigation target exists: #drills/d233
+- PASS: Lesson anchor exists: #drills/d233
+- PASS: Navigation target exists: #drills/d234
+- PASS: Lesson anchor exists: #drills/d234
+- PASS: Navigation target exists: #drills/d235
+- PASS: Lesson anchor exists: #drills/d235
+- PASS: Navigation target exists: #drills/d236
+- PASS: Lesson anchor exists: #drills/d236
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #console-integration/console-debug
+- PASS: Lesson anchor exists: #console-integration/console-debug
+- PASS: Navigation target exists: #console-integration/console-review
+- PASS: Lesson anchor exists: #console-integration/console-review
+- PASS: Navigation target exists: #git/git-purpose
+- PASS: Lesson anchor exists: #git/git-purpose
+- PASS: Navigation target exists: #git/git-setup
+- PASS: Lesson anchor exists: #git/git-setup
+- PASS: Navigation target exists: #drills/d225
+- PASS: Lesson anchor exists: #drills/d225
+- PASS: Navigation target exists: #drills/d226
+- PASS: Lesson anchor exists: #drills/d226
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git/git-init
+- PASS: Lesson anchor exists: #git/git-init
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #git/git-change
+- PASS: Lesson anchor exists: #git/git-change
+- PASS: Navigation target exists: #git/git-inspect
+- PASS: Lesson anchor exists: #git/git-inspect
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #drills/d227
+- PASS: Lesson anchor exists: #drills/d227
+- PASS: Navigation target exists: #drills/d237
+- PASS: Lesson anchor exists: #drills/d237
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git/git-model
+- PASS: Lesson anchor exists: #git/git-model
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #drills/d238
+- PASS: Lesson anchor exists: #drills/d238
+- PASS: Navigation target exists: #drills/d239
+- PASS: Lesson anchor exists: #drills/d239
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git/git-recovery
+- PASS: Lesson anchor exists: #git/git-recovery
+- PASS: Navigation target exists: #git/git-review
+- PASS: Lesson anchor exists: #git/git-review
+- PASS: Navigation target exists: #drills/d240
+- PASS: Lesson anchor exists: #drills/d240
+- PASS: Navigation target exists: #drills/d241
+- PASS: Lesson anchor exists: #drills/d241
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #choices/choices-names
+- PASS: Lesson anchor exists: #choices/choices-names
+- PASS: Navigation target exists: #choices/choices-compound
+- PASS: Lesson anchor exists: #choices/choices-compound
+- PASS: Navigation target exists: #choices/choices-increments
+- PASS: Lesson anchor exists: #choices/choices-increments
+- PASS: Navigation target exists: #drills/d117
+- PASS: Lesson anchor exists: #drills/d117
+- PASS: Navigation target exists: #drills/d118
+- PASS: Lesson anchor exists: #drills/d118
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #console-integration/console-debug
+- PASS: Lesson anchor exists: #console-integration/console-debug
+- PASS: Navigation target exists: #console-integration/console-review
+- PASS: Lesson anchor exists: #console-integration/console-review
+- PASS: Navigation target exists: #git/git-purpose
+- PASS: Lesson anchor exists: #git/git-purpose
+- PASS: Navigation target exists: #git/git-setup
+- PASS: Lesson anchor exists: #git/git-setup
+- PASS: Navigation target exists: #git/git-init
+- PASS: Lesson anchor exists: #git/git-init
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #git/git-review
+- PASS: Lesson anchor exists: #git/git-review
+- PASS: Navigation target exists: #drills/d119
+- PASS: Lesson anchor exists: #drills/d119
+- PASS: Navigation target exists: #drills/d120
+- PASS: Lesson anchor exists: #drills/d120
+- PASS: Navigation target exists: #drills/d121
+- PASS: Lesson anchor exists: #drills/d121
+- PASS: Navigation target exists: #drills/d122
+- PASS: Lesson anchor exists: #drills/d122
+- PASS: Navigation target exists: #drills/d242
+- PASS: Lesson anchor exists: #drills/d242
+- PASS: Navigation target exists: #drills/d243
+- PASS: Lesson anchor exists: #drills/d243
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d130
+- PASS: Lesson anchor exists: #drills/d130
+- PASS: Navigation target exists: #drills/d131
+- PASS: Lesson anchor exists: #drills/d131
+- PASS: Navigation target exists: #drills/d299
+- PASS: Lesson anchor exists: #drills/d299
+- PASS: Navigation target exists: #drills/d123
+- PASS: Lesson anchor exists: #drills/d123
+- PASS: Navigation target exists: #drills/d124
+- PASS: Lesson anchor exists: #drills/d124
+- PASS: Navigation target exists: #drills/d125
+- PASS: Lesson anchor exists: #drills/d125
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #choices/choices-ternary
+- PASS: Lesson anchor exists: #choices/choices-ternary
+- PASS: Navigation target exists: #choices/choices-classic
+- PASS: Lesson anchor exists: #choices/choices-classic
+- PASS: Navigation target exists: #choices/choices-arrows
+- PASS: Lesson anchor exists: #choices/choices-arrows
+- PASS: Navigation target exists: #drills/d126
+- PASS: Lesson anchor exists: #drills/d126
+- PASS: Navigation target exists: #drills/d127
+- PASS: Lesson anchor exists: #drills/d127
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Navigation target exists: #choices/choices-worked
+- PASS: Lesson anchor exists: #choices/choices-worked
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Navigation target exists: #drills/d128
+- PASS: Lesson anchor exists: #drills/d128
+- PASS: Navigation target exists: #drills/d129
+- PASS: Lesson anchor exists: #drills/d129
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #choices/choices-review
+- PASS: Lesson anchor exists: #choices/choices-review
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #drills/d261
+- PASS: Lesson anchor exists: #drills/d261
+- PASS: Navigation target exists: #drills/d262
+- PASS: Lesson anchor exists: #drills/d262
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #primitive-output/primitive-types
+- PASS: Lesson anchor exists: #primitive-output/primitive-types
+- PASS: Navigation target exists: #primitive-output/primitive-literals
+- PASS: Lesson anchor exists: #primitive-output/primitive-literals
+- PASS: Navigation target exists: #primitive-output/primitive-wide
+- PASS: Lesson anchor exists: #primitive-output/primitive-wide
+- PASS: Navigation target exists: #drills/d132
+- PASS: Lesson anchor exists: #drills/d132
+- PASS: Navigation target exists: #drills/d133
+- PASS: Lesson anchor exists: #drills/d133
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #primitive-output/primitive-precision
+- PASS: Lesson anchor exists: #primitive-output/primitive-precision
+- PASS: Navigation target exists: #primitive-output/primitive-text
+- PASS: Lesson anchor exists: #primitive-output/primitive-text
+- PASS: Navigation target exists: #primitive-output/primitive-format
+- PASS: Lesson anchor exists: #primitive-output/primitive-format
+- PASS: Navigation target exists: #primitive-output/primitive-format
+- PASS: Lesson anchor exists: #primitive-output/primitive-format
+- PASS: Navigation target exists: #drills/d134
+- PASS: Lesson anchor exists: #drills/d134
+- PASS: Navigation target exists: #drills/d135
+- PASS: Lesson anchor exists: #drills/d135
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #choices/choices-ternary
+- PASS: Lesson anchor exists: #choices/choices-ternary
+- PASS: Navigation target exists: #choices/choices-classic
+- PASS: Lesson anchor exists: #choices/choices-classic
+- PASS: Navigation target exists: #choices/choices-arrows
+- PASS: Lesson anchor exists: #choices/choices-arrows
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Navigation target exists: #choices/choices-worked
+- PASS: Lesson anchor exists: #choices/choices-worked
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #choices/choices-review
+- PASS: Lesson anchor exists: #choices/choices-review
+- PASS: Navigation target exists: #drills/d136
+- PASS: Lesson anchor exists: #drills/d136
+- PASS: Navigation target exists: #drills/d137
+- PASS: Lesson anchor exists: #drills/d137
+- PASS: Navigation target exists: #drills/d138
+- PASS: Lesson anchor exists: #drills/d138
+- PASS: Navigation target exists: #drills/d139
+- PASS: Lesson anchor exists: #drills/d139
+- PASS: Navigation target exists: #drills/d244
+- PASS: Lesson anchor exists: #drills/d244
+- PASS: Navigation target exists: #drills/d245
+- PASS: Lesson anchor exists: #drills/d245
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d140
+- PASS: Lesson anchor exists: #drills/d140
+- PASS: Navigation target exists: #drills/d263
+- PASS: Lesson anchor exists: #drills/d263
+- PASS: Navigation target exists: #drills/d264
+- PASS: Lesson anchor exists: #drills/d264
+- PASS: Navigation target exists: #drills/d265
+- PASS: Lesson anchor exists: #drills/d265
+- PASS: Navigation target exists: #drills/d266
+- PASS: Lesson anchor exists: #drills/d266
+- PASS: Navigation target exists: #drills/d267
+- PASS: Lesson anchor exists: #drills/d267
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #primitive-output/primitive-escapes
+- PASS: Lesson anchor exists: #primitive-output/primitive-escapes
+- PASS: Navigation target exists: #primitive-output/primitive-input
+- PASS: Lesson anchor exists: #primitive-output/primitive-input
+- PASS: Navigation target exists: #drills/d271
+- PASS: Lesson anchor exists: #drills/d271
+- PASS: Navigation target exists: #drills/d272
+- PASS: Lesson anchor exists: #drills/d272
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #primitive-output/primitive-bits
+- PASS: Lesson anchor exists: #primitive-output/primitive-bits
+- PASS: Navigation target exists: #primitive-output/primitive-worked
+- PASS: Lesson anchor exists: #primitive-output/primitive-worked
+- PASS: Navigation target exists: #drills/d273
+- PASS: Lesson anchor exists: #drills/d273
+- PASS: Navigation target exists: #drills/d274
+- PASS: Lesson anchor exists: #drills/d274
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #drills/d275
+- PASS: Lesson anchor exists: #drills/d275
+- PASS: Navigation target exists: #drills/d276
+- PASS: Lesson anchor exists: #drills/d276
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #primitive-output/primitive-review
+- PASS: Lesson anchor exists: #primitive-output/primitive-review
+- PASS: Navigation target exists: #algorithm-practice/algorithm-plan
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-stream
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-stream
+- PASS: Navigation target exists: #drills/d141
+- PASS: Lesson anchor exists: #drills/d141
+- PASS: Navigation target exists: #drills/d142
+- PASS: Lesson anchor exists: #drills/d142
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-compare
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-compare
+- PASS: Navigation target exists: #algorithm-practice/algorithm-labels
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-labels
+- PASS: Navigation target exists: #drills/d143
+- PASS: Lesson anchor exists: #drills/d143
+- PASS: Navigation target exists: #drills/d144
+- PASS: Lesson anchor exists: #drills/d144
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #primitive-output/primitive-escapes
+- PASS: Lesson anchor exists: #primitive-output/primitive-escapes
+- PASS: Navigation target exists: #primitive-output/primitive-input
+- PASS: Lesson anchor exists: #primitive-output/primitive-input
+- PASS: Navigation target exists: #primitive-output/primitive-bits
+- PASS: Lesson anchor exists: #primitive-output/primitive-bits
+- PASS: Navigation target exists: #primitive-output/primitive-worked
+- PASS: Lesson anchor exists: #primitive-output/primitive-worked
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #primitive-output/primitive-review
+- PASS: Lesson anchor exists: #primitive-output/primitive-review
+- PASS: Navigation target exists: #primitive-output/primitive-review
+- PASS: Lesson anchor exists: #primitive-output/primitive-review
+- PASS: Navigation target exists: #drills/d145
+- PASS: Lesson anchor exists: #drills/d145
+- PASS: Navigation target exists: #drills/d146
+- PASS: Lesson anchor exists: #drills/d146
+- PASS: Navigation target exists: #drills/d147
+- PASS: Lesson anchor exists: #drills/d147
+- PASS: Navigation target exists: #drills/d148
+- PASS: Lesson anchor exists: #drills/d148
+- PASS: Navigation target exists: #drills/d246
+- PASS: Lesson anchor exists: #drills/d246
+- PASS: Navigation target exists: #drills/d247
+- PASS: Lesson anchor exists: #drills/d247
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d149
+- PASS: Lesson anchor exists: #drills/d149
+- PASS: Navigation target exists: #drills/d150
+- PASS: Lesson anchor exists: #drills/d150
+- PASS: Navigation target exists: #drills/d158
+- PASS: Lesson anchor exists: #drills/d158
+- PASS: Navigation target exists: #drills/d277
+- PASS: Lesson anchor exists: #drills/d277
+- PASS: Navigation target exists: #drills/d278
+- PASS: Lesson anchor exists: #drills/d278
+- PASS: Navigation target exists: #drills/d279
+- PASS: Lesson anchor exists: #drills/d279
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Navigation target exists: #algorithm-practice/algorithm-factorial
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-factorial
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Navigation target exists: #drills/d280
+- PASS: Lesson anchor exists: #drills/d280
+- PASS: Navigation target exists: #drills/d281
+- PASS: Lesson anchor exists: #drills/d281
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-prime
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-prime
+- PASS: Navigation target exists: #algorithm-practice/algorithm-gcd
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-gcd
+- PASS: Navigation target exists: #drills/d282
+- PASS: Lesson anchor exists: #drills/d282
+- PASS: Navigation target exists: #drills/d283
+- PASS: Lesson anchor exists: #drills/d283
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-pattern
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-pattern
+- PASS: Navigation target exists: #algorithm-practice/algorithm-exit
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-exit
+- PASS: Navigation target exists: #drills/d284
+- PASS: Lesson anchor exists: #drills/d284
+- PASS: Navigation target exists: #drills/d285
+- PASS: Lesson anchor exists: #drills/d285
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-sequential
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-sequential
+- PASS: Navigation target exists: #algorithm-practice/algorithm-nested
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-nested
+- PASS: Navigation target exists: #drills/d286
+- PASS: Lesson anchor exists: #drills/d286
+- PASS: Navigation target exists: #drills/d287
+- PASS: Lesson anchor exists: #drills/d287
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #algorithm-practice/algorithm-review
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-review
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #drills/d288
+- PASS: Lesson anchor exists: #drills/d288
+- PASS: Navigation target exists: #drills/d289
+- PASS: Lesson anchor exists: #drills/d289
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Navigation target exists: #algorithm-practice/algorithm-factorial
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-factorial
+- PASS: Navigation target exists: #algorithm-practice/algorithm-prime
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-prime
+- PASS: Navigation target exists: #algorithm-practice/algorithm-gcd
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-gcd
+- PASS: Navigation target exists: #algorithm-practice/algorithm-pattern
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-pattern
+- PASS: Navigation target exists: #algorithm-practice/algorithm-exit
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-exit
+- PASS: Navigation target exists: #algorithm-practice/algorithm-review
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-review
+- PASS: Navigation target exists: #drills/d290
+- PASS: Lesson anchor exists: #drills/d290
+- PASS: Navigation target exists: #drills/d291
+- PASS: Lesson anchor exists: #drills/d291
+- PASS: Navigation target exists: #drills/d292
+- PASS: Lesson anchor exists: #drills/d292
+- PASS: Navigation target exists: #drills/d293
+- PASS: Lesson anchor exists: #drills/d293
+- PASS: Navigation target exists: #drills/d248
+- PASS: Lesson anchor exists: #drills/d248
+- PASS: Navigation target exists: #drills/d249
+- PASS: Lesson anchor exists: #drills/d249
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d294
+- PASS: Lesson anchor exists: #drills/d294
+- PASS: Navigation target exists: #drills/d295
+- PASS: Lesson anchor exists: #drills/d295
+- PASS: Navigation target exists: #drills/d301
+- PASS: Lesson anchor exists: #drills/d301
+- PASS: Navigation target exists: #drills/d256
+- PASS: Lesson anchor exists: #drills/d256
+- PASS: Navigation target exists: #drills/d257
+- PASS: Lesson anchor exists: #drills/d257
+- PASS: Navigation target exists: #drills/d258
+- PASS: Lesson anchor exists: #drills/d258
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git-sharing/sharing-purpose
+- PASS: Lesson anchor exists: #git-sharing/sharing-purpose
+- PASS: Navigation target exists: #git-sharing/sharing-prepare
+- PASS: Lesson anchor exists: #git-sharing/sharing-prepare
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #git-sharing/sharing-host
+- PASS: Lesson anchor exists: #git-sharing/sharing-host
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #drills/d259
+- PASS: Lesson anchor exists: #drills/d259
+- PASS: Navigation target exists: #drills/d260
+- PASS: Lesson anchor exists: #drills/d260
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git-sharing/sharing-clone
+- PASS: Lesson anchor exists: #git-sharing/sharing-clone
+- PASS: Navigation target exists: #git-sharing/sharing-change
+- PASS: Lesson anchor exists: #git-sharing/sharing-change
+- PASS: Navigation target exists: #git-sharing/sharing-receive
+- PASS: Lesson anchor exists: #git-sharing/sharing-receive
+- PASS: Navigation target exists: #git-sharing/sharing-model
+- PASS: Lesson anchor exists: #git-sharing/sharing-model
+- PASS: Navigation target exists: #drills/d268
+- PASS: Lesson anchor exists: #drills/d268
+- PASS: Navigation target exists: #drills/d269
+- PASS: Lesson anchor exists: #drills/d269
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git-sharing/sharing-recover
+- PASS: Lesson anchor exists: #git-sharing/sharing-recover
+- PASS: Navigation target exists: #git-sharing/sharing-integrate
+- PASS: Lesson anchor exists: #git-sharing/sharing-integrate
+- PASS: Navigation target exists: #drills/d270
+- PASS: Lesson anchor exists: #drills/d270
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Navigation target exists: #git-sharing/sharing-review
+- PASS: Lesson anchor exists: #git-sharing/sharing-review
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-prepare
+- PASS: Lesson anchor exists: #block1-gate/gate-prepare
+- PASS: Navigation target exists: #block1-gate/gate-runtime
+- PASS: Lesson anchor exists: #block1-gate/gate-runtime
+- PASS: Navigation target exists: #block1-gate/gate-ide
+- PASS: Lesson anchor exists: #block1-gate/gate-ide
+- PASS: Navigation target exists: #block1-gate/gate-gcd
+- PASS: Lesson anchor exists: #block1-gate/gate-gcd
+- PASS: Navigation target exists: #block1-gate/gate-gcd
+- PASS: Lesson anchor exists: #block1-gate/gate-gcd
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #git-sharing/sharing-purpose
+- PASS: Lesson anchor exists: #git-sharing/sharing-purpose
+- PASS: Navigation target exists: #git-sharing/sharing-prepare
+- PASS: Lesson anchor exists: #git-sharing/sharing-prepare
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #git-sharing/sharing-host
+- PASS: Lesson anchor exists: #git-sharing/sharing-host
+- PASS: Navigation target exists: #git-sharing/sharing-clone
+- PASS: Lesson anchor exists: #git-sharing/sharing-clone
+- PASS: Navigation target exists: #git-sharing/sharing-change
+- PASS: Lesson anchor exists: #git-sharing/sharing-change
+- PASS: Navigation target exists: #git-sharing/sharing-review
+- PASS: Lesson anchor exists: #git-sharing/sharing-review
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #drills/d003
+- PASS: Lesson anchor exists: #drills/d003
+- PASS: Navigation target exists: #drills/d004
+- PASS: Lesson anchor exists: #drills/d004
+- PASS: Navigation target exists: #drills/d005
+- PASS: Lesson anchor exists: #drills/d005
+- PASS: Navigation target exists: #drills/d006
+- PASS: Lesson anchor exists: #drills/d006
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #block1-gate/gate-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-trace
+- PASS: Navigation target exists: #block1-gate/gate-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-repair
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-signals
+- PASS: Lesson anchor exists: #block1-gate/gate-signals
+- PASS: Navigation target exists: #block1-gate/gate-sharing
+- PASS: Lesson anchor exists: #block1-gate/gate-sharing
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-compare
+- PASS: Lesson anchor exists: #block1-gate/gate-compare
+- PASS: Navigation target exists: #block1-gate/gate-recover
+- PASS: Lesson anchor exists: #block1-gate/gate-recover
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-retry-write
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-write
+- PASS: Navigation target exists: #block1-gate/gate-retry-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-trace
+- PASS: Navigation target exists: #block1-gate/gate-retry-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-repair
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-bank
+- PASS: Lesson anchor exists: #block1-gate/gate-bank
+- PASS: Navigation target exists: #block1-gate/gate-delayed
+- PASS: Lesson anchor exists: #block1-gate/gate-delayed
+- PASS: Navigation target exists: #block1-gate/gate-review
+- PASS: Lesson anchor exists: #block1-gate/gate-review
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #block1-gate/gate-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-trace
+- PASS: Navigation target exists: #block1-gate/gate-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-repair
+- PASS: Navigation target exists: #block1-gate/gate-signals
+- PASS: Lesson anchor exists: #block1-gate/gate-signals
+- PASS: Navigation target exists: #block1-gate/gate-sharing
+- PASS: Lesson anchor exists: #block1-gate/gate-sharing
+- PASS: Navigation target exists: #block1-gate/gate-compare
+- PASS: Lesson anchor exists: #block1-gate/gate-compare
+- PASS: Navigation target exists: #block1-gate/gate-review
+- PASS: Lesson anchor exists: #block1-gate/gate-review
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #setup/thinking-sequence
+- PASS: Lesson anchor exists: #setup/thinking-sequence
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #drills/d003
+- PASS: Lesson anchor exists: #drills/d003
+- PASS: Navigation target exists: #drills/d004
+- PASS: Lesson anchor exists: #drills/d004
+- PASS: Navigation target exists: #drills/d005
+- PASS: Lesson anchor exists: #drills/d005
+- PASS: Navigation target exists: #drills/d006
+- PASS: Lesson anchor exists: #drills/d006
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #block1-gate/gate-review
+- PASS: Lesson anchor exists: #block1-gate/gate-review
+- PASS: Navigation target exists: #runtime/runtime-build
+- PASS: Lesson anchor exists: #runtime/runtime-build
+- PASS: Navigation target exists: #nested-loops/nested-trace
+- PASS: Lesson anchor exists: #nested-loops/nested-trace
+- PASS: Navigation target exists: #drills/d001
+- PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #drills/d002
+- PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #drills/d003
+- PASS: Lesson anchor exists: #drills/d003
+- PASS: Navigation target exists: #drills/d004
+- PASS: Lesson anchor exists: #drills/d004
+- PASS: Navigation target exists: #drills/d005
+- PASS: Lesson anchor exists: #drills/d005
+- PASS: Navigation target exists: #drills/d006
+- PASS: Lesson anchor exists: #drills/d006
+- PASS: Navigation target exists: #drills/d007
+- PASS: Lesson anchor exists: #drills/d007
+- PASS: Navigation target exists: #drills/d008
+- PASS: Lesson anchor exists: #drills/d008
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #drills/drills-u03
+- PASS: Lesson anchor exists: #drills/drills-u03
+- PASS: Navigation target exists: #drills/drills-u04
+- PASS: Lesson anchor exists: #drills/drills-u04
+- PASS: Navigation target exists: #drills/drills-u05
+- PASS: Lesson anchor exists: #drills/drills-u05
+- PASS: Navigation target exists: #drills/drills-u07
+- PASS: Lesson anchor exists: #drills/drills-u07
+- PASS: Navigation target exists: #drills/drills-u08
+- PASS: Lesson anchor exists: #drills/drills-u08
+- PASS: Navigation target exists: #drills/drills-u11
+- PASS: Lesson anchor exists: #drills/drills-u11
+- PASS: Navigation target exists: #drills/drills-u12
+- PASS: Lesson anchor exists: #drills/drills-u12
+- PASS: Navigation target exists: #drills/drills-u13
+- PASS: Lesson anchor exists: #drills/drills-u13
+- PASS: Navigation target exists: #drills/drills-u14
+- PASS: Lesson anchor exists: #drills/drills-u14
+- PASS: Navigation target exists: #drills/drills-u19
+- PASS: Lesson anchor exists: #drills/drills-u19
+- PASS: Navigation target exists: #drills/drills-u20
+- PASS: Lesson anchor exists: #drills/drills-u20
+- PASS: Navigation target exists: #drills/drills-u21
+- PASS: Lesson anchor exists: #drills/drills-u21
+- PASS: Navigation target exists: #builds/build-converter
+- PASS: Lesson anchor exists: #builds/build-converter
+- PASS: Navigation target exists: #builds/build-grades
+- PASS: Lesson anchor exists: #builds/build-grades
+- PASS: Navigation target exists: #builds/build-guessing
+- PASS: Lesson anchor exists: #builds/build-guessing
+- PASS: Navigation target exists: #builds/build-table
+- PASS: Lesson anchor exists: #builds/build-table
+- PASS: Navigation target exists: #builds/build-menu
+- PASS: Lesson anchor exists: #builds/build-menu
+- PASS: Navigation target exists: #decisions
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #boundaries
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #input-loops
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #nested-loops
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #console-integration
+- PASS: Navigation target exists: #plan/day-16
+- PASS: Lesson anchor exists: #plan/day-16
+- PASS: Navigation target exists: #plan/day-19
+- PASS: Lesson anchor exists: #plan/day-19
+- PASS: Download or asset exists: downloads/arithmetic-and-integer-division.pdf
+- PASS: Navigation target exists: #lesson/increase
+- PASS: Lesson anchor exists: #lesson/increase
+- PASS: Navigation target exists: #arithmetic/arithmetic-remainder
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #arithmetic/arithmetic-purpose
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-purpose
+- PASS: Navigation target exists: #arithmetic/arithmetic-order
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-order
+- PASS: Navigation target exists: #arithmetic/arithmetic-divide
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-divide
+- PASS: Navigation target exists: #arithmetic/arithmetic-remainder
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
+- PASS: Navigation target exists: #arithmetic/arithmetic-run
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-run
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #arithmetic/arithmetic-review
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-review
+- PASS: Navigation target exists: #lesson/first-build
+- PASS: Lesson anchor exists: #lesson/first-build
+- PASS: Navigation target exists: #arithmetic/arithmetic-order
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-order
+- PASS: Navigation target exists: #arithmetic/arithmetic-purpose
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-purpose
+- PASS: Navigation target exists: #arithmetic/arithmetic-divide
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-divide
+- PASS: Navigation target exists: #arithmetic/arithmetic-order
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-order
+- PASS: Navigation target exists: #arithmetic/arithmetic-remainder
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #arithmetic/arithmetic-divide
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-divide
+- PASS: Navigation target exists: #arithmetic/arithmetic-run
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-run
+- PASS: Navigation target exists: #arithmetic/arithmetic-remainder
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #arithmetic/arithmetic-run
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-run
+- PASS: Navigation target exists: #arithmetic/arithmetic-review
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #types
+- PASS: Navigation target exists: #arithmetic/arithmetic-build
+- PASS: Lesson anchor exists: #arithmetic/arithmetic-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-19
+- PASS: Lesson anchor exists: #plan/day-19
+- PASS: Navigation target exists: #plan/day-25
+- PASS: Lesson anchor exists: #plan/day-25
+- PASS: Download or asset exists: downloads/types-names-and-conversions.pdf
+- PASS: Navigation target exists: #arithmetic
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #types/types-values
+- PASS: Lesson anchor exists: #types/types-values
+- PASS: Navigation target exists: #types/types-text
+- PASS: Lesson anchor exists: #types/types-text
+- PASS: Navigation target exists: #types/types-names
+- PASS: Lesson anchor exists: #types/types-names
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Navigation target exists: #types/types-casts
+- PASS: Lesson anchor exists: #types/types-casts
+- PASS: Navigation target exists: #types/types-limits
+- PASS: Lesson anchor exists: #types/types-limits
+- PASS: Navigation target exists: #types/types-run
+- PASS: Lesson anchor exists: #types/types-run
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #types/types-review
+- PASS: Lesson anchor exists: #types/types-review
+- PASS: Navigation target exists: #arithmetic
+- PASS: Navigation target exists: #types/types-text
+- PASS: Lesson anchor exists: #types/types-text
+- PASS: Navigation target exists: #types/types-values
+- PASS: Lesson anchor exists: #types/types-values
+- PASS: Navigation target exists: #types/types-names
+- PASS: Lesson anchor exists: #types/types-names
+- PASS: Navigation target exists: #types/types-text
+- PASS: Lesson anchor exists: #types/types-text
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #types/types-names
+- PASS: Lesson anchor exists: #types/types-names
+- PASS: Navigation target exists: #types/types-casts
+- PASS: Lesson anchor exists: #types/types-casts
+- PASS: Navigation target exists: #types/types-division
+- PASS: Lesson anchor exists: #types/types-division
+- PASS: Navigation target exists: #types/types-limits
+- PASS: Lesson anchor exists: #types/types-limits
+- PASS: Navigation target exists: #types/types-casts
+- PASS: Lesson anchor exists: #types/types-casts
+- PASS: Navigation target exists: #types/types-run
+- PASS: Lesson anchor exists: #types/types-run
+- PASS: Navigation target exists: #types/types-limits
+- PASS: Lesson anchor exists: #types/types-limits
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #types/types-run
+- PASS: Lesson anchor exists: #types/types-run
+- PASS: Navigation target exists: #types/types-review
+- PASS: Lesson anchor exists: #types/types-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #drills/drills-u05
+- PASS: Lesson anchor exists: #drills/drills-u05
+- PASS: Navigation target exists: #input
+- PASS: Navigation target exists: #types/types-build
+- PASS: Lesson anchor exists: #types/types-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-24
+- PASS: Lesson anchor exists: #plan/day-24
+- PASS: Navigation target exists: #plan/day-30
+- PASS: Lesson anchor exists: #plan/day-30
+- PASS: Download or asset exists: downloads/keyboard-input.pdf
+- PASS: Navigation target exists: #types
+- PASS: Navigation target exists: #input/input-numbers
+- PASS: Lesson anchor exists: #input/input-numbers
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #input/input-purpose
+- PASS: Lesson anchor exists: #input/input-purpose
+- PASS: Navigation target exists: #input/input-scanner
+- PASS: Lesson anchor exists: #input/input-scanner
+- PASS: Navigation target exists: #input/input-lines
+- PASS: Lesson anchor exists: #input/input-lines
+- PASS: Navigation target exists: #input/input-numbers
+- PASS: Lesson anchor exists: #input/input-numbers
+- PASS: Navigation target exists: #input/input-run
+- PASS: Lesson anchor exists: #input/input-run
+- PASS: Navigation target exists: #input/input-errors
+- PASS: Lesson anchor exists: #input/input-errors
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #input/input-review
+- PASS: Lesson anchor exists: #input/input-review
+- PASS: Navigation target exists: #types
+- PASS: Navigation target exists: #input/input-scanner
+- PASS: Lesson anchor exists: #input/input-scanner
+- PASS: Navigation target exists: #input/input-purpose
+- PASS: Lesson anchor exists: #input/input-purpose
+- PASS: Navigation target exists: #input/input-lines
+- PASS: Lesson anchor exists: #input/input-lines
+- PASS: Navigation target exists: #input/input-scanner
+- PASS: Lesson anchor exists: #input/input-scanner
+- PASS: Navigation target exists: #input/input-numbers
+- PASS: Lesson anchor exists: #input/input-numbers
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #input/input-lines
+- PASS: Lesson anchor exists: #input/input-lines
+- PASS: Navigation target exists: #input/input-run
+- PASS: Lesson anchor exists: #input/input-run
+- PASS: Navigation target exists: #input/input-numbers
+- PASS: Lesson anchor exists: #input/input-numbers
+- PASS: Navigation target exists: #input/input-errors
+- PASS: Lesson anchor exists: #input/input-errors
+- PASS: Navigation target exists: #input/input-run
+- PASS: Lesson anchor exists: #input/input-run
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #input/input-errors
+- PASS: Lesson anchor exists: #input/input-errors
+- PASS: Navigation target exists: #input/input-review
+- PASS: Lesson anchor exists: #input/input-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #booleans
+- PASS: Navigation target exists: #input/input-build
+- PASS: Lesson anchor exists: #input/input-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-30
+- PASS: Lesson anchor exists: #plan/day-30
+- PASS: Navigation target exists: #plan/day-36
+- PASS: Lesson anchor exists: #plan/day-36
+- PASS: Download or asset exists: downloads/comparisons-and-boolean-expressions.pdf
+- PASS: Navigation target exists: #input
+- PASS: Navigation target exists: #booleans/booleans-short-circuit
+- PASS: Lesson anchor exists: #booleans/booleans-short-circuit
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #booleans/booleans-purpose
+- PASS: Lesson anchor exists: #booleans/booleans-purpose
+- PASS: Navigation target exists: #booleans/booleans-boundaries
+- PASS: Lesson anchor exists: #booleans/booleans-boundaries
+- PASS: Navigation target exists: #booleans/booleans-store
+- PASS: Lesson anchor exists: #booleans/booleans-store
+- PASS: Navigation target exists: #booleans/booleans-and
+- PASS: Lesson anchor exists: #booleans/booleans-and
+- PASS: Navigation target exists: #booleans/booleans-or-not
+- PASS: Lesson anchor exists: #booleans/booleans-or-not
+- PASS: Navigation target exists: #booleans/booleans-short-circuit
+- PASS: Lesson anchor exists: #booleans/booleans-short-circuit
+- PASS: Navigation target exists: #booleans/booleans-text
+- PASS: Lesson anchor exists: #booleans/booleans-text
+- PASS: Navigation target exists: #booleans/booleans-run
+- PASS: Lesson anchor exists: #booleans/booleans-run
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #booleans/booleans-review
+- PASS: Lesson anchor exists: #booleans/booleans-review
+- PASS: Navigation target exists: #input
+- PASS: Navigation target exists: #booleans/booleans-boundaries
+- PASS: Lesson anchor exists: #booleans/booleans-boundaries
+- PASS: Navigation target exists: #booleans/booleans-purpose
+- PASS: Lesson anchor exists: #booleans/booleans-purpose
+- PASS: Navigation target exists: #booleans/booleans-store
+- PASS: Lesson anchor exists: #booleans/booleans-store
+- PASS: Navigation target exists: #booleans/booleans-boundaries
+- PASS: Lesson anchor exists: #booleans/booleans-boundaries
+- PASS: Navigation target exists: #booleans/booleans-and
+- PASS: Lesson anchor exists: #booleans/booleans-and
+- PASS: Navigation target exists: #booleans/booleans-store
+- PASS: Lesson anchor exists: #booleans/booleans-store
+- PASS: Navigation target exists: #booleans/booleans-or-not
+- PASS: Lesson anchor exists: #booleans/booleans-or-not
+- PASS: Navigation target exists: #booleans/booleans-and
+- PASS: Lesson anchor exists: #booleans/booleans-and
+- PASS: Navigation target exists: #booleans/booleans-short-circuit
+- PASS: Lesson anchor exists: #booleans/booleans-short-circuit
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #booleans/booleans-or-not
+- PASS: Lesson anchor exists: #booleans/booleans-or-not
+- PASS: Navigation target exists: #booleans/booleans-text
+- PASS: Lesson anchor exists: #booleans/booleans-text
+- PASS: Navigation target exists: #booleans/booleans-short-circuit
+- PASS: Lesson anchor exists: #booleans/booleans-short-circuit
+- PASS: Navigation target exists: #booleans/booleans-run
+- PASS: Lesson anchor exists: #booleans/booleans-run
+- PASS: Navigation target exists: #booleans/booleans-text
+- PASS: Lesson anchor exists: #booleans/booleans-text
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #booleans/booleans-run
+- PASS: Lesson anchor exists: #booleans/booleans-run
+- PASS: Navigation target exists: #booleans/booleans-review
+- PASS: Lesson anchor exists: #booleans/booleans-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #drills/drills-u07
+- PASS: Lesson anchor exists: #drills/drills-u07
+- PASS: Navigation target exists: #decisions
+- PASS: Navigation target exists: #booleans/booleans-build
+- PASS: Lesson anchor exists: #booleans/booleans-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-33
+- PASS: Lesson anchor exists: #plan/day-33
+- PASS: Navigation target exists: #plan/day-39
+- PASS: Lesson anchor exists: #plan/day-39
+- PASS: Download or asset exists: downloads/decisions-with-if-else.pdf
+- PASS: Navigation target exists: #booleans
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #decisions/decisions-if
+- PASS: Lesson anchor exists: #decisions/decisions-if
+- PASS: Navigation target exists: #decisions/decisions-else
+- PASS: Lesson anchor exists: #decisions/decisions-else
+- PASS: Navigation target exists: #decisions/decisions-trace
+- PASS: Lesson anchor exists: #decisions/decisions-trace
+- PASS: Navigation target exists: #decisions/decisions-values
+- PASS: Lesson anchor exists: #decisions/decisions-values
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Navigation target exists: #decisions/decisions-independent
+- PASS: Lesson anchor exists: #decisions/decisions-independent
+- PASS: Navigation target exists: #decisions/decisions-debug
+- PASS: Lesson anchor exists: #decisions/decisions-debug
+- PASS: Navigation target exists: #decisions/decisions-run
+- PASS: Lesson anchor exists: #decisions/decisions-run
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #decisions/decisions-review
+- PASS: Lesson anchor exists: #decisions/decisions-review
+- PASS: Navigation target exists: #booleans
+- PASS: Navigation target exists: #decisions/decisions-else
+- PASS: Lesson anchor exists: #decisions/decisions-else
+- PASS: Navigation target exists: #decisions/decisions-if
+- PASS: Lesson anchor exists: #decisions/decisions-if
+- PASS: Navigation target exists: #decisions/decisions-trace
+- PASS: Lesson anchor exists: #decisions/decisions-trace
+- PASS: Navigation target exists: #decisions/decisions-else
+- PASS: Lesson anchor exists: #decisions/decisions-else
+- PASS: Navigation target exists: #decisions/decisions-values
+- PASS: Lesson anchor exists: #decisions/decisions-values
+- PASS: Navigation target exists: #decisions/decisions-trace
+- PASS: Lesson anchor exists: #decisions/decisions-trace
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #decisions/decisions-values
+- PASS: Lesson anchor exists: #decisions/decisions-values
+- PASS: Navigation target exists: #decisions/decisions-independent
+- PASS: Lesson anchor exists: #decisions/decisions-independent
+- PASS: Navigation target exists: #decisions/decisions-chain
+- PASS: Lesson anchor exists: #decisions/decisions-chain
+- PASS: Navigation target exists: #decisions/decisions-debug
+- PASS: Lesson anchor exists: #decisions/decisions-debug
+- PASS: Navigation target exists: #decisions/decisions-independent
+- PASS: Lesson anchor exists: #decisions/decisions-independent
+- PASS: Navigation target exists: #decisions/decisions-run
+- PASS: Lesson anchor exists: #decisions/decisions-run
+- PASS: Navigation target exists: #decisions/decisions-debug
+- PASS: Lesson anchor exists: #decisions/decisions-debug
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #decisions/decisions-run
+- PASS: Lesson anchor exists: #decisions/decisions-run
+- PASS: Navigation target exists: #decisions/decisions-review
+- PASS: Lesson anchor exists: #decisions/decisions-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #builds/build-converter
+- PASS: Lesson anchor exists: #builds/build-converter
+- PASS: Navigation target exists: #drills/drills-u08
+- PASS: Lesson anchor exists: #drills/drills-u08
+- PASS: Navigation target exists: #boundaries
+- PASS: Navigation target exists: #decisions/decisions-build
+- PASS: Lesson anchor exists: #decisions/decisions-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-39
+- PASS: Lesson anchor exists: #plan/day-39
+- PASS: Navigation target exists: #plan/day-45
+- PASS: Lesson anchor exists: #plan/day-45
+- PASS: Download or asset exists: downloads/boundaries-and-debugging.pdf
+- PASS: Navigation target exists: #decisions
+- PASS: Navigation target exists: #boundaries/boundaries-regression
+- PASS: Lesson anchor exists: #boundaries/boundaries-regression
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #boundaries/boundaries-purpose
+- PASS: Lesson anchor exists: #boundaries/boundaries-purpose
+- PASS: Navigation target exists: #boundaries/boundaries-partitions
+- PASS: Lesson anchor exists: #boundaries/boundaries-partitions
+- PASS: Navigation target exists: #boundaries/boundaries-isolate
+- PASS: Lesson anchor exists: #boundaries/boundaries-isolate
+- PASS: Navigation target exists: #boundaries/boundaries-reproduce
+- PASS: Lesson anchor exists: #boundaries/boundaries-reproduce
+- PASS: Navigation target exists: #boundaries/boundaries-trace
+- PASS: Lesson anchor exists: #boundaries/boundaries-trace
+- PASS: Navigation target exists: #boundaries/boundaries-regression
+- PASS: Lesson anchor exists: #boundaries/boundaries-regression
+- PASS: Navigation target exists: #boundaries/boundaries-environment
+- PASS: Lesson anchor exists: #boundaries/boundaries-environment
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #boundaries/boundaries-evidence
+- PASS: Lesson anchor exists: #boundaries/boundaries-evidence
+- PASS: Navigation target exists: #boundaries/boundaries-review
+- PASS: Lesson anchor exists: #boundaries/boundaries-review
+- PASS: Navigation target exists: #decisions
+- PASS: Navigation target exists: #boundaries/boundaries-partitions
+- PASS: Lesson anchor exists: #boundaries/boundaries-partitions
+- PASS: Navigation target exists: #boundaries/boundaries-purpose
+- PASS: Lesson anchor exists: #boundaries/boundaries-purpose
+- PASS: Navigation target exists: #boundaries/boundaries-isolate
+- PASS: Lesson anchor exists: #boundaries/boundaries-isolate
+- PASS: Navigation target exists: #boundaries/boundaries-partitions
+- PASS: Lesson anchor exists: #boundaries/boundaries-partitions
+- PASS: Navigation target exists: #boundaries/boundaries-reproduce
+- PASS: Lesson anchor exists: #boundaries/boundaries-reproduce
+- PASS: Navigation target exists: #boundaries/boundaries-isolate
+- PASS: Lesson anchor exists: #boundaries/boundaries-isolate
+- PASS: Navigation target exists: #boundaries/boundaries-trace
+- PASS: Lesson anchor exists: #boundaries/boundaries-trace
+- PASS: Navigation target exists: #boundaries/boundaries-reproduce
+- PASS: Lesson anchor exists: #boundaries/boundaries-reproduce
+- PASS: Navigation target exists: #boundaries/boundaries-regression
+- PASS: Lesson anchor exists: #boundaries/boundaries-regression
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #boundaries/boundaries-trace
+- PASS: Lesson anchor exists: #boundaries/boundaries-trace
+- PASS: Navigation target exists: #boundaries/boundaries-environment
+- PASS: Lesson anchor exists: #boundaries/boundaries-environment
+- PASS: Navigation target exists: #boundaries/boundaries-regression
+- PASS: Lesson anchor exists: #boundaries/boundaries-regression
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #boundaries/boundaries-environment
+- PASS: Lesson anchor exists: #boundaries/boundaries-environment
+- PASS: Navigation target exists: #boundaries/boundaries-evidence
+- PASS: Lesson anchor exists: #boundaries/boundaries-evidence
+- PASS: Navigation target exists: #boundaries/boundaries-build
+- PASS: Lesson anchor exists: #boundaries/boundaries-build
+- PASS: Navigation target exists: #boundaries/boundaries-review
+- PASS: Lesson anchor exists: #boundaries/boundaries-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #builds/build-grades
+- PASS: Lesson anchor exists: #builds/build-grades
+- PASS: Navigation target exists: #checkpoint
+- PASS: Navigation target exists: #boundaries/boundaries-evidence
+- PASS: Lesson anchor exists: #boundaries/boundaries-evidence
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-44
+- PASS: Lesson anchor exists: #plan/day-44
+- PASS: Navigation target exists: #plan/day-47
+- PASS: Lesson anchor exists: #plan/day-47
+- PASS: Download or asset exists: downloads/first-independent-checkpoint.pdf
+- PASS: Navigation target exists: #boundaries
+- PASS: Navigation target exists: #checkpoint/checkpoint-change
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-change
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #checkpoint/checkpoint-prepare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-prepare
+- PASS: Navigation target exists: #checkpoint/checkpoint-read
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-read
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Navigation target exists: #checkpoint/checkpoint-debug
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-debug
+- PASS: Navigation target exists: #checkpoint/checkpoint-compare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-compare
+- PASS: Navigation target exists: #checkpoint/checkpoint-recover
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-recover
+- PASS: Navigation target exists: #checkpoint/checkpoint-change
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-change
+- PASS: Navigation target exists: #checkpoint/checkpoint-review
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-review
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #boundaries
+- PASS: Navigation target exists: #checkpoint/checkpoint-read
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-read
+- PASS: Navigation target exists: #checkpoint/checkpoint-prepare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-prepare
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #checkpoint/checkpoint-read
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-read
+- PASS: Navigation target exists: #checkpoint/checkpoint-debug
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-debug
+- PASS: Navigation target exists: #checkpoint/checkpoint-build
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-build
+- PASS: Navigation target exists: #checkpoint/checkpoint-compare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-compare
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #checkpoint/checkpoint-debug
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-debug
+- PASS: Navigation target exists: #checkpoint/checkpoint-recover
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-recover
+- PASS: Navigation target exists: #checkpoint/checkpoint-compare
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-compare
+- PASS: Navigation target exists: #checkpoint/checkpoint-change
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-change
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #checkpoint/checkpoint-recover
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-recover
+- PASS: Navigation target exists: #checkpoint/checkpoint-review
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #loops
+- PASS: Navigation target exists: #checkpoint/checkpoint-change
+- PASS: Lesson anchor exists: #checkpoint/checkpoint-change
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-46
+- PASS: Lesson anchor exists: #plan/day-46
+- PASS: Navigation target exists: #plan/day-53
+- PASS: Lesson anchor exists: #plan/day-53
+- PASS: Download or asset exists: downloads/repetition-with-while.pdf
+- PASS: Navigation target exists: #checkpoint
+- PASS: Navigation target exists: #loops/loops-sum
+- PASS: Lesson anchor exists: #loops/loops-sum
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #loops/loops-purpose
+- PASS: Lesson anchor exists: #loops/loops-purpose
+- PASS: Navigation target exists: #loops/loops-anatomy
+- PASS: Lesson anchor exists: #loops/loops-anatomy
+- PASS: Navigation target exists: #loops/loops-trace
+- PASS: Lesson anchor exists: #loops/loops-trace
+- PASS: Navigation target exists: #loops/loops-stop
+- PASS: Lesson anchor exists: #loops/loops-stop
+- PASS: Navigation target exists: #loops/loops-sum
+- PASS: Lesson anchor exists: #loops/loops-sum
+- PASS: Navigation target exists: #loops/loops-input
+- PASS: Lesson anchor exists: #loops/loops-input
+- PASS: Navigation target exists: #loops/loops-choose
+- PASS: Lesson anchor exists: #loops/loops-choose
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #loops/loops-test
+- PASS: Lesson anchor exists: #loops/loops-test
+- PASS: Navigation target exists: #loops/loops-review
+- PASS: Lesson anchor exists: #loops/loops-review
+- PASS: Navigation target exists: #checkpoint
+- PASS: Navigation target exists: #loops/loops-anatomy
+- PASS: Lesson anchor exists: #loops/loops-anatomy
+- PASS: Navigation target exists: #loops/loops-purpose
+- PASS: Lesson anchor exists: #loops/loops-purpose
+- PASS: Navigation target exists: #loops/loops-trace
+- PASS: Lesson anchor exists: #loops/loops-trace
+- PASS: Navigation target exists: #loops/loops-anatomy
+- PASS: Lesson anchor exists: #loops/loops-anatomy
+- PASS: Navigation target exists: #loops/loops-stop
+- PASS: Lesson anchor exists: #loops/loops-stop
+- PASS: Navigation target exists: #loops/loops-trace
+- PASS: Lesson anchor exists: #loops/loops-trace
+- PASS: Navigation target exists: #loops/loops-sum
+- PASS: Lesson anchor exists: #loops/loops-sum
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #loops/loops-stop
+- PASS: Lesson anchor exists: #loops/loops-stop
+- PASS: Navigation target exists: #loops/loops-input
+- PASS: Lesson anchor exists: #loops/loops-input
+- PASS: Navigation target exists: #loops/loops-sum
+- PASS: Lesson anchor exists: #loops/loops-sum
+- PASS: Navigation target exists: #loops/loops-choose
+- PASS: Lesson anchor exists: #loops/loops-choose
+- PASS: Navigation target exists: #loops/loops-input
+- PASS: Lesson anchor exists: #loops/loops-input
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #loops/loops-choose
+- PASS: Lesson anchor exists: #loops/loops-choose
+- PASS: Navigation target exists: #loops/loops-test
+- PASS: Lesson anchor exists: #loops/loops-test
+- PASS: Navigation target exists: #loops/loops-build
+- PASS: Lesson anchor exists: #loops/loops-build
+- PASS: Navigation target exists: #loops/loops-review
+- PASS: Lesson anchor exists: #loops/loops-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #drills/drills-u11
+- PASS: Lesson anchor exists: #drills/drills-u11
+- PASS: Navigation target exists: #for-loops
+- PASS: Navigation target exists: #loops/loops-test
+- PASS: Lesson anchor exists: #loops/loops-test
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-52
+- PASS: Lesson anchor exists: #plan/day-52
+- PASS: Navigation target exists: #plan/day-58
+- PASS: Lesson anchor exists: #plan/day-58
+- PASS: Download or asset exists: downloads/counted-loops-with-for.pdf
+- PASS: Navigation target exists: #loops
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #for-loops/for-purpose
+- PASS: Lesson anchor exists: #for-loops/for-purpose
+- PASS: Navigation target exists: #for-loops/for-header
+- PASS: Lesson anchor exists: #for-loops/for-header
+- PASS: Navigation target exists: #for-loops/for-trace
+- PASS: Lesson anchor exists: #for-loops/for-trace
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
+- PASS: Navigation target exists: #for-loops/for-scope
+- PASS: Lesson anchor exists: #for-loops/for-scope
+- PASS: Navigation target exists: #for-loops/for-patterns
+- PASS: Lesson anchor exists: #for-loops/for-patterns
+- PASS: Navigation target exists: #for-loops/for-input
+- PASS: Lesson anchor exists: #for-loops/for-input
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #for-loops/for-test
+- PASS: Lesson anchor exists: #for-loops/for-test
+- PASS: Navigation target exists: #for-loops/for-review
+- PASS: Lesson anchor exists: #for-loops/for-review
+- PASS: Navigation target exists: #loops
+- PASS: Navigation target exists: #for-loops/for-header
+- PASS: Lesson anchor exists: #for-loops/for-header
+- PASS: Navigation target exists: #for-loops/for-purpose
+- PASS: Lesson anchor exists: #for-loops/for-purpose
+- PASS: Navigation target exists: #for-loops/for-trace
+- PASS: Lesson anchor exists: #for-loops/for-trace
+- PASS: Navigation target exists: #for-loops/for-header
+- PASS: Lesson anchor exists: #for-loops/for-header
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #for-loops/for-trace
+- PASS: Lesson anchor exists: #for-loops/for-trace
+- PASS: Navigation target exists: #for-loops/for-scope
+- PASS: Lesson anchor exists: #for-loops/for-scope
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
+- PASS: Navigation target exists: #for-loops/for-patterns
+- PASS: Lesson anchor exists: #for-loops/for-patterns
+- PASS: Navigation target exists: #for-loops/for-scope
+- PASS: Lesson anchor exists: #for-loops/for-scope
+- PASS: Navigation target exists: #for-loops/for-input
+- PASS: Lesson anchor exists: #for-loops/for-input
+- PASS: Navigation target exists: #for-loops/for-patterns
+- PASS: Lesson anchor exists: #for-loops/for-patterns
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #for-loops/for-input
+- PASS: Lesson anchor exists: #for-loops/for-input
+- PASS: Navigation target exists: #for-loops/for-test
+- PASS: Lesson anchor exists: #for-loops/for-test
+- PASS: Navigation target exists: #for-loops/for-build
+- PASS: Lesson anchor exists: #for-loops/for-build
+- PASS: Navigation target exists: #for-loops/for-review
+- PASS: Lesson anchor exists: #for-loops/for-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #drills/drills-u12
+- PASS: Lesson anchor exists: #drills/drills-u12
+- PASS: Navigation target exists: #input-loops
+- PASS: Navigation target exists: #for-loops/for-test
+- PASS: Lesson anchor exists: #for-loops/for-test
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-57
+- PASS: Lesson anchor exists: #plan/day-57
+- PASS: Navigation target exists: #plan/day-60
+- PASS: Lesson anchor exists: #plan/day-60
+- PASS: Download or asset exists: downloads/input-loops-and-stopping-rules.pdf
+- PASS: Navigation target exists: #for-loops
+- PASS: Navigation target exists: #input-loops/until-combine
+- PASS: Lesson anchor exists: #input-loops/until-combine
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #input-loops/until-purpose
+- PASS: Lesson anchor exists: #input-loops/until-purpose
+- PASS: Navigation target exists: #input-loops/until-first
+- PASS: Lesson anchor exists: #input-loops/until-first
+- PASS: Navigation target exists: #input-loops/until-trace
+- PASS: Lesson anchor exists: #input-loops/until-trace
+- PASS: Navigation target exists: #input-loops/until-refresh
+- PASS: Lesson anchor exists: #input-loops/until-refresh
+- PASS: Navigation target exists: #input-loops/until-retry
+- PASS: Lesson anchor exists: #input-loops/until-retry
+- PASS: Navigation target exists: #input-loops/until-do
+- PASS: Lesson anchor exists: #input-loops/until-do
+- PASS: Navigation target exists: #input-loops/until-combine
+- PASS: Lesson anchor exists: #input-loops/until-combine
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #input-loops/until-test
+- PASS: Lesson anchor exists: #input-loops/until-test
+- PASS: Navigation target exists: #input-loops/until-review
+- PASS: Lesson anchor exists: #input-loops/until-review
+- PASS: Navigation target exists: #for-loops
+- PASS: Navigation target exists: #input-loops/until-first
+- PASS: Lesson anchor exists: #input-loops/until-first
+- PASS: Navigation target exists: #input-loops/until-purpose
+- PASS: Lesson anchor exists: #input-loops/until-purpose
+- PASS: Navigation target exists: #input-loops/until-trace
+- PASS: Lesson anchor exists: #input-loops/until-trace
+- PASS: Navigation target exists: #input-loops/until-first
+- PASS: Lesson anchor exists: #input-loops/until-first
+- PASS: Navigation target exists: #input-loops/until-refresh
+- PASS: Lesson anchor exists: #input-loops/until-refresh
+- PASS: Navigation target exists: #input-loops/until-trace
+- PASS: Lesson anchor exists: #input-loops/until-trace
+- PASS: Navigation target exists: #input-loops/until-retry
+- PASS: Lesson anchor exists: #input-loops/until-retry
+- PASS: Navigation target exists: #input-loops/until-refresh
+- PASS: Lesson anchor exists: #input-loops/until-refresh
+- PASS: Navigation target exists: #input-loops/until-do
+- PASS: Lesson anchor exists: #input-loops/until-do
+- PASS: Navigation target exists: #input-loops/until-retry
+- PASS: Lesson anchor exists: #input-loops/until-retry
+- PASS: Navigation target exists: #input-loops/until-combine
+- PASS: Lesson anchor exists: #input-loops/until-combine
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #input-loops/until-do
+- PASS: Lesson anchor exists: #input-loops/until-do
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #input-loops/until-combine
+- PASS: Lesson anchor exists: #input-loops/until-combine
+- PASS: Navigation target exists: #input-loops/until-test
+- PASS: Lesson anchor exists: #input-loops/until-test
+- PASS: Navigation target exists: #input-loops/until-build
+- PASS: Lesson anchor exists: #input-loops/until-build
+- PASS: Navigation target exists: #input-loops/until-review
+- PASS: Lesson anchor exists: #input-loops/until-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #builds/build-guessing
+- PASS: Lesson anchor exists: #builds/build-guessing
+- PASS: Navigation target exists: #drills/drills-u13
+- PASS: Lesson anchor exists: #drills/drills-u13
+- PASS: Navigation target exists: #nested-loops
+- PASS: Navigation target exists: #input-loops/until-test
+- PASS: Lesson anchor exists: #input-loops/until-test
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-60
+- PASS: Lesson anchor exists: #plan/day-60
+- PASS: Navigation target exists: #plan/day-66
+- PASS: Lesson anchor exists: #plan/day-66
+- PASS: Download or asset exists: downloads/nested-loops-and-loop-control.pdf
+- PASS: Navigation target exists: #input-loops
+- PASS: Navigation target exists: #nested-loops/nested-scope
+- PASS: Lesson anchor exists: #nested-loops/nested-scope
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #nested-loops/nested-purpose
+- PASS: Lesson anchor exists: #nested-loops/nested-purpose
+- PASS: Navigation target exists: #nested-loops/nested-anatomy
+- PASS: Lesson anchor exists: #nested-loops/nested-anatomy
+- PASS: Navigation target exists: #nested-loops/nested-trace
+- PASS: Lesson anchor exists: #nested-loops/nested-trace
+- PASS: Navigation target exists: #nested-loops/nested-scope
+- PASS: Lesson anchor exists: #nested-loops/nested-scope
+- PASS: Navigation target exists: #nested-loops/nested-continue
+- PASS: Lesson anchor exists: #nested-loops/nested-continue
+- PASS: Navigation target exists: #nested-loops/nested-break
+- PASS: Lesson anchor exists: #nested-loops/nested-break
+- PASS: Navigation target exists: #nested-loops/nested-nearest
+- PASS: Lesson anchor exists: #nested-loops/nested-nearest
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #nested-loops/nested-test
+- PASS: Lesson anchor exists: #nested-loops/nested-test
+- PASS: Navigation target exists: #nested-loops/nested-review
+- PASS: Lesson anchor exists: #nested-loops/nested-review
+- PASS: Navigation target exists: #input-loops
+- PASS: Navigation target exists: #nested-loops/nested-anatomy
+- PASS: Lesson anchor exists: #nested-loops/nested-anatomy
+- PASS: Navigation target exists: #nested-loops/nested-purpose
+- PASS: Lesson anchor exists: #nested-loops/nested-purpose
+- PASS: Navigation target exists: #nested-loops/nested-trace
+- PASS: Lesson anchor exists: #nested-loops/nested-trace
+- PASS: Navigation target exists: #nested-loops/nested-anatomy
+- PASS: Lesson anchor exists: #nested-loops/nested-anatomy
+- PASS: Navigation target exists: #nested-loops/nested-scope
+- PASS: Lesson anchor exists: #nested-loops/nested-scope
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #nested-loops/nested-trace
+- PASS: Lesson anchor exists: #nested-loops/nested-trace
+- PASS: Navigation target exists: #nested-loops/nested-continue
+- PASS: Lesson anchor exists: #nested-loops/nested-continue
+- PASS: Navigation target exists: #nested-loops/nested-scope
+- PASS: Lesson anchor exists: #nested-loops/nested-scope
+- PASS: Navigation target exists: #nested-loops/nested-break
+- PASS: Lesson anchor exists: #nested-loops/nested-break
+- PASS: Navigation target exists: #nested-loops/nested-continue
+- PASS: Lesson anchor exists: #nested-loops/nested-continue
+- PASS: Navigation target exists: #nested-loops/nested-nearest
+- PASS: Lesson anchor exists: #nested-loops/nested-nearest
+- PASS: Navigation target exists: #nested-loops/nested-break
+- PASS: Lesson anchor exists: #nested-loops/nested-break
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #nested-loops/nested-nearest
+- PASS: Lesson anchor exists: #nested-loops/nested-nearest
+- PASS: Navigation target exists: #nested-loops/nested-test
+- PASS: Lesson anchor exists: #nested-loops/nested-test
+- PASS: Navigation target exists: #nested-loops/nested-build
+- PASS: Lesson anchor exists: #nested-loops/nested-build
+- PASS: Navigation target exists: #nested-loops/nested-review
+- PASS: Lesson anchor exists: #nested-loops/nested-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #builds/build-table
+- PASS: Lesson anchor exists: #builds/build-table
+- PASS: Navigation target exists: #drills/drills-u14
+- PASS: Lesson anchor exists: #drills/drills-u14
+- PASS: Navigation target exists: #debugger
+- PASS: Navigation target exists: #nested-loops/nested-test
+- PASS: Lesson anchor exists: #nested-loops/nested-test
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-65
+- PASS: Lesson anchor exists: #plan/day-65
+- PASS: Navigation target exists: #plan/day-71
+- PASS: Lesson anchor exists: #plan/day-71
+- PASS: Download or asset exists: downloads/debugging-loops-with-breakpoints.pdf
+- PASS: Navigation target exists: #nested-loops
+- PASS: Navigation target exists: #debugger/debug-repair
+- PASS: Lesson anchor exists: #debugger/debug-repair
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #debugger/debug-reproduce
+- PASS: Lesson anchor exists: #debugger/debug-reproduce
+- PASS: Navigation target exists: #debugger/debug-setup
+- PASS: Lesson anchor exists: #debugger/debug-setup
+- PASS: Navigation target exists: #debugger/debug-pause
+- PASS: Lesson anchor exists: #debugger/debug-pause
+- PASS: Navigation target exists: #debugger/debug-model
+- PASS: Lesson anchor exists: #debugger/debug-model
+- PASS: Navigation target exists: #debugger/debug-actions
+- PASS: Lesson anchor exists: #debugger/debug-actions
+- PASS: Navigation target exists: #debugger/debug-repair
+- PASS: Lesson anchor exists: #debugger/debug-repair
+- PASS: Navigation target exists: #debugger/debug-identity
+- PASS: Lesson anchor exists: #debugger/debug-identity
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #debugger/debug-evidence
+- PASS: Lesson anchor exists: #debugger/debug-evidence
+- PASS: Navigation target exists: #debugger/debug-review
+- PASS: Lesson anchor exists: #debugger/debug-review
+- PASS: Navigation target exists: #nested-loops
+- PASS: Navigation target exists: #debugger/debug-setup
+- PASS: Lesson anchor exists: #debugger/debug-setup
+- PASS: Navigation target exists: #debugger/debug-reproduce
+- PASS: Lesson anchor exists: #debugger/debug-reproduce
+- PASS: Navigation target exists: #debugger/debug-pause
+- PASS: Lesson anchor exists: #debugger/debug-pause
+- PASS: Navigation target exists: #debugger/debug-setup
+- PASS: Lesson anchor exists: #debugger/debug-setup
+- PASS: Navigation target exists: #debugger/debug-model
+- PASS: Lesson anchor exists: #debugger/debug-model
+- PASS: Navigation target exists: #debugger/debug-pause
+- PASS: Lesson anchor exists: #debugger/debug-pause
+- PASS: Navigation target exists: #debugger/debug-actions
+- PASS: Lesson anchor exists: #debugger/debug-actions
+- PASS: Navigation target exists: #debugger/debug-model
+- PASS: Lesson anchor exists: #debugger/debug-model
+- PASS: Navigation target exists: #debugger/debug-repair
+- PASS: Lesson anchor exists: #debugger/debug-repair
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #debugger/debug-actions
+- PASS: Lesson anchor exists: #debugger/debug-actions
+- PASS: Navigation target exists: #debugger/debug-identity
+- PASS: Lesson anchor exists: #debugger/debug-identity
+- PASS: Navigation target exists: #debugger/debug-repair
+- PASS: Lesson anchor exists: #debugger/debug-repair
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #debugger/debug-identity
+- PASS: Lesson anchor exists: #debugger/debug-identity
+- PASS: Navigation target exists: #debugger/debug-evidence
+- PASS: Lesson anchor exists: #debugger/debug-evidence
+- PASS: Navigation target exists: #debugger/debug-build
+- PASS: Lesson anchor exists: #debugger/debug-build
+- PASS: Navigation target exists: #debugger/debug-review
+- PASS: Lesson anchor exists: #debugger/debug-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #methods
+- PASS: Navigation target exists: #debugger/debug-evidence
+- PASS: Lesson anchor exists: #debugger/debug-evidence
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-68
+- PASS: Lesson anchor exists: #plan/day-68
+- PASS: Navigation target exists: #plan/day-74
+- PASS: Lesson anchor exists: #plan/day-74
+- PASS: Download or asset exists: downloads/simple-methods-and-parameters.pdf
+- PASS: Navigation target exists: #debugger
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #methods/methods-name
+- PASS: Lesson anchor exists: #methods/methods-name
+- PASS: Navigation target exists: #methods/methods-place
+- PASS: Lesson anchor exists: #methods/methods-place
+- PASS: Navigation target exists: #methods/methods-arguments
+- PASS: Lesson anchor exists: #methods/methods-arguments
+- PASS: Navigation target exists: #methods/methods-trace
+- PASS: Lesson anchor exists: #methods/methods-trace
+- PASS: Navigation target exists: #methods/methods-scope
+- PASS: Lesson anchor exists: #methods/methods-scope
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Navigation target exists: #methods/methods-worked
+- PASS: Lesson anchor exists: #methods/methods-worked
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #methods/methods-change
+- PASS: Lesson anchor exists: #methods/methods-change
+- PASS: Navigation target exists: #methods/methods-review
+- PASS: Lesson anchor exists: #methods/methods-review
+- PASS: Navigation target exists: #debugger
+- PASS: Navigation target exists: #methods/methods-place
+- PASS: Lesson anchor exists: #methods/methods-place
+- PASS: Navigation target exists: #methods/methods-name
+- PASS: Lesson anchor exists: #methods/methods-name
+- PASS: Navigation target exists: #methods/methods-arguments
+- PASS: Lesson anchor exists: #methods/methods-arguments
+- PASS: Navigation target exists: #methods/methods-place
+- PASS: Lesson anchor exists: #methods/methods-place
+- PASS: Navigation target exists: #methods/methods-trace
+- PASS: Lesson anchor exists: #methods/methods-trace
+- PASS: Navigation target exists: #methods/methods-arguments
+- PASS: Lesson anchor exists: #methods/methods-arguments
+- PASS: Navigation target exists: #methods/methods-scope
+- PASS: Lesson anchor exists: #methods/methods-scope
+- PASS: Navigation target exists: #methods/methods-trace
+- PASS: Lesson anchor exists: #methods/methods-trace
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #methods/methods-scope
+- PASS: Lesson anchor exists: #methods/methods-scope
+- PASS: Navigation target exists: #methods/methods-worked
+- PASS: Lesson anchor exists: #methods/methods-worked
+- PASS: Navigation target exists: #methods/methods-return
+- PASS: Lesson anchor exists: #methods/methods-return
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #methods/methods-worked
+- PASS: Lesson anchor exists: #methods/methods-worked
+- PASS: Navigation target exists: #methods/methods-change
+- PASS: Lesson anchor exists: #methods/methods-change
+- PASS: Navigation target exists: #methods/methods-build
+- PASS: Lesson anchor exists: #methods/methods-build
+- PASS: Navigation target exists: #methods/methods-review
+- PASS: Lesson anchor exists: #methods/methods-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #console-integration
+- PASS: Navigation target exists: #methods/methods-change
+- PASS: Lesson anchor exists: #methods/methods-change
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-73
+- PASS: Lesson anchor exists: #plan/day-73
+- PASS: Navigation target exists: #plan/day-79
+- PASS: Lesson anchor exists: #plan/day-79
+- PASS: Download or asset exists: downloads/console-program-with-methods.pdf
+- PASS: Navigation target exists: #methods
+- PASS: Navigation target exists: #console-integration/console-milestones
+- PASS: Lesson anchor exists: #console-integration/console-milestones
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #console-integration/console-requirement
+- PASS: Lesson anchor exists: #console-integration/console-requirement
+- PASS: Navigation target exists: #console-integration/console-plan
+- PASS: Lesson anchor exists: #console-integration/console-plan
+- PASS: Navigation target exists: #console-integration/console-state
+- PASS: Lesson anchor exists: #console-integration/console-state
+- PASS: Navigation target exists: #console-integration/console-helpers
+- PASS: Lesson anchor exists: #console-integration/console-helpers
+- PASS: Navigation target exists: #console-integration/console-milestones
+- PASS: Lesson anchor exists: #console-integration/console-milestones
+- PASS: Navigation target exists: #console-integration/console-trace
+- PASS: Lesson anchor exists: #console-integration/console-trace
+- PASS: Navigation target exists: #console-integration/console-worked
+- PASS: Lesson anchor exists: #console-integration/console-worked
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #console-integration/console-debug
+- PASS: Lesson anchor exists: #console-integration/console-debug
+- PASS: Navigation target exists: #console-integration/console-review
+- PASS: Lesson anchor exists: #console-integration/console-review
+- PASS: Navigation target exists: #methods
+- PASS: Navigation target exists: #console-integration/console-plan
+- PASS: Lesson anchor exists: #console-integration/console-plan
+- PASS: Navigation target exists: #console-integration/console-requirement
+- PASS: Lesson anchor exists: #console-integration/console-requirement
+- PASS: Navigation target exists: #console-integration/console-state
+- PASS: Lesson anchor exists: #console-integration/console-state
+- PASS: Navigation target exists: #console-integration/console-plan
+- PASS: Lesson anchor exists: #console-integration/console-plan
+- PASS: Navigation target exists: #console-integration/console-helpers
+- PASS: Lesson anchor exists: #console-integration/console-helpers
+- PASS: Navigation target exists: #console-integration/console-state
+- PASS: Lesson anchor exists: #console-integration/console-state
+- PASS: Navigation target exists: #console-integration/console-milestones
+- PASS: Lesson anchor exists: #console-integration/console-milestones
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #console-integration/console-helpers
+- PASS: Lesson anchor exists: #console-integration/console-helpers
+- PASS: Navigation target exists: #console-integration/console-trace
+- PASS: Lesson anchor exists: #console-integration/console-trace
+- PASS: Navigation target exists: #console-integration/console-milestones
+- PASS: Lesson anchor exists: #console-integration/console-milestones
+- PASS: Navigation target exists: #console-integration/console-worked
+- PASS: Lesson anchor exists: #console-integration/console-worked
+- PASS: Navigation target exists: #console-integration/console-trace
+- PASS: Lesson anchor exists: #console-integration/console-trace
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #console-integration/console-worked
+- PASS: Lesson anchor exists: #console-integration/console-worked
+- PASS: Navigation target exists: #console-integration/console-debug
+- PASS: Lesson anchor exists: #console-integration/console-debug
+- PASS: Navigation target exists: #console-integration/console-build
+- PASS: Lesson anchor exists: #console-integration/console-build
+- PASS: Navigation target exists: #console-integration/console-review
+- PASS: Lesson anchor exists: #console-integration/console-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #git
+- PASS: Navigation target exists: #console-integration/console-debug
+- PASS: Lesson anchor exists: #console-integration/console-debug
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-78
+- PASS: Lesson anchor exists: #plan/day-78
+- PASS: Navigation target exists: #plan/day-82
+- PASS: Lesson anchor exists: #plan/day-82
+- PASS: Download or asset exists: downloads/save-meaningful-versions-with-git.pdf
+- PASS: Navigation target exists: #console-integration
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #git/git-purpose
+- PASS: Lesson anchor exists: #git/git-purpose
+- PASS: Navigation target exists: #git/git-setup
+- PASS: Lesson anchor exists: #git/git-setup
+- PASS: Navigation target exists: #git/git-init
+- PASS: Lesson anchor exists: #git/git-init
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #git/git-change
+- PASS: Lesson anchor exists: #git/git-change
+- PASS: Navigation target exists: #git/git-inspect
+- PASS: Lesson anchor exists: #git/git-inspect
+- PASS: Navigation target exists: #git/git-model
+- PASS: Lesson anchor exists: #git/git-model
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #git/git-recovery
+- PASS: Lesson anchor exists: #git/git-recovery
+- PASS: Navigation target exists: #git/git-review
+- PASS: Lesson anchor exists: #git/git-review
+- PASS: Navigation target exists: #console-integration
+- PASS: Navigation target exists: #git/git-setup
+- PASS: Lesson anchor exists: #git/git-setup
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #git/git-purpose
+- PASS: Lesson anchor exists: #git/git-purpose
+- PASS: Navigation target exists: #git/git-init
+- PASS: Lesson anchor exists: #git/git-init
+- PASS: Navigation target exists: #git/git-setup
+- PASS: Lesson anchor exists: #git/git-setup
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #git/git-init
+- PASS: Lesson anchor exists: #git/git-init
+- PASS: Navigation target exists: #git/git-change
+- PASS: Lesson anchor exists: #git/git-change
+- PASS: Navigation target exists: #git/git-first
+- PASS: Lesson anchor exists: #git/git-first
+- PASS: Navigation target exists: #git/git-inspect
+- PASS: Lesson anchor exists: #git/git-inspect
+- PASS: Navigation target exists: #git/git-change
+- PASS: Lesson anchor exists: #git/git-change
+- PASS: Navigation target exists: #git/git-model
+- PASS: Lesson anchor exists: #git/git-model
+- PASS: Navigation target exists: #git/git-inspect
+- PASS: Lesson anchor exists: #git/git-inspect
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #git/git-model
+- PASS: Lesson anchor exists: #git/git-model
+- PASS: Navigation target exists: #git/git-recovery
+- PASS: Lesson anchor exists: #git/git-recovery
+- PASS: Navigation target exists: #git/git-build
+- PASS: Lesson anchor exists: #git/git-build
+- PASS: Navigation target exists: #git/git-review
+- PASS: Lesson anchor exists: #git/git-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #choices
+- PASS: Navigation target exists: #git/git-recovery
+- PASS: Lesson anchor exists: #git/git-recovery
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-82
+- PASS: Lesson anchor exists: #plan/day-82
+- PASS: Navigation target exists: #plan/day-88
+- PASS: Lesson anchor exists: #plan/day-88
+- PASS: Download or asset exists: downloads/readable-updates-and-menu-choices.pdf
+- PASS: Navigation target exists: #git
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #choices/choices-names
+- PASS: Lesson anchor exists: #choices/choices-names
+- PASS: Navigation target exists: #choices/choices-compound
+- PASS: Lesson anchor exists: #choices/choices-compound
+- PASS: Navigation target exists: #choices/choices-increments
+- PASS: Lesson anchor exists: #choices/choices-increments
+- PASS: Navigation target exists: #choices/choices-ternary
+- PASS: Lesson anchor exists: #choices/choices-ternary
+- PASS: Navigation target exists: #choices/choices-classic
+- PASS: Lesson anchor exists: #choices/choices-classic
+- PASS: Navigation target exists: #choices/choices-arrows
+- PASS: Lesson anchor exists: #choices/choices-arrows
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Navigation target exists: #choices/choices-worked
+- PASS: Lesson anchor exists: #choices/choices-worked
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #choices/choices-review
+- PASS: Lesson anchor exists: #choices/choices-review
+- PASS: Navigation target exists: #git
+- PASS: Navigation target exists: #choices/choices-compound
+- PASS: Lesson anchor exists: #choices/choices-compound
+- PASS: Navigation target exists: #choices/choices-names
+- PASS: Lesson anchor exists: #choices/choices-names
+- PASS: Navigation target exists: #choices/choices-increments
+- PASS: Lesson anchor exists: #choices/choices-increments
+- PASS: Navigation target exists: #choices/choices-compound
+- PASS: Lesson anchor exists: #choices/choices-compound
+- PASS: Navigation target exists: #choices/choices-ternary
+- PASS: Lesson anchor exists: #choices/choices-ternary
+- PASS: Navigation target exists: #choices/choices-increments
+- PASS: Lesson anchor exists: #choices/choices-increments
+- PASS: Navigation target exists: #choices/choices-classic
+- PASS: Lesson anchor exists: #choices/choices-classic
+- PASS: Navigation target exists: #choices/choices-ternary
+- PASS: Lesson anchor exists: #choices/choices-ternary
+- PASS: Navigation target exists: #choices/choices-arrows
+- PASS: Lesson anchor exists: #choices/choices-arrows
+- PASS: Navigation target exists: #choices/choices-classic
+- PASS: Lesson anchor exists: #choices/choices-classic
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #choices/choices-arrows
+- PASS: Lesson anchor exists: #choices/choices-arrows
+- PASS: Navigation target exists: #choices/choices-worked
+- PASS: Lesson anchor exists: #choices/choices-worked
+- PASS: Navigation target exists: #choices/choices-values
+- PASS: Lesson anchor exists: #choices/choices-values
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #choices/choices-worked
+- PASS: Lesson anchor exists: #choices/choices-worked
+- PASS: Navigation target exists: #choices/choices-review
+- PASS: Lesson anchor exists: #choices/choices-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #drills/drills-u19
+- PASS: Lesson anchor exists: #drills/drills-u19
+- PASS: Navigation target exists: #primitive-output
+- PASS: Navigation target exists: #choices/choices-build
+- PASS: Lesson anchor exists: #choices/choices-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-88
+- PASS: Lesson anchor exists: #plan/day-88
+- PASS: Navigation target exists: #plan/day-96
+- PASS: Lesson anchor exists: #plan/day-96
+- PASS: Download or asset exists: downloads/primitive-details-and-output-reference.pdf
+- PASS: Navigation target exists: #choices
+- PASS: Navigation target exists: #primitive-output/primitive-format
+- PASS: Lesson anchor exists: #primitive-output/primitive-format
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #primitive-output/primitive-types
+- PASS: Lesson anchor exists: #primitive-output/primitive-types
+- PASS: Navigation target exists: #primitive-output/primitive-literals
+- PASS: Lesson anchor exists: #primitive-output/primitive-literals
+- PASS: Navigation target exists: #primitive-output/primitive-wide
+- PASS: Lesson anchor exists: #primitive-output/primitive-wide
+- PASS: Navigation target exists: #primitive-output/primitive-precision
+- PASS: Lesson anchor exists: #primitive-output/primitive-precision
+- PASS: Navigation target exists: #primitive-output/primitive-text
+- PASS: Lesson anchor exists: #primitive-output/primitive-text
+- PASS: Navigation target exists: #primitive-output/primitive-format
+- PASS: Lesson anchor exists: #primitive-output/primitive-format
+- PASS: Navigation target exists: #primitive-output/primitive-escapes
+- PASS: Lesson anchor exists: #primitive-output/primitive-escapes
+- PASS: Navigation target exists: #primitive-output/primitive-input
+- PASS: Lesson anchor exists: #primitive-output/primitive-input
+- PASS: Navigation target exists: #primitive-output/primitive-bits
+- PASS: Lesson anchor exists: #primitive-output/primitive-bits
+- PASS: Navigation target exists: #primitive-output/primitive-worked
+- PASS: Lesson anchor exists: #primitive-output/primitive-worked
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #primitive-output/primitive-review
+- PASS: Lesson anchor exists: #primitive-output/primitive-review
+- PASS: Navigation target exists: #choices
+- PASS: Navigation target exists: #primitive-output/primitive-literals
+- PASS: Lesson anchor exists: #primitive-output/primitive-literals
+- PASS: Navigation target exists: #primitive-output/primitive-types
+- PASS: Lesson anchor exists: #primitive-output/primitive-types
+- PASS: Navigation target exists: #primitive-output/primitive-wide
+- PASS: Lesson anchor exists: #primitive-output/primitive-wide
+- PASS: Navigation target exists: #primitive-output/primitive-literals
+- PASS: Lesson anchor exists: #primitive-output/primitive-literals
+- PASS: Navigation target exists: #primitive-output/primitive-precision
+- PASS: Lesson anchor exists: #primitive-output/primitive-precision
+- PASS: Navigation target exists: #primitive-output/primitive-wide
+- PASS: Lesson anchor exists: #primitive-output/primitive-wide
+- PASS: Navigation target exists: #primitive-output/primitive-text
+- PASS: Lesson anchor exists: #primitive-output/primitive-text
+- PASS: Navigation target exists: #primitive-output/primitive-precision
+- PASS: Lesson anchor exists: #primitive-output/primitive-precision
+- PASS: Navigation target exists: #primitive-output/primitive-format
+- PASS: Lesson anchor exists: #primitive-output/primitive-format
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #primitive-output/primitive-text
+- PASS: Lesson anchor exists: #primitive-output/primitive-text
+- PASS: Navigation target exists: #primitive-output/primitive-escapes
+- PASS: Lesson anchor exists: #primitive-output/primitive-escapes
+- PASS: Navigation target exists: #primitive-output/primitive-format
+- PASS: Lesson anchor exists: #primitive-output/primitive-format
+- PASS: Navigation target exists: #primitive-output/primitive-input
+- PASS: Lesson anchor exists: #primitive-output/primitive-input
+- PASS: Navigation target exists: #primitive-output/primitive-escapes
+- PASS: Lesson anchor exists: #primitive-output/primitive-escapes
+- PASS: Navigation target exists: #primitive-output/primitive-bits
+- PASS: Lesson anchor exists: #primitive-output/primitive-bits
+- PASS: Navigation target exists: #primitive-output/primitive-input
+- PASS: Lesson anchor exists: #primitive-output/primitive-input
+- PASS: Navigation target exists: #primitive-output/primitive-worked
+- PASS: Lesson anchor exists: #primitive-output/primitive-worked
+- PASS: Navigation target exists: #primitive-output/primitive-bits
+- PASS: Lesson anchor exists: #primitive-output/primitive-bits
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #primitive-output/primitive-worked
+- PASS: Lesson anchor exists: #primitive-output/primitive-worked
+- PASS: Navigation target exists: #primitive-output/primitive-review
+- PASS: Lesson anchor exists: #primitive-output/primitive-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #drills/drills-u20
+- PASS: Lesson anchor exists: #drills/drills-u20
+- PASS: Navigation target exists: #algorithm-practice
+- PASS: Navigation target exists: #primitive-output/primitive-build
+- PASS: Lesson anchor exists: #primitive-output/primitive-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-95
+- PASS: Lesson anchor exists: #plan/day-95
+- PASS: Navigation target exists: #plan/day-106
+- PASS: Lesson anchor exists: #plan/day-106
+- PASS: Download or asset exists: downloads/algorithm-design-and-bounded-practice.pdf
+- PASS: Navigation target exists: #primitive-output
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #algorithm-practice/algorithm-plan
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-stream
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-stream
+- PASS: Navigation target exists: #algorithm-practice/algorithm-compare
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-compare
+- PASS: Navigation target exists: #algorithm-practice/algorithm-labels
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-labels
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Navigation target exists: #algorithm-practice/algorithm-factorial
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-factorial
+- PASS: Navigation target exists: #algorithm-practice/algorithm-prime
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-prime
+- PASS: Navigation target exists: #algorithm-practice/algorithm-gcd
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-gcd
+- PASS: Navigation target exists: #algorithm-practice/algorithm-pattern
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-pattern
+- PASS: Navigation target exists: #algorithm-practice/algorithm-exit
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-exit
+- PASS: Navigation target exists: #algorithm-practice/algorithm-sequential
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-sequential
+- PASS: Navigation target exists: #algorithm-practice/algorithm-nested
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-nested
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #algorithm-practice/algorithm-review
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-review
+- PASS: Navigation target exists: #primitive-output
+- PASS: Navigation target exists: #algorithm-practice/algorithm-stream
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-stream
+- PASS: Navigation target exists: #algorithm-practice/algorithm-plan
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-plan
+- PASS: Navigation target exists: #algorithm-practice/algorithm-compare
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-compare
+- PASS: Navigation target exists: #algorithm-practice/algorithm-stream
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-stream
+- PASS: Navigation target exists: #algorithm-practice/algorithm-labels
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-labels
+- PASS: Navigation target exists: #algorithm-practice/algorithm-compare
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-compare
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Download or asset exists: downloads/intellij-missions.zip
+- PASS: Navigation target exists: #algorithm-practice/algorithm-labels
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-labels
+- PASS: Navigation target exists: #algorithm-practice/algorithm-factorial
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-factorial
+- PASS: Navigation target exists: #algorithm-practice/algorithm-digits
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
+- PASS: Navigation target exists: #algorithm-practice/algorithm-prime
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-prime
+- PASS: Navigation target exists: #algorithm-practice/algorithm-factorial
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-factorial
+- PASS: Navigation target exists: #algorithm-practice/algorithm-gcd
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-gcd
+- PASS: Navigation target exists: #algorithm-practice/algorithm-prime
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-prime
+- PASS: Navigation target exists: #algorithm-practice/algorithm-pattern
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-pattern
+- PASS: Navigation target exists: #algorithm-practice/algorithm-gcd
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-gcd
+- PASS: Navigation target exists: #algorithm-practice/algorithm-exit
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-exit
+- PASS: Navigation target exists: #algorithm-practice/algorithm-pattern
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-pattern
+- PASS: Navigation target exists: #algorithm-practice/algorithm-sequential
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-sequential
+- PASS: Navigation target exists: #algorithm-practice/algorithm-exit
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-exit
+- PASS: Navigation target exists: #algorithm-practice/algorithm-nested
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-nested
+- PASS: Navigation target exists: #algorithm-practice/algorithm-sequential
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-sequential
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #algorithm-practice/algorithm-nested
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-nested
+- PASS: Navigation target exists: #algorithm-practice/algorithm-review
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #drills/drills-u21
+- PASS: Lesson anchor exists: #drills/drills-u21
+- PASS: Navigation target exists: #git-sharing
+- PASS: Navigation target exists: #algorithm-practice/algorithm-build
+- PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-106
+- PASS: Lesson anchor exists: #plan/day-106
+- PASS: Navigation target exists: #plan/day-110
+- PASS: Lesson anchor exists: #plan/day-110
+- PASS: Download or asset exists: downloads/share-a-repository-with-git-remotes.pdf
+- PASS: Navigation target exists: #algorithm-practice
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #git-sharing/sharing-purpose
+- PASS: Lesson anchor exists: #git-sharing/sharing-purpose
+- PASS: Navigation target exists: #git-sharing/sharing-prepare
+- PASS: Lesson anchor exists: #git-sharing/sharing-prepare
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #git-sharing/sharing-host
+- PASS: Lesson anchor exists: #git-sharing/sharing-host
+- PASS: Navigation target exists: #git-sharing/sharing-clone
+- PASS: Lesson anchor exists: #git-sharing/sharing-clone
+- PASS: Navigation target exists: #git-sharing/sharing-change
+- PASS: Lesson anchor exists: #git-sharing/sharing-change
+- PASS: Navigation target exists: #git-sharing/sharing-receive
+- PASS: Lesson anchor exists: #git-sharing/sharing-receive
+- PASS: Navigation target exists: #git-sharing/sharing-model
+- PASS: Lesson anchor exists: #git-sharing/sharing-model
+- PASS: Navigation target exists: #git-sharing/sharing-recover
+- PASS: Lesson anchor exists: #git-sharing/sharing-recover
+- PASS: Navigation target exists: #git-sharing/sharing-integrate
+- PASS: Lesson anchor exists: #git-sharing/sharing-integrate
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Navigation target exists: #git-sharing/sharing-review
+- PASS: Lesson anchor exists: #git-sharing/sharing-review
+- PASS: Navigation target exists: #algorithm-practice
+- PASS: Navigation target exists: #git-sharing/sharing-prepare
+- PASS: Lesson anchor exists: #git-sharing/sharing-prepare
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #git-sharing/sharing-purpose
+- PASS: Lesson anchor exists: #git-sharing/sharing-purpose
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #git-sharing/sharing-prepare
+- PASS: Lesson anchor exists: #git-sharing/sharing-prepare
+- PASS: Navigation target exists: #git-sharing/sharing-host
+- PASS: Lesson anchor exists: #git-sharing/sharing-host
+- PASS: Navigation target exists: #git-sharing/sharing-rehearse
+- PASS: Lesson anchor exists: #git-sharing/sharing-rehearse
+- PASS: Navigation target exists: #git-sharing/sharing-clone
+- PASS: Lesson anchor exists: #git-sharing/sharing-clone
+- PASS: Navigation target exists: #git-sharing/sharing-host
+- PASS: Lesson anchor exists: #git-sharing/sharing-host
+- PASS: Navigation target exists: #git-sharing/sharing-change
+- PASS: Lesson anchor exists: #git-sharing/sharing-change
+- PASS: Navigation target exists: #git-sharing/sharing-clone
+- PASS: Lesson anchor exists: #git-sharing/sharing-clone
+- PASS: Navigation target exists: #git-sharing/sharing-receive
+- PASS: Lesson anchor exists: #git-sharing/sharing-receive
+- PASS: Navigation target exists: #git-sharing/sharing-change
+- PASS: Lesson anchor exists: #git-sharing/sharing-change
+- PASS: Navigation target exists: #git-sharing/sharing-model
+- PASS: Lesson anchor exists: #git-sharing/sharing-model
+- PASS: Navigation target exists: #git-sharing/sharing-receive
+- PASS: Lesson anchor exists: #git-sharing/sharing-receive
+- PASS: Navigation target exists: #git-sharing/sharing-recover
+- PASS: Lesson anchor exists: #git-sharing/sharing-recover
+- PASS: Navigation target exists: #git-sharing/sharing-model
+- PASS: Lesson anchor exists: #git-sharing/sharing-model
+- PASS: Navigation target exists: #git-sharing/sharing-integrate
+- PASS: Lesson anchor exists: #git-sharing/sharing-integrate
+- PASS: Navigation target exists: #git-sharing/sharing-recover
+- PASS: Lesson anchor exists: #git-sharing/sharing-recover
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #git-sharing/sharing-integrate
+- PASS: Lesson anchor exists: #git-sharing/sharing-integrate
+- PASS: Navigation target exists: #git-sharing/sharing-review
+- PASS: Lesson anchor exists: #git-sharing/sharing-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #block1-gate
+- PASS: Navigation target exists: #git-sharing/sharing-build
+- PASS: Lesson anchor exists: #git-sharing/sharing-build
+- PASS: Navigation target exists: #curriculum
+- PASS: Navigation target exists: #plan/day-110
+- PASS: Lesson anchor exists: #plan/day-110
+- PASS: Download or asset exists: downloads/block-1-independent-gate.pdf
+- PASS: Navigation target exists: #git-sharing
+- PASS: Navigation target exists: #block1-gate/gate-gcd
+- PASS: Lesson anchor exists: #block1-gate/gate-gcd
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #missions
+- PASS: Navigation target exists: #block1-gate/gate-prepare
+- PASS: Lesson anchor exists: #block1-gate/gate-prepare
+- PASS: Navigation target exists: #block1-gate/gate-runtime
+- PASS: Lesson anchor exists: #block1-gate/gate-runtime
+- PASS: Navigation target exists: #block1-gate/gate-ide
+- PASS: Lesson anchor exists: #block1-gate/gate-ide
+- PASS: Navigation target exists: #block1-gate/gate-gcd
+- PASS: Lesson anchor exists: #block1-gate/gate-gcd
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #block1-gate/gate-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-trace
+- PASS: Navigation target exists: #block1-gate/gate-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-repair
+- PASS: Navigation target exists: #block1-gate/gate-signals
+- PASS: Lesson anchor exists: #block1-gate/gate-signals
+- PASS: Navigation target exists: #block1-gate/gate-sharing
+- PASS: Lesson anchor exists: #block1-gate/gate-sharing
+- PASS: Navigation target exists: #block1-gate/gate-compare
+- PASS: Lesson anchor exists: #block1-gate/gate-compare
+- PASS: Navigation target exists: #block1-gate/gate-recover
+- PASS: Lesson anchor exists: #block1-gate/gate-recover
+- PASS: Navigation target exists: #block1-gate/gate-retry-write
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-write
+- PASS: Navigation target exists: #block1-gate/gate-retry-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-trace
+- PASS: Navigation target exists: #block1-gate/gate-retry-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-repair
+- PASS: Navigation target exists: #block1-gate/gate-bank
+- PASS: Lesson anchor exists: #block1-gate/gate-bank
+- PASS: Navigation target exists: #block1-gate/gate-delayed
+- PASS: Lesson anchor exists: #block1-gate/gate-delayed
+- PASS: Navigation target exists: #block1-gate/gate-review
+- PASS: Lesson anchor exists: #block1-gate/gate-review
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #git-sharing
+- PASS: Navigation target exists: #block1-gate/gate-runtime
+- PASS: Lesson anchor exists: #block1-gate/gate-runtime
+- PASS: Navigation target exists: #block1-gate/gate-prepare
+- PASS: Lesson anchor exists: #block1-gate/gate-prepare
+- PASS: Navigation target exists: #block1-gate/gate-ide
+- PASS: Lesson anchor exists: #block1-gate/gate-ide
+- PASS: Navigation target exists: #block1-gate/gate-runtime
+- PASS: Lesson anchor exists: #block1-gate/gate-runtime
+- PASS: Navigation target exists: #block1-gate/gate-gcd
+- PASS: Lesson anchor exists: #block1-gate/gate-gcd
+- PASS: Navigation target exists: #block1-gate/gate-ide
+- PASS: Lesson anchor exists: #block1-gate/gate-ide
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #block1-gate/gate-gcd
+- PASS: Lesson anchor exists: #block1-gate/gate-gcd
+- PASS: Navigation target exists: #block1-gate/gate-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-trace
+- PASS: Navigation target exists: #block1-gate/gate-write
+- PASS: Lesson anchor exists: #block1-gate/gate-write
+- PASS: Navigation target exists: #block1-gate/gate-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-repair
+- PASS: Navigation target exists: #block1-gate/gate-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-trace
+- PASS: Navigation target exists: #block1-gate/gate-signals
+- PASS: Lesson anchor exists: #block1-gate/gate-signals
+- PASS: Navigation target exists: #block1-gate/gate-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-repair
+- PASS: Navigation target exists: #block1-gate/gate-sharing
+- PASS: Lesson anchor exists: #block1-gate/gate-sharing
+- PASS: Navigation target exists: #block1-gate/gate-signals
+- PASS: Lesson anchor exists: #block1-gate/gate-signals
+- PASS: Navigation target exists: #block1-gate/gate-compare
+- PASS: Lesson anchor exists: #block1-gate/gate-compare
+- PASS: Download or asset exists: downloads/java-practice.zip
+- PASS: Navigation target exists: #block1-gate/gate-sharing
+- PASS: Lesson anchor exists: #block1-gate/gate-sharing
+- PASS: Navigation target exists: #block1-gate/gate-recover
+- PASS: Lesson anchor exists: #block1-gate/gate-recover
+- PASS: Navigation target exists: #block1-gate/gate-compare
+- PASS: Lesson anchor exists: #block1-gate/gate-compare
+- PASS: Navigation target exists: #block1-gate/gate-retry-write
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-write
+- PASS: Navigation target exists: #block1-gate/gate-recover
+- PASS: Lesson anchor exists: #block1-gate/gate-recover
+- PASS: Navigation target exists: #block1-gate/gate-retry-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-trace
+- PASS: Navigation target exists: #block1-gate/gate-retry-write
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-write
+- PASS: Navigation target exists: #block1-gate/gate-retry-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-repair
+- PASS: Navigation target exists: #block1-gate/gate-retry-trace
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-trace
+- PASS: Navigation target exists: #block1-gate/gate-bank
+- PASS: Lesson anchor exists: #block1-gate/gate-bank
+- PASS: Navigation target exists: #block1-gate/gate-retry-repair
+- PASS: Lesson anchor exists: #block1-gate/gate-retry-repair
+- PASS: Navigation target exists: #block1-gate/gate-delayed
+- PASS: Lesson anchor exists: #block1-gate/gate-delayed
+- PASS: Navigation target exists: #block1-gate/gate-bank
+- PASS: Lesson anchor exists: #block1-gate/gate-bank
+- PASS: Navigation target exists: #block1-gate/gate-review
+- PASS: Lesson anchor exists: #block1-gate/gate-review
+- PASS: Navigation target exists: #revision
+- PASS: Navigation target exists: #block1-gate/gate-delayed
+- PASS: Lesson anchor exists: #block1-gate/gate-delayed
+- PASS: Navigation target exists: #curriculum
+- PASS: Download or asset exists: assets/arithmetic.js
+- PASS: Download or asset exists: assets/git-lab.js
+- PASS: Download or asset exists: assets/choices-lab.js
+- PASS: Download or asset exists: assets/primitive-lab.js
+- PASS: Download or asset exists: assets/algorithm-lab.js
+- PASS: Download or asset exists: assets/remote-lab.js
+- PASS: Download or asset exists: assets/gate-lab.js
+- PASS: Download or asset exists: assets/lesson-unit.js
+- PASS: Download or asset exists: assets/boundaries-lab.js
+- PASS: Download or asset exists: assets/loops-lab.js
+- PASS: Download or asset exists: assets/for-lab.js
+- PASS: Download or asset exists: assets/input-loop-lab.js
+- PASS: Download or asset exists: assets/nested-lab.js
+- PASS: Download or asset exists: assets/debugger-lab.js
+- PASS: Download or asset exists: assets/method-lab.js
+- PASS: Download or asset exists: assets/menu-lab.js
+- PASS: Download or asset exists: assets/missions.js
+- PASS: Download or asset exists: assets/plan.js
+- PASS: Download or asset exists: assets/app.js
+- PASS: Published unit links point to real course views.
+- PASS: Undelivered units are explicitly marked planned.
+- PASS: Every interactive trace state agrees with the Java source.
+- PASS: Runtime is JDK 21: openjdk version "21.0.12.1" 2026-08-18 LTS
+- PASS: java-example compiles for Java 21. 
+- PASS: java-example produces the required result and exit status.
+- PASS: java-hello compiles for Java 21. 
+- PASS: java-hello produces the required result and exit status.
+- PASS: java-quiz-example compiles for Java 21. 
+- PASS: java-quiz-example produces the required result and exit status.
+- PASS: java-quiz-example-change compiles for Java 21. 
+- PASS: java-quiz-example-change produces the required result and exit status.
+- PASS: java-quiz-independent compiles for Java 21. 
+- PASS: java-quiz-independent produces the required result and exit status.
+- PASS: java-quiz-independent-change compiles for Java 21. 
+- PASS: java-quiz-independent-change produces the required result and exit status.
+- PASS: java-quiz-starter compiles for Java 21. 
+- PASS: java-quiz-starter produces the required result and exit status.
+- PASS: java-solution compiles for Java 21. 
+- PASS: java-solution produces the required result and exit status.
+- PASS: java-variation compiles for Java 21. 
+- PASS: java-variation produces the required result and exit status.
+- PASS: java-starter compiles for Java 21. 
+- PASS: java-starter produces the required result and exit status.
+- PASS: java-checker-wrong-result compiles for Java 21. 
+- PASS: java-checker-wrong-result produces the required result and exit status.
+- PASS: java-pencil-bags-17 compiles for Java 21. 
+- PASS: java-pencil-bags-17 produces the required result and exit status.
+- PASS: java-pencil-bags-20 compiles for Java 21. 
+- PASS: java-pencil-bags-20 produces the required result and exit status.
+- PASS: java-pencil-bags-3 compiles for Java 21. 
+- PASS: java-pencil-bags-3 produces the required result and exit status.
+- PASS: java-pencil-bags-0 compiles for Java 21. 
+- PASS: java-pencil-bags-0 produces the required result and exit status.
+- PASS: java-pencil-bags-22 compiles for Java 21. 
+- PASS: java-pencil-bags-22 produces the required result and exit status.
+- PASS: java-bracelets-29 compiles for Java 21. 
+- PASS: java-bracelets-29 produces the required result and exit status.
+- PASS: java-bracelets-30 compiles for Java 21. 
+- PASS: java-bracelets-30 produces the required result and exit status.
+- PASS: java-bracelets-3 compiles for Java 21. 
+- PASS: java-bracelets-3 produces the required result and exit status.
+- PASS: java-bracelets-0 compiles for Java 21. 
+- PASS: java-bracelets-0 produces the required result and exit status.
+- PASS: java-bracelets-changed-size compiles for Java 21. 
+- PASS: java-bracelets-changed-size produces the required result and exit status.
+- PASS: java-bracelets-checker compiles for Java 21. 
+- PASS: java-bracelets-checker produces the required result and exit status.
+- PASS: java-bracelets-starter compiles for Java 21. 
+- PASS: java-bracelets-starter produces the required result and exit status.
+- PASS: java-bracelets-wrong-operation compiles for Java 21. 
+- PASS: java-bracelets-wrong-operation produces the required result and exit status.
+- PASS: java-learning-summary compiles for Java 21. 
+- PASS: java-learning-summary produces the required result and exit status.
+- PASS: java-learning-summary-whole compiles for Java 21. 
+- PASS: java-learning-summary-whole produces the required result and exit status.
+- PASS: java-learning-summary-boolean compiles for Java 21. 
+- PASS: java-learning-summary-boolean produces the required result and exit status.
+- PASS: java-reading-summary-11-2 compiles for Java 21. 
+- PASS: java-reading-summary-11-2 produces the required result and exit status.
+- PASS: java-reading-summary-12-2 compiles for Java 21. 
+- PASS: java-reading-summary-12-2 produces the required result and exit status.
+- PASS: java-reading-summary-11-4 compiles for Java 21. 
+- PASS: java-reading-summary-11-4 produces the required result and exit status.
+- PASS: java-reading-summary-0-2 compiles for Java 21. 
+- PASS: java-reading-summary-0-2 produces the required result and exit status.
+- PASS: java-reading-summary-text-fact compiles for Java 21. 
+- PASS: java-reading-summary-text-fact produces the required result and exit status.
+- PASS: java-summary-checker compiles for Java 21. 
+- PASS: java-summary-checker produces the required result and exit status.
+- PASS: java-summary-starter compiles for Java 21. 
+- PASS: java-summary-starter produces the required result and exit status.
+- PASS: java-summary-late-cast compiles for Java 21. 
+- PASS: java-summary-late-cast produces the required result and exit status.
+- PASS: java-name-echo compiles for Java 21. 
+- PASS: java-name-echo produces the required result and exit status.
+- PASS: java-name-echo-empty compiles for Java 21. 
+- PASS: java-name-echo-empty produces the required result and exit status.
+- PASS: java-name-echo-spaces compiles for Java 21. 
+- PASS: java-name-echo-spaces produces the required result and exit status.
+- PASS: java-input-summary-normal compiles for Java 21. 
+- PASS: java-input-summary-normal produces the required result and exit status.
+- PASS: java-input-summary-whole compiles for Java 21. 
+- PASS: java-input-summary-whole produces the required result and exit status.
+- PASS: java-input-summary-changed compiles for Java 21. 
+- PASS: java-input-summary-changed produces the required result and exit status.
+- PASS: java-input-summary-zero-pages compiles for Java 21. 
+- PASS: java-input-summary-zero-pages produces the required result and exit status.
+- PASS: java-input-summary-trim compiles for Java 21. 
+- PASS: java-input-summary-trim produces the required result and exit status.
+- PASS: java-input-summary-zero-sessions compiles for Java 21. 
+- PASS: java-input-summary-zero-sessions produces the required result and exit status.
+- PASS: java-input-summary-zero-both compiles for Java 21. 
+- PASS: java-input-summary-zero-both produces the required result and exit status.
+- PASS: java-input-summary-negative-pages compiles for Java 21. 
+- PASS: java-input-summary-negative-pages produces the required result and exit status.
+- PASS: java-input-bad-word compiles for Java 21. 
+- PASS: java-input-bad-word produces the required result and exit status.
+- PASS: java-input-bad-fraction compiles for Java 21. 
+- PASS: java-input-bad-fraction produces the required result and exit status.
+- PASS: java-input-bad-blank compiles for Java 21. 
+- PASS: java-input-bad-blank produces the required result and exit status.
+- PASS: java-input-bad-internal-space compiles for Java 21. 
+- PASS: java-input-bad-internal-space produces the required result and exit status.
+- PASS: java-input-bad-range compiles for Java 21. 
+- PASS: java-input-bad-range produces the required result and exit status.
+- PASS: java-input-ended compiles for Java 21. 
+- PASS: java-input-ended produces the required result and exit status.
+- PASS: java-basket-normal compiles for Java 21. 
+- PASS: java-basket-normal produces the required result and exit status.
+- PASS: java-basket-exact compiles for Java 21. 
+- PASS: java-basket-exact produces the required result and exit status.
+- PASS: java-basket-small compiles for Java 21. 
+- PASS: java-basket-small produces the required result and exit status.
+- PASS: java-basket-zero compiles for Java 21. 
+- PASS: java-basket-zero produces the required result and exit status.
+- PASS: java-basket-changed compiles for Java 21. 
+- PASS: java-basket-changed produces the required result and exit status.
+- PASS: java-basket-trim compiles for Java 21. 
+- PASS: java-basket-trim produces the required result and exit status.
+- PASS: java-basket-zero-size compiles for Java 21. 
+- PASS: java-basket-zero-size produces the required result and exit status.
+- PASS: java-basket-checker compiles for Java 21. 
+- PASS: java-basket-checker produces the required result and exit status.
+- PASS: java-basket-starter compiles for Java 21. 
+- PASS: java-basket-starter produces the required result and exit status.
+- PASS: java-basket-wrong compiles for Java 21. 
+- PASS: java-basket-wrong produces the required result and exit status.
+- PASS: java-reading-rules-0 compiles for Java 21. 
+- PASS: java-reading-rules-0 produces the required result and exit status.
+- PASS: java-reading-rules-1 compiles for Java 21. 
+- PASS: java-reading-rules-1 produces the required result and exit status.
+- PASS: java-reading-rules-2 compiles for Java 21. 
+- PASS: java-reading-rules-2 produces the required result and exit status.
+- PASS: java-reading-rules-3 compiles for Java 21. 
+- PASS: java-reading-rules-3 produces the required result and exit status.
+- PASS: java-reading-rules-4 compiles for Java 21. 
+- PASS: java-reading-rules-4 produces the required result and exit status.
+- PASS: java-reading-rules-5 compiles for Java 21. 
+- PASS: java-reading-rules-5 produces the required result and exit status.
+- PASS: java-reading-rules-6 compiles for Java 21. 
+- PASS: java-reading-rules-6 produces the required result and exit status.
+- PASS: java-reading-rules-7 compiles for Java 21. 
+- PASS: java-reading-rules-7 produces the required result and exit status.
+- PASS: java-reading-rules-8 compiles for Java 21. 
+- PASS: java-reading-rules-8 produces the required result and exit status.
+- PASS: java-reading-rules-9 compiles for Java 21. 
+- PASS: java-reading-rules-9 produces the required result and exit status.
+- PASS: java-reading-rules-10 compiles for Java 21. 
+- PASS: java-reading-rules-10 produces the required result and exit status.
+- PASS: java-reading-rules-unparsed compiles for Java 21. 
+- PASS: java-reading-rules-unparsed produces the required result and exit status.
+- PASS: java-reading-rules-ended compiles for Java 21. 
+- PASS: java-reading-rules-ended produces the required result and exit status.
+- PASS: java-parcel-0 compiles for Java 21. 
+- PASS: java-parcel-0 produces the required result and exit status.
+- PASS: java-parcel-1 compiles for Java 21. 
+- PASS: java-parcel-1 produces the required result and exit status.
+- PASS: java-parcel-2 compiles for Java 21. 
+- PASS: java-parcel-2 produces the required result and exit status.
+- PASS: java-parcel-3 compiles for Java 21. 
+- PASS: java-parcel-3 produces the required result and exit status.
+- PASS: java-parcel-4 compiles for Java 21. 
+- PASS: java-parcel-4 produces the required result and exit status.
+- PASS: java-parcel-5 compiles for Java 21. 
+- PASS: java-parcel-5 produces the required result and exit status.
+- PASS: java-parcel-6 compiles for Java 21. 
+- PASS: java-parcel-6 produces the required result and exit status.
+- PASS: java-parcel-7 compiles for Java 21. 
+- PASS: java-parcel-7 produces the required result and exit status.
+- PASS: java-parcel-8 compiles for Java 21. 
+- PASS: java-parcel-8 produces the required result and exit status.
+- PASS: java-parcel-9 compiles for Java 21. 
+- PASS: java-parcel-9 produces the required result and exit status.
+- PASS: java-parcel-10 compiles for Java 21. 
+- PASS: java-parcel-10 produces the required result and exit status.
+- PASS: java-parcel-11 compiles for Java 21. 
+- PASS: java-parcel-11 produces the required result and exit status.
+- PASS: java-parcel-change-1499 compiles for Java 21. 
+- PASS: java-parcel-change-1499 produces the required result and exit status.
+- PASS: java-parcel-change-1500 compiles for Java 21. 
+- PASS: java-parcel-change-1500 produces the required result and exit status.
+- PASS: java-parcel-change-1501 compiles for Java 21. 
+- PASS: java-parcel-change-1501 produces the required result and exit status.
+- PASS: java-parcel-checker compiles for Java 21. 
+- PASS: java-parcel-checker produces the required result and exit status.
+- PASS: java-parcel-reject-starter compiles for Java 21. 
+- PASS: java-parcel-reject-starter produces the required result and exit status.
+- PASS: java-parcel-reject-lower-exclusive compiles for Java 21. 
+- PASS: java-parcel-reject-lower-exclusive produces the required result and exit status.
+- PASS: java-parcel-reject-upper-exclusive compiles for Java 21. 
+- PASS: java-parcel-reject-upper-exclusive produces the required result and exit status.
+- PASS: java-parcel-reject-or-range compiles for Java 21. 
+- PASS: java-parcel-reject-or-range produces the required result and exit status.
+- PASS: java-parcel-reject-and-destination compiles for Java 21. 
+- PASS: java-parcel-reject-and-destination produces the required result and exit status.
+- PASS: java-parcel-reject-text-identity compiles for Java 21. 
+- PASS: java-parcel-reject-text-identity produces the required result and exit status.
+- PASS: java-parcel-reject-or-combination compiles for Java 21. 
+- PASS: java-parcel-reject-or-combination produces the required result and exit status.
+- PASS: java-reading-decision-0 compiles for Java 21. 
+- PASS: java-reading-decision-0 produces the required result and exit status.
+- PASS: java-reading-decision-9 compiles for Java 21. 
+- PASS: java-reading-decision-9 produces the required result and exit status.
+- PASS: java-reading-decision-10 compiles for Java 21. 
+- PASS: java-reading-decision-10 produces the required result and exit status.
+- PASS: java-reading-decision-20 compiles for Java 21. 
+- PASS: java-reading-decision-20 produces the required result and exit status.
+- PASS: java-reading-decision-30 compiles for Java 21. 
+- PASS: java-reading-decision-30 produces the required result and exit status.
+- PASS: java-reading-advice--1 compiles for Java 21. 
+- PASS: java-reading-advice--1 produces the required result and exit status.
+- PASS: java-reading-advice-0 compiles for Java 21. 
+- PASS: java-reading-advice-0 produces the required result and exit status.
+- PASS: java-reading-advice-9 compiles for Java 21. 
+- PASS: java-reading-advice-9 produces the required result and exit status.
+- PASS: java-reading-advice-10 compiles for Java 21. 
+- PASS: java-reading-advice-10 produces the required result and exit status.
+- PASS: java-reading-advice-19 compiles for Java 21. 
+- PASS: java-reading-advice-19 produces the required result and exit status.
+- PASS: java-reading-advice-20 compiles for Java 21. 
+- PASS: java-reading-advice-20 produces the required result and exit status.
+- PASS: java-reading-advice-21 compiles for Java 21. 
+- PASS: java-reading-advice-21 produces the required result and exit status.
+- PASS: java-reading-advice--2147483648 compiles for Java 21. 
+- PASS: java-reading-advice--2147483648 produces the required result and exit status.
+- PASS: java-reading-advice-2147483647 compiles for Java 21. 
+- PASS: java-reading-advice-2147483647 produces the required result and exit status.
+- PASS: java-reading-advice-trim compiles for Java 21. 
+- PASS: java-reading-advice-trim produces the required result and exit status.
+- PASS: java-reading-advice-word compiles for Java 21. 
+- PASS: java-reading-advice-word produces the required result and exit status.
+- PASS: java-reading-advice-range compiles for Java 21. 
+- PASS: java-reading-advice-range produces the required result and exit status.
+- PASS: java-reading-advice-ended compiles for Java 21. 
+- PASS: java-reading-advice-ended produces the required result and exit status.
+- PASS: java-parcel-decision-0 compiles for Java 21. 
+- PASS: java-parcel-decision-0 produces the required result and exit status.
+- PASS: java-parcel-decision-1 compiles for Java 21. 
+- PASS: java-parcel-decision-1 produces the required result and exit status.
+- PASS: java-parcel-decision-2 compiles for Java 21. 
+- PASS: java-parcel-decision-2 produces the required result and exit status.
+- PASS: java-parcel-decision-3 compiles for Java 21. 
+- PASS: java-parcel-decision-3 produces the required result and exit status.
+- PASS: java-parcel-decision-4 compiles for Java 21. 
+- PASS: java-parcel-decision-4 produces the required result and exit status.
+- PASS: java-parcel-decision-5 compiles for Java 21. 
+- PASS: java-parcel-decision-5 produces the required result and exit status.
+- PASS: java-parcel-decision-6 compiles for Java 21. 
+- PASS: java-parcel-decision-6 produces the required result and exit status.
+- PASS: java-parcel-decision-7 compiles for Java 21. 
+- PASS: java-parcel-decision-7 produces the required result and exit status.
+- PASS: java-parcel-decision-8 compiles for Java 21. 
+- PASS: java-parcel-decision-8 produces the required result and exit status.
+- PASS: java-parcel-decision-9 compiles for Java 21. 
+- PASS: java-parcel-decision-9 produces the required result and exit status.
+- PASS: java-parcel-decision-10 compiles for Java 21. 
+- PASS: java-parcel-decision-10 produces the required result and exit status.
+- PASS: java-parcel-decision-11 compiles for Java 21. 
+- PASS: java-parcel-decision-11 produces the required result and exit status.
+- PASS: java-parcel-decision-12 compiles for Java 21. 
+- PASS: java-parcel-decision-12 produces the required result and exit status.
+- PASS: java-parcel-priority-change-0 compiles for Java 21. 
+- PASS: java-parcel-priority-change-0 produces the required result and exit status.
+- PASS: java-parcel-priority-change-1 compiles for Java 21. 
+- PASS: java-parcel-priority-change-1 produces the required result and exit status.
+- PASS: java-parcel-priority-change-2 compiles for Java 21. 
+- PASS: java-parcel-priority-change-2 produces the required result and exit status.
+- PASS: java-parcel-decision-checker compiles for Java 21. 
+- PASS: java-parcel-decision-checker produces the required result and exit status.
+- PASS: java-decision-reject-starter compiles for Java 21. 
+- PASS: java-decision-reject-starter produces the required result and exit status.
+- PASS: java-decision-reject-lower-exclusive compiles for Java 21. 
+- PASS: java-decision-reject-lower-exclusive produces the required result and exit status.
+- PASS: java-decision-reject-upper-exclusive compiles for Java 21. 
+- PASS: java-decision-reject-upper-exclusive produces the required result and exit status.
+- PASS: java-decision-reject-wrong-priority compiles for Java 21. 
+- PASS: java-decision-reject-wrong-priority produces the required result and exit status.
+- PASS: java-decision-reject-independent-if compiles for Java 21. 
+- PASS: java-decision-reject-independent-if produces the required result and exit status.
+- PASS: java-decision-reject-final-inside-else compiles for Java 21. 
+- PASS: java-decision-reject-final-inside-else produces the required result and exit status.
+- PASS: java-decision-reject-wrong-negation compiles for Java 21. 
+- PASS: java-decision-reject-wrong-negation produces the required result and exit status.
+- PASS: Debugging model expectations agree with the independently specified reading cases.
+- PASS: java-ReadingBoundaryBug-0 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-0 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-1 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-1 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-2 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-2 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-3 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-3 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-4 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-4 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-5 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-5 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-6 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-6 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-7 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-7 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-8 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-8 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-9 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-9 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-10 compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-10 produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-trimmed compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-trimmed produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-bad-text compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-bad-text produces the required result and exit status.
+- PASS: java-ReadingBoundaryBug-ended compiles for Java 21. 
+- PASS: java-ReadingBoundaryBug-ended produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-0 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-0 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-1 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-1 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-2 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-2 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-3 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-3 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-4 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-4 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-5 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-5 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-6 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-6 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-7 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-7 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-8 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-8 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-9 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-9 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-10 compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-10 produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-trimmed compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-trimmed produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-bad-text compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-bad-text produces the required result and exit status.
+- PASS: java-ReadingBoundaryFixed-ended compiles for Java 21. 
+- PASS: java-ReadingBoundaryFixed-ended produces the required result and exit status.
+- PASS: java-workshop-0 compiles for Java 21. 
+- PASS: java-workshop-0 produces the required result and exit status.
+- PASS: java-workshop-1 compiles for Java 21. 
+- PASS: java-workshop-1 produces the required result and exit status.
+- PASS: java-workshop-2 compiles for Java 21. 
+- PASS: java-workshop-2 produces the required result and exit status.
+- PASS: java-workshop-3 compiles for Java 21. 
+- PASS: java-workshop-3 produces the required result and exit status.
+- PASS: java-workshop-4 compiles for Java 21. 
+- PASS: java-workshop-4 produces the required result and exit status.
+- PASS: java-workshop-5 compiles for Java 21. 
+- PASS: java-workshop-5 produces the required result and exit status.
+- PASS: java-workshop-6 compiles for Java 21. 
+- PASS: java-workshop-6 produces the required result and exit status.
+- PASS: java-workshop-7 compiles for Java 21. 
+- PASS: java-workshop-7 produces the required result and exit status.
+- PASS: java-workshop-8 compiles for Java 21. 
+- PASS: java-workshop-8 produces the required result and exit status.
+- PASS: java-workshop-9 compiles for Java 21. 
+- PASS: java-workshop-9 produces the required result and exit status.
+- PASS: java-workshop-10 compiles for Java 21. 
+- PASS: java-workshop-10 produces the required result and exit status.
+- PASS: java-workshop-11 compiles for Java 21. 
+- PASS: java-workshop-11 produces the required result and exit status.
+- PASS: java-workshop-12 compiles for Java 21. 
+- PASS: java-workshop-12 produces the required result and exit status.
+- PASS: java-workshop-13 compiles for Java 21. 
+- PASS: java-workshop-13 produces the required result and exit status.
+- PASS: java-workshop-14 compiles for Java 21. 
+- PASS: java-workshop-14 produces the required result and exit status.
+- PASS: java-workshop-15 compiles for Java 21. 
+- PASS: java-workshop-15 produces the required result and exit status.
+- PASS: java-workshop-16 compiles for Java 21. 
+- PASS: java-workshop-16 produces the required result and exit status.
+- PASS: java-workshop-17 compiles for Java 21. 
+- PASS: java-workshop-17 produces the required result and exit status.
+- PASS: java-workshop-trim compiles for Java 21. 
+- PASS: java-workshop-trim produces the required result and exit status.
+- PASS: java-workshop-bad-availability compiles for Java 21. 
+- PASS: java-workshop-bad-availability produces the required result and exit status.
+- PASS: java-workshop-bad-request compiles for Java 21. 
+- PASS: java-workshop-bad-request produces the required result and exit status.
+- PASS: java-workshop-out-of-int compiles for Java 21. 
+- PASS: java-workshop-out-of-int produces the required result and exit status.
+- PASS: java-workshop-ended compiles for Java 21. 
+- PASS: java-workshop-ended produces the required result and exit status.
+- PASS: java-workshop-starter-observed-0 compiles for Java 21. 
+- PASS: java-workshop-starter-observed-0 produces the required result and exit status.
+- PASS: java-workshop-starter-observed-1 compiles for Java 21. 
+- PASS: java-workshop-starter-observed-1 produces the required result and exit status.
+- PASS: java-workshop-starter-observed-2 compiles for Java 21. 
+- PASS: java-workshop-starter-observed-2 produces the required result and exit status.
+- PASS: java-workshop-starter-observed-3 compiles for Java 21. 
+- PASS: java-workshop-starter-observed-3 produces the required result and exit status.
+- PASS: java-workshop-starter-observed-4 compiles for Java 21. 
+- PASS: java-workshop-starter-observed-4 produces the required result and exit status.
+- PASS: java-workshop-checker compiles for Java 21. 
+- PASS: java-workshop-checker produces the required result and exit status.
+- PASS: java-workshop-three-repairs compiles for Java 21. 
+- PASS: java-workshop-three-repairs produces the required result and exit status.
+- PASS: java-workshop-reject-starter compiles for Java 21. 
+- PASS: java-workshop-reject-starter produces the required result and exit status.
+- PASS: java-workshop-reject-range-repaired compiles for Java 21. 
+- PASS: java-workshop-reject-range-repaired produces the required result and exit status.
+- PASS: java-workshop-reject-subtraction-repaired compiles for Java 21. 
+- PASS: java-workshop-reject-subtraction-repaired produces the required result and exit status.
+- PASS: java-workshop-reject-and compiles for Java 21. 
+- PASS: java-workshop-reject-and produces the required result and exit status.
+- PASS: java-workshop-reject-capacity compiles for Java 21. 
+- PASS: java-workshop-reject-capacity produces the required result and exit status.
+- PASS: java-workshop-reject-addition compiles for Java 21. 
+- PASS: java-workshop-reject-addition produces the required result and exit status.
+- PASS: java-workshop-reject-exclusive-max compiles for Java 21. 
+- PASS: java-workshop-reject-exclusive-max produces the required result and exit status.
+- PASS: java-workshop-reject-missing-continuation compiles for Java 21. 
+- PASS: java-workshop-reject-missing-continuation produces the required result and exit status.
+- PASS: java-workshop-new-limit-0 compiles for Java 21. 
+- PASS: java-workshop-new-limit-0 produces the required result and exit status.
+- PASS: java-workshop-new-limit-1 compiles for Java 21. 
+- PASS: java-workshop-new-limit-1 produces the required result and exit status.
+- PASS: java-workshop-new-limit-2 compiles for Java 21. 
+- PASS: java-workshop-new-limit-2 produces the required result and exit status.
+- PASS: java-workshop-new-limit-3 compiles for Java 21. 
+- PASS: java-workshop-new-limit-3 produces the required result and exit status.
+- PASS: java-workshop-new-limit-4 compiles for Java 21. 
+- PASS: java-workshop-new-limit-4 produces the required result and exit status.
+- PASS: java-workshop-new-limit-5 compiles for Java 21. 
+- PASS: java-workshop-new-limit-5 produces the required result and exit status.
+- PASS: java-workshop-old-checker-new-rule compiles for Java 21. 
+- PASS: java-workshop-old-checker-new-rule produces the required result and exit status.
+- PASS: checkpoint-trace-14 compiles for Java 21. 
+- PASS: checkpoint-trace-14 produces the required result and exit status.
+- PASS: checkpoint-trace-16 compiles for Java 21. 
+- PASS: checkpoint-trace-16 produces the required result and exit status.
+- PASS: checkpoint-trace-0 compiles for Java 21. 
+- PASS: checkpoint-trace-0 produces the required result and exit status.
+- PASS: checkpoint-planner-0 compiles for Java 21. 
+- PASS: checkpoint-planner-0 produces the required result and exit status.
+- PASS: checkpoint-planner-1 compiles for Java 21. 
+- PASS: checkpoint-planner-1 produces the required result and exit status.
+- PASS: checkpoint-planner-2 compiles for Java 21. 
+- PASS: checkpoint-planner-2 produces the required result and exit status.
+- PASS: checkpoint-planner-3 compiles for Java 21. 
+- PASS: checkpoint-planner-3 produces the required result and exit status.
+- PASS: checkpoint-planner-4 compiles for Java 21. 
+- PASS: checkpoint-planner-4 produces the required result and exit status.
+- PASS: checkpoint-planner-5 compiles for Java 21. 
+- PASS: checkpoint-planner-5 produces the required result and exit status.
+- PASS: checkpoint-planner-6 compiles for Java 21. 
+- PASS: checkpoint-planner-6 produces the required result and exit status.
+- PASS: checkpoint-planner-7 compiles for Java 21. 
+- PASS: checkpoint-planner-7 produces the required result and exit status.
+- PASS: checkpoint-planner-8 compiles for Java 21. 
+- PASS: checkpoint-planner-8 produces the required result and exit status.
+- PASS: checkpoint-planner-9 compiles for Java 21. 
+- PASS: checkpoint-planner-9 produces the required result and exit status.
+- PASS: checkpoint-planner-10 compiles for Java 21. 
+- PASS: checkpoint-planner-10 produces the required result and exit status.
+- PASS: checkpoint-planner-11 compiles for Java 21. 
+- PASS: checkpoint-planner-11 produces the required result and exit status.
+- PASS: checkpoint-planner-12 compiles for Java 21. 
+- PASS: checkpoint-planner-12 produces the required result and exit status.
+- PASS: checkpoint-planner-13 compiles for Java 21. 
+- PASS: checkpoint-planner-13 produces the required result and exit status.
+- PASS: checkpoint-planner-14 compiles for Java 21. 
+- PASS: checkpoint-planner-14 produces the required result and exit status.
+- PASS: checkpoint-planner-15 compiles for Java 21. 
+- PASS: checkpoint-planner-15 produces the required result and exit status.
+- PASS: checkpoint-planner-trim compiles for Java 21. 
+- PASS: checkpoint-planner-trim produces the required result and exit status.
+- PASS: checkpoint-planner-bad-questions compiles for Java 21. 
+- PASS: checkpoint-planner-bad-questions produces the required result and exit status.
+- PASS: checkpoint-planner-bad-sessions compiles for Java 21. 
+- PASS: checkpoint-planner-bad-sessions produces the required result and exit status.
+- PASS: checkpoint-planner-out-of-int compiles for Java 21. 
+- PASS: checkpoint-planner-out-of-int produces the required result and exit status.
+- PASS: checkpoint-planner-ended compiles for Java 21. 
+- PASS: checkpoint-planner-ended produces the required result and exit status.
+- PASS: checkpoint-planner-checker compiles for Java 21. 
+- PASS: checkpoint-planner-checker produces the required result and exit status.
+- PASS: checkpoint-reject-starter compiles for Java 21. 
+- PASS: checkpoint-reject-starter produces the required result and exit status.
+- PASS: checkpoint-reject-late-cast compiles for Java 21. 
+- PASS: checkpoint-reject-late-cast produces the required result and exit status.
+- PASS: checkpoint-reject-wrong-remainder compiles for Java 21. 
+- PASS: checkpoint-reject-wrong-remainder produces the required result and exit status.
+- PASS: checkpoint-reject-excluded-zero compiles for Java 21. 
+- PASS: checkpoint-reject-excluded-zero produces the required result and exit status.
+- PASS: checkpoint-reject-excluded-sixty compiles for Java 21. 
+- PASS: checkpoint-reject-excluded-sixty produces the required result and exit status.
+- PASS: checkpoint-reject-excluded-six compiles for Java 21. 
+- PASS: checkpoint-reject-excluded-six produces the required result and exit status.
+- PASS: checkpoint-reject-or-range compiles for Java 21. 
+- PASS: checkpoint-reject-or-range produces the required result and exit status.
+- PASS: checkpoint-reject-priority compiles for Java 21. 
+- PASS: checkpoint-reject-priority produces the required result and exit status.
+- PASS: checkpoint-reject-missing-final compiles for Java 21. 
+- PASS: checkpoint-reject-missing-final produces the required result and exit status.
+- PASS: checkpoint-reject-trimmed-name compiles for Java 21. 
+- PASS: checkpoint-reject-trimmed-name produces the required result and exit status.
+- PASS: checkpoint-unguarded-division compiles for Java 21. 
+- PASS: checkpoint-unguarded-division produces the required result and exit status.
+- PASS: checkpoint-new-limit-0 compiles for Java 21. 
+- PASS: checkpoint-new-limit-0 produces the required result and exit status.
+- PASS: checkpoint-new-limit-1 compiles for Java 21. 
+- PASS: checkpoint-new-limit-1 produces the required result and exit status.
+- PASS: checkpoint-new-limit-2 compiles for Java 21. 
+- PASS: checkpoint-new-limit-2 produces the required result and exit status.
+- PASS: checkpoint-new-limit-3 compiles for Java 21. 
+- PASS: checkpoint-new-limit-3 produces the required result and exit status.
+- PASS: checkpoint-new-limit-4 compiles for Java 21. 
+- PASS: checkpoint-new-limit-4 produces the required result and exit status.
+- PASS: checkpoint-new-limit-old-checker compiles for Java 21. 
+- PASS: checkpoint-new-limit-old-checker produces the required result and exit status.
+- PASS: checkpoint-access-bug--1 compiles for Java 21. 
+- PASS: checkpoint-access-bug--1 produces the required result and exit status.
+- PASS: checkpoint-access-bug-0 compiles for Java 21. 
+- PASS: checkpoint-access-bug-0 produces the required result and exit status.
+- PASS: checkpoint-access-bug-4 compiles for Java 21. 
+- PASS: checkpoint-access-bug-4 produces the required result and exit status.
+- PASS: checkpoint-access-bug-5 compiles for Java 21. 
+- PASS: checkpoint-access-bug-5 produces the required result and exit status.
+- PASS: checkpoint-access-bug-6 compiles for Java 21. 
+- PASS: checkpoint-access-bug-6 produces the required result and exit status.
+- PASS: checkpoint-access-bug-2147483647 compiles for Java 21. 
+- PASS: checkpoint-access-bug-2147483647 produces the required result and exit status.
+- PASS: checkpoint-access-fixed--1 compiles for Java 21. 
+- PASS: checkpoint-access-fixed--1 produces the required result and exit status.
+- PASS: checkpoint-access-fixed-0 compiles for Java 21. 
+- PASS: checkpoint-access-fixed-0 produces the required result and exit status.
+- PASS: checkpoint-access-fixed-4 compiles for Java 21. 
+- PASS: checkpoint-access-fixed-4 produces the required result and exit status.
+- PASS: checkpoint-access-fixed-5 compiles for Java 21. 
+- PASS: checkpoint-access-fixed-5 produces the required result and exit status.
+- PASS: checkpoint-access-fixed-6 compiles for Java 21. 
+- PASS: checkpoint-access-fixed-6 produces the required result and exit status.
+- PASS: checkpoint-access-fixed-2147483647 compiles for Java 21. 
+- PASS: checkpoint-access-fixed-2147483647 produces the required result and exit status.
+- PASS: checkpoint-access-alternative-4 compiles for Java 21. 
+- PASS: checkpoint-access-alternative-4 produces the required result and exit status.
+- PASS: checkpoint-access-alternative-5 compiles for Java 21. 
+- PASS: checkpoint-access-alternative-5 produces the required result and exit status.
+- PASS: checkpoint-access-alternative--1 compiles for Java 21. 
+- PASS: checkpoint-access-alternative--1 produces the required result and exit status.
+- PASS: checkpoint-access-new-limit-7 compiles for Java 21. 
+- PASS: checkpoint-access-new-limit-7 produces the required result and exit status.
+- PASS: checkpoint-access-new-limit-8 compiles for Java 21. 
+- PASS: checkpoint-access-new-limit-8 produces the required result and exit status.
+- PASS: checkpoint-access-new-limit-9 compiles for Java 21. 
+- PASS: checkpoint-access-new-limit-9 produces the required result and exit status.
+- PASS: checkpoint-access-new-limit--1 compiles for Java 21. 
+- PASS: checkpoint-access-new-limit--1 produces the required result and exit status.
+- PASS: checkpoint-access-new-limit-0 compiles for Java 21. 
+- PASS: checkpoint-access-new-limit-0 produces the required result and exit status.
+- PASS: checkpoint-access-wrong-fix compiles for Java 21. 
+- PASS: checkpoint-access-wrong-fix produces the required result and exit status.
+- PASS: checkpoint-access-malformed compiles for Java 21. 
+- PASS: checkpoint-access-malformed produces the required result and exit status.
+- PASS: checkpoint-access-ended compiles for Java 21. 
+- PASS: checkpoint-access-ended produces the required result and exit status.
+- PASS: while-rounds-0 compiles for Java 21. 
+- PASS: while-rounds-0 produces the required result and exit status.
+- PASS: while-rounds-1 compiles for Java 21. 
+- PASS: while-rounds-1 produces the required result and exit status.
+- PASS: while-rounds-2 compiles for Java 21. 
+- PASS: while-rounds-2 produces the required result and exit status.
+- PASS: while-rounds-3 compiles for Java 21. 
+- PASS: while-rounds-3 produces the required result and exit status.
+- PASS: while-rounds-4 compiles for Java 21. 
+- PASS: while-rounds-4 produces the required result and exit status.
+- PASS: while-reading-zero compiles for Java 21. 
+- PASS: while-reading-zero produces the required result and exit status.
+- PASS: while-reading-one compiles for Java 21. 
+- PASS: while-reading-one produces the required result and exit status.
+- PASS: while-reading-many compiles for Java 21. 
+- PASS: while-reading-many produces the required result and exit status.
+- PASS: while-reading-maximum compiles for Java 21. 
+- PASS: while-reading-maximum produces the required result and exit status.
+- PASS: while-reading-negative compiles for Java 21. 
+- PASS: while-reading-negative produces the required result and exit status.
+- PASS: while-reading-too-many compiles for Java 21. 
+- PASS: while-reading-too-many produces the required result and exit status.
+- PASS: while-reading-ended compiles for Java 21. 
+- PASS: while-reading-ended produces the required result and exit status.
+- PASS: while-reading-text compiles for Java 21. 
+- PASS: while-reading-text produces the required result and exit status.
+- PASS: while-minutes-0 compiles for Java 21. 
+- PASS: while-minutes-0 produces the required result and exit status.
+- PASS: while-minutes-1 compiles for Java 21. 
+- PASS: while-minutes-1 produces the required result and exit status.
+- PASS: while-minutes-2 compiles for Java 21. 
+- PASS: while-minutes-2 produces the required result and exit status.
+- PASS: while-minutes-3 compiles for Java 21. 
+- PASS: while-minutes-3 produces the required result and exit status.
+- PASS: while-minutes-4 compiles for Java 21. 
+- PASS: while-minutes-4 produces the required result and exit status.
+- PASS: while-minutes-5 compiles for Java 21. 
+- PASS: while-minutes-5 produces the required result and exit status.
+- PASS: while-minutes-6 compiles for Java 21. 
+- PASS: while-minutes-6 produces the required result and exit status.
+- PASS: while-minutes-7 compiles for Java 21. 
+- PASS: while-minutes-7 produces the required result and exit status.
+- PASS: while-minutes-8 compiles for Java 21. 
+- PASS: while-minutes-8 produces the required result and exit status.
+- PASS: while-minutes-9 compiles for Java 21. 
+- PASS: while-minutes-9 produces the required result and exit status.
+- PASS: while-minutes-10 compiles for Java 21. 
+- PASS: while-minutes-10 produces the required result and exit status.
+- PASS: while-minutes-11 compiles for Java 21. 
+- PASS: while-minutes-11 produces the required result and exit status.
+- PASS: while-minutes-trim compiles for Java 21. 
+- PASS: while-minutes-trim produces the required result and exit status.
+- PASS: while-minutes-extra-line compiles for Java 21. 
+- PASS: while-minutes-extra-line produces the required result and exit status.
+- PASS: while-minutes-huge-count compiles for Java 21. 
+- PASS: while-minutes-huge-count produces the required result and exit status.
+- PASS: while-minutes-extreme-minutes compiles for Java 21. 
+- PASS: while-minutes-extreme-minutes produces the required result and exit status.
+- PASS: while-minutes-bad-count compiles for Java 21. 
+- PASS: while-minutes-bad-count produces the required result and exit status.
+- PASS: while-minutes-bad-minutes compiles for Java 21. 
+- PASS: while-minutes-bad-minutes produces the required result and exit status.
+- PASS: while-minutes-ended compiles for Java 21. 
+- PASS: while-minutes-ended produces the required result and exit status.
+- PASS: while-minutes-checker compiles for Java 21. 
+- PASS: while-minutes-checker produces the required result and exit status.
+- PASS: while-checker-reject-starter compiles for Java 21. 
+- PASS: while-checker-reject-starter produces the required result and exit status.
+- PASS: while-checker-reject-exclusive-count compiles for Java 21. 
+- PASS: while-checker-reject-exclusive-count produces the required result and exit status.
+- PASS: while-checker-reject-reset-total compiles for Java 21. 
+- PASS: while-checker-reject-reset-total produces the required result and exit status.
+- PASS: while-checker-reject-excluded-zero compiles for Java 21. 
+- PASS: while-checker-reject-excluded-zero produces the required result and exit status.
+- PASS: while-checker-reject-excluded-maximum compiles for Java 21. 
+- PASS: while-checker-reject-excluded-maximum produces the required result and exit status.
+- PASS: while-checker-reject-missing-skip-message compiles for Java 21. 
+- PASS: while-checker-reject-missing-skip-message produces the required result and exit status.
+- PASS: while-checker-reject-wrong-total-operation compiles for Java 21. 
+- PASS: while-checker-reject-wrong-total-operation produces the required result and exit status.
+- PASS: while-checker-stall-printing compiles for Java 21. 
+- PASS: while-checker-stall-printing produces the required result and exit status.
+- PASS: while-checker-stall-silent compiles for Java 21. 
+- PASS: while-checker-stall-silent produces the required result and exit status.
+- PASS: while-input-no-progress compiles for Java 21. 
+- PASS: while-input-no-progress produces the required result and exit status.
+- PASS: while-new-limit-seven compiles for Java 21. 
+- PASS: while-new-limit-seven produces the required result and exit status.
+- PASS: while-new-limit-eight compiles for Java 21. 
+- PASS: while-new-limit-eight produces the required result and exit status.
+- PASS: while-new-limit-zero compiles for Java 21. 
+- PASS: while-new-limit-zero produces the required result and exit status.
+- PASS: for-rounds-0 compiles for Java 21. 
+- PASS: for-rounds-0 produces the required result and exit status.
+- PASS: for-rounds-1 compiles for Java 21. 
+- PASS: for-rounds-1 produces the required result and exit status.
+- PASS: for-rounds-2 compiles for Java 21. 
+- PASS: for-rounds-2 produces the required result and exit status.
+- PASS: for-rounds-3 compiles for Java 21. 
+- PASS: for-rounds-3 produces the required result and exit status.
+- PASS: for-rounds-4 compiles for Java 21. 
+- PASS: for-rounds-4 produces the required result and exit status.
+- PASS: for-reading-zero compiles for Java 21. 
+- PASS: for-reading-zero produces the required result and exit status.
+- PASS: for-reading-one compiles for Java 21. 
+- PASS: for-reading-one produces the required result and exit status.
+- PASS: for-reading-many compiles for Java 21. 
+- PASS: for-reading-many produces the required result and exit status.
+- PASS: for-reading-maximum compiles for Java 21. 
+- PASS: for-reading-maximum produces the required result and exit status.
+- PASS: for-reading-negative compiles for Java 21. 
+- PASS: for-reading-negative produces the required result and exit status.
+- PASS: for-reading-too-many compiles for Java 21. 
+- PASS: for-reading-too-many produces the required result and exit status.
+- PASS: for-reading-trim compiles for Java 21. 
+- PASS: for-reading-trim produces the required result and exit status.
+- PASS: for-reading-ended compiles for Java 21. 
+- PASS: for-reading-ended produces the required result and exit status.
+- PASS: for-reading-text compiles for Java 21. 
+- PASS: for-reading-text produces the required result and exit status.
+- PASS: for-savings-0 compiles for Java 21. 
+- PASS: for-savings-0 produces the required result and exit status.
+- PASS: for-savings-1 compiles for Java 21. 
+- PASS: for-savings-1 produces the required result and exit status.
+- PASS: for-savings-2 compiles for Java 21. 
+- PASS: for-savings-2 produces the required result and exit status.
+- PASS: for-savings-3 compiles for Java 21. 
+- PASS: for-savings-3 produces the required result and exit status.
+- PASS: for-savings-4 compiles for Java 21. 
+- PASS: for-savings-4 produces the required result and exit status.
+- PASS: for-savings-5 compiles for Java 21. 
+- PASS: for-savings-5 produces the required result and exit status.
+- PASS: for-savings-6 compiles for Java 21. 
+- PASS: for-savings-6 produces the required result and exit status.
+- PASS: for-savings-7 compiles for Java 21. 
+- PASS: for-savings-7 produces the required result and exit status.
+- PASS: for-savings-8 compiles for Java 21. 
+- PASS: for-savings-8 produces the required result and exit status.
+- PASS: for-savings-9 compiles for Java 21. 
+- PASS: for-savings-9 produces the required result and exit status.
+- PASS: for-savings-10 compiles for Java 21. 
+- PASS: for-savings-10 produces the required result and exit status.
+- PASS: for-savings-11 compiles for Java 21. 
+- PASS: for-savings-11 produces the required result and exit status.
+- PASS: for-savings-trim compiles for Java 21. 
+- PASS: for-savings-trim produces the required result and exit status.
+- PASS: for-savings-extra compiles for Java 21. 
+- PASS: for-savings-extra produces the required result and exit status.
+- PASS: for-savings-max-int-weeks compiles for Java 21. 
+- PASS: for-savings-max-int-weeks produces the required result and exit status.
+- PASS: for-savings-min-int-deposit compiles for Java 21. 
+- PASS: for-savings-min-int-deposit produces the required result and exit status.
+- PASS: for-savings-max-int-deposit compiles for Java 21. 
+- PASS: for-savings-max-int-deposit produces the required result and exit status.
+- PASS: for-savings-both-zero compiles for Java 21. 
+- PASS: for-savings-both-zero produces the required result and exit status.
+- PASS: for-savings-bad-weeks compiles for Java 21. 
+- PASS: for-savings-bad-weeks produces the required result and exit status.
+- PASS: for-savings-bad-deposit compiles for Java 21. 
+- PASS: for-savings-bad-deposit produces the required result and exit status.
+- PASS: for-savings-ended compiles for Java 21. 
+- PASS: for-savings-ended produces the required result and exit status.
+- PASS: for-savings-invalid-still-reads compiles for Java 21. 
+- PASS: for-savings-invalid-still-reads produces the required result and exit status.
+- PASS: for-savings-checker compiles for Java 21. 
+- PASS: for-savings-checker produces the required result and exit status.
+- PASS: for-checker-reject-starter compiles for Java 21. 
+- PASS: for-checker-reject-starter produces the required result and exit status.
+- PASS: for-checker-reject-exclusive compiles for Java 21. 
+- PASS: for-checker-reject-exclusive produces the required result and exit status.
+- PASS: for-checker-reject-double-update compiles for Java 21. 
+- PASS: for-checker-reject-double-update produces the required result and exit status.
+- PASS: for-checker-reject-late-add compiles for Java 21. 
+- PASS: for-checker-reject-late-add produces the required result and exit status.
+- PASS: for-checker-reject-reset-total compiles for Java 21. 
+- PASS: for-checker-reject-reset-total produces the required result and exit status.
+- PASS: for-checker-reject-excluded-zero compiles for Java 21. 
+- PASS: for-checker-reject-excluded-zero produces the required result and exit status.
+- PASS: for-checker-reject-excluded-maximum compiles for Java 21. 
+- PASS: for-checker-reject-excluded-maximum produces the required result and exit status.
+- PASS: for-checker-reject-wrong-priority compiles for Java 21. 
+- PASS: for-checker-reject-wrong-priority produces the required result and exit status.
+- PASS: for-checker-reject-missing-finish compiles for Java 21. 
+- PASS: for-checker-reject-missing-finish produces the required result and exit status.
+- PASS: for-checker-stall-printing compiles for Java 21. 
+- PASS: for-checker-stall-printing produces the required result and exit status.
+- PASS: for-checker-stall-silent compiles for Java 21. 
+- PASS: for-checker-stall-silent produces the required result and exit status.
+- PASS: for-new-limit-seven compiles for Java 21. 
+- PASS: for-new-limit-seven produces the required result and exit status.
+- PASS: for-new-limit-eight compiles for Java 21. 
+- PASS: for-new-limit-eight produces the required result and exit status.
+- PASS: for-new-limit-zero compiles for Java 21. 
+- PASS: for-new-limit-zero produces the required result and exit status.
+- PASS: for-new-limit-old-checker compiles for Java 21. 
+- PASS: for-new-limit-old-checker produces the required result and exit status.
+- PASS: until-pages-empty compiles for Java 21. 
+- PASS: until-pages-empty produces the required result and exit status.
+- PASS: until-pages-zero compiles for Java 21. 
+- PASS: until-pages-zero produces the required result and exit status.
+- PASS: until-pages-one compiles for Java 21. 
+- PASS: until-pages-one produces the required result and exit status.
+- PASS: until-pages-many compiles for Java 21. 
+- PASS: until-pages-many produces the required result and exit status.
+- PASS: until-pages-upper compiles for Java 21. 
+- PASS: until-pages-upper produces the required result and exit status.
+- PASS: until-pages-trim compiles for Java 21. 
+- PASS: until-pages-trim produces the required result and exit status.
+- PASS: until-pages-trailing compiles for Java 21. 
+- PASS: until-pages-trailing produces the required result and exit status.
+- PASS: until-pages-contract-cap compiles for Java 21. 
+- PASS: until-pages-contract-cap produces the required result and exit status.
+- PASS: until-pages-text compiles for Java 21. 
+- PASS: until-pages-text produces the required result and exit status.
+- PASS: until-pages-ended compiles for Java 21. 
+- PASS: until-pages-ended produces the required result and exit status.
+- PASS: until-ChooseTarget-lower compiles for Java 21. 
+- PASS: until-ChooseTarget-lower produces the required result and exit status.
+- PASS: until-ChooseTarget-upper compiles for Java 21. 
+- PASS: until-ChooseTarget-upper produces the required result and exit status.
+- PASS: until-ChooseTarget-middle compiles for Java 21. 
+- PASS: until-ChooseTarget-middle produces the required result and exit status.
+- PASS: until-ChooseTarget-retries compiles for Java 21. 
+- PASS: until-ChooseTarget-retries produces the required result and exit status.
+- PASS: until-ChooseTarget-minus-one compiles for Java 21. 
+- PASS: until-ChooseTarget-minus-one produces the required result and exit status.
+- PASS: until-ChooseTarget-repeated-invalid compiles for Java 21. 
+- PASS: until-ChooseTarget-repeated-invalid produces the required result and exit status.
+- PASS: until-ChooseTarget-extremes compiles for Java 21. 
+- PASS: until-ChooseTarget-extremes produces the required result and exit status.
+- PASS: until-ChooseTarget-trim compiles for Java 21. 
+- PASS: until-ChooseTarget-trim produces the required result and exit status.
+- PASS: until-ChooseTarget-trailing compiles for Java 21. 
+- PASS: until-ChooseTarget-trailing produces the required result and exit status.
+- PASS: until-ChooseTarget-text compiles for Java 21. 
+- PASS: until-ChooseTarget-text produces the required result and exit status.
+- PASS: until-ChooseTarget-ended compiles for Java 21. 
+- PASS: until-ChooseTarget-ended produces the required result and exit status.
+- PASS: until-ChooseTargetDo-lower compiles for Java 21. 
+- PASS: until-ChooseTargetDo-lower produces the required result and exit status.
+- PASS: until-ChooseTargetDo-upper compiles for Java 21. 
+- PASS: until-ChooseTargetDo-upper produces the required result and exit status.
+- PASS: until-ChooseTargetDo-middle compiles for Java 21. 
+- PASS: until-ChooseTargetDo-middle produces the required result and exit status.
+- PASS: until-ChooseTargetDo-retries compiles for Java 21. 
+- PASS: until-ChooseTargetDo-retries produces the required result and exit status.
+- PASS: until-ChooseTargetDo-minus-one compiles for Java 21. 
+- PASS: until-ChooseTargetDo-minus-one produces the required result and exit status.
+- PASS: until-ChooseTargetDo-repeated-invalid compiles for Java 21. 
+- PASS: until-ChooseTargetDo-repeated-invalid produces the required result and exit status.
+- PASS: until-ChooseTargetDo-extremes compiles for Java 21. 
+- PASS: until-ChooseTargetDo-extremes produces the required result and exit status.
+- PASS: until-ChooseTargetDo-trim compiles for Java 21. 
+- PASS: until-ChooseTargetDo-trim produces the required result and exit status.
+- PASS: until-ChooseTargetDo-trailing compiles for Java 21. 
+- PASS: until-ChooseTargetDo-trailing produces the required result and exit status.
+- PASS: until-ChooseTargetDo-text compiles for Java 21. 
+- PASS: until-ChooseTargetDo-text produces the required result and exit status.
+- PASS: until-ChooseTargetDo-ended compiles for Java 21. 
+- PASS: until-ChooseTargetDo-ended produces the required result and exit status.
+- PASS: until-log-0 compiles for Java 21. 
+- PASS: until-log-0 produces the required result and exit status.
+- PASS: until-log-1 compiles for Java 21. 
+- PASS: until-log-1 produces the required result and exit status.
+- PASS: until-log-2 compiles for Java 21. 
+- PASS: until-log-2 produces the required result and exit status.
+- PASS: until-log-3 compiles for Java 21. 
+- PASS: until-log-3 produces the required result and exit status.
+- PASS: until-log-4 compiles for Java 21. 
+- PASS: until-log-4 produces the required result and exit status.
+- PASS: until-log-5 compiles for Java 21. 
+- PASS: until-log-5 produces the required result and exit status.
+- PASS: until-log-6 compiles for Java 21. 
+- PASS: until-log-6 produces the required result and exit status.
+- PASS: until-log-7 compiles for Java 21. 
+- PASS: until-log-7 produces the required result and exit status.
+- PASS: until-log-8 compiles for Java 21. 
+- PASS: until-log-8 produces the required result and exit status.
+- PASS: until-log-9 compiles for Java 21. 
+- PASS: until-log-9 produces the required result and exit status.
+- PASS: until-log-10 compiles for Java 21. 
+- PASS: until-log-10 produces the required result and exit status.
+- PASS: until-log-11 compiles for Java 21. 
+- PASS: until-log-11 produces the required result and exit status.
+- PASS: until-log-trim compiles for Java 21. 
+- PASS: until-log-trim produces the required result and exit status.
+- PASS: until-log-extremes compiles for Java 21. 
+- PASS: until-log-extremes produces the required result and exit status.
+- PASS: until-log-rejected-last compiles for Java 21. 
+- PASS: until-log-rejected-last produces the required result and exit status.
+- PASS: until-log-contract-cap compiles for Java 21. 
+- PASS: until-log-contract-cap produces the required result and exit status.
+- PASS: until-log-text compiles for Java 21. 
+- PASS: until-log-text produces the required result and exit status.
+- PASS: until-log-fraction compiles for Java 21. 
+- PASS: until-log-fraction produces the required result and exit status.
+- PASS: until-log-ended compiles for Java 21. 
+- PASS: until-log-ended produces the required result and exit status.
+- PASS: until-log-rejected-ended compiles for Java 21. 
+- PASS: until-log-rejected-ended produces the required result and exit status.
+- PASS: until-log-checker compiles for Java 21. 
+- PASS: until-log-checker produces the required result and exit status.
+- PASS: until-checker-reject-starter compiles for Java 21. 
+- PASS: until-checker-reject-starter produces the required result and exit status.
+- PASS: until-checker-reject-adds-sentinel compiles for Java 21. 
+- PASS: until-checker-reject-adds-sentinel produces the required result and exit status.
+- PASS: until-checker-reject-counts-rejected compiles for Java 21. 
+- PASS: until-checker-reject-counts-rejected produces the required result and exit status.
+- PASS: until-checker-reject-rejects-zero compiles for Java 21. 
+- PASS: until-checker-reject-rejects-zero produces the required result and exit status.
+- PASS: until-checker-reject-rejects-upper compiles for Java 21. 
+- PASS: until-checker-reject-rejects-upper produces the required result and exit status.
+- PASS: until-checker-reject-all-negative-stop compiles for Java 21. 
+- PASS: until-checker-reject-all-negative-stop produces the required result and exit status.
+- PASS: until-checker-reject-range-or compiles for Java 21. 
+- PASS: until-checker-reject-range-or produces the required result and exit status.
+- PASS: until-checker-reject-reset-total compiles for Java 21. 
+- PASS: until-checker-reject-reset-total produces the required result and exit status.
+- PASS: until-checker-reject-extra-prompt compiles for Java 21. 
+- PASS: until-checker-reject-extra-prompt produces the required result and exit status.
+- PASS: until-checker-stall-silent compiles for Java 21. 
+- PASS: until-checker-stall-silent produces the required result and exit status.
+- PASS: until-checker-stall-printing compiles for Java 21. 
+- PASS: until-checker-stall-printing produces the required result and exit status.
+- PASS: until-checker-stall-rejected-path compiles for Java 21. 
+- PASS: until-checker-stall-rejected-path produces the required result and exit status.
+- PASS: until-read-past-stop compiles for Java 21. 
+- PASS: until-read-past-stop produces the required result and exit status.
+- PASS: until-new-stop-mixed compiles for Java 21. 
+- PASS: until-new-stop-mixed produces the required result and exit status.
+- PASS: until-new-stop-empty compiles for Java 21. 
+- PASS: until-new-stop-empty produces the required result and exit status.
+- PASS: until-new-stop-upper compiles for Java 21. 
+- PASS: until-new-stop-upper produces the required result and exit status.
+- PASS: nested-labels-0-0 compiles for Java 21. 
+- PASS: nested-labels-0-0 produces the required result and exit status.
+- PASS: nested-labels-0-1 compiles for Java 21. 
+- PASS: nested-labels-0-1 produces the required result and exit status.
+- PASS: nested-labels-0-2 compiles for Java 21. 
+- PASS: nested-labels-0-2 produces the required result and exit status.
+- PASS: nested-labels-0-3 compiles for Java 21. 
+- PASS: nested-labels-0-3 produces the required result and exit status.
+- PASS: nested-labels-1-0 compiles for Java 21. 
+- PASS: nested-labels-1-0 produces the required result and exit status.
+- PASS: nested-labels-1-1 compiles for Java 21. 
+- PASS: nested-labels-1-1 produces the required result and exit status.
+- PASS: nested-labels-1-2 compiles for Java 21. 
+- PASS: nested-labels-1-2 produces the required result and exit status.
+- PASS: nested-labels-1-3 compiles for Java 21. 
+- PASS: nested-labels-1-3 produces the required result and exit status.
+- PASS: nested-labels-2-0 compiles for Java 21. 
+- PASS: nested-labels-2-0 produces the required result and exit status.
+- PASS: nested-labels-2-1 compiles for Java 21. 
+- PASS: nested-labels-2-1 produces the required result and exit status.
+- PASS: nested-labels-2-2 compiles for Java 21. 
+- PASS: nested-labels-2-2 produces the required result and exit status.
+- PASS: nested-labels-2-3 compiles for Java 21. 
+- PASS: nested-labels-2-3 produces the required result and exit status.
+- PASS: nested-labels-3-0 compiles for Java 21. 
+- PASS: nested-labels-3-0 produces the required result and exit status.
+- PASS: nested-labels-3-1 compiles for Java 21. 
+- PASS: nested-labels-3-1 produces the required result and exit status.
+- PASS: nested-labels-3-2 compiles for Java 21. 
+- PASS: nested-labels-3-2 produces the required result and exit status.
+- PASS: nested-labels-3-3 compiles for Java 21. 
+- PASS: nested-labels-3-3 produces the required result and exit status.
+- PASS: nested-skip-2 compiles for Java 21. 
+- PASS: nested-skip-2 produces the required result and exit status.
+- PASS: nested-skip-1 compiles for Java 21. 
+- PASS: nested-skip-1 produces the required result and exit status.
+- PASS: nested-skip-4 compiles for Java 21. 
+- PASS: nested-skip-4 produces the required result and exit status.
+- PASS: nested-skip-0 compiles for Java 21. 
+- PASS: nested-skip-0 produces the required result and exit status.
+- PASS: nested-search-1 compiles for Java 21. 
+- PASS: nested-search-1 produces the required result and exit status.
+- PASS: nested-search-2 compiles for Java 21. 
+- PASS: nested-search-2 produces the required result and exit status.
+- PASS: nested-search-3 compiles for Java 21. 
+- PASS: nested-search-3 produces the required result and exit status.
+- PASS: nested-search-4 compiles for Java 21. 
+- PASS: nested-search-4 produces the required result and exit status.
+- PASS: nested-plan-0 compiles for Java 21. 
+- PASS: nested-plan-0 produces the required result and exit status.
+- PASS: nested-plan-1 compiles for Java 21. 
+- PASS: nested-plan-1 produces the required result and exit status.
+- PASS: nested-plan-2 compiles for Java 21. 
+- PASS: nested-plan-2 produces the required result and exit status.
+- PASS: nested-plan-3 compiles for Java 21. 
+- PASS: nested-plan-3 produces the required result and exit status.
+- PASS: nested-plan-4 compiles for Java 21. 
+- PASS: nested-plan-4 produces the required result and exit status.
+- PASS: nested-plan-5 compiles for Java 21. 
+- PASS: nested-plan-5 produces the required result and exit status.
+- PASS: nested-plan-6 compiles for Java 21. 
+- PASS: nested-plan-6 produces the required result and exit status.
+- PASS: nested-plan-7 compiles for Java 21. 
+- PASS: nested-plan-7 produces the required result and exit status.
+- PASS: nested-plan-8 compiles for Java 21. 
+- PASS: nested-plan-8 produces the required result and exit status.
+- PASS: nested-plan-9 compiles for Java 21. 
+- PASS: nested-plan-9 produces the required result and exit status.
+- PASS: nested-plan-10 compiles for Java 21. 
+- PASS: nested-plan-10 produces the required result and exit status.
+- PASS: nested-plan-11 compiles for Java 21. 
+- PASS: nested-plan-11 produces the required result and exit status.
+- PASS: nested-invalid-0--1 compiles for Java 21. 
+- PASS: nested-invalid-0--1 produces the required result and exit status.
+- PASS: nested-invalid-0-4 compiles for Java 21. 
+- PASS: nested-invalid-0-4 produces the required result and exit status.
+- PASS: nested-invalid-1--1 compiles for Java 21. 
+- PASS: nested-invalid-1--1 produces the required result and exit status.
+- PASS: nested-invalid-1-5 compiles for Java 21. 
+- PASS: nested-invalid-1-5 produces the required result and exit status.
+- PASS: nested-invalid-2--1 compiles for Java 21. 
+- PASS: nested-invalid-2--1 produces the required result and exit status.
+- PASS: nested-invalid-2-5 compiles for Java 21. 
+- PASS: nested-invalid-2-5 produces the required result and exit status.
+- PASS: nested-invalid-3--1 compiles for Java 21. 
+- PASS: nested-invalid-3--1 produces the required result and exit status.
+- PASS: nested-invalid-3-5 compiles for Java 21. 
+- PASS: nested-invalid-3-5 produces the required result and exit status.
+- PASS: nested-plan-trim compiles for Java 21. 
+- PASS: nested-plan-trim produces the required result and exit status.
+- PASS: nested-plan-trailing compiles for Java 21. 
+- PASS: nested-plan-trailing produces the required result and exit status.
+- PASS: nested-plan-all-zero compiles for Java 21. 
+- PASS: nested-plan-all-zero produces the required result and exit status.
+- PASS: nested-plan-more-capacity compiles for Java 21. 
+- PASS: nested-plan-more-capacity produces the required result and exit status.
+- PASS: nested-plan-text compiles for Java 21. 
+- PASS: nested-plan-text produces the required result and exit status.
+- PASS: nested-plan-fraction compiles for Java 21. 
+- PASS: nested-plan-fraction produces the required result and exit status.
+- PASS: nested-plan-ended compiles for Java 21. 
+- PASS: nested-plan-ended produces the required result and exit status.
+- PASS: nested-checker-reference compiles for Java 21. 
+- PASS: nested-checker-reference produces the required result and exit status.
+- PASS: nested-checker-reject-starter compiles for Java 21. 
+- PASS: nested-checker-reject-starter produces the required result and exit status.
+- PASS: nested-checker-reject-outer-short compiles for Java 21. 
+- PASS: nested-checker-reject-outer-short produces the required result and exit status.
+- PASS: nested-checker-reject-inner-short compiles for Java 21. 
+- PASS: nested-checker-reject-inner-short produces the required result and exit status.
+- PASS: nested-checker-reject-row-not-reset compiles for Java 21. 
+- PASS: nested-checker-reject-row-not-reset produces the required result and exit status.
+- PASS: nested-checker-reject-inner-not-reset compiles for Java 21. 
+- PASS: nested-checker-reject-inner-not-reset produces the required result and exit status.
+- PASS: nested-checker-reject-total-reset compiles for Java 21. 
+- PASS: nested-checker-reject-total-reset produces the required result and exit status.
+- PASS: nested-checker-reject-break-for-skip compiles for Java 21. 
+- PASS: nested-checker-reject-break-for-skip produces the required result and exit status.
+- PASS: nested-checker-reject-capacity-by-seat compiles for Java 21. 
+- PASS: nested-checker-reject-capacity-by-seat produces the required result and exit status.
+- PASS: nested-checker-reject-late-break compiles for Java 21. 
+- PASS: nested-checker-reject-late-break produces the required result and exit status.
+- PASS: nested-checker-reject-zero-invalid compiles for Java 21. 
+- PASS: nested-checker-reject-zero-invalid produces the required result and exit status.
+- PASS: nested-checker-stall-silent compiles for Java 21. 
+- PASS: nested-checker-stall-silent produces the required result and exit status.
+- PASS: nested-checker-stall-printing compiles for Java 21. 
+- PASS: nested-checker-stall-printing produces the required result and exit status.
+- PASS: nested-new-rule-two-blocked compiles for Java 21. 
+- PASS: nested-new-rule-two-blocked produces the required result and exit status.
+- PASS: nested-new-rule-only-seat compiles for Java 21. 
+- PASS: nested-new-rule-only-seat produces the required result and exit status.
+- PASS: nested-new-rule-same-blocked compiles for Java 21. 
+- PASS: nested-new-rule-same-blocked produces the required result and exit status.
+- PASS: nested-old-checker-new-rule compiles for Java 21. 
+- PASS: nested-old-checker-new-rule produces the required result and exit status.
+- PASS: debug-DailyTotalBug-3-10 compiles for Java 21. 
+- PASS: debug-DailyTotalBug-3-10 produces the required result and exit status.
+- PASS: debug-DailyTotalBug-0-10 compiles for Java 21. 
+- PASS: debug-DailyTotalBug-0-10 produces the required result and exit status.
+- PASS: debug-DailyTotalBug-1-10 compiles for Java 21. 
+- PASS: debug-DailyTotalBug-1-10 produces the required result and exit status.
+- PASS: debug-DailyTotalBug-4-7 compiles for Java 21. 
+- PASS: debug-DailyTotalBug-4-7 produces the required result and exit status.
+- PASS: debug-DailyTotalBug-4-60 compiles for Java 21. 
+- PASS: debug-DailyTotalBug-4-60 produces the required result and exit status.
+- PASS: debug-DailyTotalBug-3-0 compiles for Java 21. 
+- PASS: debug-DailyTotalBug-3-0 produces the required result and exit status.
+- PASS: debug-DailyTotalFixed-3-10 compiles for Java 21. 
+- PASS: debug-DailyTotalFixed-3-10 produces the required result and exit status.
+- PASS: debug-DailyTotalFixed-0-10 compiles for Java 21. 
+- PASS: debug-DailyTotalFixed-0-10 produces the required result and exit status.
+- PASS: debug-DailyTotalFixed-1-10 compiles for Java 21. 
+- PASS: debug-DailyTotalFixed-1-10 produces the required result and exit status.
+- PASS: debug-DailyTotalFixed-4-7 compiles for Java 21. 
+- PASS: debug-DailyTotalFixed-4-7 produces the required result and exit status.
+- PASS: debug-DailyTotalFixed-4-60 compiles for Java 21. 
+- PASS: debug-DailyTotalFixed-4-60 produces the required result and exit status.
+- PASS: debug-DailyTotalFixed-3-0 compiles for Java 21. 
+- PASS: debug-DailyTotalFixed-3-0 produces the required result and exit status.
+- PASS: debug-week-fixed-2-3-5 compiles for Java 21. 
+- PASS: debug-week-fixed-2-3-5 produces the required result and exit status.
+- PASS: debug-week-bug-2-3-5 compiles for Java 21. 
+- PASS: debug-week-bug-2-3-5 produces the required result and exit status.
+- PASS: debug-week-fixed-0-3-5 compiles for Java 21. 
+- PASS: debug-week-fixed-0-3-5 produces the required result and exit status.
+- PASS: debug-week-bug-0-3-5 compiles for Java 21. 
+- PASS: debug-week-bug-0-3-5 produces the required result and exit status.
+- PASS: debug-week-fixed-2-0-5 compiles for Java 21. 
+- PASS: debug-week-fixed-2-0-5 produces the required result and exit status.
+- PASS: debug-week-bug-2-0-5 compiles for Java 21. 
+- PASS: debug-week-bug-2-0-5 produces the required result and exit status.
+- PASS: debug-week-fixed-3-2-7 compiles for Java 21. 
+- PASS: debug-week-fixed-3-2-7 produces the required result and exit status.
+- PASS: debug-week-bug-3-2-7 compiles for Java 21. 
+- PASS: debug-week-bug-3-2-7 produces the required result and exit status.
+- PASS: debug-week-fixed-3-4-60 compiles for Java 21. 
+- PASS: debug-week-fixed-3-4-60 produces the required result and exit status.
+- PASS: debug-week-bug-3-4-60 compiles for Java 21. 
+- PASS: debug-week-bug-3-4-60 produces the required result and exit status.
+- PASS: debug-week-fixed-1-3-5 compiles for Java 21. 
+- PASS: debug-week-fixed-1-3-5 produces the required result and exit status.
+- PASS: debug-week-bug-1-3-5 compiles for Java 21. 
+- PASS: debug-week-bug-1-3-5 produces the required result and exit status.
+- PASS: debug-week-fixed-3-3-0 compiles for Java 21. 
+- PASS: debug-week-fixed-3-3-0 produces the required result and exit status.
+- PASS: debug-week-bug-3-3-0 compiles for Java 21. 
+- PASS: debug-week-bug-3-3-0 produces the required result and exit status.
+- PASS: debug-week-fixed-3-1-1 compiles for Java 21. 
+- PASS: debug-week-fixed-3-1-1 produces the required result and exit status.
+- PASS: debug-week-bug-3-1-1 compiles for Java 21. 
+- PASS: debug-week-bug-3-1-1 produces the required result and exit status.
+- PASS: debug-week-checker compiles for Java 21. 
+- PASS: debug-week-checker produces the required result and exit status.
+- PASS: debug-checker-reject-starter compiles for Java 21. 
+- PASS: debug-checker-reject-starter produces the required result and exit status.
+- PASS: debug-checker-reject-total-reset compiles for Java 21. 
+- PASS: debug-checker-reject-total-reset produces the required result and exit status.
+- PASS: debug-checker-reject-per-session-reset compiles for Java 21. 
+- PASS: debug-checker-reject-per-session-reset produces the required result and exit status.
+- PASS: debug-checker-reject-short-inner compiles for Java 21. 
+- PASS: debug-checker-reject-short-inner produces the required result and exit status.
+- PASS: debug-checker-timeout-silent compiles for Java 21. 
+- PASS: debug-checker-timeout-silent produces the required result and exit status.
+- PASS: debug-checker-timeout-printing compiles for Java 21. 
+- PASS: debug-checker-timeout-printing produces the required result and exit status.
+- PASS: debug-preparation-2-3 compiles for Java 21. 
+- PASS: debug-preparation-2-3 produces the required result and exit status.
+- PASS: debug-preparation-2-0 compiles for Java 21. 
+- PASS: debug-preparation-2-0 produces the required result and exit status.
+- PASS: debug-preparation-0-3 compiles for Java 21. 
+- PASS: debug-preparation-0-3 produces the required result and exit status.
+- PASS: debug-checker-new-rule compiles for Java 21. 
+- PASS: debug-checker-new-rule produces the required result and exit status.
+- PASS: methods-greeting compiles for Java 21. 
+- PASS: methods-greeting produces the required result and exit status.
+- PASS: methods-declaration-only compiles for Java 21. 
+- PASS: methods-declaration-only produces the required result and exit status.
+- PASS: methods-copy-4-7 compiles for Java 21. 
+- PASS: methods-copy-4-7 produces the required result and exit status.
+- PASS: methods-copy-0-3 compiles for Java 21. 
+- PASS: methods-copy-0-3 produces the required result and exit status.
+- PASS: methods-copy-10-0 compiles for Java 21. 
+- PASS: methods-copy-10-0 produces the required result and exit status.
+- PASS: methods-copy-1-10 compiles for Java 21. 
+- PASS: methods-copy-1-10 produces the required result and exit status.
+- PASS: methods-reading-3-5 compiles for Java 21. 
+- PASS: methods-reading-3-5 produces the required result and exit status.
+- PASS: methods-reading-0-5 compiles for Java 21. 
+- PASS: methods-reading-0-5 produces the required result and exit status.
+- PASS: methods-reading-1-0 compiles for Java 21. 
+- PASS: methods-reading-1-0 produces the required result and exit status.
+- PASS: methods-reading-4-20 compiles for Java 21. 
+- PASS: methods-reading-4-20 produces the required result and exit status.
+- PASS: methods-reading-2-4 compiles for Java 21. 
+- PASS: methods-reading-2-4 produces the required result and exit status.
+- PASS: methods-booking-0 compiles for Java 21. 
+- PASS: methods-booking-0 produces the required result and exit status.
+- PASS: methods-booking-1 compiles for Java 21. 
+- PASS: methods-booking-1 produces the required result and exit status.
+- PASS: methods-booking-2 compiles for Java 21. 
+- PASS: methods-booking-2 produces the required result and exit status.
+- PASS: methods-booking-3 compiles for Java 21. 
+- PASS: methods-booking-3 produces the required result and exit status.
+- PASS: methods-booking-4 compiles for Java 21. 
+- PASS: methods-booking-4 produces the required result and exit status.
+- PASS: methods-booking-5 compiles for Java 21. 
+- PASS: methods-booking-5 produces the required result and exit status.
+- PASS: methods-booking-6 compiles for Java 21. 
+- PASS: methods-booking-6 produces the required result and exit status.
+- PASS: methods-booking-7 compiles for Java 21. 
+- PASS: methods-booking-7 produces the required result and exit status.
+- PASS: methods-booking-8 compiles for Java 21. 
+- PASS: methods-booking-8 produces the required result and exit status.
+- PASS: methods-booking-9 compiles for Java 21. 
+- PASS: methods-booking-9 produces the required result and exit status.
+- PASS: methods-booking-10 compiles for Java 21. 
+- PASS: methods-booking-10 produces the required result and exit status.
+- PASS: methods-booking-11 compiles for Java 21. 
+- PASS: methods-booking-11 produces the required result and exit status.
+- PASS: methods-booking-12 compiles for Java 21. 
+- PASS: methods-booking-12 produces the required result and exit status.
+- PASS: methods-booking-13 compiles for Java 21. 
+- PASS: methods-booking-13 produces the required result and exit status.
+- PASS: methods-booking-14 compiles for Java 21. 
+- PASS: methods-booking-14 produces the required result and exit status.
+- PASS: methods-trimmed-numbers compiles for Java 21. 
+- PASS: methods-trimmed-numbers produces the required result and exit status.
+- PASS: methods-starter compiles for Java 21. 
+- PASS: methods-starter produces the required result and exit status.
+- PASS: methods-checker compiles for Java 21. 
+- PASS: methods-checker produces the required result and exit status.
+- PASS: methods-checker-reject-starter compiles for Java 21. 
+- PASS: methods-checker-reject-starter produces the required result and exit status.
+- PASS: methods-checker-reject-exclude-zero compiles for Java 21. 
+- PASS: methods-checker-reject-exclude-zero produces the required result and exit status.
+- PASS: methods-checker-reject-exclude-six compiles for Java 21. 
+- PASS: methods-checker-reject-exclude-six produces the required result and exit status.
+- PASS: methods-checker-reject-or-range compiles for Java 21. 
+- PASS: methods-checker-reject-or-range produces the required result and exit status.
+- PASS: methods-checker-reject-add-cost compiles for Java 21. 
+- PASS: methods-checker-reject-add-cost produces the required result and exit status.
+- PASS: methods-checker-reject-fixed-cost compiles for Java 21. 
+- PASS: methods-checker-reject-fixed-cost produces the required result and exit status.
+- PASS: methods-checker-reject-fee-original-checker compiles for Java 21. 
+- PASS: methods-checker-reject-fee-original-checker produces the required result and exit status.
+- PASS: methods-checker-reject-wrong-output compiles for Java 21. 
+- PASS: methods-checker-reject-wrong-output produces the required result and exit status.
+- PASS: methods-checker-reject-unused-helper compiles for Java 21. 
+- PASS: methods-checker-reject-unused-helper produces the required result and exit status.
+- PASS: methods-checker-reject-trim-name compiles for Java 21. 
+- PASS: methods-checker-reject-trim-name produces the required result and exit status.
+- PASS: methods-checker-reject-late-continue compiles for Java 21. 
+- PASS: methods-checker-reject-late-continue produces the required result and exit status.
+- PASS: methods-fee-0 compiles for Java 21. 
+- PASS: methods-fee-0 produces the required result and exit status.
+- PASS: methods-fee-2 compiles for Java 21. 
+- PASS: methods-fee-2 produces the required result and exit status.
+- PASS: methods-fee-6 compiles for Java 21. 
+- PASS: methods-fee-6 produces the required result and exit status.
+- PASS: methods-fee--1 compiles for Java 21. 
+- PASS: methods-fee--1 produces the required result and exit status.
+- PASS: methods-word compiles for Java 21. 
+- PASS: methods-word produces the required result and exit status.
+- PASS: methods-ended compiles for Java 21. 
+- PASS: methods-ended produces the required result and exit status.
+- PASS: methods-all-valid-costs compiles for Java 21. 
+- PASS: methods-all-valid-costs produces the required result and exit status.
+- PASS: console-reading-0 compiles for Java 21. 
+- PASS: console-reading-0 produces the required result and exit status.
+- PASS: console-reading-1 compiles for Java 21. 
+- PASS: console-reading-1 produces the required result and exit status.
+- PASS: console-reading-2 compiles for Java 21. 
+- PASS: console-reading-2 produces the required result and exit status.
+- PASS: console-reading-3 compiles for Java 21. 
+- PASS: console-reading-3 produces the required result and exit status.
+- PASS: console-reading-4 compiles for Java 21. 
+- PASS: console-reading-4 produces the required result and exit status.
+- PASS: console-reading-5 compiles for Java 21. 
+- PASS: console-reading-5 produces the required result and exit status.
+- PASS: console-reading-6 compiles for Java 21. 
+- PASS: console-reading-6 produces the required result and exit status.
+- PASS: console-sales-0 compiles for Java 21. 
+- PASS: console-sales-0 produces the required result and exit status.
+- PASS: console-sales-1 compiles for Java 21. 
+- PASS: console-sales-1 produces the required result and exit status.
+- PASS: console-sales-2 compiles for Java 21. 
+- PASS: console-sales-2 produces the required result and exit status.
+- PASS: console-sales-3 compiles for Java 21. 
+- PASS: console-sales-3 produces the required result and exit status.
+- PASS: console-sales-4 compiles for Java 21. 
+- PASS: console-sales-4 produces the required result and exit status.
+- PASS: console-sales-5 compiles for Java 21. 
+- PASS: console-sales-5 produces the required result and exit status.
+- PASS: console-sales-6 compiles for Java 21. 
+- PASS: console-sales-6 produces the required result and exit status.
+- PASS: console-sales-7 compiles for Java 21. 
+- PASS: console-sales-7 produces the required result and exit status.
+- PASS: console-sales-8 compiles for Java 21. 
+- PASS: console-sales-8 produces the required result and exit status.
+- PASS: console-sales-9 compiles for Java 21. 
+- PASS: console-sales-9 produces the required result and exit status.
+- PASS: console-sales-10 compiles for Java 21. 
+- PASS: console-sales-10 produces the required result and exit status.
+- PASS: console-sales-11 compiles for Java 21. 
+- PASS: console-sales-11 produces the required result and exit status.
+- PASS: console-sales-12 compiles for Java 21. 
+- PASS: console-sales-12 produces the required result and exit status.
+- PASS: console-sales-13 compiles for Java 21. 
+- PASS: console-sales-13 produces the required result and exit status.
+- PASS: console-sales-14 compiles for Java 21. 
+- PASS: console-sales-14 produces the required result and exit status.
+- PASS: console-sales-15 compiles for Java 21. 
+- PASS: console-sales-15 produces the required result and exit status.
+- PASS: console-sales-trimmed compiles for Java 21. 
+- PASS: console-sales-trimmed produces the required result and exit status.
+- PASS: console-sales-starter compiles for Java 21. 
+- PASS: console-sales-starter produces the required result and exit status.
+- PASS: console-sales-checker compiles for Java 21. 
+- PASS: console-sales-checker produces the required result and exit status.
+- PASS: console-debug-launcher compiles for Java 21. 
+- PASS: console-debug-launcher produces the required result and exit status.
+- PASS: console-checker-reject-starter compiles for Java 21. 
+- PASS: console-checker-reject-starter produces the required result and exit status.
+- PASS: console-checker-reject-excluded-zero compiles for Java 21. 
+- PASS: console-checker-reject-excluded-zero produces the required result and exit status.
+- PASS: console-checker-reject-reset-credits compiles for Java 21. 
+- PASS: console-checker-reject-reset-credits produces the required result and exit status.
+- PASS: console-checker-reject-wrong-rate compiles for Java 21. 
+- PASS: console-checker-reject-wrong-rate produces the required result and exit status.
+- PASS: console-checker-reject-swapped-total-arguments compiles for Java 21. 
+- PASS: console-checker-reject-swapped-total-arguments produces the required result and exit status.
+- PASS: console-checker-reject-rejects-negative-choice-as-stop compiles for Java 21. 
+- PASS: console-checker-reject-rejects-negative-choice-as-stop produces the required result and exit status.
+- PASS: console-checker-reject-fee-old-checker compiles for Java 21. 
+- PASS: console-checker-reject-fee-old-checker produces the required result and exit status.
+- PASS: console-checker-timeout-stale-choice compiles for Java 21. 
+- PASS: console-checker-timeout-stale-choice produces the required result and exit status.
+- PASS: console-checker-timeout-silent-loop compiles for Java 21. 
+- PASS: console-checker-timeout-silent-loop produces the required result and exit status.
+- PASS: console-fee-0 compiles for Java 21. 
+- PASS: console-fee-0 produces the required result and exit status.
+- PASS: console-fee-1 compiles for Java 21. 
+- PASS: console-fee-1 produces the required result and exit status.
+- PASS: console-fee-2 compiles for Java 21. 
+- PASS: console-fee-2 produces the required result and exit status.
+- PASS: console-input-word compiles for Java 21. 
+- PASS: console-input-word produces the required result and exit status.
+- PASS: console-input-missing-quantity compiles for Java 21. 
+- PASS: console-input-missing-quantity produces the required result and exit status.
+- PASS: console-input-missing-stop compiles for Java 21. 
+- PASS: console-input-missing-stop produces the required result and exit status.
+- PASS: console-helper-contracts compiles for Java 21. 
+- PASS: console-helper-contracts produces the required result and exit status.
+- PASS: git-java-baseline compiles for Java 21. 
+- PASS: git-java-baseline produces the required result and exit status.
+- PASS: A fresh practice folder is outside any repository.
+- PASS: Initialization creates the intended practice root.
+- PASS: Commit identity is configured in the practice repository.
+- PASS: git init creates no commit.
+- PASS: Git practice source compiles on JDK 21: Hello, Java!
+- PASS: Git practice actual output matches prediction: Hello, Java!
+- PASS: The supplied ignore rule matches compiled class output.
+- PASS: Generated class output is absent from normal status.
+- PASS: Plain diff does not include untracked authored files.
+- PASS: Named authored files are staged as additions.
+- PASS: First staged diff displays the selected baseline source.
+- PASS: First verified commit leaves authored work clean.
+- PASS: Only the four authored practice files are tracked.
+- PASS: The baseline is one commit.
+- PASS: Git practice source compiles on JDK 21: Hello, Git!
+- PASS: Git practice actual output matches prediction: Hello, Git!
+- PASS: A saved tracked edit is unstaged (right-column M).
+- PASS: Working diff shows the edit while staging still has no change.
+- PASS: add selects the modification (left-column M).
+- PASS: Git practice source compiles on JDK 21: Hello, version history!
+- PASS: Git practice actual output matches prediction: Hello, version history!
+- PASS: An edit after add yields staged and unstaged modifications.
+- PASS: The staging area retains the earlier saved contents after another edit.
+- PASS: Commit saves the selected greeting, matching the model.
+- PASS: Commit leaves the later working edit intact.
+- PASS: After committing, the later edit is unstaged and the staged diff is empty.
+- PASS: Restaging and committing saves the later edit as a third version.
+- PASS: Earlier source inspection reads the baseline without changing files.
+- PASS: Git practice source compiles on JDK 21: Hello, Java!
+- PASS: Git practice actual output matches prediction: Hello, Java!
+- PASS: Git practice source compiles on JDK 21: Hello, practice!
+- PASS: Git practice actual output matches prediction: Hello, practice!
+- PASS: Independent change 1 selects source and its evidence together.
+- PASS: Git practice source compiles on JDK 21: Hello, practice! / One step at a time
+- PASS: Git practice actual output matches prediction: Hello, practice! / One step at a time
+- PASS: Independent change 2 selects source and its evidence together.
+- PASS: Independent task produces exactly three commits and clean authored state.
+- PASS: Independent HEAD source matches its specified requirement.
+- PASS: Independent HEAD~1 source matches its specified requirement.
+- PASS: Independent HEAD~2 source matches its specified requirement.
+- PASS: History inspection preserves the working source.
+- PASS: An empty selection creates no extra commit.
+- PASS: All repeated compilations keep .class output untracked.
+- PASS: Git practice source compiles on JDK 21: Hello, Java!
+- PASS: Git practice actual output matches prediction: Hello, Java!
+- PASS: The recovery case includes an accidentally selected generated file before HEAD exists.
+- PASS: Pre-commit cached removal preserves the generated file on disk.
+- PASS: Pre-commit recovery removes the selected class path and activates its ignore rule.
+- PASS: Pre-commit recovery preserves all four selected authored files.
+- PASS: Unstaging a tracked edit preserves its saved source.
+- PASS: Named unstaging preserves another file already selected.
+- PASS: Unstaging restores the baseline index while the working diff retains the edit.
+- PASS: Unstaging leaves all committed history unchanged.
+- PASS: Git practice source compiles on JDK 21: Hello, recovery!
+- PASS: Git practice actual output matches prediction: Hello, recovery!
+- PASS: Adding an ignore rule does not untrack previously committed output.
+- PASS: Cached removal of tracked output preserves the working file.
+- PASS: Removing tracked output selects a tracking deletion for the next commit.
+- PASS: The recovery commit excludes generated output and keeps it ignored.
+- PASS: A tracking correction retains the generated file in earlier history.
+- PASS: Committing the tracking correction leaves the generated file intact.
+- PASS: Git practice source compiles on JDK 21: Hello, recovery!
+- PASS: Git practice actual output matches prediction: Hello, recovery!
+- PASS: Verification does not initialize the shared course workspace.
+- PASS: Printable Git notes include git init
+- PASS: Printable Git notes include git --no-pager diff --cached
+- PASS: Printable Git notes include git --no-pager show HEAD~2:HelloVersions.java
+- PASS: Printable Git notes include Hello, practice!
+- PASS: Printable Git notes include Paper version of the model
+- PASS: Printable Git notes include GitRecord.md
+- PASS: Printable Git notes include git restore --staged --
+- PASS: Printable Git notes include git rm --cached --
+- PASS: Java download preserves Git starter file HelloVersions.java
+- PASS: Java download preserves Git starter file .gitignore
+- PASS: Java download preserves Git starter file README.md
+- PASS: Java download preserves Git starter file GitRecord.md
+- PASS: Practice download contains no real repository history.
+- PASS: Offline pack contains current Git model.
+- PASS: Offline pack contains current Git PDF.
+- PASS: choices-update-0 compiles for Java 21. 
+- PASS: choices-update-0 produces the required result and exit status.
+- PASS: choices-update-1 compiles for Java 21. 
+- PASS: choices-update-1 produces the required result and exit status.
+- PASS: choices-update-2 compiles for Java 21. 
+- PASS: choices-update-2 produces the required result and exit status.
+- PASS: choices-update-3 compiles for Java 21. 
+- PASS: choices-update-3 produces the required result and exit status.
+- PASS: choices-update-4 compiles for Java 21. 
+- PASS: choices-update-4 produces the required result and exit status.
+- PASS: choices-update-5 compiles for Java 21. 
+- PASS: choices-update-5 produces the required result and exit status.
+- PASS: choices-update-6 compiles for Java 21. 
+- PASS: choices-update-6 produces the required result and exit status.
+- PASS: choices-update-7 compiles for Java 21. 
+- PASS: choices-update-7 produces the required result and exit status.
+- PASS: choices-update-8 compiles for Java 21. 
+- PASS: choices-update-8 produces the required result and exit status.
+- PASS: choices-update-9 compiles for Java 21. 
+- PASS: choices-update-9 produces the required result and exit status.
+- PASS: choices-update-10 compiles for Java 21. 
+- PASS: choices-update-10 produces the required result and exit status.
+- PASS: choices-path-1 compiles for Java 21. 
+- PASS: choices-path-1 produces the required result and exit status.
+- PASS: choices-path-2 compiles for Java 21. 
+- PASS: choices-path-2 produces the required result and exit status.
+- PASS: choices-path-9 compiles for Java 21. 
+- PASS: choices-path-9 produces the required result and exit status.
+- PASS: choices-reading compiles for Java 21. 
+- PASS: choices-reading produces the required result and exit status.
+- PASS: choices-starter compiles for Java 21. 
+- PASS: choices-starter produces the required result and exit status.
+- PASS: choices-checker compiles for Java 21. 
+- PASS: choices-checker produces the required result and exit status.
+- PASS: choices-menu-zero compiles for Java 21. 
+- PASS: choices-menu-zero produces the required result and exit status.
+- PASS: choices-menu-summary compiles for Java 21. 
+- PASS: choices-menu-summary produces the required result and exit status.
+- PASS: choices-menu-standard compiles for Java 21. 
+- PASS: choices-menu-standard produces the required result and exit status.
+- PASS: choices-menu-student compiles for Java 21. 
+- PASS: choices-menu-student produces the required result and exit status.
+- PASS: choices-menu-mixed compiles for Java 21. 
+- PASS: choices-menu-mixed produces the required result and exit status.
+- PASS: choices-menu-rejection compiles for Java 21. 
+- PASS: choices-menu-rejection produces the required result and exit status.
+- PASS: choices-menu-extremes compiles for Java 21. 
+- PASS: choices-menu-extremes produces the required result and exit status.
+- PASS: choices-menu-cap compiles for Java 21. 
+- PASS: choices-menu-cap produces the required result and exit status.
+- PASS: choices-whitespace compiles for Java 21. 
+- PASS: choices-whitespace produces the required result and exit status.
+- PASS: choices-no-read-past-stop compiles for Java 21. 
+- PASS: choices-no-read-past-stop produces the required result and exit status.
+- PASS: choices-change-standard compiles for Java 21. 
+- PASS: choices-change-standard produces the required result and exit status.
+- PASS: choices-change-student compiles for Java 21. 
+- PASS: choices-change-student produces the required result and exit status.
+- PASS: choices-change-mixed compiles for Java 21. 
+- PASS: choices-change-mixed produces the required result and exit status.
+- PASS: choices-text compiles for Java 21. 
+- PASS: choices-text produces the required result and exit status.
+- PASS: choices-eof compiles for Java 21. 
+- PASS: choices-eof produces the required result and exit status.
+- PASS: choices-reject-price compiles for Java 21. 
+- PASS: choices-reject-price produces the required result and exit status.
+- PASS: choices-reject-label compiles for Java 21. 
+- PASS: choices-reject-label produces the required result and exit status.
+- PASS: Ticket checker mutation compiles: caller
+- PASS: Ticket checker rejects faulty caller
+- PASS: Ticket checker mutation compiles: reset
+- PASS: Ticket checker rejects faulty reset
+- PASS: Ticket checker mutation compiles: stalled
+- PASS: Ticket checker rejects faulty stalled
+- PASS: choices-fragment-0 compiles for Java 21. 
+- PASS: choices-fragment-0 produces the required result and exit status.
+- PASS: choices-fragment-1 compiles for Java 21. 
+- PASS: choices-fragment-1 produces the required result and exit status.
+- PASS: choices-fragment-2 compiles for Java 21. 
+- PASS: choices-fragment-2 produces the required result and exit status.
+- PASS: choices-fragment-3 compiles for Java 21. 
+- PASS: choices-fragment-3 produces the required result and exit status.
+- PASS: choices-fragment-4 compiles for Java 21. 
+- PASS: choices-fragment-4 produces the required result and exit status.
+- PASS: choices-fragment-5 compiles for Java 21. 
+- PASS: choices-fragment-5 produces the required result and exit status.
+- PASS: Compiler rejects unsupported or incomplete construct: final
+- PASS: Compiler rejects unsupported or incomplete construct: missing-default
+- PASS: Compiler rejects unsupported or incomplete construct: missing-yield
+- PASS: Compiler rejects unsupported or incomplete construct: arm-scope
+- PASS: Compiler rejects unsupported or incomplete construct: boolean-selector
+- PASS: Unbraced nested decision compiles, so indentation cannot establish its meaning.
+- PASS: The dangling else belongs to the nearest unmatched if.
+- PASS: Written evidence asks for a failing case, fresh rule and ownership.
+- PASS: Choices PDF has no near-empty pages.
+- PASS: Choices PDF includes runnable examples, practice, reference and teacher evidence.
+- PASS: Choices PDF download is current.
+- PASS: Choices content is present in the built website.
+- PASS: Java pack contains current examples/UpdateTrace.java
+- PASS: Java pack contains current examples/SwitchPaths.java
+- PASS: Java pack contains current examples/ReadingActions.java
+- PASS: Java pack contains current practice/TicketMenu.java
+- PASS: Java pack contains current practice/CheckTicketMenu.java
+- PASS: Java pack contains current solutions/TicketMenu.java
+- PASS: Java pack contains current practice/ChoicesRecord.md
+- PASS: Offline choices model is current.
+- PASS: Offline choices PDF is current.
+- PASS: primitive-values compiles for Java 21. 
+- PASS: primitive-values produces the required result and exit status.
+- PASS: primitive-wide compiles for Java 21. 
+- PASS: primitive-wide produces the required result and exit status.
+- PASS: primitive-text compiles for Java 21. 
+- PASS: primitive-text produces the required result and exit status.
+- PASS: primitive-input-trap compiles for Java 21. 
+- PASS: primitive-input-trap produces the required result and exit status.
+- PASS: primitive-input-same-line compiles for Java 21. 
+- PASS: primitive-input-same-line produces the required result and exit status.
+- PASS: primitive-input-fixed compiles for Java 21. 
+- PASS: primitive-input-fixed produces the required result and exit status.
+- PASS: primitive-input-spaces compiles for Java 21. 
+- PASS: primitive-input-spaces produces the required result and exit status.
+- PASS: primitive-input-empty compiles for Java 21. 
+- PASS: primitive-input-empty produces the required result and exit status.
+- PASS: primitive-bits compiles for Java 21. 
+- PASS: primitive-bits produces the required result and exit status.
+- PASS: primitive-bit-domain compiles for Java 21. 
+- PASS: primitive-bit-domain produces the required result and exit status.
+- PASS: primitive-dispatch-wide compiles for Java 21. 
+- PASS: primitive-dispatch-wide produces the required result and exit status.
+- PASS: primitive-dispatch-zero compiles for Java 21. 
+- PASS: primitive-dispatch-zero produces the required result and exit status.
+- PASS: primitive-dispatch-nan compiles for Java 21. 
+- PASS: primitive-dispatch-nan produces the required result and exit status.
+- PASS: primitive-starter compiles for Java 21. 
+- PASS: primitive-starter produces the required result and exit status.
+- PASS: primitive-checker compiles for Java 21. 
+- PASS: primitive-checker produces the required result and exit status.
+- PASS: primitive-stock-wide compiles for Java 21. 
+- PASS: primitive-stock-wide produces the required result and exit status.
+- PASS: primitive-stock-lower compiles for Java 21. 
+- PASS: primitive-stock-lower produces the required result and exit status.
+- PASS: primitive-stock-near-bound compiles for Java 21. 
+- PASS: primitive-stock-near-bound produces the required result and exit status.
+- PASS: primitive-stock-lots-priority compiles for Java 21. 
+- PASS: primitive-stock-lots-priority produces the required result and exit status.
+- PASS: primitive-stock-negative-lots compiles for Java 21. 
+- PASS: primitive-stock-negative-lots produces the required result and exit status.
+- PASS: primitive-stock-units-high compiles for Java 21. 
+- PASS: primitive-stock-units-high produces the required result and exit status.
+- PASS: primitive-stock-units-low compiles for Java 21. 
+- PASS: primitive-stock-units-low produces the required result and exit status.
+- PASS: primitive-stock-mass-high compiles for Java 21. 
+- PASS: primitive-stock-mass-high produces the required result and exit status.
+- PASS: primitive-stock-mass-low compiles for Java 21. 
+- PASS: primitive-stock-mass-low produces the required result and exit status.
+- PASS: primitive-stock-nan compiles for Java 21. 
+- PASS: primitive-stock-nan produces the required result and exit status.
+- PASS: primitive-stock-positive-infinity compiles for Java 21. 
+- PASS: primitive-stock-positive-infinity produces the required result and exit status.
+- PASS: primitive-stock-negative-infinity compiles for Java 21. 
+- PASS: primitive-stock-negative-infinity produces the required result and exit status.
+- PASS: primitive-stock-flags-low compiles for Java 21. 
+- PASS: primitive-stock-flags-low produces the required result and exit status.
+- PASS: primitive-stock-flags-high compiles for Java 21. 
+- PASS: primitive-stock-flags-high produces the required result and exit status.
+- PASS: primitive-stock-name-spaces compiles for Java 21. 
+- PASS: primitive-stock-name-spaces produces the required result and exit status.
+- PASS: primitive-stock-empty-name compiles for Java 21. 
+- PASS: primitive-stock-empty-name produces the required result and exit status.
+- PASS: primitive-new-bound-2999 compiles for Java 21. 
+- PASS: primitive-new-bound-2999 produces the required result and exit status.
+- PASS: primitive-new-bound-3000 compiles for Java 21. 
+- PASS: primitive-new-bound-3000 produces the required result and exit status.
+- PASS: primitive-new-bound-3001 compiles for Java 21. 
+- PASS: primitive-new-bound-3001 produces the required result and exit status.
+- PASS: Locale.ROOT keeps the decimal dot when the runtime default is German.
+- PASS: primitive-malformed compiles for Java 21. 
+- PASS: primitive-malformed produces the required result and exit status.
+- PASS: primitive-eof compiles for Java 21. 
+- PASS: primitive-eof produces the required result and exit status.
+- PASS: Stock checker mutation compiles: late-cast
+- PASS: Stock checker rejects faulty late-cast
+- PASS: Stock checker mutation compiles: flag-equality
+- PASS: Stock checker rejects faulty flag-equality
+- PASS: Stock checker mutation compiles: caller
+- PASS: Stock checker rejects faulty caller
+- PASS: Stock checker mutation compiles: nan-guard
+- PASS: Stock checker rejects faulty nan-guard
+- PASS: Stock checker mutation compiles: format
+- PASS: Stock checker rejects faulty format
+- PASS: Stock checker mutation compiles: stalled
+- PASS: Stock checker rejects faulty stalled
+- PASS: Every runnable lesson snippet has a separate expected transcript.
+- PASS: primitive-fragment-0 compiles for Java 21. 
+- PASS: primitive-fragment-0 produces the required result and exit status.
+- PASS: primitive-fragment-1 compiles for Java 21. 
+- PASS: primitive-fragment-1 produces the required result and exit status.
+- PASS: primitive-fragment-2 compiles for Java 21. 
+- PASS: primitive-fragment-2 produces the required result and exit status.
+- PASS: primitive-fragment-3 compiles for Java 21. 
+- PASS: primitive-fragment-3 produces the required result and exit status.
+- PASS: primitive-fragment-4 compiles for Java 21. 
+- PASS: primitive-fragment-4 produces the required result and exit status.
+- PASS: primitive-fragment-precision compiles for Java 21. 
+- PASS: primitive-fragment-precision produces the required result and exit status.
+- PASS: primitive-fragment-char compiles for Java 21. 
+- PASS: primitive-fragment-char produces the required result and exit status.
+- PASS: primitive-fragment-shifts compiles for Java 21. 
+- PASS: primitive-fragment-shifts produces the required result and exit status.
+- PASS: primitive-fragment-width compiles for Java 21. 
+- PASS: primitive-fragment-width produces the required result and exit status.
+- PASS: Compiler rejects the demonstrated hazard: long-suffix
+- PASS: Compiler rejects the demonstrated hazard: float-suffix
+- PASS: Compiler rejects the demonstrated hazard: byte-range
+- PASS: Compiler rejects the demonstrated hazard: promotion
+- PASS: Compiler rejects the demonstrated hazard: separator
+- PASS: Compiler rejects the demonstrated hazard: null-primitive
+- PASS: primitive-runtime-null compiles for Java 21. 
+- PASS: primitive-runtime-null produces the required result and exit status.
+- PASS: primitive-runtime-format compiles for Java 21. 
+- PASS: primitive-runtime-format produces the required result and exit status.
+- PASS: Written evidence covers changed bounds, non-finite input, Git and assistance.
+- PASS: Reference visibly calls the required helpers and uses stable formatting.
+- PASS: Primitive PDF has no near-empty pages.
+- PASS: Primitive PDF includes examples, independent work, reference and evidence.
+- PASS: PDF renders the secondary example exactly once.
+- PASS: Website renders the secondary example exactly once.
+- PASS: Primitive PDF download is current.
+- PASS: Primitive content is present in the built site.
+- PASS: Java pack contains current examples/PrimitiveValues.java
+- PASS: Java pack contains current examples/WideTotals.java
+- PASS: Java pack contains current examples/TextCard.java
+- PASS: Java pack contains current examples/TokenLineTrap.java
+- PASS: Java pack contains current examples/TokenLineFixed.java
+- PASS: Java pack contains current examples/BitwiseFlags.java
+- PASS: Java pack contains current examples/DispatchSummary.java
+- PASS: Java pack contains current practice/StockReport.java
+- PASS: Java pack contains current practice/CheckStockReport.java
+- PASS: Java pack contains current solutions/StockReport.java
+- PASS: Java pack contains current practice/PrimitiveOutputRecord.md
+- PASS: Offline bit model is current.
+- PASS: Offline primitive PDF is current.
+- PASS: algorithm-example-CompareValues compiles for Java 21. 
+- PASS: algorithm-example-CompareValues produces the required result and exit status.
+- PASS: algorithm-example-RuleLabels compiles for Java 21. 
+- PASS: algorithm-example-RuleLabels produces the required result and exit status.
+- PASS: algorithm-example-DigitWalk compiles for Java 21. 
+- PASS: algorithm-example-DigitWalk produces the required result and exit status.
+- PASS: algorithm-example-FactorialSteps compiles for Java 21. 
+- PASS: algorithm-example-FactorialSteps produces the required result and exit status.
+- PASS: algorithm-example-PrimeSteps compiles for Java 21. 
+- PASS: algorithm-example-PrimeSteps produces the required result and exit status.
+- PASS: algorithm-example-GcdSteps compiles for Java 21. 
+- PASS: algorithm-example-GcdSteps produces the required result and exit status.
+- PASS: algorithm-example-StairPattern compiles for Java 21. 
+- PASS: algorithm-example-StairPattern produces the required result and exit status.
+- PASS: algorithm-example-PairSearch compiles for Java 21. 
+- PASS: algorithm-example-PairSearch produces the required result and exit status.
+- PASS: algorithm-example-BreakTargets compiles for Java 21. 
+- PASS: algorithm-example-BreakTargets produces the required result and exit status.
+- PASS: algorithm-count-SequentialWork-0 compiles for Java 21. 
+- PASS: algorithm-count-SequentialWork-0 produces the required result and exit status.
+- PASS: algorithm-count-SequentialWork-1 compiles for Java 21. 
+- PASS: algorithm-count-SequentialWork-1 produces the required result and exit status.
+- PASS: algorithm-count-SequentialWork-3 compiles for Java 21. 
+- PASS: algorithm-count-SequentialWork-3 produces the required result and exit status.
+- PASS: algorithm-count-SequentialWork-6 compiles for Java 21. 
+- PASS: algorithm-count-SequentialWork-6 produces the required result and exit status.
+- PASS: algorithm-count-SequentialWork-10 compiles for Java 21. 
+- PASS: algorithm-count-SequentialWork-10 produces the required result and exit status.
+- PASS: algorithm-count-SequentialWork-20 compiles for Java 21. 
+- PASS: algorithm-count-SequentialWork-20 produces the required result and exit status.
+- PASS: algorithm-count-NestedWork-0 compiles for Java 21. 
+- PASS: algorithm-count-NestedWork-0 produces the required result and exit status.
+- PASS: algorithm-count-NestedWork-1 compiles for Java 21. 
+- PASS: algorithm-count-NestedWork-1 produces the required result and exit status.
+- PASS: algorithm-count-NestedWork-3 compiles for Java 21. 
+- PASS: algorithm-count-NestedWork-3 produces the required result and exit status.
+- PASS: algorithm-count-NestedWork-6 compiles for Java 21. 
+- PASS: algorithm-count-NestedWork-6 produces the required result and exit status.
+- PASS: algorithm-count-NestedWork-10 compiles for Java 21. 
+- PASS: algorithm-count-NestedWork-10 produces the required result and exit status.
+- PASS: algorithm-count-NestedWork-20 compiles for Java 21. 
+- PASS: algorithm-count-NestedWork-20 produces the required result and exit status.
+- PASS: algorithm-digit-zero compiles for Java 21. 
+- PASS: algorithm-digit-zero produces the required result and exit status.
+- PASS: algorithm-unlabelled compiles for Java 21. 
+- PASS: algorithm-unlabelled produces the required result and exit status.
+- PASS: algorithm-stream-fraction compiles for Java 21. 
+- PASS: algorithm-stream-fraction produces the required result and exit status.
+- PASS: algorithm-stream-zero compiles for Java 21. 
+- PASS: algorithm-stream-zero produces the required result and exit status.
+- PASS: algorithm-stream-cap compiles for Java 21. 
+- PASS: algorithm-stream-cap produces the required result and exit status.
+- PASS: algorithm-stream-records-low compiles for Java 21. 
+- PASS: algorithm-stream-records-low produces the required result and exit status.
+- PASS: algorithm-stream-records-high compiles for Java 21. 
+- PASS: algorithm-stream-records-high produces the required result and exit status.
+- PASS: algorithm-stream-points-low compiles for Java 21. 
+- PASS: algorithm-stream-points-low produces the required result and exit status.
+- PASS: algorithm-stream-points-high compiles for Java 21. 
+- PASS: algorithm-stream-points-high produces the required result and exit status.
+- PASS: algorithm-checker compiles for Java 21. 
+- PASS: algorithm-checker produces the required result and exit status.
+- PASS: The method-only starter compiles without pretending it has a main program.
+- PASS: algorithm-expanded compiles for Java 21. 
+- PASS: algorithm-expanded produces the required result and exit status.
+- PASS: Mutation changes its intended student behavior: sum-bound
+- PASS: Algorithm checker mutation compiles: sum-bound
+- PASS: Checker rejects faulty sum-bound in its bounded group.
+- PASS: Mutation changes its intended student behavior: maximum-seed
+- PASS: Algorithm checker mutation compiles: maximum-seed
+- PASS: Checker rejects faulty maximum-seed in its bounded group.
+- PASS: Mutation changes its intended student behavior: overlap
+- PASS: Algorithm checker mutation compiles: overlap
+- PASS: Checker rejects faulty overlap in its bounded group.
+- PASS: Mutation changes its intended student behavior: zero-digits
+- PASS: Algorithm checker mutation compiles: zero-digits
+- PASS: Checker rejects faulty zero-digits in its bounded group.
+- PASS: Mutation changes its intended student behavior: product-seed
+- PASS: Algorithm checker mutation compiles: product-seed
+- PASS: Checker rejects faulty product-seed in its bounded group.
+- PASS: Mutation changes its intended student behavior: square
+- PASS: Algorithm checker mutation compiles: square
+- PASS: Checker rejects faulty square in its bounded group.
+- PASS: Mutation changes its intended student behavior: gcd-order
+- PASS: Algorithm checker mutation compiles: gcd-order
+- PASS: Checker rejects faulty gcd-order in its bounded group.
+- PASS: Mutation changes its intended student behavior: first-match
+- PASS: Algorithm checker mutation compiles: first-match
+- PASS: Checker rejects faulty first-match in its bounded group.
+- PASS: Mutation changes its intended student behavior: pattern-spaces
+- PASS: Algorithm checker mutation compiles: pattern-spaces
+- PASS: Checker rejects faulty pattern-spaces in its bounded group.
+- PASS: Mutation changes its intended student behavior: visits
+- PASS: Algorithm checker mutation compiles: visits
+- PASS: Checker rejects faulty visits in its bounded group.
+- PASS: Mutation changes its intended student behavior: extra-output
+- PASS: Algorithm checker mutation compiles: extra-output
+- PASS: Checker rejects faulty extra-output in its bounded group.
+- PASS: Mutation changes its intended student behavior: blank-output
+- PASS: Algorithm checker mutation compiles: blank-output
+- PASS: Checker rejects faulty blank-output in its bounded group.
+- PASS: Mutation changes its intended student behavior: stalled
+- PASS: Algorithm checker mutation compiles: stalled
+- PASS: Checker rejects faulty stalled in its bounded group.
+- PASS: algorithm-review compiles for Java 21. 
+- PASS: algorithm-review produces the required result and exit status.
+- PASS: algorithm-long-factorial compiles for Java 21. 
+- PASS: algorithm-long-factorial produces the required result and exit status.
+- PASS: algorithm-new-labels compiles for Java 21. 
+- PASS: algorithm-new-labels produces the required result and exit status.
+- PASS: Compiler rejects invalid break target: missing-label
+- PASS: Compiler rejects invalid break target: non-enclosing
+- PASS: Compiler rejects invalid break target: outside-loop
+- PASS: Written evidence includes planning, debugging, fresh type/exit work, Git and assistance.
+- PASS: Reference visibly uses the required labelled search and counted loops.
+- PASS: Algorithm notes have no near-empty spillover pages.
+- PASS: Notes include all worked sources, independent contracts and teacher evidence.
+- PASS: The additional break-target source renders exactly once in the PDF.
+- PASS: Algorithm PDF download is current.
+- PASS: Built lesson data and additional source are present once.
+- PASS: Java pack contains current examples/ScanSummary.java
+- PASS: Java pack contains current examples/CompareValues.java
+- PASS: Java pack contains current examples/RuleLabels.java
+- PASS: Java pack contains current examples/DigitWalk.java
+- PASS: Java pack contains current examples/FactorialSteps.java
+- PASS: Java pack contains current examples/PrimeSteps.java
+- PASS: Java pack contains current examples/GcdSteps.java
+- PASS: Java pack contains current examples/StairPattern.java
+- PASS: Java pack contains current examples/PairSearch.java
+- PASS: Java pack contains current examples/BreakTargets.java
+- PASS: Java pack contains current examples/SequentialWork.java
+- PASS: Java pack contains current examples/NestedWork.java
+- PASS: Java pack contains current practice/AlgorithmTasks.java
+- PASS: Java pack contains current practice/CheckAlgorithms.java
+- PASS: Java pack contains current solutions/AlgorithmTasks.java
+- PASS: Java pack contains current practice/AlgorithmsRecord.md
+- PASS: Offline work-count model is current.
+- PASS: Offline algorithm PDF is current.
+- PASS: sharing-baseline compiles for Java 21. 
+- PASS: sharing-baseline produces the required result and exit status.
+- PASS: Sharing starts outside an existing repository.
+- PASS: Sharing author root is the dedicated folder.
+- PASS: Sharing received source compiles: author
+- PASS: Sharing actual output matches expected source: author
+- PASS: Sharing tracks only four authored starter files.
+- PASS: Sharing generated output is ignored.
+- PASS: Bare remote has no working tree and selects main.
+- PASS: Author remote nickname resolves to the inspected local destination.
+- PASS: First push publishes precisely the tested baseline commit.
+- PASS: First -u push configures the expected upstream.
+- PASS: Fresh receiver clone has the baseline and its own root.
+- PASS: Clone sets its own correct origin.
+- PASS: Fresh clone selects the tracking main branch.
+- PASS: Clone transfers source/history rather than compiled output.
+- PASS: Sharing received source compiles: receiver
+- PASS: Sharing actual output matches expected source: receiver
+- PASS: Pushing a saved uncommitted edit sends no new source.
+- PASS: Sharing received source compiles: author
+- PASS: Sharing actual output matches expected source: author
+- PASS: Source and test evidence are selected together for the sharing change.
+- PASS: A local commit advances author without changing the server.
+- PASS: Author push advances server while receiver main and cached origin remain stale.
+- PASS: Fetch advances cached origin/main and preserves receiver working source/main.
+- PASS: Directional logs identify a remote-only commit before fast-forward.
+- PASS: Inspected diff describes the incoming source change.
+- PASS: Clean ff-only pull checks out the expected source.
+- PASS: Sharing received source compiles: receiver
+- PASS: Sharing actual output matches expected source: receiver
+- PASS: Return commit pushes receiver history without automatically updating author.
+- PASS: Author ff-only pull receives the exact return README evidence.
+- PASS: Sharing received source compiles: author
+- PASS: Sharing actual output matches expected source: author
+- PASS: Wrong remote path is diagnosed before a push.
+- PASS: set-url correction preserves working source and history.
+- PASS: Adding an existing origin fails; set-url is the focused correction.
+- PASS: Sharing received source compiles: receiver
+- PASS: Sharing actual output matches expected source: receiver
+- PASS: Non-fast-forward push refuses to overwrite remote or local history.
+- PASS: Fetched directional logs expose both sides of divergence.
+- PASS: ff-only refuses divergence and preserves the local committed files.
+- PASS: Explicit recovery merge retains both parents.
+- PASS: Nonoverlapping integration retains both intended file changes.
+- PASS: Sharing received source compiles: author
+- PASS: Sharing actual output matches expected source: author
+- PASS: Merged recovery can be shared and fast-forward received with both histories intact.
+- PASS: Conflict abort rehearsal starts from a clean committed working tree.
+- PASS: Same-line integration stops with an observable unmerged source.
+- PASS: Abort restores the clean pre-merge local snapshot.
+- PASS: Abort preserves both locally available committed choices.
+- PASS: Abort does not alter remote main.
+- PASS: Sharing received source compiles: conflict-right
+- PASS: Sharing actual output matches expected source: conflict-right
+- PASS: Pull refuses an overlapping uncommitted edit instead of discarding it.
+- PASS: Nonempty unrelated destination refuses first push without losing its README history.
+- PASS: Cloning an initialized destination preserves its existing authored work.
+- PASS: Sharing has twelve taught steps and three explicit completion evidence checks.
+- PASS: Hosted acceptance is distinct from local rehearsal.
+- PASS: Fresh retrieval separates local-only commit from server knowledge.
+- PASS: Sharing PDF has no near-empty pages.
+- PASS: Sharing notes include real commands, starter, recovery and observed evidence.
+- PASS: Sharing download PDF matches reviewed output.
+- PASS: Sharing Java pack contains current ShareWelcome.java.
+- PASS: Sharing Java pack contains current .gitignore.
+- PASS: Sharing Java pack contains current README.md.
+- PASS: Sharing Java pack contains current RemoteSharingRecord.md.
+- PASS: Offline sharing asset is current: assets/remote-lab.js.
+- PASS: Offline sharing asset is current: downloads/share-a-repository-with-git-remotes.pdf.
+- PASS: Remote verification leaves the shared course outside a Git repository.
+- PASS: Gate reference is a complete 50-100-line console program: SessionAudit
+- PASS: Gate reference demonstrates counted records, fresh retries and helper calls: SessionAudit
+- PASS: gate-sessions-0 compiles for Java 21. 
+- PASS: gate-sessions-0 produces the required result and exit status.
+- PASS: gate-sessions-1 compiles for Java 21. 
+- PASS: gate-sessions-1 produces the required result and exit status.
+- PASS: gate-sessions-2 compiles for Java 21. 
+- PASS: gate-sessions-2 produces the required result and exit status.
+- PASS: gate-sessions-3 compiles for Java 21. 
+- PASS: gate-sessions-3 produces the required result and exit status.
+- PASS: gate-sessions-4 compiles for Java 21. 
+- PASS: gate-sessions-4 produces the required result and exit status.
+- PASS: gate-sessions-5 compiles for Java 21. 
+- PASS: gate-sessions-5 produces the required result and exit status.
+- PASS: gate-sessions-6 compiles for Java 21. 
+- PASS: gate-sessions-6 produces the required result and exit status.
+- PASS: gate-sessions-7 compiles for Java 21. 
+- PASS: gate-sessions-7 produces the required result and exit status.
+- PASS: gate-sessions-8 compiles for Java 21. 
+- PASS: gate-sessions-8 produces the required result and exit status.
+- PASS: gate-sessions-9 compiles for Java 21. 
+- PASS: gate-sessions-9 produces the required result and exit status.
+- PASS: gate-sessions-10 compiles for Java 21. 
+- PASS: gate-sessions-10 produces the required result and exit status.
+- PASS: gate-sessions-padded-numbers compiles for Java 21. 
+- PASS: gate-sessions-padded-numbers produces the required result and exit status.
+- PASS: gate-sessions-checker compiles for Java 21. 
+- PASS: gate-sessions-checker produces the required result and exit status.
+- PASS: Blank first-attempt file supplies no executable class/main: SessionAudit
+- PASS: gate-sessions-reject-cast compiles for Java 21. 
+- PASS: gate-sessions-reject-cast produces the required result and exit status.
+- PASS: gate-sessions-reject-retry compiles for Java 21. 
+- PASS: gate-sessions-reject-retry produces the required result and exit status.
+- PASS: gate-sessions-reject-bound compiles for Java 21. 
+- PASS: gate-sessions-reject-bound produces the required result and exit status.
+- PASS: gate-sessions-reject-extra-output compiles for Java 21. 
+- PASS: gate-sessions-reject-extra-output produces the required result and exit status.
+- PASS: gate-sessions-reject-flood compiles for Java 21. 
+- PASS: gate-sessions-reject-flood produces the required result and exit status.
+- PASS: gate-sessions-reject-reset compiles for Java 21. 
+- PASS: gate-sessions-reject-reset produces the required result and exit status.
+- PASS: gate-sessions-fresh compiles for Java 21. 
+- PASS: gate-sessions-fresh produces the required result and exit status.
+- PASS: Gate reference is a complete 50-100-line console program: ParcelAudit
+- PASS: Gate reference demonstrates counted records, fresh retries and helper calls: ParcelAudit
+- PASS: gate-parcels-0 compiles for Java 21. 
+- PASS: gate-parcels-0 produces the required result and exit status.
+- PASS: gate-parcels-1 compiles for Java 21. 
+- PASS: gate-parcels-1 produces the required result and exit status.
+- PASS: gate-parcels-2 compiles for Java 21. 
+- PASS: gate-parcels-2 produces the required result and exit status.
+- PASS: gate-parcels-3 compiles for Java 21. 
+- PASS: gate-parcels-3 produces the required result and exit status.
+- PASS: gate-parcels-4 compiles for Java 21. 
+- PASS: gate-parcels-4 produces the required result and exit status.
+- PASS: gate-parcels-5 compiles for Java 21. 
+- PASS: gate-parcels-5 produces the required result and exit status.
+- PASS: gate-parcels-6 compiles for Java 21. 
+- PASS: gate-parcels-6 produces the required result and exit status.
+- PASS: gate-parcels-7 compiles for Java 21. 
+- PASS: gate-parcels-7 produces the required result and exit status.
+- PASS: gate-parcels-8 compiles for Java 21. 
+- PASS: gate-parcels-8 produces the required result and exit status.
+- PASS: gate-parcels-9 compiles for Java 21. 
+- PASS: gate-parcels-9 produces the required result and exit status.
+- PASS: gate-parcels-10 compiles for Java 21. 
+- PASS: gate-parcels-10 produces the required result and exit status.
+- PASS: gate-parcels-padded-numbers compiles for Java 21. 
+- PASS: gate-parcels-padded-numbers produces the required result and exit status.
+- PASS: gate-parcels-checker compiles for Java 21. 
+- PASS: gate-parcels-checker produces the required result and exit status.
+- PASS: Blank first-attempt file supplies no executable class/main: ParcelAudit
+- PASS: gate-parcels-reject-cast compiles for Java 21. 
+- PASS: gate-parcels-reject-cast produces the required result and exit status.
+- PASS: gate-parcels-reject-retry compiles for Java 21. 
+- PASS: gate-parcels-reject-retry produces the required result and exit status.
+- PASS: gate-parcels-reject-bound compiles for Java 21. 
+- PASS: gate-parcels-reject-bound produces the required result and exit status.
+- PASS: gate-parcels-reject-extra-output compiles for Java 21. 
+- PASS: gate-parcels-reject-extra-output produces the required result and exit status.
+- PASS: gate-parcels-reject-flood compiles for Java 21. 
+- PASS: gate-parcels-reject-flood produces the required result and exit status.
+- PASS: gate-parcels-reject-threshold compiles for Java 21. 
+- PASS: gate-parcels-reject-threshold produces the required result and exit status.
+- PASS: gate-parcels-fresh compiles for Java 21. 
+- PASS: gate-parcels-fresh produces the required result and exit status.
+- PASS: Gate hand trace has exactly twenty source lines: A
+- PASS: gate-trace-A compiles for Java 21. 
+- PASS: gate-trace-A produces the required result and exit status.
+- PASS: gate-trace-counts-A compiles for Java 21. 
+- PASS: gate-trace-counts-A produces the required result and exit status.
+- PASS: Gate hand trace has exactly twenty source lines: B
+- PASS: gate-trace-B compiles for Java 21. 
+- PASS: gate-trace-B produces the required result and exit status.
+- PASS: gate-trace-counts-B compiles for Java 21. 
+- PASS: gate-trace-counts-B produces the required result and exit status.
+- PASS: Gate repair A exposes expected next source defect: compiler.err.expected
+- PASS: Gate repair A exposes expected next source defect: compiler.misc.inconvertible.types
+- PASS: Gate repair A exposes expected next source defect: compiler.err.cant.resolve.location
+- PASS: gate-repair-logic-A compiles for Java 21. 
+- PASS: gate-repair-logic-A produces the required result and exit status.
+- PASS: gate-repair-fixed-A-0 compiles for Java 21. 
+- PASS: gate-repair-fixed-A-0 produces the required result and exit status.
+- PASS: gate-repair-fixed-A-3 compiles for Java 21. 
+- PASS: gate-repair-fixed-A-3 produces the required result and exit status.
+- PASS: gate-repair-fixed-A-4 compiles for Java 21. 
+- PASS: gate-repair-fixed-A-4 produces the required result and exit status.
+- PASS: Gate repair B exposes expected next source defect: compiler.err.expected
+- PASS: Gate repair B exposes expected next source defect: compiler.misc.inconvertible.types
+- PASS: Gate repair B exposes expected next source defect: compiler.err.cant.resolve.location
+- PASS: gate-repair-logic-B compiles for Java 21. 
+- PASS: gate-repair-logic-B produces the required result and exit status.
+- PASS: gate-repair-fixed-B-0 compiles for Java 21. 
+- PASS: gate-repair-fixed-B-0 produces the required result and exit status.
+- PASS: gate-repair-fixed-B-3 compiles for Java 21. 
+- PASS: gate-repair-fixed-B-3 produces the required result and exit status.
+- PASS: gate-repair-fixed-B-4 compiles for Java 21. 
+- PASS: gate-repair-fixed-B-4 produces the required result and exit status.
+- PASS: gate-signals-checker compiles for Java 21. 
+- PASS: gate-signals-checker produces the required result and exit status.
+- PASS: gate-signals-reject-starter compiles for Java 21. 
+- PASS: gate-signals-reject-starter produces the required result and exit status.
+- PASS: gate-signals-reject-output compiles for Java 21. 
+- PASS: gate-signals-reject-output produces the required result and exit status.
+- PASS: gate-signals-reject-stalled compiles for Java 21. 
+- PASS: gate-signals-reject-stalled produces the required result and exit status.
+- PASS: gate-signals-all-inputs compiles for Java 21. 
+- PASS: gate-signals-all-inputs produces the required result and exit status.
+- PASS: gate-retry-signals-checker compiles for Java 21. 
+- PASS: gate-retry-signals-checker produces the required result and exit status.
+- PASS: gate-retry-signals-reject-starter compiles for Java 21. 
+- PASS: gate-retry-signals-reject-starter produces the required result and exit status.
+- PASS: gate-retry-signals-reject-output compiles for Java 21. 
+- PASS: gate-retry-signals-reject-output produces the required result and exit status.
+- PASS: gate-retry-signals-reject-stalled compiles for Java 21. 
+- PASS: gate-retry-signals-reject-stalled produces the required result and exit status.
+- PASS: gate-retry-signals-all-inputs compiles for Java 21. 
+- PASS: gate-retry-signals-all-inputs produces the required result and exit status.
+- PASS: gate-gcd-worked compiles for Java 21. 
+- PASS: gate-gcd-worked produces the required result and exit status.
+- PASS: gate-gcd-all-pairs compiles for Java 21. 
+- PASS: gate-gcd-all-pairs produces the required result and exit status.
+- PASS: Reasoning bank has 126 unique items.
+- PASS: Reasoning bank balances all six forms across twenty-one groups.
+- PASS: Every reasoning item has a deciding-property key, fresh variation and prerequisite.
+- PASS: Gate separates learner keys and rejects checker-only readiness in its fresh review.
+- PASS: Gate PDF has no near-empty spillovers: block-1-independent-gate.pdf
+- PASS: Gate PDF download matches output: block-1-independent-gate.pdf
+- PASS: Learner packet omits complete writing solution and reasoning keys.
+- PASS: Gate PDF has no near-empty spillovers: block-1-assessor-guide.pdf
+- PASS: Gate PDF download matches output: block-1-assessor-guide.pdf
+- PASS: Assessor packet includes all 126 item IDs.
+- PASS: Gate Java archive is current: Block1GateRecord.md
+- PASS: Gate Java archive is current: CheckGateSignals.java
+- PASS: Gate Java archive is current: GateChecks.java
+- PASS: Gate Java archive is current: README.md
+- PASS: Gate Java archive is current: GateSignals.java
+- PASS: Gate Java archive is current: GateTraceA.java
+- PASS: Gate Java archive is current: SessionAudit.java
+- PASS: Gate Java archive is current: GateRepairA.java
+- PASS: Gate Java archive is current: GateRepairB.java
+- PASS: Gate Java archive is current: GateTraceB.java
+- PASS: Gate Java archive is current: ParcelAudit.java
+- PASS: Gate Java archive is current: RetrySignals.java
+- PASS: Gate Java archive is current: GateRepairA.java
+- PASS: Gate Java archive is current: GateRepairB.java
+- PASS: Gate Java archive is current: GateSignals.java
+- PASS: Gate Java archive is current: ParcelAudit.java
+- PASS: Gate Java archive is current: RetrySignals.java
+- PASS: Gate Java archive is current: SessionAudit.java
+- PASS: Gate offline asset is current: assets/gate-lab.js
+- PASS: Gate offline asset is current: downloads/block-1-independent-gate.pdf
+- PASS: Gate offline asset is current: downloads/block-1-assessor-guide.pdf
+- PASS: Gate offline asset is current: downloads/block-1-reasoning-bank.md
+- PASS: Gate verification does not initialise the shared course repository.
+- PASS: foundations-machine-tour compiles for Java 21. 
+- PASS: foundations-machine-tour produces the required result and exit status.
+- PASS: javap output for MachineTour contains the lesson's "getstatic".
+- PASS: javap output for MachineTour contains the lesson's "ldc".
+- PASS: javap output for MachineTour contains the lesson's "invokevirtual".
+- PASS: javap output for MachineTour contains the lesson's "String Source is for people.".
+- PASS: javap output for MachineTour contains the lesson's "String Bytecode is for the JVM.".
+- PASS: javap output for MachineTour contains the lesson's "public MachineTour();".
+- PASS: java MachineTour.class fails with the message quoted in Unit 01.
+- PASS: Unit 01 quotes that launcher message.
+- PASS: A missing semicolon gives exactly the one error quoted in Unit 01.
+- PASS: Unit 01 shows that real semicolon message.
+- PASS: Removing main's brace produces the four-error cascade described in Units 01 and 02.
+- PASS: Unit 01 names every message in that cascade.
+- PASS: Unit 02 error code is MachineTour with only main's brace removed.
+- PASS: foundations-day-one compiles for Java 21. 
+- PASS: foundations-day-one produces the required result and exit status.
+- PASS: foundations-day-one-check compiles for Java 21. 
+- PASS: foundations-day-one-check produces the required result and exit status.
+- PASS: foundations-day-one-wrong compiles for Java 21. 
+- PASS: foundations-day-one-wrong produces the required result and exit status.
+- PASS: foundations-day-one-empty-main compiles for Java 21. 
+- PASS: foundations-day-one-empty-main produces the required result and exit status.
+- PASS: Unit 01 states every required DayOnePlan line.
+- PASS: foundations-step-through compiles for Java 21. 
+- PASS: foundations-step-through produces the required result and exit status.
+- PASS: StepThrough lines 3, 5 and 8 match the breakpoints and review in Unit 02.
+- PASS: Unit 02 review: paused before line 8 shows 8, then 16 after one step.
+- PASS: foundations-tool-check compiles for Java 21. 
+- PASS: foundations-tool-check produces the required result and exit status.
+- PASS: foundations-tool-check-wrong compiles for Java 21. 
+- PASS: foundations-tool-check-wrong produces the required result and exit status.
+- PASS: The Unit 02 printn drill gives a cannot-find-symbol error.
+- PASS: practice/RuntimeRecord.md is supplied in the Java pack.
+- PASS: practice/IdeRecord.md is supplied in the Java pack.
+- PASS: Drill bank has all 301 generated drills.
+- PASS: All 301 drill answers match a fresh JDK 21 run.
+- PASS: Every drill is filed under a unit that teaches its syntax.
+- PASS: No drill before Unit 19 uses ++, -- or compound assignment.
+- PASS: No drill before Unit 14 joins text with +, which Unit 14 first explains.
+- PASS: No drill before Unit 20 uses char literals, which Unit 20 first teaches.
+- PASS: No two drills show the same code.
+- PASS: build-UnitConverter-reference compiles for Java 21. 
+- PASS: build-UnitConverter-reference produces the required result and exit status.
+- PASS: build-UnitConverter-starter compiles for Java 21. 
+- PASS: build-UnitConverter-starter produces the required result and exit status.
+- PASS: build-UnitConverter-mistake-remainder-used-for-hours compiles for Java 21. 
+- PASS: build-UnitConverter-mistake-remainder-used-for-hours produces the required result and exit status.
+- PASS: Build 1 shows the commands to run CheckUnitConverter.
+- PASS: build-GradeCalculator-reference compiles for Java 21. 
+- PASS: build-GradeCalculator-reference produces the required result and exit status.
+- PASS: build-GradeCalculator-starter compiles for Java 21. 
+- PASS: build-GradeCalculator-starter produces the required result and exit status.
+- PASS: build-GradeCalculator-mistake-gt-instead-of-gteq-at-A compiles for Java 21. 
+- PASS: build-GradeCalculator-mistake-gt-instead-of-gteq-at-A produces the required result and exit status.
+- PASS: Build 2 shows the commands to run CheckGradeCalculator.
+- PASS: build-GuessingGame-reference compiles for Java 21. 
+- PASS: build-GuessingGame-reference produces the required result and exit status.
+- PASS: build-GuessingGame-starter compiles for Java 21. 
+- PASS: build-GuessingGame-starter produces the required result and exit status.
+- PASS: build-GuessingGame-mistake-out-of-range-guess-counted compiles for Java 21. 
+- PASS: build-GuessingGame-mistake-out-of-range-guess-counted produces the required result and exit status.
+- PASS: Build 3 shows the commands to run CheckGuessingGame.
+- PASS: build-TimesTable-reference compiles for Java 21. 
+- PASS: build-TimesTable-reference produces the required result and exit status.
+- PASS: build-TimesTable-starter compiles for Java 21. 
+- PASS: build-TimesTable-starter produces the required result and exit status.
+- PASS: build-TimesTable-mistake-trailing-space compiles for Java 21. 
+- PASS: build-TimesTable-mistake-trailing-space produces the required result and exit status.
+- PASS: build-TimesTable-mistake-lt-instead-of-lteq compiles for Java 21. 
+- PASS: build-TimesTable-mistake-lt-instead-of-lteq produces the required result and exit status.
+- PASS: Build 4 shows the commands to run CheckTimesTable.
+- PASS: Build 1 sample run matches a real run of the reference.
+- PASS: Build 2 sample run matches a real run of the reference.
+- PASS: Build 3 sample run matches a real run of the reference.
+- PASS: Build 4 sample run matches a real run of the reference.
+- PASS: build-secret-range compiles for Java 21. 
+- PASS: build-secret-range produces the required result and exit status.
+- PASS: BuildsRecord.md is supplied in the practice pack.
+- PASS: The plan has days 1 to 120 in order.
+- PASS: Every week is five learning days, then a revision day, then an algorithm day; day 120 is the finish line.
+- PASS: Every lesson step is scheduled exactly once.
+- PASS: All 777 plan links lead to real pages, steps and drills. Broken: []
+- PASS: No plan day gives a drill before its unit has started.
+- PASS: Course navigation has a player for all 120 days: a briefing, one stage per task or drill, and a finish check.
+- PASS: Every day shows its tasks and drills in the planned order.
+- PASS: Every day ends with its own self-check before the next day unlocks.
+- PASS: The saved plan matches a fresh run of the plan generator.
+- PASS: Every Block 1 unit has a Go deeper section.
+- PASS: runtime: Under the hood has at least two paragraphs.
+- PASS: runtime: the Java example compiles. 
+- PASS: runtime: the java example prints exactly its stated output. Got 'Hello, world', stated 'Hello, world'. 
+- PASS: runtime: the python example prints exactly its stated output. Got 'Hello, world', stated 'Hello, world'. 
+- PASS: runtime: the javascript example prints exactly its stated output. Got 'Hello, world', stated 'Hello, world'. 
+- PASS: ide: Under the hood has at least two paragraphs.
+- PASS: ide: the Java example compiles. 
+- PASS: ide: the java example prints exactly its stated output. Got '0\n8\n16', stated '0\n8\n16'. 
+- PASS: ide: the python example prints exactly its stated output. Got '0\n8\n16', stated '0\n8\n16'. 
+- PASS: ide: the javascript example prints exactly its stated output. Got '0\n8\n16', stated '0\n8\n16'. 
+- PASS: lesson: Under the hood has at least two paragraphs.
+- PASS: lesson: the Java example compiles. 
+- PASS: lesson: the java example prints exactly its stated output. Got '2', stated '2'. 
+- PASS: lesson: the python example prints exactly its stated output. Got '2', stated '2'. 
+- PASS: lesson: the javascript example prints exactly its stated output. Got '2', stated '2'. 
+- PASS: arithmetic: Under the hood has at least two paragraphs.
+- PASS: arithmetic: the Java example compiles. 
+- PASS: arithmetic: the java example prints exactly its stated output. Got '3\n1\n-3', stated '3\n1\n-3'. 
+- PASS: arithmetic: the python example prints exactly its stated output. Got '3\n1\n-4', stated '3\n1\n-4'. 
+- PASS: arithmetic: the javascript example prints exactly its stated output. Got '3\n1\n-3', stated '3\n1\n-3'. 
+- PASS: types: Under the hood has at least two paragraphs.
+- PASS: types: the Java example compiles. 
+- PASS: types: the java example prints exactly its stated output. Got '0.30000000000000004', stated '0.30000000000000004'. 
+- PASS: types: the python example prints exactly its stated output. Got '0.30000000000000004', stated '0.30000000000000004'. 
+- PASS: types: the javascript example prints exactly its stated output. Got '0.30000000000000004', stated '0.30000000000000004'. 
+- PASS: input: Under the hood has at least two paragraphs.
+- PASS: input: the Java example compiles. 
+- PASS: input: the java example prints exactly its stated output. Got '42', stated '42'. 
+- PASS: input: the python example prints exactly its stated output. Got '42', stated '42'. 
+- PASS: input: the javascript example prints exactly its stated output. Got '42', stated '42'. 
+- PASS: booleans: Under the hood has at least two paragraphs.
+- PASS: booleans: the Java example compiles. 
+- PASS: booleans: the java example prints exactly its stated output. Got 'true\nfalse', stated 'true\nfalse'. 
+- PASS: booleans: the python example prints exactly its stated output. Got 'True\nFalse', stated 'True\nFalse'. 
+- PASS: booleans: the javascript example prints exactly its stated output. Got 'true\nfalse', stated 'true\nfalse'. 
+- PASS: decisions: Under the hood has at least two paragraphs.
+- PASS: decisions: the Java example compiles. 
+- PASS: decisions: the java example prints exactly its stated output. Got 'B', stated 'B'. 
+- PASS: decisions: the python example prints exactly its stated output. Got 'B', stated 'B'. 
+- PASS: decisions: the javascript example prints exactly its stated output. Got 'B', stated 'B'. 
+- PASS: boundaries: Under the hood has at least two paragraphs.
+- PASS: boundaries: the Java example compiles. 
+- PASS: boundaries: the java example prints exactly its stated output. Got 'true\nfalse', stated 'true\nfalse'. 
+- PASS: boundaries: the python example prints exactly its stated output. Got 'True\nFalse', stated 'True\nFalse'. 
+- PASS: boundaries: the javascript example prints exactly its stated output. Got 'true\nfalse', stated 'true\nfalse'. 
+- PASS: checkpoint: Under the hood has at least two paragraphs.
+- PASS: checkpoint: the Java example compiles. 
+- PASS: checkpoint: the java example prints exactly its stated output. Got '6\n16', stated '6\n16'. 
+- PASS: checkpoint: the python example prints exactly its stated output. Got '6\n16', stated '6\n16'. 
+- PASS: checkpoint: the javascript example prints exactly its stated output. Got '6\n16', stated '6\n16'. 
+- PASS: loops: Under the hood has at least two paragraphs.
+- PASS: loops: the Java example compiles. 
+- PASS: loops: the java example prints exactly its stated output. Got '3\n2\n1\nGo', stated '3\n2\n1\nGo'. 
+- PASS: loops: the python example prints exactly its stated output. Got '3\n2\n1\nGo', stated '3\n2\n1\nGo'. 
+- PASS: loops: the javascript example prints exactly its stated output. Got '3\n2\n1\nGo', stated '3\n2\n1\nGo'. 
+- PASS: for-loops: Under the hood has at least two paragraphs.
+- PASS: for-loops: the Java example compiles. 
+- PASS: for-loops: the java example prints exactly its stated output. Got '15', stated '15'. 
+- PASS: for-loops: the python example prints exactly its stated output. Got '15', stated '15'. 
+- PASS: for-loops: the javascript example prints exactly its stated output. Got '15', stated '15'. 
+- PASS: input-loops: Under the hood has at least two paragraphs.
+- PASS: input-loops: the Java example compiles. 
+- PASS: input-loops: the java example prints exactly its stated output. Got '0', stated '0'. 
+- PASS: input-loops: the python example prints exactly its stated output. Got '0', stated '0'. 
+- PASS: input-loops: the javascript example prints exactly its stated output. Got '0', stated '0'. 
+- PASS: nested-loops: Under the hood has at least two paragraphs.
+- PASS: nested-loops: the Java example compiles. 
+- PASS: nested-loops: the java example prints exactly its stated output. Got '*\n**\n***', stated '*\n**\n***'. 
+- PASS: nested-loops: the python example prints exactly its stated output. Got '*\n**\n***', stated '*\n**\n***'. 
+- PASS: nested-loops: the javascript example prints exactly its stated output. Got '*\n**\n***', stated '*\n**\n***'. 
+- PASS: debugger: Under the hood has at least two paragraphs.
+- PASS: debugger: the Java example compiles. 
+- PASS: debugger: the java example prints exactly its stated output. Got '10', stated '10'. 
+- PASS: debugger: the python example prints exactly its stated output. Got '10', stated '10'. 
+- PASS: debugger: the javascript example prints exactly its stated output. Got '10', stated '10'. 
+- PASS: methods: Under the hood has at least two paragraphs.
+- PASS: methods: the Java example compiles. 
+- PASS: methods: the java example prints exactly its stated output. Got '6\n4', stated '6\n4'. 
+- PASS: methods: the python example prints exactly its stated output. Got '6\n4', stated '6\n4'. 
+- PASS: methods: the javascript example prints exactly its stated output. Got '6\n4', stated '6\n4'. 
+- PASS: console-integration: Under the hood has at least two paragraphs.
+- PASS: console-integration: the Java example compiles. 
+- PASS: console-integration: the java example prints exactly its stated output. Got 'green\namber\nred\ngreen', stated 'green\namber\nred\ngreen'. 
+- PASS: console-integration: the python example prints exactly its stated output. Got 'green\namber\nred\ngreen', stated 'green\namber\nred\ngreen'. 
+- PASS: console-integration: the javascript example prints exactly its stated output. Got 'green\namber\nred\ngreen', stated 'green\namber\nred\ngreen'. 
+- PASS: git: Under the hood has at least two paragraphs.
+- PASS: git: a no-code unit still says what is universal and what differs.
+- PASS: choices: Under the hood has at least two paragraphs.
+- PASS: choices: the Java example compiles. 
+- PASS: choices: the java example prints exactly its stated output. Got '3\nitems', stated '3\nitems'. 
+- PASS: choices: the python example prints exactly its stated output. Got '3\nitems', stated '3\nitems'. 
+- PASS: choices: the javascript example prints exactly its stated output. Got '3\nitems', stated '3\nitems'. 
+- PASS: primitive-output: Under the hood has at least two paragraphs.
+- PASS: primitive-output: the Java example compiles. 
+- PASS: primitive-output: the java example prints exactly its stated output. Got '2\n7\n5\n16', stated '2\n7\n5\n16'. 
+- PASS: primitive-output: the python example prints exactly its stated output. Got '2\n7\n5\n16', stated '2\n7\n5\n16'. 
+- PASS: primitive-output: the javascript example prints exactly its stated output. Got '2\n7\n5\n16', stated '2\n7\n5\n16'. 
+- PASS: algorithm-practice: Under the hood has at least two paragraphs.
+- PASS: algorithm-practice: the Java example compiles. 
+- PASS: algorithm-practice: the java example prints exactly its stated output. Got '6', stated '6'. 
+- PASS: algorithm-practice: the python example prints exactly its stated output. Got '6', stated '6'. 
+- PASS: algorithm-practice: the javascript example prints exactly its stated output. Got '6', stated '6'. 
+- PASS: git-sharing: Under the hood has at least two paragraphs.
+- PASS: git-sharing: a no-code unit still says what is universal and what differs.
+- PASS: block1-gate: Under the hood has at least two paragraphs.
+- PASS: block1-gate: the Java example compiles. 
+- PASS: block1-gate: the java example prints exactly its stated output. Got '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz', stated '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz'. 
+- PASS: block1-gate: the python example prints exactly its stated output. Got '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz', stated '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz'. 
+- PASS: block1-gate: the javascript example prints exactly its stated output. Got '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz', stated '1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz'. 
+- PASS: Fill-the-gaps and Prove-it outputs match a fresh JDK 21 run.
+- PASS: All 20 Java units have both a fill-the-gaps step and a Prove-it task.
+- PASS: Each fill-the-gaps program has one to three blanks.
+- PASS: Every Java unit page shows both practice blocks.
+- PASS: There are two uniquely identified practice missions per unit.
+- PASS: Unit 01 has a warm-up and main mission.
+- PASS: Unit 01 missions follow real taught steps.
+- PASS: Unit 02 has a warm-up and main mission.
+- PASS: Unit 02 missions follow real taught steps.
+- PASS: Unit 03 has a warm-up and main mission.
+- PASS: Unit 03 missions follow real taught steps.
+- PASS: Unit 04 has a warm-up and main mission.
+- PASS: Unit 04 missions follow real taught steps.
+- PASS: Unit 05 has a warm-up and main mission.
+- PASS: Unit 05 missions follow real taught steps.
+- PASS: Unit 06 has a warm-up and main mission.
+- PASS: Unit 06 missions follow real taught steps.
+- PASS: Unit 07 has a warm-up and main mission.
+- PASS: Unit 07 missions follow real taught steps.
+- PASS: Unit 08 has a warm-up and main mission.
+- PASS: Unit 08 missions follow real taught steps.
+- PASS: Unit 09 has a warm-up and main mission.
+- PASS: Unit 09 missions follow real taught steps.
+- PASS: Unit 10 has a warm-up and main mission.
+- PASS: Unit 10 missions follow real taught steps.
+- PASS: Unit 11 has a warm-up and main mission.
+- PASS: Unit 11 missions follow real taught steps.
+- PASS: Unit 12 has a warm-up and main mission.
+- PASS: Unit 12 missions follow real taught steps.
+- PASS: Unit 13 has a warm-up and main mission.
+- PASS: Unit 13 missions follow real taught steps.
+- PASS: Unit 14 has a warm-up and main mission.
+- PASS: Unit 14 missions follow real taught steps.
+- PASS: Unit 15 has a warm-up and main mission.
+- PASS: Unit 15 missions follow real taught steps.
+- PASS: Unit 16 has a warm-up and main mission.
+- PASS: Unit 16 missions follow real taught steps.
+- PASS: Unit 17 has a warm-up and main mission.
+- PASS: Unit 17 missions follow real taught steps.
+- PASS: Unit 18 has a warm-up and main mission.
+- PASS: Unit 18 missions follow real taught steps.
+- PASS: Unit 19 has a warm-up and main mission.
+- PASS: Unit 19 missions follow real taught steps.
+- PASS: Unit 20 has a warm-up and main mission.
+- PASS: Unit 20 missions follow real taught steps.
+- PASS: Unit 21 has a warm-up and main mission.
+- PASS: Unit 21 missions follow real taught steps.
+- PASS: Unit 22 has a warm-up and main mission.
+- PASS: Unit 22 missions follow real taught steps.
+- PASS: Unit 23 has a warm-up and main mission.
+- PASS: Unit 23 missions follow real taught steps.
+- PASS: mission-references: all 20 mission classes and checker compile together on JDK 21. 
+- PASS: mission-starters: all 20 mission classes and checker compile together on JDK 21. 
+- PASS: Mission01: reference passes every published input/output case. PASS: 1 cases match for Mission01.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission01: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission02: reference passes every published input/output case. PASS: 1 cases match for Mission02.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission02: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission03: reference passes every published input/output case. PASS: 1 cases match for Mission03.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission03: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission04: reference passes every published input/output case. PASS: 1 cases match for Mission04.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission04: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission05: reference passes every published input/output case. PASS: 1 cases match for Mission05.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission05: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission06: reference passes every published input/output case. PASS: 3 cases match for Mission06.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission06: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission07: reference passes every published input/output case. PASS: 5 cases match for Mission07.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission07: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission08: reference passes every published input/output case. PASS: 6 cases match for Mission08.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission08: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission09: reference passes every published input/output case. PASS: 5 cases match for Mission09.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission09: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission10: reference passes every published input/output case. PASS: 5 cases match for Mission10.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission10: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission11: reference passes every published input/output case. PASS: 4 cases match for Mission11.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission11: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission12: reference passes every published input/output case. PASS: 4 cases match for Mission12.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission12: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission13: reference passes every published input/output case. PASS: 4 cases match for Mission13.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission13: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission14: reference passes every published input/output case. PASS: 4 cases match for Mission14.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission14: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission15: reference passes every published input/output case. PASS: 3 cases match for Mission15.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission15: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission16: reference passes every published input/output case. PASS: 3 cases match for Mission16.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission16: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission17: reference passes every published input/output case. PASS: 4 cases match for Mission17.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission17: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission19: reference passes every published input/output case. PASS: 5 cases match for Mission19.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission19: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission20: reference passes every published input/output case. PASS: 3 cases match for Mission20.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission20: incomplete or faulty starter cannot earn a checker pass.
+- PASS: Mission21: reference passes every published input/output case. PASS: 5 cases match for Mission21.
+Now explain your code and try the remix. Output alone does not prove understanding.
+
+- PASS: Mission21: incomplete or faulty starter cannot earn a checker pass.
+- PASS: The opt-in Unit 02 fault file produces genuine compiler errors without breaking the imported starter project.
+- PASS: The mission checker stops stalled student programs with bounded diagnostics.
+- PASS: The mission checker stops excessive student programs with bounded diagnostics.
+- PASS: The IntelliJ mission ZIP has valid entry checksums.
+- PASS: Downloaded checker cases match the website mission bank.
+- PASS: Downloaded mission workbook matches all 46 website missions.
+- PASS: The IntelliJ starter ZIP contains student files and evidence instructions without reference solutions.
+- PASS: The downloaded Mission01 starter matches its source.
+- PASS: The downloaded Mission02 starter matches its source.
+- PASS: The downloaded Mission03 starter matches its source.
+- PASS: The downloaded Mission04 starter matches its source.
+- PASS: The downloaded Mission05 starter matches its source.
+- PASS: The downloaded Mission06 starter matches its source.
+- PASS: The downloaded Mission07 starter matches its source.
+- PASS: The downloaded Mission08 starter matches its source.
+- PASS: The downloaded Mission09 starter matches its source.
+- PASS: The downloaded Mission10 starter matches its source.
+- PASS: The downloaded Mission11 starter matches its source.
+- PASS: The downloaded Mission12 starter matches its source.
+- PASS: The downloaded Mission13 starter matches its source.
+- PASS: The downloaded Mission14 starter matches its source.
+- PASS: The downloaded Mission15 starter matches its source.
+- PASS: The downloaded Mission16 starter matches its source.
+- PASS: The downloaded Mission17 starter matches its source.
+- PASS: The downloaded Mission19 starter matches its source.
+- PASS: The downloaded Mission20 starter matches its source.
+- PASS: The downloaded Mission21 starter matches its source.
+- PASS: Every standalone Java source is exercised: 189 of 189 files. Untested: []
+- PASS: snippet-declare compiles for Java 21. 
+- PASS: snippet-declare produces the required result and exit status.
+- PASS: snippet-read-value compiles for Java 21. 
+- PASS: snippet-read-value produces the required result and exit status.
+- PASS: snippet-print-name compiles for Java 21. 
+- PASS: snippet-print-name produces the required result and exit status.
+- PASS: snippet-replace compiles for Java 21. 
+- PASS: snippet-replace produces the required result and exit status.
+- PASS: snippet-increase compiles for Java 21. 
+- PASS: snippet-increase produces the required result and exit status.
+- PASS: snippet-reset-versus-increase compiles for Java 21. 
+- PASS: snippet-reset-versus-increase produces the required result and exit status.
+- PASS: snippet-guided compiles for Java 21. 
+- PASS: snippet-guided produces the required result and exit status.
+- PASS: snippet-copy-value compiles for Java 21. 
+- PASS: snippet-copy-value produces the required result and exit status.
+- PASS: snippet-review compiles for Java 21. 
+- PASS: snippet-review produces the required result and exit status.
+- PASS: snippet-arithmetic-purpose compiles for Java 21. 
+- PASS: snippet-arithmetic-purpose produces the required result and exit status.
+- PASS: snippet-arithmetic-order compiles for Java 21. 
+- PASS: snippet-arithmetic-order produces the required result and exit status.
+- PASS: snippet-arithmetic-divide compiles for Java 21. 
+- PASS: snippet-arithmetic-divide produces the required result and exit status.
+- PASS: snippet-arithmetic-remainder compiles for Java 21. 
+- PASS: snippet-arithmetic-remainder produces the required result and exit status.
+- PASS: snippet-arithmetic-review compiles for Java 21. 
+- PASS: snippet-arithmetic-review produces the required result and exit status.
+- PASS: snippet-precedence-variations compiles for Java 21. 
+- PASS: snippet-precedence-variations produces the required result and exit status.
+- PASS: snippet-integer-truncation compiles for Java 21. 
+- PASS: snippet-integer-truncation produces the required result and exit status.
+- PASS: snippet-types-values compiles for Java 21. 
+- PASS: snippet-types-values produces the required result and exit status.
+- PASS: snippet-types-text compiles for Java 21. 
+- PASS: snippet-types-text produces the required result and exit status.
+- PASS: snippet-types-names compiles for Java 21. 
+- PASS: snippet-types-names produces the required result and exit status.
+- PASS: snippet-types-division compiles for Java 21. 
+- PASS: snippet-types-division produces the required result and exit status.
+- PASS: snippet-types-casts compiles for Java 21. 
+- PASS: snippet-types-casts produces the required result and exit status.
+- PASS: snippet-types-limits compiles for Java 21. 
+- PASS: snippet-types-limits produces the required result and exit status.
+- PASS: snippet-types-review compiles for Java 21. 
+- PASS: snippet-types-review produces the required result and exit status.
+- PASS: snippet-widening-and-cast-position compiles for Java 21. 
+- PASS: snippet-widening-and-cast-position produces the required result and exit status.
+- PASS: snippet-input-lines compiles for Java 21. 
+- PASS: snippet-input-lines produces the required result and exit status.
+- PASS: snippet-input-numbers compiles for Java 21. 
+- PASS: snippet-input-numbers produces the required result and exit status.
+- PASS: snippet-input-review compiles for Java 21. 
+- PASS: snippet-input-review produces the required result and exit status.
+- PASS: runtime-zero-division compiles for Java 21. 
+- PASS: runtime-zero-division produces the required result and exit status.
+- PASS: runtime-zero-remainder compiles for Java 21. 
+- PASS: runtime-zero-remainder produces the required result and exit status.
+- PASS: Intentional uninitialised-read example is rejected for the expected reason: compiler.err.var.might.not.have.been.initialized.
+- PASS: Intentional duplicate-declaration example is rejected for the expected reason: compiler.err.already.defined.
+- PASS: Intentional literal-assignment example is rejected for the expected reason: compiler.err.unexpected.type.
+- PASS: Intentional missing-semicolon example is rejected for the expected reason: compiler.err.expected.
+- PASS: Intentional fraction-to-int example is rejected for the expected reason: compiler.misc.possible.loss.of.precision.
+- PASS: Intentional narrow-without-cast example is rejected for the expected reason: compiler.misc.possible.loss.of.precision.
+- PASS: Intentional text-to-boolean example is rejected for the expected reason: compiler.misc.inconvertible.types.
+- PASS: Intentional text-to-int example is rejected for the expected reason: compiler.misc.inconvertible.types.
+- PASS: Intentional name-case example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional lowercase-string example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional missing-scanner-import example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: snippet-booleans-purpose compiles for Java 21. 
+- PASS: snippet-booleans-purpose produces the required result and exit status.
+- PASS: snippet-booleans-boundaries compiles for Java 21. 
+- PASS: snippet-booleans-boundaries produces the required result and exit status.
+- PASS: snippet-booleans-store compiles for Java 21. 
+- PASS: snippet-booleans-store produces the required result and exit status.
+- PASS: snippet-booleans-and compiles for Java 21. 
+- PASS: snippet-booleans-and produces the required result and exit status.
+- PASS: snippet-booleans-or-not compiles for Java 21. 
+- PASS: snippet-booleans-or-not produces the required result and exit status.
+- PASS: snippet-booleans-short-circuit compiles for Java 21. 
+- PASS: snippet-booleans-short-circuit produces the required result and exit status.
+- PASS: snippet-short-circuit-4 compiles for Java 21. 
+- PASS: snippet-short-circuit-4 produces the required result and exit status.
+- PASS: snippet-short-circuit-5 compiles for Java 21. 
+- PASS: snippet-short-circuit-5 produces the required result and exit status.
+- PASS: snippet-booleans-text compiles for Java 21. 
+- PASS: snippet-booleans-text produces the required result and exit status.
+- PASS: snippet-text-equals-case compiles for Java 21. 
+- PASS: snippet-text-equals-case produces the required result and exit status.
+- PASS: snippet-text-equals-space compiles for Java 21. 
+- PASS: snippet-text-equals-space produces the required result and exit status.
+- PASS: snippet-text-equals-empty compiles for Java 21. 
+- PASS: snippet-text-equals-empty produces the required result and exit status.
+- PASS: snippet-booleans-review compiles for Java 21. 
+- PASS: snippet-booleans-review produces the required result and exit status.
+- PASS: snippet-boolean-pair-true-true compiles for Java 21. 
+- PASS: snippet-boolean-pair-true-true produces the required result and exit status.
+- PASS: snippet-boolean-pair-true-false compiles for Java 21. 
+- PASS: snippet-boolean-pair-true-false produces the required result and exit status.
+- PASS: snippet-boolean-pair-false-true compiles for Java 21. 
+- PASS: snippet-boolean-pair-false-true produces the required result and exit status.
+- PASS: snippet-boolean-pair-false-false compiles for Java 21. 
+- PASS: snippet-boolean-pair-false-false produces the required result and exit status.
+- PASS: snippet-six-comparisons-9 compiles for Java 21. 
+- PASS: snippet-six-comparisons-9 produces the required result and exit status.
+- PASS: snippet-six-comparisons-10 compiles for Java 21. 
+- PASS: snippet-six-comparisons-10 produces the required result and exit status.
+- PASS: snippet-six-comparisons-11 compiles for Java 21. 
+- PASS: snippet-six-comparisons-11 produces the required result and exit status.
+- PASS: snippet-conditions-model--5 compiles for Java 21. 
+- PASS: snippet-conditions-model--5 produces the required result and exit status.
+- PASS: snippet-conditions-model-9 compiles for Java 21. 
+- PASS: snippet-conditions-model-9 produces the required result and exit status.
+- PASS: snippet-conditions-model-10 compiles for Java 21. 
+- PASS: snippet-conditions-model-10 produces the required result and exit status.
+- PASS: snippet-conditions-model-15 compiles for Java 21. 
+- PASS: snippet-conditions-model-15 produces the required result and exit status.
+- PASS: snippet-conditions-model-20 compiles for Java 21. 
+- PASS: snippet-conditions-model-20 produces the required result and exit status.
+- PASS: snippet-conditions-model-21 compiles for Java 21. 
+- PASS: snippet-conditions-model-21 produces the required result and exit status.
+- PASS: snippet-conditions-model-30 compiles for Java 21. 
+- PASS: snippet-conditions-model-30 produces the required result and exit status.
+- PASS: snippet-boolean-grouping compiles for Java 21. 
+- PASS: snippet-boolean-grouping produces the required result and exit status.
+- PASS: snippet-boolean-assignment-compiles compiles for Java 21. 
+- PASS: snippet-boolean-assignment-compiles produces the required result and exit status.
+- PASS: runtime-guard-reversed compiles for Java 21. 
+- PASS: runtime-guard-reversed produces the required result and exit status.
+- PASS: runtime-single-and compiles for Java 21. 
+- PASS: runtime-single-and produces the required result and exit status.
+- PASS: runtime-single-or compiles for Java 21. 
+- PASS: runtime-single-or produces the required result and exit status.
+- PASS: Intentional chained-range example is rejected for the expected reason: compiler.err.operator.cant.be.applied.
+- PASS: Intentional assignment-for-equality example is rejected for the expected reason: compiler.misc.inconvertible.types.
+- PASS: Intentional numeric-as-boolean example is rejected for the expected reason: compiler.misc.inconvertible.types.
+- PASS: Intentional not-an-int example is rejected for the expected reason: compiler.err.operator.cant.be.applied.
+- PASS: snippet-decisions-if compiles for Java 21. 
+- PASS: snippet-decisions-if produces the required result and exit status.
+- PASS: snippet-decisions-values compiles for Java 21. 
+- PASS: snippet-decisions-values produces the required result and exit status.
+- PASS: snippet-decisions-chain compiles for Java 21. 
+- PASS: snippet-decisions-chain produces the required result and exit status.
+- PASS: snippet-decisions-independent compiles for Java 21. 
+- PASS: snippet-decisions-independent produces the required result and exit status.
+- PASS: snippet-decisions-debug compiles for Java 21. 
+- PASS: snippet-decisions-debug produces the required result and exit status.
+- PASS: snippet-decisions-review compiles for Java 21. 
+- PASS: snippet-decisions-review produces the required result and exit status.
+- PASS: snippet-if-false-continues compiles for Java 21. 
+- PASS: snippet-if-false-continues produces the required result and exit status.
+- PASS: snippet-both-paths-assign compiles for Java 21. 
+- PASS: snippet-both-paths-assign produces the required result and exit status.
+- PASS: snippet-chain-9 compiles for Java 21. 
+- PASS: snippet-chain-9 produces the required result and exit status.
+- PASS: snippet-chain-10 compiles for Java 21. 
+- PASS: snippet-chain-10 produces the required result and exit status.
+- PASS: snippet-chain-19 compiles for Java 21. 
+- PASS: snippet-chain-19 produces the required result and exit status.
+- PASS: snippet-chain-20 compiles for Java 21. 
+- PASS: snippet-chain-20 produces the required result and exit status.
+- PASS: snippet-independent-9 compiles for Java 21. 
+- PASS: snippet-independent-9 produces the required result and exit status.
+- PASS: snippet-independent-10 compiles for Java 21. 
+- PASS: snippet-independent-10 produces the required result and exit status.
+- PASS: snippet-independent-20 compiles for Java 21. 
+- PASS: snippet-independent-20 produces the required result and exit status.
+- PASS: snippet-empty-if-repaired-false compiles for Java 21. 
+- PASS: snippet-empty-if-repaired-false produces the required result and exit status.
+- PASS: snippet-empty-if-repaired-true compiles for Java 21. 
+- PASS: snippet-empty-if-repaired-true produces the required result and exit status.
+- PASS: snippet-seat-review-0 compiles for Java 21. 
+- PASS: snippet-seat-review-0 produces the required result and exit status.
+- PASS: snippet-seat-review-2 compiles for Java 21. 
+- PASS: snippet-seat-review-2 produces the required result and exit status.
+- PASS: snippet-later-if-sees-update compiles for Java 21. 
+- PASS: snippet-later-if-sees-update produces the required result and exit status.
+- PASS: snippet-broad-condition-first compiles for Java 21. 
+- PASS: snippet-broad-condition-first produces the required result and exit status.
+- PASS: Intentional if-needs-boolean example is rejected for the expected reason: compiler.misc.inconvertible.types.
+- PASS: Intentional branch-local-scope example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional unassigned-false-path example is rejected for the expected reason: compiler.err.var.might.not.have.been.initialized.
+- PASS: Intentional redeclare-shared-result example is rejected for the expected reason: compiler.err.already.defined.
+- PASS: Intentional disconnected-else example is rejected for the expected reason: compiler.err.else.without.if.
+- PASS: snippet-boundaries-trace compiles for Java 21. 
+- PASS: snippet-boundaries-trace produces the required result and exit status.
+- PASS: snippet-boundaries-review compiles for Java 21. 
+- PASS: snippet-boundaries-review produces the required result and exit status.
+- PASS: snippet-boundary-review-0 compiles for Java 21. 
+- PASS: snippet-boundary-review-0 produces the required result and exit status.
+- PASS: snippet-boundary-review-1 compiles for Java 21. 
+- PASS: snippet-boundary-review-1 produces the required result and exit status.
+- PASS: snippet-boundary-review-2 compiles for Java 21. 
+- PASS: snippet-boundary-review-2 produces the required result and exit status.
+- PASS: snippet-boundary-review-5 compiles for Java 21. 
+- PASS: snippet-boundary-review-5 produces the required result and exit status.
+- PASS: snippet-checkpoint-review compiles for Java 21. 
+- PASS: snippet-checkpoint-review produces the required result and exit status.
+- PASS: snippet-checkpoint-review-new-data compiles for Java 21. 
+- PASS: snippet-checkpoint-review-new-data produces the required result and exit status.
+- PASS: snippet-loops-purpose compiles for Java 21. 
+- PASS: snippet-loops-purpose produces the required result and exit status.
+- PASS: snippet-loops-sum compiles for Java 21. 
+- PASS: snippet-loops-sum produces the required result and exit status.
+- PASS: snippet-loops-choose compiles for Java 21. 
+- PASS: snippet-loops-choose produces the required result and exit status.
+- PASS: snippet-loops-review compiles for Java 21. 
+- PASS: snippet-loops-review produces the required result and exit status.
+- PASS: snippet-while-stop-repair compiles for Java 21. 
+- PASS: snippet-while-stop-repair produces the required result and exit status.
+- PASS: snippet-while-countdown-0 compiles for Java 21. 
+- PASS: snippet-while-countdown-0 produces the required result and exit status.
+- PASS: snippet-while-countdown-1 compiles for Java 21. 
+- PASS: snippet-while-countdown-1 produces the required result and exit status.
+- PASS: snippet-while-stored-boolean compiles for Java 21. 
+- PASS: snippet-while-stored-boolean produces the required result and exit status.
+- PASS: Intentional while-body-scope example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional while-needs-boolean example is rejected for the expected reason: compiler.misc.inconvertible.types.
+- PASS: Intentional missing-update loop compiles before the bounded nontermination check.
+- PASS: Intentional missing-update loop does not finish; the test kills it without collecting unbounded output.
+- PASS: Intentional empty-body loop compiles before the bounded nontermination check.
+- PASS: Intentional empty-body loop does not finish; the test kills it without collecting unbounded output.
+- PASS: Intentional cached-boolean loop compiles before the bounded nontermination check.
+- PASS: Intentional cached-boolean loop does not finish; the test kills it without collecting unbounded output.
+- PASS: snippet-for-purpose compiles for Java 21. 
+- PASS: snippet-for-purpose produces the required result and exit status.
+- PASS: snippet-for-bounds compiles for Java 21. 
+- PASS: snippet-for-bounds produces the required result and exit status.
+- PASS: snippet-for-scope compiles for Java 21. 
+- PASS: snippet-for-scope produces the required result and exit status.
+- PASS: snippet-for-patterns compiles for Java 21. 
+- PASS: snippet-for-patterns produces the required result and exit status.
+- PASS: snippet-for-review compiles for Java 21. 
+- PASS: snippet-for-review produces the required result and exit status.
+- PASS: snippet-for-review-1 compiles for Java 21. 
+- PASS: snippet-for-review-1 produces the required result and exit status.
+- PASS: snippet-for-review-0 compiles for Java 21. 
+- PASS: snippet-for-review-0 produces the required result and exit status.
+- PASS: snippet-for-zero-based-extra compiles for Java 21. 
+- PASS: snippet-for-zero-based-extra produces the required result and exit status.
+- PASS: snippet-for-one-based-short compiles for Java 21. 
+- PASS: snippet-for-one-based-short produces the required result and exit status.
+- PASS: snippet-for-even-nonendpoint compiles for Java 21. 
+- PASS: snippet-for-even-nonendpoint produces the required result and exit status.
+- PASS: snippet-for-outer-counter compiles for Java 21. 
+- PASS: snippet-for-outer-counter produces the required result and exit status.
+- PASS: snippet-for-empty-body compiles for Java 21. 
+- PASS: snippet-for-empty-body produces the required result and exit status.
+- PASS: Intentional for-counter-scope example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional for-total-scope example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional for-nonboolean example is rejected for the expected reason: compiler.misc.inconvertible.types.
+- PASS: Intentional for-no-assignment example is rejected for the expected reason: compiler.err.not.stmt.
+- PASS: Intentional for-semicolon-counter example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional unchanged for counter compiles before a bounded nontermination check.
+- PASS: Unchanged for counter does not finish; the test kills it without collecting output.
+- PASS: snippet-until-review compiles for Java 21. 
+- PASS: snippet-until-review produces the required result and exit status.
+- PASS: snippet-until-review-0 compiles for Java 21. 
+- PASS: snippet-until-review-0 produces the required result and exit status.
+- PASS: snippet-until-review-1 compiles for Java 21. 
+- PASS: snippet-until-review-1 produces the required result and exit status.
+- PASS: snippet-until-review--1 compiles for Java 21. 
+- PASS: snippet-until-review--1 produces the required result and exit status.
+- PASS: snippet-until-while-first-false compiles for Java 21. 
+- PASS: snippet-until-while-first-false produces the required result and exit status.
+- PASS: snippet-until-do-assignment compiles for Java 21. 
+- PASS: snippet-until-do-assignment produces the required result and exit status.
+- PASS: Intentional until-do-body-scope example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional until-do-missing-semicolon example is rejected for the expected reason: compiler.err.expected.
+- PASS: Intentional until-first-read-needed example is rejected for the expected reason: compiler.err.var.might.not.have.been.initialized.
+- PASS: A sentinel loop with an unchanged data value compiles for the bounded failure demonstration.
+- PASS: The stale sentinel value never reaches its stop test; the verifier kills the demonstration.
+- PASS: snippet-nested-scope compiles for Java 21. 
+- PASS: snippet-nested-scope produces the required result and exit status.
+- PASS: snippet-nested-scope-empty-inner compiles for Java 21. 
+- PASS: snippet-nested-scope-empty-inner produces the required result and exit status.
+- PASS: snippet-nested-break compiles for Java 21. 
+- PASS: snippet-nested-break produces the required result and exit status.
+- PASS: snippet-nested-continue compiles for Java 21. 
+- PASS: snippet-nested-continue produces the required result and exit status.
+- PASS: snippet-nested-review-original compiles for Java 21. 
+- PASS: snippet-nested-review-original produces the required result and exit status.
+- PASS: snippet-nested-review-break compiles for Java 21. 
+- PASS: snippet-nested-review-break produces the required result and exit status.
+- PASS: snippet-nested-review-zero-rows compiles for Java 21. 
+- PASS: snippet-nested-review-zero-rows produces the required result and exit status.
+- PASS: snippet-nested-review-zero-seats compiles for Java 21. 
+- PASS: snippet-nested-review-zero-seats produces the required result and exit status.
+- PASS: snippet-nested-while-repaired compiles for Java 21. 
+- PASS: snippet-nested-while-repaired produces the required result and exit status.
+- PASS: snippet-nested-do-continue compiles for Java 21. 
+- PASS: snippet-nested-do-continue produces the required result and exit status.
+- PASS: Intentional nested-inner-scope example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional nested-row-count-scope example is rejected for the expected reason: compiler.err.cant.resolve.location.
+- PASS: Intentional nested-same-counter example is rejected for the expected reason: compiler.err.already.defined.
+- PASS: Intentional nested-break-outside example is rejected for the expected reason: compiler.err.break.outside.switch.loop.
+- PASS: Intentional nested-continue-outside example is rejected for the expected reason: compiler.err.cont.outside.loop.
+- PASS: The while-continue hazard compiles before its bounded failure demonstration.
+- PASS: continue skips the while update at seat 2; the verifier stops the stalled example.
+- PASS: snippet-debug-review compiles for Java 21. 
+- PASS: snippet-debug-review produces the required result and exit status.
+- PASS: snippet-debug-review-zero compiles for Java 21. 
+- PASS: snippet-debug-review-zero produces the required result and exit status.
+- PASS: snippet-debug-review-contribution compiles for Java 21. 
+- PASS: snippet-debug-review-contribution produces the required result and exit status.
+- PASS: snippet-debug-inspection-no-assignment compiles for Java 21. 
+- PASS: snippet-debug-inspection-no-assignment produces the required result and exit status.
+- PASS: methods-placement compiles for Java 21. 
+- PASS: methods-placement produces the required result and exit status.
+- PASS: methods-guided-7 compiles for Java 21. 
+- PASS: methods-guided-7 produces the required result and exit status.
+- PASS: methods-guided-0 compiles for Java 21. 
+- PASS: methods-guided-0 produces the required result and exit status.
+- PASS: methods-review-3 compiles for Java 21. 
+- PASS: methods-review-3 produces the required result and exit status.
+- PASS: methods-review-0 compiles for Java 21. 
+- PASS: methods-review-0 produces the required result and exit status.
+- PASS: methods-review-5 compiles for Java 21. 
+- PASS: methods-review-5 produces the required result and exit status.
+- PASS: Methods compiler diagnosis: wrong-type.
+- PASS: Methods compiler diagnosis: wrong-count.
+- PASS: Methods compiler diagnosis: caller-scope.
+- PASS: Methods compiler diagnosis: void-result.
+- PASS: Methods compiler diagnosis: missing-return.
+- PASS: Methods compiler diagnosis: return-type.
+- PASS: Methods compiler diagnosis: nested-method.
+- PASS: console-state-fragment compiles for Java 21. 
+- PASS: console-state-fragment produces the required result and exit status.
+- PASS: console-helper-fragment compiles for Java 21. 
+- PASS: console-helper-fragment produces the required result and exit status.
+- PASS: console-review-original compiles for Java 21. 
+- PASS: console-review-original produces the required result and exit status.
+- PASS: console-review-zero compiles for Java 21. 
+- PASS: console-review-zero produces the required result and exit status.
+- PASS: console-review-rate compiles for Java 21. 
+- PASS: console-review-rate produces the required result and exit status.
+- PASS: Console bug debugger files compile with locals.
+- PASS: Console bug first sale receives scripted input at the real breakpoint.
+- PASS: Console bug second sale preserves the first contribution before the assignment.
+- PASS: Console bug step exposes the predicted credit transition.
+- PASS: Console bug debugger run finishes with the predicted full total.
+- PASS: Console fixed debugger files compile with locals.
+- PASS: Console fixed first sale receives scripted input at the real breakpoint.
+- PASS: Console fixed second sale preserves the first contribution before the assignment.
+- PASS: Console fixed step exposes the predicted credit transition.
+- PASS: Console fixed debugger run finishes with the predicted full total.
+- PASS: The JDK includes jdb for the real debugger walkthrough.
+- PASS: DailyTotalBug compiles with local-variable debug information.
+- PASS: DailyTotalBug accepts the breakpoint before the class loads.
+- PASS: DailyTotalBug pause 1 reaches recorded source line 7.
+- PASS: DailyTotalBug pause 1 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 1 matches the recorded program output so far.
+- PASS: DailyTotalBug evaluates a read-only expression at the pause.
+- PASS: DailyTotalBug can list the local source file.
+- PASS: DailyTotalBug identifies the selected main frame.
+- PASS: DailyTotalBug pause 2 reaches recorded source line 8.
+- PASS: DailyTotalBug pause 2 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 2 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 3 reaches recorded source line 6.
+- PASS: DailyTotalBug pause 3 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 3 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 4 reaches recorded source line 7.
+- PASS: DailyTotalBug pause 4 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 4 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 5 reaches recorded source line 8.
+- PASS: DailyTotalBug pause 5 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 5 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 6 reaches recorded source line 6.
+- PASS: DailyTotalBug pause 6 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 6 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 7 reaches recorded source line 7.
+- PASS: DailyTotalBug pause 7 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 7 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 8 reaches recorded source line 8.
+- PASS: DailyTotalBug pause 8 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 8 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 9 reaches recorded source line 6.
+- PASS: DailyTotalBug pause 9 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 9 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 10 reaches recorded source line 10.
+- PASS: DailyTotalBug pause 10 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 10 matches the recorded program output so far.
+- PASS: DailyTotalBug pause 11 reaches recorded source line 11.
+- PASS: DailyTotalBug pause 11 matches the recorded locals and scope.
+- PASS: DailyTotalBug pause 11 matches the recorded program output so far.
+- PASS: DailyTotalBug continues out of main after the final source line.
+- PASS: DailyTotalFixed compiles with local-variable debug information.
+- PASS: DailyTotalFixed accepts the breakpoint before the class loads.
+- PASS: DailyTotalFixed pause 1 reaches recorded source line 8.
+- PASS: DailyTotalFixed pause 1 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 1 matches the recorded program output so far.
+- PASS: DailyTotalFixed evaluates a read-only expression at the pause.
+- PASS: DailyTotalFixed can list the local source file.
+- PASS: DailyTotalFixed identifies the selected main frame.
+- PASS: DailyTotalFixed pause 2 reaches recorded source line 6.
+- PASS: DailyTotalFixed pause 2 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 2 matches the recorded program output so far.
+- PASS: DailyTotalFixed pause 3 reaches recorded source line 8.
+- PASS: DailyTotalFixed pause 3 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 3 matches the recorded program output so far.
+- PASS: DailyTotalFixed pause 4 reaches recorded source line 6.
+- PASS: DailyTotalFixed pause 4 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 4 matches the recorded program output so far.
+- PASS: DailyTotalFixed pause 5 reaches recorded source line 8.
+- PASS: DailyTotalFixed pause 5 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 5 matches the recorded program output so far.
+- PASS: DailyTotalFixed pause 6 reaches recorded source line 6.
+- PASS: DailyTotalFixed pause 6 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 6 matches the recorded program output so far.
+- PASS: DailyTotalFixed pause 7 reaches recorded source line 10.
+- PASS: DailyTotalFixed pause 7 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 7 matches the recorded program output so far.
+- PASS: DailyTotalFixed pause 8 reaches recorded source line 11.
+- PASS: DailyTotalFixed pause 8 matches the recorded locals and scope.
+- PASS: DailyTotalFixed pause 8 matches the recorded program output so far.
+- PASS: DailyTotalFixed continues out of main after the final source line.
+- PASS: Continue runs to the next breakpoint visit with day 2 and total 10.
+- PASS: Next executes the reset and exposes the first incorrect second-day transition.
+- PASS: The taught clear command removes the repeated breakpoint.
+- PASS: The independent starter breakpoint is on the documented line 11.
+- PASS: The practice WeekTotals compiles with debug information.
+- PASS: The practice WeekTotals second-week pause separates weekly subtotal from overall total.
+- PASS: The practice WeekTotals step confirms the observed subtotal transition.
+- PASS: The solutions WeekTotals compiles with debug information.
+- PASS: The solutions WeekTotals second-week pause separates weekly subtotal from overall total.
+- PASS: The solutions WeekTotals step confirms the observed subtotal transition.
+- PASS: PDF has no empty or near-empty pages.
+- PASS: PDF includes runnable example and reference notes.
+- PASS: PDF includes the purpose-first introduction and one-variable program.
+- PASS: Comparisons PDF has no empty or near-empty pages.
+- PASS: Comparisons PDF includes its programs, evaluation rules and teacher guidance.
+- PASS: Decisions PDF has no empty or near-empty pages.
+- PASS: Decisions PDF includes its runnable programs, structural pitfalls and teacher guidance.
+- PASS: Debugging PDF has no empty or near-empty pages.
+- PASS: Debugging PDF includes the fault, repair instructions, independent task, checker, evidence record and teacher guidance.
+- PASS: Checkpoint PDF has no empty or near-empty pages.
+- PASS: Checkpoint PDF contains all tasks, evidence levels, changed requirements and completion limits.
+- PASS: Input PDF has no empty or near-empty pages.
+- PASS: Input PDF includes its programs, input failure explanations and teacher guidance.
+- PASS: Types PDF has no empty or near-empty pages.
+- PASS: Types PDF includes its complete programs, precision explanation and teacher/reference material.
+- PASS: Arithmetic PDF has no empty or near-empty pages.
+- PASS: Arithmetic PDF includes the worked program, independent reference and error explanation.
+- PASS: While PDF has no empty or near-empty pages.
+- PASS: While PDF includes complete programs, loop reasoning, checker instructions and teacher guidance.
+- PASS: Published while PDF matches its output file.
+- PASS: For PDF has no empty or near-empty pages.
+- PASS: For PDF includes complete programs, scope reasoning, checker instructions and teacher guidance.
+- PASS: Published for PDF matches its output file.
+- PASS: Input-loops PDF has no empty or near-empty pages.
+- PASS: Input-loops PDF contains full examples, stop/retry reasoning, checker instructions and teacher guidance.
+- PASS: Published input-loops PDF matches its output file.
+- PASS: Nested-loops PDF has no empty or near-empty pages.
+- PASS: Nested-loops PDF contains complete examples, loop-control reasoning, the independent task and teacher guidance.
+- PASS: Published nested-loops PDF matches its output file.
+- PASS: Debugger PDF has no empty or near-empty pages.
+- PASS: Debugger PDF contains complete programs, real commands, independent evidence and teacher guidance.
+- PASS: Published debugger PDF matches its output file.
+- PASS: Methods PDF has no empty or near-empty pages.
+- PASS: Methods PDF contains complete examples, helper rules, independent practice and teacher guidance.
+- PASS: Published methods PDF matches its output file.
+- PASS: Console PDF has no empty or near-empty pages.
+- PASS: Console PDF includes complete programs, milestones, the independent task, debugger commands and teacher guidance.
+- PASS: Published console PDF matches its output file.
+- PASS: java-practice.zip archive integrity verified.
+- PASS: java-practice.zip contains safe relative paths.
+- PASS: Java download contains exactly the 189 tested source files, with matching contents.
+- PASS: Java pack includes current learner instructions: README.md.
+- PASS: Java pack includes current learner instructions: practice/DebuggingNotes.md.
+- PASS: Java pack includes current learner instructions: practice/CheckpointRecord.md.
+- PASS: Java pack includes current learner instructions: practice/DebuggerRecord.md.
+- PASS: Java pack includes current learner instructions: practice/MethodsRecord.md.
+- PASS: Java pack includes current learner instructions: practice/ConsoleProjectRecord.md.
+- PASS: java-marathon-offline.zip archive integrity verified.
+- PASS: java-marathon-offline.zip contains safe relative paths.
+- PASS: Offline pack includes every current website asset and download.
+- PASS: Offline assets and downloads match the current published files.
+- PASS: Extracted offline pack has all local assets and download targets.
+- PASS: Published PDF matches the reviewed output PDF.
+- PASS: Published arithmetic PDF matches its output file.
+- PASS: Published types PDF matches its output file.
+- PASS: Published input PDF matches its output file.
+- PASS: Published comparisons PDF matches its output file.
+- PASS: Published decisions PDF matches its output file.
+- PASS: Published debugging PDF matches its output file.
+- PASS: Published checkpoint PDF matches its output file.
+
+PDF pages: variables 16, arithmetic 11, types 15, input 19, comparisons 20, decisions 20, debugging 20, checkpoint 17, while 20, for 20, input loops 22, nested loops 20, debugger 19, methods 19, console 21. Browser and visual checks are recorded separately in tmp/qa/browser-results.json and TESTING.md.
+
+Unit 18 Git PDF pages: 16. Unit 19 updates and choices PDF pages: 18.
+
+Unit 20 primitive/output PDF pages: 22.
+
+Unit 21 algorithm PDF pages: 29.
+
+Unit 22 remote sharing PDF pages: 16.
+
+Unit 23 learner gate PDF pages: 19; assessor guide pages: 33.

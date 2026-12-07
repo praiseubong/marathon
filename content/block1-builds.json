@@ -1,0 +1,156 @@
+{
+  "title": "Block 1 build room",
+  "intro": "Five small, complete programs, one roughly every week of Block 1. Each one pulls together several units into something you can actually use or play. They are practice, not graded projects, but they are the closest thing in Block 1 to real programs, so do them all.",
+  "routine": [
+    "Read the requirement and write the expected output for every test in the table before you write any code.",
+    "Plan in plain English or pseudocode first, as in the thinking-first guide.",
+    "Build in small pieces: get the first prompt printing, run it, then add the next part.",
+    "Run the checker only after your own tests. It compares output; you still have to explain your code.",
+    "Commit each working milestone, then commit the finished build with a clear message. If you have not set up Git yet, use the early local Git guide linked from the setup page (Unit 18, steps 1-6) before Build 1.",
+    "Fill in practice/BuildsRecord.md, including any hint or reference you used."
+  ],
+  "builds": [
+    {
+      "id": "build-converter",
+      "number": 1,
+      "title": "Unit converter",
+      "className": "UnitConverter",
+      "after": {"number": "08", "route": "decisions", "title": "Decisions with if/else"},
+      "uses": "Input and parsing (06), / and % (04), comparisons (07), if/else chains (08)",
+      "requirement": [
+        "Print Converter: 1 minutes to hours, 2 centimetres to metres and then Choice:, and read a whole-number choice.",
+        "Any choice other than 1 or 2 prints Check choice. Do not ask for an amount in that case.",
+        "Otherwise print Amount: and read a whole number. An amount below 0 or above 100000 prints Check amount.",
+        "For choice 1, print Hours: and the whole hours, then Minutes: and the minutes left over, each on its own line. For choice 2, print Metres: and the whole metres, then Centimetres: and the centimetres left over.",
+        "Every run ends with Converter finished."
+      ],
+      "transcript": "Converter: 1 minutes to hours, 2 centimetres to metres\nChoice:\n1\nAmount:\n125\nHours:\n2\nMinutes:\n5\nConverter finished",
+      "tests": [
+        ["1 then 125", "Hours 2, Minutes 5"],
+        ["1 then 59", "Hours 0, Minutes 59"],
+        ["1 then 60", "Hours 1, Minutes 0"],
+        ["2 then 250", "Metres 2, Centimetres 50"],
+        ["2 then 100", "Metres 1, Centimetres 0"],
+        ["3", "Check choice (no Amount: prompt)"],
+        ["1 then -1", "Check amount"],
+        ["2 then 100001", "Check amount"]
+      ],
+      "hints": [
+        "Read the choice first and decide whether it is valid before you print Amount:. That is an if/else with the whole rest of the program inside the else.",
+        "Inside the valid branch, check the amount next. Then an else-if chooses between the two conversions.",
+        "125 / 60 gives the whole hours (2) and 125 % 60 gives what is left (5). Centimetres work the same way with 100."
+      ],
+      "stretch": [
+        "Add a third conversion of your own choice, such as grams to kilograms and grams, with its own tests.",
+        "After Unit 13, wrap the program in a loop so the user can convert again until they choose 0."
+      ],
+      "commit": "Add unit converter for minutes and centimetres"
+    },
+    {
+      "id": "build-grades",
+      "number": 2,
+      "title": "Grade calculator",
+      "className": "GradeCalculator",
+      "after": {"number": "09", "route": "boundaries", "title": "Boundaries & debugging"},
+      "uses": "Input (06), int division (04), boolean expressions (07), else-if chains (08), boundary testing (09)",
+      "requirement": [
+        "Print Score 1:, Score 2: and Score 3:, reading one whole number after each prompt.",
+        "Every score must be from 0 to 100. If any score is outside that range, print Check scores.",
+        "Otherwise work out the total and the average using whole-number division (so 209 / 3 is 69). Print Total:, the total, Average:, the average, Grade: and the grade, each on its own line.",
+        "Grade bands, using the average: 70 or more is A; 60-69 B; 50-59 C; 45-49 D; 40-44 E; below 40 F.",
+        "Every run ends with Grades finished."
+      ],
+      "transcript": "Score 1:\n70\nScore 2:\n70\nScore 3:\n69\nTotal:\n209\nAverage:\n69\nGrade:\nB\nGrades finished",
+      "tests": [
+        ["70, 70, 70", "Total 210, Average 70, A"],
+        ["70, 70, 69", "Total 209, Average 69, B"],
+        ["59, 60, 60", "Average 59, C"],
+        ["45, 45, 45", "Average 45, D"],
+        ["44, 45, 45", "Average 44, E"],
+        ["39, 40, 40", "Average 39, F"],
+        ["100, 100, 100", "Average 100, A"],
+        ["101, 50, 50", "Check scores"]
+      ],
+      "hints": [
+        "Read all three scores first. Store whether each one is valid in a boolean, then use one condition to reject the set.",
+        "Check the bands from the top down: if average >= 70, else if average >= 60, and so on. The first true branch wins, so you never need an upper limit.",
+        "Declare String grade before the chain and assign it in every branch, so it is definitely assigned when you print it afterwards."
+      ],
+      "stretch": [
+        "Test every band edge and the value one below it. Which of these tests would catch someone writing > 70 instead of >= 70?",
+        "After Unit 20, print the exact average to two decimal places as well, and explain why the grade still uses the whole-number average."
+      ],
+      "commit": "Add grade calculator with band edge tests"
+    },
+    {
+      "id": "build-guessing",
+      "number": 3,
+      "title": "Number-guessing game",
+      "className": "GuessingGame",
+      "after": {"number": "13", "route": "input-loops", "title": "Input loops and stopping rules"},
+      "uses": "Input loops (13), counters (11), compound conditions (07), else-if (08), a supplied helper",
+      "requirement": [
+        "Keep SecretNumber.java (supplied) in the same folder. The starter already calls int secret = SecretNumber.pick(); which gives a random number from 1 to 100.",
+        "Print I am thinking of a number from 1 to 100. once. Then repeatedly print Guess: and read a whole number.",
+        "A guess below 1 or above 100 prints Out of range and does not use up a guess. A counted guess that is too small prints Higher; too big prints Lower.",
+        "Stop when the guess is correct, printing Correct! Guesses used: and then the number of counted guesses. Also stop after 7 counted wrong guesses, printing Out of guesses. The number was: and then the secret.",
+        "Every run ends with Game finished."
+      ],
+      "transcript": "I am thinking of a number from 1 to 100.\nGuess:\n50\nLower\nGuess:\n25\nHigher\nGuess:\n37\nCorrect! Guesses used:\n3\nGame finished",
+      "tests": [
+        ["secret 42: 42", "Correct, 1 guess"],
+        ["secret 42: 50, 25, 42", "Lower, Higher, correct in 3"],
+        ["secret 42: 0, 101, 42", "Out of range twice, correct in 1"],
+        ["secret 100: 50, 75, 88, 94, 97, 99, 100", "Six Higher, correct on the 7th"],
+        ["secret 42: seven guesses of 1", "Seven Higher, then Out of guesses, 42"]
+      ],
+      "hints": [
+        "Use a boolean found = false and an int guessesUsed = 0. The loop continues while !found && guessesUsed < 7.",
+        "Only increase guessesUsed when the guess is in range. Check the range first, then compare with the secret inside the else.",
+        "After the loop, use found to decide which ending to print. Do not print the ending inside the loop."
+      ],
+      "stretch": [
+        "Play it. Always guessing the middle of what is left (50, then 25 or 75, ...) finds any number from 1 to 100 within 7 guesses. Explain why. This idea returns as binary search in Block 2.",
+        "Change the range to 1-1000. How many guesses does halving need now?"
+      ],
+      "commit": "Add number-guessing game with 7-guess limit"
+    },
+    {
+      "id": "build-table",
+      "number": 4,
+      "title": "Multiplication-table printer",
+      "className": "TimesTable",
+      "after": {"number": "14", "route": "nested-loops", "title": "Nested loops and loop control"},
+      "uses": "Nested for loops (12, 14), print versus println (14), validation (08)",
+      "requirement": [
+        "Print Table size: and read a whole number. A size below 1 or above 12 prints Check size.",
+        "Otherwise print a size-by-size multiplication table: row r, column c holds r * c. Put exactly one space between numbers and no space at the end of a row. End each row with a new line.",
+        "Every run ends with Table finished."
+      ],
+      "transcript": "Table size:\n3\n1 2 3\n2 4 6\n3 6 9\nTable finished",
+      "tests": [
+        ["1", "1"],
+        ["3", "1 2 3 / 2 4 6 / 3 6 9"],
+        ["12", "12 rows; the last ends with 144"],
+        ["0", "Check size"],
+        ["13", "Check size"]
+      ],
+      "hints": [
+        "The outer loop chooses the row; the inner loop prints that row's products with System.out.print, which does not end the line. After the inner loop, System.out.println() ends the row.",
+        "Five numbers need four spaces: one fewer than the numbers. Print a space before every number except the first one in the row.",
+        "Inside the inner loop: if (column > 1) print a space, then print row * column."
+      ],
+      "stretch": [
+        "How many products does size 12 print? How many does size n print? This is your first nested-work count in a real program.",
+        "After Unit 20, line the columns up with printf and a width such as %4d."
+      ],
+      "commit": "Add times table printer"
+    }
+  ],
+  "menuTool": {
+    "number": 5,
+    "title": "Menu-driven console tool",
+    "after": {"number": "17", "route": "console-integration", "title": "Build a console program with methods"},
+    "text": "The fifth build is Unit 17's independent WorkshopSales task: a menu that keeps running totals, uses helper methods and loops until the user chooses to stop. Build it there. When you finish, go back to Build 1 and turn the converter into a menu that repeats, using methods for each conversion. Rewriting your own earlier program with better tools is the point."
+  }
+}

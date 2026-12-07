@@ -1,0 +1,338 @@
+{
+  "id": "methods",
+  "number": "16",
+  "title": "Simple methods and parameters",
+  "subtitle": "Name a small job, pass it values, then follow execution back to its caller.",
+  "pdf": "simple-methods-and-parameters.pdf",
+  "introduction": "You can already trace values and loops. A method gives a small piece of work a name so another part of the program can request it. Start with one printed message, then pass a number, then return a calculation. Run every complete example locally on JDK 21.",
+  "studyAdvice": "Study in four parts with breaks: steps 1-3 name and call; steps 4-5 trace separate local values; steps 6-7 return and combine; steps 8-10 build, change and review. Allow about 3-5 hours including real coding; this estimate is provisional until beginner pilot evidence is available.",
+  "prerequisites": [
+    "Compile and run a saved class; distinguish source from its compiled version.",
+    "Declare int, boolean and String values; evaluate arithmetic and inclusive range conditions.",
+    "Read complete lines with Scanner, parse int text and follow if/else and for.",
+    "Trace scope, predict values before running and test boundary neighbours."
+  ],
+  "readiness": "Can you explain why a loop subtotal must start again but a whole total must survive? If not, revisit Unit 14 or 15 before adding another scope.",
+  "previous": {
+    "route": "debugger",
+    "label": "debugging with breakpoints"
+  },
+  "outcomes": [
+    "Distinguish a method declaration from an executed call and find its return point.",
+    "Match arguments to typed parameters and trace fresh local values for each call.",
+    "Explain int value copying without assuming every kind of value is independent.",
+    "Distinguish printing from returning and use int and boolean return values.",
+    "Write and test a small console program whose main uses named helpers."
+  ],
+  "supportPrompt": "Predict and attempt before revealing references. Record substantial hints or solution help; then close the reference and try a changed task.",
+  "explanationPrompt": "Point to each call, match its arguments to parameters, explain its return value or printed output, and show where execution resumes.",
+  "pdfBreakBeforeTeacher": true,
+  "steps": [
+    {
+      "id": "methods-name",
+      "shortTitle": "Name and call one job",
+      "title": "A declaration describes work; a call requests it",
+      "goal": "Follow two calls to the same small method.",
+      "paragraphs": [
+        "In earlier programs every instruction we wrote ran inside main. MethodGreeting moves one message into printWelcome. The declaration tells Java how to perform that job. It does not print just because it appears in the source file.",
+        "When main reaches printWelcome();, execution enters the method body, prints its message, then returns to the next statement in main. The second call performs the job again. These are two separate visits to one declaration."
+      ],
+      "source": "examples/MethodGreeting.java",
+      "after": [
+        "From the examples folder: javac MethodGreeting.java, then java MethodGreeting. Expected lines are Welcome, reader; Welcome, reader; Ready to learn. Write each on a separate line in your prediction. Delete one call, save and recompile: the message should appear once.",
+        "In static void printWelcome(), static lets these introductory helpers be called directly from static main in the same class. void means this call returns no result value. printWelcome is the job's name. Empty parentheses mean it receives no arguments. Its braces contain the statements to execute. Objects and instance methods come later."
+      ],
+      "takeaway": "A method body runs when execution calls it.",
+      "question": {
+        "prompt": "If both printWelcome calls are removed from main, what does the program print?",
+        "options": [
+          "Two welcome messages because the declaration remains",
+          "Only Ready to learn",
+          "Nothing because main cannot finish"
+        ],
+        "answer": 1,
+        "feedback": [
+          "A declaration is not a call.",
+          "Correct. Only the remaining println in main executes.",
+          "main still has its final statement."
+        ]
+      }
+    },
+    {
+      "id": "methods-place",
+      "shortTitle": "Place helpers in the class",
+      "title": "Keep method bodies beside main",
+      "goal": "Recognise class braces, method braces and call punctuation.",
+      "paragraphs": [
+        "A helper is declared inside the class, outside main and outside any other method. Java does not allow one method declaration inside another method. Close main's body before opening your helper. The class's final brace stays after both methods.",
+        "A call such as printWelcome(); ends with a semicolon. The declaration static void printWelcome() opens a body with braces. The method may be written above or below main: Java finds declarations in the class regardless of their text position.",
+        "The supplied public static void main(String[] args) is also a method declaration. public makes this entry point accessible to the launcher; static lets it be called without creating an object; void means no result is returned; main is the launcher name; String[] args receives command-line text. Array contents and object design remain later material. Our helpers need no public modifier because all their calls are in this class."
+      ],
+      "code": "public class SmallJob {\n    public static void main(String[] args) {\n        printDone();\n    }\n\n    static void printDone() {\n        System.out.println(\"Done\");\n    }\n}",
+      "takeaway": "Declarations live in the class; calls live where that work is needed.",
+      "question": {
+        "prompt": "Where does static void printDone() belong?",
+        "options": [
+          "Inside main's for loop",
+          "Outside the class",
+          "Inside the class, outside main"
+        ],
+        "answer": 2,
+        "feedback": [
+          "A method cannot be declared inside a loop or another method.",
+          "These beginner helpers are class members.",
+          "Correct. Its body has its own braces."
+        ]
+      }
+    },
+    {
+      "id": "methods-arguments",
+      "shortTitle": "Pass a value",
+      "title": "An argument supplies a parameter's starting value",
+      "goal": "Connect a call's expression with a named local value.",
+      "paragraphs": [
+        "A parameter is a typed name in a method declaration. An argument is the value or expression supplied in a call. In printPages(5), 5 is the argument. In static void printPages(int pages), pages is the parameter. The call starts that local int at 5.",
+        "In main, try int today = 7; followed by printPages(today); and printPages(today + 2);. Evaluate each argument when its call executes. The method receives 7 in one call and 9 in the next. Parameter names do not have to match caller variable names.",
+        "Guided task: create PageMessage.java with a class and main wrapper, put this helper beside main, and add those three statements inside main. Predict 7 and 9 before compiling. Change today to 0 and predict again. The helper's output uses its parameter, rather than a fixed number."
+      ],
+      "code": "static void printPages(int pages) {\n    System.out.println(pages);\n}",
+      "takeaway": "Evaluate the argument now; use that value to start this call's parameter.",
+      "question": {
+        "prompt": "today is 7. What value does printPages(today + 2) pass?",
+        "options": [
+          "7",
+          "9",
+          "The name today"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The full argument expression is evaluated.",
+          "Correct. The addition produces 9 before entering the body.",
+          "The call supplies a value, not the spelling of the variable."
+        ]
+      }
+    },
+    {
+      "id": "methods-trace",
+      "shortTitle": "Follow a call and return",
+      "title": "Keep main's value separate from a parameter",
+      "goal": "Trace execution through two calls with separate local values.",
+      "paragraphs": [
+        "MethodCopies deliberately uses the name points in main and in addBonus. They are different local variables in different methods. The first call copies main's int value into the parameter. points = points + 2 changes the parameter used by that call.",
+        "When the helper reaches its closing brace, that void call finishes. Execution resumes at Main points in main. main's points is still 4. The second call starts a fresh parameter at 7, so it prints 9. The first call's parameter does not survive into the next call.",
+        "Run javac MethodCopies.java, then java MethodCopies. The four output lines are Method points: 6; Main points: 4; Method points: 9; Finished. Trace which method owns each points value before checking the output. These rules apply to the int values here; reference values will need a separate explanation in Block 2."
+      ],
+      "source": "examples/MethodCopies.java",
+      "lab": "method-trace",
+      "labPaper": "Use two columns, main points and active addBonus points. Main starts at 4. First call starts its parameter at 4, adds 2 and prints 6; main remains 4. After returning, the parameter is out of scope and main prints 4. The second call starts at 7, adds 2 and prints 9, then returns. main prints Finished. Repeat with main 0 and second argument 3.",
+      "takeaway": "The caller waits while the helper runs, then resumes after its call.",
+      "question": {
+        "prompt": "After the first addBonus(points) returns, what is main's points?",
+        "options": [
+          "6",
+          "4",
+          "It is out of scope in main"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The assignment changed the parameter's copy.",
+          "Correct. main's local int was not assigned a new value.",
+          "main's points remains in scope; the helper's parameter has ended."
+        ]
+      }
+    },
+    {
+      "id": "methods-scope",
+      "shortTitle": "Match inputs and scope",
+      "title": "Parameter order and local visibility matter",
+      "goal": "Read two-parameter calls without guessing by name.",
+      "paragraphs": [
+        "Match arguments left to right. In printReading(\"Ada\", 15), the String starts reader and the int starts pages. A wrong argument count or incompatible type is a compiler error. If two parameters have the same type, swapping them can still compile but mean the wrong thing.",
+        "A helper cannot directly read a local variable declared inside main. Pass the needed value as an argument. Its parameters and body locals are available within their method's scope; a for counter still ends at the loop's closing brace.",
+        "Guided task: put this helper in PageMessage, call it with \"Ada\" and today, then with \"Ben\" and today + 2. Predict both labelled outputs. Do not move today into a class field to bypass passing it: shared fields are not needed for this lesson."
+      ],
+      "code": "static void printReading(String reader, int pages) {\n    System.out.println(reader + \" pages: \" + pages);\n}",
+      "takeaway": "Match values by position and type; pass what a helper needs.",
+      "question": {
+        "prompt": "Why can't a helper use a local today declared only inside main?",
+        "options": [
+          "It is outside that local variable's scope",
+          "All methods share main's variables",
+          "The helper must be written above main"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Pass today as an argument.",
+          "Each method's local names have their own scope.",
+          "Text position does not extend a local variable's scope."
+        ]
+      }
+    },
+    {
+      "id": "methods-return",
+      "shortTitle": "Return a result",
+      "title": "Printing and returning do different jobs",
+      "goal": "Use a returned value in an assignment or condition.",
+      "paragraphs": [
+        "An int method returns an int result to its caller. return pages + 2; evaluates the expression and finishes the current call with that value. It does not print. int updated = withBonus(4); stores 6 in updated; a separate println is needed to display it.",
+        "Every reachable way out of an int or boolean method must return a value of the declared type. A missing return is a compiler error. A void call supplies no result value, so it cannot be the right side of an int assignment. Use return; without a value if a void helper must finish early; it ends that helper, not the whole program.",
+        "Guided task: add withBonus to PageMessage, store withBonus(today) in updated and print today followed by updated. With today 7, outputs are 7 then 9. Change the assignment to today = withBonus(today); and explain why today now changes.",
+        "A boolean helper can return a condition such as seats >= 0 && seats <= 6. main can use that returned boolean directly in if, just as it uses a named boolean. Give each helper one clear job and let main decide which job to call."
+      ],
+      "code": "static int withBonus(int pages) {\n    return pages + 2;\n}\n\nstatic boolean isValidSeats(int seats) {\n    return seats >= 0 && seats <= 6;\n}",
+      "takeaway": "Return supplies a result to code; println supplies text to the screen.",
+      "question": {
+        "prompt": "int result = withBonus(4); runs without a println. What happens?",
+        "options": [
+          "6 is printed automatically",
+          "result stores 6 and nothing is printed",
+          "The method changes every variable holding 4"
+        ],
+        "answer": 1,
+        "feedback": [
+          "return does not display its value.",
+          "Correct. The caller stores the result.",
+          "A returned result changes a caller variable only through its assignment."
+        ]
+      }
+    },
+    {
+      "id": "methods-worked",
+      "shortTitle": "Combine named jobs",
+      "title": "Calculate first, display second",
+      "goal": "Read a complete program with a loop inside a helper.",
+      "paragraphs": [
+        "ReadingMethods separates totalPages from printReading. totalPages receives two ints and returns their repeated total. Its total starts at zero for every call. printReading receives a name and the completed number and displays one line.",
+        "Run javac ReadingMethods.java, then java ReadingMethods. Expected output is Ada pages: 15 followed by Ben pages: 8. The second printReading call contains a totalPages call as an argument. That inner call must finish and supply 8 before printReading can start.",
+        "Follow totalPages(0, 5): the body never runs and return total supplies 0. Follow totalPages(2, 4): its fresh total visits 4 then 8. This example uses nonnegative small constants, days 0-4 and pagesPerDay 0-20. It contains no keyboard-input validation. Each helper operates on the values it was passed; it does not look back into main."
+      ],
+      "source": "examples/ReadingMethods.java",
+      "takeaway": "A small helper can contain a loop while its caller concentrates on the next job.",
+      "question": {
+        "prompt": "In printReading(\"Ben\", totalPages(2, 4)), which call must finish first?",
+        "options": [
+          "printReading",
+          "Both run at the same time",
+          "totalPages"
+        ],
+        "answer": 2,
+        "feedback": [
+          "printReading needs the calculated argument first.",
+          "This beginner program follows one sequence of calls.",
+          "Correct. Its returned 8 becomes the pages argument."
+        ]
+      }
+    },
+    {
+      "id": "methods-build",
+      "shortTitle": "Build a workshop booking",
+      "title": "Write main and its helpers from a fresh requirement",
+      "goal": "Use named methods in an independently written input program.",
+      "paragraphs": [
+        "Write WorkshopCost in the practice folder. Read exactly three complete lines: name, seats, price per seat. Print Name:, Seats: and Price per seat: immediately before their respective reads. Preserve the name exactly, including blank text and surrounding spaces. Parse numeric lines using Integer.parseInt(input.nextLine().trim()).",
+        "Seats must be 0-6 inclusive. Price per seat must be 1-20 inclusive. After all three reads, reject invalid seats with Seats must be 0 to 6. Otherwise reject invalid price with Price must be 1 to 20. Seat validation has priority when both are invalid. For accepted input, cost is seats multiplied by price per seat. Zero seats is valid and costs zero.",
+        "Implement and use all three supplied helper signatures: isValidSeats(int seats) returns boolean; totalCost(int seats, int pricePerSeat) returns int; printBooking(String name, int cost) returns void and prints Booking for: followed by a space and the exact name, then Cost: followed by a space and the number. main must call these helpers for their respective jobs. totalCost and isValidSeats print nothing.",
+        "After either rejection or successful booking, main prints Booking finished exactly once. There are no extra output lines or retries. Validated values keep cost at most 120. Input consists of three lines with int text for both numeric values; words, out-of-range int text and missing lines may fail during parsing as in earlier lessons. Handling those failures is later work."
+      ],
+      "pdfBreakBeforeTable": "Booking cases and evidence",
+      "table": {
+        "headers": [
+          "Input: name / seats / price",
+          "Output after the three prompts"
+        ],
+        "rows": [
+          [
+            "Ada / 2 / 5",
+            "Booking for: Ada; Cost: 10; Booking finished"
+          ],
+          [
+            "Ben / 0 / 20",
+            "Booking for: Ben; Cost: 0; Booking finished"
+          ],
+          [
+            "Ada / 6 / 20",
+            "Booking for: Ada; Cost: 120; Booking finished"
+          ],
+          [
+            "Ada / 7 / 0",
+            "Seats must be 0 to 6; Booking finished"
+          ],
+          [
+            "Ada / 2 / 21",
+            "Price must be 1 to 20; Booking finished"
+          ]
+        ]
+      },
+      "after": [
+        "Table slashes separate input lines; semicolons separate output lines. Download the Java pack, attempt the starter and keep MethodsRecord.md. Compile javac WorkshopCost.java CheckWorkshopCost.java, then run java WorkshopCost manually and java CheckWorkshopCost for supplied checks.",
+        "The checker calls the int/boolean helpers directly on several arguments, then runs twelve console cases in separate processes with ten-second limits. It checks behavior for the original rule. It cannot prove that main calls your helpers or that you understand them; inspect the calls and explain a fresh variation. A timeout may need manual investigation on a slow machine. Checker arrays, process handling and streams are supplied infrastructure."
+      ],
+      "practiceDownload": true,
+      "hints": [
+        "Write the read sequence and ordered validation in main before completing the three helper bodies.",
+        "Return the inclusive seat condition from isValidSeats; return a multiplication from totalCost. Neither calculation should print.",
+        "Have main store the returned cost, then pass name and that cost to printBooking. Keep Booking finished after the decision in main."
+      ],
+      "reference": "solutions/WorkshopCost.java",
+      "pdfReferenceBreakBeforeCode": true,
+      "referenceNote": "main coordinates reading, priority and continuation. The helpers receive the required values explicitly. isValidSeats and totalCost return results; printBooking displays them. Compile the same-named reference separately from your practice file. Close this reference and rebuild a changed booking rule before claiming independence.",
+      "takeaway": "A program needs both correct behavior and calls that use its intended helpers."
+    },
+    {
+      "id": "methods-change",
+      "shortTitle": "Debug and change one rule",
+      "title": "Use boundaries and a new cost rule",
+      "goal": "Locate a fault in one helper and verify the result in its caller.",
+      "paragraphs": [
+        "Try temporarily changing totalCost to return seats + pricePerSeat. Two seats at price 2 still costs 4, so that single case hides the defect. Two seats at price 5 must cost 10; the incorrect sum gives 7. Record an input that distinguishes the requirement from the faulty expression.",
+        "Try seats > 0 in isValidSeats. This wrongly rejects zero seats. Test -1, 0, 1, 5, 6 and 7 and explain the inclusive endpoints. Restore the original helpers and confirm the checker passes. Compiler success alone does not establish the rule.",
+        "Fresh requirement: add one booking fee of 3 to every accepted booking, including zero seats. Change totalCost only. For 0 seats at price 20 the new cost is 3; for 2 seats at price 5 it is 13. Rejected inputs still produce only their error and Booking finished. Avoid adding the fee once per seat or changing the display helper to hide the calculation.",
+        "The supplied checker still expects the original cost and will reject this changed rule. Test the new expectations manually or in a separate copied checker, then restore the original rule to use the original checker. Explain each helper's job without its reference and record your fresh results."
+      ],
+      "takeaway": "Test a helper's returned rule and the behavior that uses it.",
+      "question": {
+        "prompt": "Which cost expectation exposes addition used in place of multiplication?",
+        "options": [
+          "2 seats at price 2 gives 4",
+          "2 seats at price 5 gives 10",
+          "Only check whether compilation succeeds"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Both faulty addition and correct multiplication produce 4 here.",
+          "Correct. Addition would give 7 instead of 10.",
+          "Both expressions are valid Java."
+        ]
+      }
+    },
+    {
+      "id": "methods-review",
+      "shortTitle": "Predict a returned value",
+      "title": "Retrieve the call model without a reference",
+      "goal": "Explain the caller's unchanged value and its stored result.",
+      "paragraphs": [
+        "Place this helper beside main in a fresh MethodReview class. Place the first four statements inside main. Before running, predict the two outputs and trace the parameter separately from main's number.",
+        "Review after 1, 7 and 30 calendar days. Change number to 0, then change the assignment to number = doubled(number); and print number and result from a version where result is declared first. Explain which caller assignment makes a value change. Also repeat an unseen method task and its boundary tests."
+      ],
+      "code": "// Inside main:\nint number = 3;\nint result = doubled(number);\nSystem.out.println(number);\nSystem.out.println(result);\n\n// Beside main, inside the class:\nstatic int doubled(int number) {\n    number = number * 2;\n    return number;\n}",
+      "takeaway": "A returned value reaches the caller; an assignment decides where it is stored."
+    }
+  ],
+  "review": {
+    "answer": "3,6",
+    "label": "Enter main's two printed values, separated by a comma",
+    "explanation": "The outputs are 3 and 6. doubled changes its parameter copy to 6 and returns it. main stores that result in result, leaving its number at 3. With a starting number of 0, both outputs are 0. If you first declare result = doubled(number), then assign number = doubled(number), both prints show 6.",
+    "incorrect": "Trace main's number separately from doubled's parameter, then store the returned value in result."
+  },
+  "completionChecks": [
+    "I ran all three examples and explained argument copying, local scope and each return point.",
+    "I wrote WorkshopCost using all three helpers, checked boundaries and saved my source and MethodsRecord.",
+    "I tested the fee variation with the reference closed and explained returning versus printing on fresh values."
+  ],
+  "teacherNote": "Inspect main's actual calls and each helper's body, not only console output. Ask the learner to match arguments by position, trace main and helper locals separately, predict before running and distinguish returning from printing. Request zero seats, two invalid inputs and a new fee rule. Direct helper tests support behavior but cannot prove main uses them. Recover with one no-argument call, then one int parameter, then one returned int. Objects, fields, reference mutation, overloading, recursion, variable arguments, malformed-input recovery and checker infrastructure are not assessed in this unit. Preserve the written MethodsRecord and Java source separately from browser backups.",
+  "next": "Unit 17, Build a console program with methods, is available within Block 1. The full Block 1 gate and remaining specification topics remain ahead.",
+  "pdfAnswerBreakBefore": [
+    "methods-worked"
+  ],
+  "nextRoute": "console-integration"
+}

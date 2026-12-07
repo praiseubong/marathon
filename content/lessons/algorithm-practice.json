@@ -1,0 +1,527 @@
+{
+  "id": "algorithm-practice",
+  "number": "21",
+  "title": "Algorithm design and bounded practice",
+  "subtitle": "Plan the steps, trace the state and explain the work.",
+  "pdf": "algorithm-design-and-bounded-practice.pdf",
+  "introduction": "Use the language already taught to design small algorithms. Derive input/output contracts, state updates and stopping rules, then practise sums, extremes, swaps, divisibility, digits, bounded products/primes/GCD, patterns, labelled exits and work counts.",
+  "studyAdvice": "Study five parts with breaks: steps 1-3 on planning and running state, 4-6 on labels/digits/products, 7-9 on primes/GCD/patterns, 10-12 on exits and counts, then 13-14 on independent evidence and transfer. Allow about 10-16 active hours; this provisional estimate awaits beginner-pilot measurement. A study unit is not one calendar day.",
+  "previous": {
+    "route": "primitive-output",
+    "label": "primitive types and output"
+  },
+  "prerequisites": [
+    "Trace arithmetic, integer division, remainder, range checks and if/else (Units 04-09).",
+    "Explain for/while/do-while, nested bounds and ordinary break/continue (Units 11-14).",
+    "Write and call typed static helpers; justify safe int/long ranges (Units 16-20)."
+  ],
+  "readiness": "Trace a loop with zero body visits and its final false test. Explain a helper return, a remainder and a cast before division. Revisit the earlier lesson if any of these steps is unclear.",
+  "outcomes": [
+    "Write precise bounded contracts, pseudocode, state traces and stopping explanations.",
+    "Implement and explain the required numeric algorithms and simple patterns.",
+    "Use a labelled exit and distinguish it from ordinary switch/loop break.",
+    "Compare sequential and fixed nested body/test counts when input doubles.",
+    "Build independently checked methods, then explain changed rules after a delay."
+  ],
+  "supportPrompt": "Save predictions, pseudocode and help in AlgorithmsRecord. Close the reference for a fresh independent attempt.",
+  "explanationPrompt": "What does each stored value represent? Why does the update preserve that fact, why does the loop stop, and which bounds keep the result safe?",
+  "steps": [
+    {
+      "id": "algorithm-plan",
+      "shortTitle": "Plan before coding",
+      "title": "Turn a requirement into a precise algorithm",
+      "goal": "Write inputs, outputs, limits and language-neutral steps.",
+      "paragraphs": [
+        "An algorithm is a finite set of steps for a stated problem. Before writing Java, name the inputs, required output, valid range and unusual cases. A few passing samples do not define the whole requirement. For sumThrough, the input is a whole limit from 0 to 1000 and the output is the sum of 1 through that limit; zero means no additions and result 0.",
+        "Pseudocode describes actions without Java punctuation. It should still say how a value starts, when a condition is checked, what changes and what is returned. Translate one action at a time; do not leave the stopping rule as \"repeat as needed\". A counted for loop suits a known inclusive range.",
+        "Before each next addition, total contains the sum of the earlier values and next names the next value to add. Adding next preserves that fact. Increasing next makes progress; eventually it exceeds limit. For limit 3, trace total/next as 0/1, 1/2, 3/3 and 6/4. The final comparison is false.",
+        "The largest required sum is 500500, which fits int. This is a bound justified from the contract, not a guarantee for arbitrary input. A constant-time formula can also compute this sum, but our independent task requires loop practice and an explanation of the maintained state."
+      ],
+      "takeaway": "Make the contract, state, progress and stopping rule visible before coding.",
+      "code": "INPUT limit (whole number 0-1000)\nSET total TO 0\nSET next TO 1\nWHILE next <= limit\n    SET total TO total + next\n    SET next TO next + 1\nRETURN total",
+      "question": {
+        "prompt": "What result should sumThrough(0) return?",
+        "options": [
+          "0, with no additions",
+          "1, because the counter starts at 1",
+          "It must divide by zero"
+        ],
+        "answer": 0,
+        "feedback": [
+          "There are no values from 1 through 0. The additive starting value is 0 and the first test is false.",
+          "Trace the contract and state again. There are no values from 1 through 0. The additive starting value is 0 and the first test is false.",
+          "Trace the contract and state again. There are no values from 1 through 0. The additive starting value is 0 and the first test is false."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-stream",
+      "shortTitle": "Sum, count, average",
+      "title": "Process each value while keeping only needed state",
+      "goal": "Plan a bounded stream without an array.",
+      "paragraphs": [
+        "ScanSummary reads 1-5 records, each 0-1000 points. Its separate state is total and matching: total adds every accepted points value, while matching increases only for points at least 500. A for loop visits exactly the declared number of records. Input arrives one complete line at a time; there is no need to store the entire sequence.",
+        "After k accepted records, total is their sum and matching is how many meet the threshold. Use that fact to identify the first wrong update. With 250, 500 and 751, total is 1501, matching is 2 and the formatted average is 500.33. Exactly 500 belongs to the matching group.",
+        "records is validated before the loop, so the average has a positive divisor. Five accepted records total at most 5000, within int. Cast an operand before division to keep a fractional average. The top-level return on invalid input ends this standalone main; it is not a loop break.",
+        "The program expects parseable complete numeric lines and stops on the first out-of-range record; it does not read unused later records. Malformed text and early EOF remain input failures, as in earlier units. Plan and predict a new three-record transcript, run it, then save a tested Git milestone."
+      ],
+      "takeaway": "A running sum and a conditional count describe different facts.",
+      "source": "examples/ScanSummary.java",
+      "pdfBreakBeforeSource": "ScanSummary: complete worked program",
+      "commands": "javac ScanSummary.java\njava ScanSummary",
+      "question": {
+        "prompt": "Which points value is included in matching?",
+        "options": [
+          "499",
+          "500",
+          "Only values above 500"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the contract and state again. The rule is points >= 500, so the boundary itself contributes to matching.",
+          "The rule is points >= 500, so the boundary itself contributes to matching.",
+          "Trace the contract and state again. The rule is points >= 500, so the boundary itself contributes to matching."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-compare",
+      "shortTitle": "Minimum, maximum, swap",
+      "title": "Seed comparisons from actual data",
+      "goal": "Find extremes and preserve an old value during a swap.",
+      "paragraphs": [
+        "To find an extreme, start with a real candidate and compare each remaining value. Starting largest at 0 fails when all inputs are negative. CompareValues combines two smaller/larger helper calls: the inner call resolves the first two values and the outer call compares its result with the third.",
+        "After checking each new value, the stored candidate is the best of the values seen so far. Equal values do not need a new candidate; the required output is their value, not a position. Trace all-negative inputs -8, -2, -5: the minimum is -8 and maximum -2. Test the winning value in every position.",
+        "Swapping means each variable receives the other variable's old value. Save first in temporary before overwriting it, assign second to first, then temporary to second. Two assignments first = second; second = first; lose the old first and make both values the same.",
+        "The independent task will scan three arguments using a candidate variable and ordinary if updates. You may use the worked helper version to understand the idea, then close it and implement the fresh requirement. Write pseudocode and a changed swap trace before running."
+      ],
+      "takeaway": "Seed from data, update the current best, and save a value before overwriting it.",
+      "source": "examples/CompareValues.java",
+      "commands": "javac CompareValues.java\njava CompareValues",
+      "question": {
+        "prompt": "Why is largest = 0 an unsafe start for arbitrary negative inputs?",
+        "options": [
+          "The compiler rejects it.",
+          "Zero may be larger than every actual input.",
+          "int cannot hold negative numbers."
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the contract and state again. A candidate must come from the actual inputs; otherwise the result can be a value that never appeared.",
+          "A candidate must come from the actual inputs; otherwise the result can be a value that never appeared.",
+          "Trace the contract and state again. A candidate must come from the actual inputs; otherwise the result can be a value that never appeared."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-labels",
+      "shortTitle": "Overlapping rules",
+      "title": "Check the combined case before single cases",
+      "goal": "Implement and explain FizzBuzz selection.",
+      "paragraphs": [
+        "FizzBuzz prints values 1-15, replacing multiples of 3 with Fizz, multiples of 5 with Buzz and multiples of both with FizzBuzz. Divisibility means remainder 0. Check both conditions first; if the multiple-of-3 branch wins at 15, the combined result is lost.",
+        "RuleLabels returns a String and main prints that result for each counted value. Integer.toString(value) is a standard helper that represents an ordinary whole value as decimal text; it does not change the number. This supplied library conversion is explained here so ordinary labels have the same return type.",
+        "Predict 3, 5, 7 and 15 before running. Then write a fresh event rule: divisors 4 and 6, labels Four, Six and FourSix, ordinary values as decimal text. Both does not mean just a multiple of 24: 12 is already divisible by both 4 and 6.",
+        "A truth table has four combinations of the two divisibility checks. Map neither to numeric text, only the first to Four, only the second to Six and both to FourSix. This planning step tests the rule independently of the Java branch order."
+      ],
+      "takeaway": "Resolve overlap explicitly before selecting a single-rule result.",
+      "source": "examples/RuleLabels.java",
+      "commands": "javac RuleLabels.java\njava RuleLabels",
+      "question": {
+        "prompt": "For the fresh divisors 4 and 6, what is eventLabel(12)?",
+        "options": [
+          "Four",
+          "Six",
+          "FourSix"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Trace the contract and state again. 12 is divisible by both 4 and 6. The combined case must take priority.",
+          "Trace the contract and state again. 12 is divisible by both 4 and 6. The combined case must take priority.",
+          "12 is divisible by both 4 and 6. The combined case must take priority."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-digits",
+      "shortTitle": "Digits with remainder",
+      "title": "Remove one decimal digit at a time",
+      "goal": "Trace sum and count, including the number zero.",
+      "paragraphs": [
+        "For a nonnegative whole value, remaining % 10 gives its last decimal digit and remaining / 10 removes that digit using integer division. With 9070, digits arrive as 0, 7, 0 and 9. Their sum is 16 and their count is 4; zeros inside the number still count.",
+        "DigitWalk keeps original for later explanation and changes a separate remaining value. After each iteration, sum and digits describe exactly the removed suffix. For a positive remaining value, division by 10 makes it smaller, so the process stops.",
+        "The decimal number 0 has one digit, with sum 0. A do/while visits it once before checking whether any value remains. A plain while starting at remaining > 0 would need a separate zero case for digitCount. Choose the loop from the zero-input contract.",
+        "The task accepts 0-999999. There are at most six digits and a digit sum of at most 54, within int. Negative signs and fractional text are outside this numeric-digit contract. Sequence/string reversal is later work after Block 2 references and indexed data."
+      ],
+      "takeaway": "Extract with % 10, remove with / 10, and handle zero deliberately.",
+      "source": "examples/DigitWalk.java",
+      "commands": "javac DigitWalk.java\njava DigitWalk",
+      "question": {
+        "prompt": "What should digitCount(0) return?",
+        "options": [
+          "0",
+          "1",
+          "10"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the contract and state again. The decimal representation of zero has one digit. The task deliberately processes zero once.",
+          "The decimal representation of zero has one digit. The task deliberately processes zero once.",
+          "Trace the contract and state again. The decimal representation of zero has one digit. The task deliberately processes zero once."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-factorial",
+      "shortTitle": "A product and its limit",
+      "title": "Start a repeated product with one",
+      "goal": "Implement factorial within an explicit safe range.",
+      "paragraphs": [
+        "For a nonnegative n, n! is the product of 1 through n. The starting product is 1, so multiplying the next factor extends the product without destroying it. 0! is defined as 1; FactorialSteps starts at factor 2, so both 0 and 1 need no multiplications.",
+        "Before the next factor, product contains the product of all earlier factors. For 5, trace product as 1, 2, 6, 24 and 120. The factor increases toward the bound; a counted for loop makes that progress explicit.",
+        "The contract is 0-12 inclusive: 12! = 479001600 fits int. 13! = 6227020800 exceeds int. Returning long while multiplying into an int local would still overflow before the return. A fresh 13! version must change the method's result and accumulating product to long before multiplication.",
+        "Keep that changed version separately; the original checker and signature expect int. Do not test values beyond a method's stated contract and then treat overflow as a valid task result. Save the type choice, range argument and a zero/maximum test."
+      ],
+      "takeaway": "Use the multiplicative identity and justify the entire result range.",
+      "source": "examples/FactorialSteps.java",
+      "commands": "javac FactorialSteps.java\njava FactorialSteps",
+      "question": {
+        "prompt": "Why does the original task stop at 12?",
+        "options": [
+          "13! exceeds the int result range.",
+          "A for loop can only count to 12.",
+          "Java cannot represent 13 as an input."
+        ],
+        "answer": 0,
+        "feedback": [
+          "The limit follows the product's range, not the counter's ability to represent the input.",
+          "Trace the contract and state again. The limit follows the product's range, not the counter's ability to represent the input.",
+          "Trace the contract and state again. The limit follows the product's range, not the counter's ability to represent the input."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-prime",
+      "shortTitle": "Find a factor",
+      "title": "Reject non-primes and stop when evidence is enough",
+      "goal": "Explain a bounded trial-division algorithm.",
+      "paragraphs": [
+        "A prime is a whole number greater than 1 whose only positive divisors are 1 and itself. Thus 0 and 1 are not prime, while 2 is prime. PrimeSteps first rejects values below 2, then tests candidate divisors from 2 upward.",
+        "If value % divisor is zero, a proper factor has been found and the method can immediately return false. It must not return true after just the first unsuccessful divisor: 49 is not divisible by 2, but is divisible by 7.",
+        "Any factor pair for value contains a member no larger than its square root. So after every candidate with divisor * divisor <= value fails, there is no proper factor. The equality matters: a square such as 49 needs divisor 7 tested. The contract 0-10000 keeps this multiplication safe; this bound is not a claim for arbitrary int inputs.",
+        "For 97, candidates 2 through 9 fail and candidate 10 fails the loop condition, so return true. For 2 the first candidate test is already false. Compare a simple check through value - 1 with the smaller candidate range in words and concrete counts; formal complexity notation follows in Block 2."
+      ],
+      "takeaway": "A factor proves false early; true requires exhausting the justified candidate range.",
+      "source": "examples/PrimeSteps.java",
+      "commands": "javac PrimeSteps.java\njava PrimeSteps",
+      "question": {
+        "prompt": "What goes wrong if the loop uses divisor * divisor < value?",
+        "options": [
+          "It may miss a square's repeated factor.",
+          "It always divides by zero.",
+          "Nothing can change."
+        ],
+        "answer": 0,
+        "feedback": [
+          "The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor.",
+          "Trace the contract and state again. The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor.",
+          "Trace the contract and state again. The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-gcd",
+      "shortTitle": "Keep a common divisor",
+      "title": "Replace a pair with a smaller remainder problem",
+      "goal": "Trace Euclid's algorithm and zero cases.",
+      "paragraphs": [
+        "The greatest common divisor is the largest positive whole value dividing both nonzero inputs. Euclid's algorithm replaces (first, second) with (second, first % second). A common divisor of the original pair also divides the remainder, so the set of common divisors is preserved.",
+        "With 18 and 12, the pairs become (18,12), (12,6), then (6,0). When second is zero, return first. For positive second, a remainder is nonnegative and smaller than second, which explains why the loop stops.",
+        "Test second != 0 before taking the remainder, because remainder by zero fails. Store remainder before overwriting first. Inputs are nonnegative 0-10000; (0,b) returns b and (a,0) returns a. There is no largest positive divisor of (0,0), so this exercise explicitly defines that case's return as 0.",
+        "Predict (12,18), (7,5), (0,12) and (12,0). Use the pair/remainder trace to locate a faulty update order. A while loop suits this changing remainder-based stopping condition better than guessing a fixed number of iterations."
+      ],
+      "takeaway": "Preserve common divisors while the second value decreases to zero.",
+      "source": "examples/GcdSteps.java",
+      "commands": "javac GcdSteps.java\njava GcdSteps",
+      "question": {
+        "prompt": "Why is remainder computed before first is replaced by second?",
+        "options": [
+          "To preserve the original pair's remainder.",
+          "To convert both values to double.",
+          "To make the loop run forever."
+        ],
+        "answer": 0,
+        "feedback": [
+          "Overwriting first too early loses the old dividend, changing the reduction to a different problem.",
+          "Trace the contract and state again. Overwriting first too early loses the old dividend, changing the reduction to a different problem.",
+          "Trace the contract and state again. Overwriting first too early loses the old dividend, changing the reduction to a different problem."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-pattern",
+      "shortTitle": "Rows with changing width",
+      "title": "Derive a triangular output from row and column rules",
+      "goal": "Plan and test a small pattern without stored sequences.",
+      "paragraphs": [
+        "A pattern is a rule for each output position. StairPattern prints four rows; row 1 has one mark, row 2 has two, and so on. The outer loop selects the row, the inner loop prints exactly row marks, and a println after the inner loop ends that line.",
+        "The inner bound is row, not a fixed rows value. This produces 1+2+3+4 = 10 mark visits, rather than a square of 16. Zero rows produces no output. Test one row to catch an extra empty line or an off-by-one bound.",
+        "For independent printStairs, replace the marks with each digit 1 through row. With rows 3, the exact lines are 1, 12 and 123, each ending with a newline and no spaces. Bounds 0-6 keep every printed value a single decimal digit.",
+        "Write expected lines before compiling. Count printed marks/digits separately from row-ending println calls. A changing inner bound needs its own count; do not apply a square-work formula merely because a loop is nested."
+      ],
+      "takeaway": "Derive the inner bound from the required positions and keep line endings separate.",
+      "source": "examples/StairPattern.java",
+      "commands": "javac StairPattern.java\njava StairPattern",
+      "question": {
+        "prompt": "How many mark visits occur with four stair rows?",
+        "options": [
+          "4",
+          "10",
+          "16"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the contract and state again. The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row.",
+          "The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row.",
+          "Trace the contract and state again. The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-exit",
+      "shortTitle": "Label the intended exit",
+      "title": "Stop the whole search at the first matching pair",
+      "goal": "Use and explain labelled break and the statement after it.",
+      "paragraphs": [
+        "PairSearch tries rows in increasing order and, within each row, seats in increasing order. It looks for row * seat == target. rows/seats are 0-6 and target is 1-36. In a 3 by 3 search for 6, the first match is row 2, seat 3; row 3, seat 2 is later.",
+        "search: labels the outer for statement. break search exits that labelled statement, so both loops stop. foundRow/foundSeat are declared outside the loops because the returned result is needed afterwards. Zero cannot be a visited row, so foundRow == 0 is a valid no-match marker for this contract.",
+        "An ordinary break in PairSearch leaves only the inner loop. The outer loop then continues and may overwrite the first match with a later one. A break inside a switch normally leaves that switch, not its containing loop. BreakTargets demonstrates all the statements reached after a switch break and after a labelled outer-loop break.",
+        "Predict both programs before running. In BreakTargets, After switch prints after seat 1, the labelled break at seat 2 skips After switch and After row, and After search still prints. In the independent firstPair method, use a named outer-loop exit, retain the first result and explain the continuation; output alone does not prove which exit was used."
+      ],
+      "takeaway": "Name the enclosing statement you intend to exit and trace what remains reachable.",
+      "source": "examples/PairSearch.java",
+      "pdfBreakBeforeSource": "PairSearch: first-match search",
+      "additionalSources": [
+        {
+          "title": "BreakTargets: switch versus labelled exit",
+          "source": "examples/BreakTargets.java"
+        }
+      ],
+      "commands": "javac PairSearch.java BreakTargets.java\njava PairSearch\njava BreakTargets",
+      "question": {
+        "prompt": "In PairSearch, what does break search exit?",
+        "options": [
+          "Only the if body",
+          "Only the inner loop",
+          "The labelled outer loop, including its inner loop"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Trace the contract and state again. The label names the outer for statement. Execution resumes after that whole statement.",
+          "Trace the contract and state again. The label names the outer for statement. Execution resumes after that whole statement.",
+          "The label names the outer for statement. Execution resumes after that whole statement."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-sequential",
+      "shortTitle": "Two loops in sequence",
+      "title": "Count body visits and every condition test",
+      "goal": "Compare statements executed with a chosen unit of work.",
+      "paragraphs": [
+        "Operation counts answer a specific question, such as how often a body is visited or a loop condition is evaluated. They are not elapsed time, and one visit can contain several Java statements. State what is counted before comparing algorithms.",
+        "SequentialWork runs two complete counted loops, one after the other. With limit n, each visits its body n times and tests its condition n+1 times, including the final false result. Together this is 2n body visits and 2(n+1) condition tests. The second loop resets item to 1.",
+        "The example increments tests just before the first while check and after each body update, immediately before the next check. These are instrumentation counters; their extra updates are not included as separate units in our chosen body/test comparison. For n=3, predict 6 body visits and 8 condition tests.",
+        "For n=0 there are no body visits but two false first tests. When a positive n doubles, body visits double; the test count changes from 2(n+1) to 2(2n+1), which is not exactly twice because of the final tests. Explain this difference in plain counts."
+      ],
+      "takeaway": "Sequential loops add their work; include their separate final false tests.",
+      "source": "examples/SequentialWork.java",
+      "pdfBreakBeforeSource": "SequentialWork: count the chosen operations",
+      "commands": "javac SequentialWork.java\njava SequentialWork",
+      "question": {
+        "prompt": "With limit 0, how many condition tests do the two sequential loops perform?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Trace the contract and state again. Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests.",
+          "Trace the contract and state again. Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests.",
+          "Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-nested",
+      "shortTitle": "A loop for every outer visit",
+      "title": "Compare square work when the input doubles",
+      "goal": "Count inner restarts and distinguish fixed from changing inner bounds.",
+      "paragraphs": [
+        "NestedWork restarts a complete n-visit inner loop for every outer visit. With fixed n in both bounds, there are n*n body visits. The outer condition is tested n+1 times; each of n inner runs tests n+1 times. All loop-condition tests total (n+1)+n(n+1) = (n+1)(n+1).",
+        "For n=3, the body is visited 9 times and conditions are tested 16 times. For n=6, those counts are 36 and 49. Doubling a positive n multiplies the square body work by four. This does not mean the program always takes exactly four times as many seconds.",
+        "For n=0, the outer condition fails once and there is no inner setup or inner test. This gives zero body visits and one condition test. Compare with the two initial false tests of SequentialWork. The model shows both n and twice n; predict before evaluating.",
+        "This comparison applies to these exact fixed-bound loops. StairPattern has a changing inner bound, and PairSearch can exit early, so each needs a separate trace. Formal complexity notation, sequence reversal and duplicate detection wait for Block 2's prerequisites."
+      ],
+      "takeaway": "Repeated inner work multiplies fixed bounds; derive other shapes separately.",
+      "source": "examples/NestedWork.java",
+      "pdfBreakBeforeSource": "NestedWork: include every inner restart",
+      "commands": "javac NestedWork.java\njava NestedWork",
+      "lab": "work-counts",
+      "labPaper": "For n=0,3,6 write sequential body/tests as 0/2, 6/8, 12/14 and nested body/tests as 0/1, 9/16, 36/49. Explain every final false test. Doubling positive n doubles sequential body work and quadruples fixed square body work.",
+      "question": {
+        "prompt": "When a positive n doubles in these fixed square loops, what happens to body visits?",
+        "options": [
+          "They double.",
+          "They become four times as many.",
+          "They stay unchanged."
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the contract and state again. Both the number of outer visits and the inner visits per outer run double, giving four times the body visits.",
+          "Both the number of outer visits and the inner visits per outer run double, giving four times the body visits.",
+          "Trace the contract and state again. Both the number of outer visits and the inner visits per outer run double, giving four times the body visits."
+        ]
+      }
+    },
+    {
+      "id": "algorithm-build",
+      "shortTitle": "Your bounded algorithms",
+      "title": "Implement the contracts from your own pseudocode",
+      "goal": "Produce independent methods and explain state, boundaries and exit paths.",
+      "paragraphs": [
+        "Copy practice/AlgorithmTasks.java, CheckAlgorithms.java and AlgorithmsRecord.md into your own folder. Write the contract, pseudocode, expected cases and a trace before replacing each TODO. Work in four implementation batches: sums/extremes/labels, digits/factorial, primes/GCD, then search/pattern/work counts. Save a tested Git milestone after each batch.",
+        "The table below is the complete method contract. Inputs satisfy the stated bounds; numeric parsing, malformed text and recovery are not part of this method-only task. Preserve the provided static names, parameter types and return types. Integer.toString is supplied standard conversion for ordinary event labels.",
+        "Use an accumulating loop for sumThrough/factorial, candidate updates for extremes, justified divisor checks for isPrime, decimal-removal loops for digitSum/digitCount, and the remainder algorithm for gcd. Use a labelled outer-loop break in firstPair, nested counted loops for printStairs, and actual sequential/nested loops for bodyVisits. The checker verifies results; a reviewer inspects these required constructions.",
+        "printStairs prints digits 1 through row without spaces, ending every nonzero row with one newline. All other methods return their result and print nothing. firstPair returns row,seat with a comma and no spaces, or the lowercase word none. eventLabel tests overlap before a single divisor.",
+        "The supplied checker runs each of the twelve method groups separately, with a ten-second limit, and also catches methods that print when they should only return a value. You do not need to understand the checker's own code. A pass means your methods give the right answers for those tests. It does not show that you chose a good algorithm or that you will remember it, so explain each method afterwards.",
+        "Before opening the reference, save a first failure and identify the first divergent state. After repair, rerun original and boundary cases. Ask a reviewer for a fresh negative extreme, a square composite, a first-match search and a changed pattern bound with the reference closed."
+      ],
+      "takeaway": "Use a precise contract, a state argument and fresh evidence for each method.",
+      "practiceDownload": true,
+      "commands": "javac AlgorithmTasks.java CheckAlgorithms.java\njava CheckAlgorithms",
+      "table": {
+        "headers": [
+          "Required method",
+          "Input contract",
+          "Result / example"
+        ],
+        "pdfColWidths": [
+          190,
+          120,
+          185
+        ],
+        "rows": [
+          [
+            "int sumThrough(int limit)",
+            "0-1000 inclusive",
+            "1 through limit summed; 0 -> 0; 1000 -> 500500"
+          ],
+          [
+            "int minimumOfThree(int a, int b, int c)",
+            "Each -1000 to 1000",
+            "Smallest actual value, including negative/equal inputs"
+          ],
+          [
+            "int maximumOfThree(int a, int b, int c)",
+            "Each -1000 to 1000",
+            "Largest actual value"
+          ],
+          [
+            "String eventLabel(int value)",
+            "1-60 inclusive",
+            "4: Four; 6: Six; both: FourSix; otherwise decimal text"
+          ],
+          [
+            "int digitSum(int value)",
+            "0-999999 inclusive",
+            "Decimal digit sum; 0 -> 0; 9070 -> 16"
+          ],
+          [
+            "int digitCount(int value)",
+            "0-999999 inclusive",
+            "Decimal digit count; 0 -> 1; 9070 -> 4"
+          ],
+          [
+            "int factorial(int value)",
+            "0-12 inclusive",
+            "0! -> 1; 12! -> 479001600"
+          ],
+          [
+            "boolean isPrime(int value)",
+            "0-10000 inclusive",
+            "0/1 false; 2 true; 49 false"
+          ],
+          [
+            "int gcd(int first, int second)",
+            "Each 0-10000",
+            "Greatest common divisor; this task defines (0,0) -> 0"
+          ],
+          [
+            "String firstPair(int rows, int seats, int target)",
+            "Dimensions 0-6; target 1-36",
+            "First row-major product match; (3,3,6) -> 2,3; absent -> none"
+          ],
+          [
+            "void printStairs(int rows)",
+            "0-6 inclusive",
+            "3 -> lines 1, 12, 123 with final newline; 0 -> no output"
+          ],
+          [
+            "int bodyVisits(int limit, boolean nested)",
+            "0-20 inclusive",
+            "Actual loops: false -> 2*limit; true -> limit*limit"
+          ]
+        ]
+      },
+      "pdfBreakBeforeTable": "AlgorithmTasks: method contracts",
+      "hints": [
+        "Seed extremes from the first argument. Use overlap-first labels and a do/while or explicit zero case for decimal digits.",
+        "Start products at 1; reject prime values below 2 and include the square-bound equality. Save a remainder before replacing the GCD pair.",
+        "Label the outer search, preserve its first match, and derive each inner bound from the contract. Count body visits with actual loops."
+      ],
+      "reference": "solutions/AlgorithmTasks.java",
+      "referenceNote": "This is one bounded implementation. Inspect state updates and actual loops as well as return values. firstPair exits the labelled outer statement; gcd never takes remainder by zero. The fixed checker applies to the original signatures, rules and limits.",
+      "pdfReferenceBreakBeforeCode": true,
+      "pdfReferenceSplitBefore": "    public static String firstPair"
+    },
+    {
+      "id": "algorithm-review",
+      "shortTitle": "Change and revisit",
+      "title": "Use a fresh bound and a different loop shape",
+      "goal": "Test transfer with predictions and delayed explanation.",
+      "paragraphs": [
+        "Keep a separate variation where factorial returns long and accepts 13. Predict 13! = 6227020800, change the accumulating product before multiplying, then test 0, 12 and 13. The original checker requires an int signature and is not a checker for this variation.",
+        "Change event divisors to 5 and 7, with labels Five, Seven and FiveSeven. Predict 5, 7, 35 and 60 before editing. Preserve numeric text for neither case. A fresh truth table and an unfamiliar overlap are stronger evidence than another run of the original sample.",
+        "The review snippet counts a triangular bound with four rows, then reduces a GCD pair. Predict the two comma-separated outputs before running. Explain each inner width and each pair/remainder update. The square-work browser model does not represent this changing inner bound.",
+        "Finish the evidence checklist only after saving source, pseudocode, failures, repairs, help and Git milestones. Reviews after 1, 7 and 30 calendar days support retrieval. A teacher should request fresh inputs and an explanation after a delay, recovering one specific state, boundary, type or exit gap before retrying."
+      ],
+      "takeaway": "Derive a changed requirement instead of replaying a memorised answer.",
+      "code": "int visits = 0;\nfor (int row = 1; row <= 4; row++) {\n    for (int seat = 1; seat <= row; seat++) visits++;\n}\nint first = 18;\nint second = 12;\nwhile (second != 0) {\n    int remainder = first % second;\n    first = second;\n    second = remainder;\n}\nSystem.out.println(visits + \",\" + first);"
+    }
+  ],
+  "completionChecks": [
+    "I planned, predicted and ran every required algorithm, including swap, zero cases and labelled exits.",
+    "I implemented AlgorithmTasks, passed the original checker and saved fresh-rule/type/pattern evidence.",
+    "I saved source, pseudocode, failures, repairs, help and Git milestones in AlgorithmsRecord and scheduled review."
+  ],
+  "review": {
+    "label": "Enter the final snippet's visits and GCD, separated by a comma.",
+    "answer": "10,6",
+    "placeholder": "Visits,GCD",
+    "explanation": "The changing widths 1+2+3+4 give 10 visits. Euclid reduces (18,12) to (12,6) then (6,0), returning 6.",
+    "incorrect": "Trace the triangular widths and the saved remainder at each GCD update. Enter visits,GCD."
+  },
+  "pdfReviewLabel": "Your predicted visits and GCD: __________ , __________",
+  "pdfCompact": true,
+  "pdfAnswerBreakBefore": [
+    "algorithm-prime",
+    "algorithm-exit"
+  ],
+  "pdfHintsOnAnswerPage": true,
+  "pdfBreakBeforeTeacher": true,
+  "teacherNote": "Assess planning, state reasoning, implementation and operation counts separately. Inspect real candidate updates, loop progress, zero cases, prime square equality, safe factorial types, GCD update order, first-match labelled exit and pattern bounds. Ask for fresh negative extremes, overlap, square composite, digits containing zero, a changed type and a triangular trace. The checker, model and completion tick do not establish ownership. Record substantial help and observe delayed fresh work; recover a specific state, range, bound or exit gap before an equivalent retry. Arrays/string reversal, duplicate detection, formal complexity and checker internals are not assessed here.",
+  "next": "Next planned: hands-on Git remote sharing, followed by the full observed Block 1 gate, equivalent retry and targeted recovery. Beginner-pilot and measured workload evidence remain outstanding. Block 1 remains open.",
+  "nextRoute": "git-sharing"
+}

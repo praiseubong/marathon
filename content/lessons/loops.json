@@ -1,0 +1,372 @@
+{
+  "id": "loops",
+  "number": "11",
+  "title": "Repetition with while",
+  "subtitle": "Repeat a useful action, trace each change, and explain why the program stops.",
+  "introduction": "You can already make a program choose what to do. A loop lets it do an action again while a condition stays true. Start with one changing count, then keep a running total and read several input lines without copying the same statements.",
+  "pdf": "repetition-with-while.pdf",
+  "previous": {
+    "route": "checkpoint",
+    "label": "Your first independent checkpoint"
+  },
+  "prerequisites": [
+    "Address any tracing, writing or debugging gaps from Unit 10.",
+    "Explain assignment, boolean conditions, if/else and block scope.",
+    "Read and parse a complete line, and run a saved Java program."
+  ],
+  "readiness": "With int round = 1, round <= 3 is true. After round = round + 1, round holds 2. Explain both before starting. Revisit variables or comparisons if either step is unclear.",
+  "outcomes": [
+    "Explain why while may execute its body zero, one or many times.",
+    "Trace the test, body, update, repeated test and final continuation.",
+    "Distinguish a counter from a running total and place their initial values correctly.",
+    "Read a requested number of records and make a decision within each repetition.",
+    "Test zero and endpoint cases and diagnose a loop that makes no progress."
+  ],
+  "studyAdvice": "Use four parts with breaks: steps 1-3 understand and trace repetition; 4-5 explain stopping and totals; 6-8 read repeated inputs and build; 9-10 test, change and revisit. Use full assignments such as round = round + 1 for now. for, do/while, break and continue come later.",
+  "explanationPrompt": "What changes each time? Why does the condition eventually become false? Which values survive between repetitions, and how do zero and invalid records behave?",
+  "pdfAnswerBreakBefore": [
+    "loops-sum"
+  ],
+  "pdfBreakBeforeTeacher": true,
+  "steps": [
+    {
+      "id": "loops-purpose",
+      "shortTitle": "Why repeat?",
+      "title": "Replace repeated statements with a repeatable rule",
+      "goal": "See what a loop contributes beyond another if statement.",
+      "paragraphs": [
+        "Suppose you want to print round numbers 1, 2 and 3. You could write three println statements. But a new limit of 30 would require many more copied statements. A loop keeps one body of work and a rule for deciding whether to do it again.",
+        "while means: test this boolean condition; when it is true, execute the body and come back to test again. When it is false, skip the body and continue after the loop. One execution of the body is called an iteration.",
+        "The loop does not know what progress means for your task. Your statements must update a count or obtain new input that can eventually make the condition false. We will make that changing state visible before adding several inputs."
+      ],
+      "takeaway": "A loop repeats one body by testing a condition again.",
+      "code": "System.out.println(1);\nSystem.out.println(2);\nSystem.out.println(3);",
+      "question": {
+        "prompt": "What makes while different from one if?",
+        "options": [
+          "while returns to test the condition again after its body",
+          "while automatically adds 1 to every variable",
+          "while always executes exactly three times"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Repeated testing allows zero, one or many body executions.",
+          "The update must come from a statement you write.",
+          "The condition and changing values determine the count; three is only one example."
+        ]
+      }
+    },
+    {
+      "id": "loops-anatomy",
+      "shortTitle": "Read a complete loop",
+      "title": "Identify setup, test, body, update and continuation",
+      "goal": "Read every part of CountRounds before running it.",
+      "paragraphs": [
+        "limit is the final round to print; round is the next round being considered. Both are declared before the loop. The condition round <= limit includes the limit itself. The braces enclose two body statements: print the current round, then increase it by 1.",
+        "After the update, execution goes back to the condition. The declarations above while are not repeated. Finished is outside the body, so it prints only after the condition is false. Indentation makes the structure readable; braces determine which statements belong to the loop."
+      ],
+      "takeaway": "Read the braces: setup happens once, the body repeats, and continuation follows exit.",
+      "source": "examples/CountRounds.java",
+      "after": [
+        "In examples run javac CountRounds.java, then java CountRounds. Predict 1, 2, 3, Finished on separate lines before running. The last stored round is 4 even though 4 is not printed. Changing source requires successful recompilation."
+      ],
+      "question": {
+        "prompt": "Where does execution go after round = round + 1 inside this body?",
+        "options": [
+          "Back to int round = 1",
+          "Back to test round <= limit",
+          "Straight to Finished after every update"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The declaration is before the loop and is not part of its repeated body.",
+          "Correct. The condition is evaluated again using the updated round.",
+          "Finished is reached only when a condition test is false."
+        ]
+      }
+    },
+    {
+      "id": "loops-trace",
+      "shortTitle": "Trace every action",
+      "title": "Include the final false test and the zero-iteration case",
+      "goal": "Distinguish condition evaluations from body visits.",
+      "paragraphs": [
+        "For limit 3, the tested round values are 1, 2, 3 and 4. The first three tests are true. The fourth is false, so the body executes three times but the condition is evaluated four times. The update itself does not exit the loop; the next test decides.",
+        "If limit is 0, the first test is 1 <= 0, which is false. Neither body statement runs. Finished still prints. This is why a while body may execute zero times. With limit 1 it executes once. Test these small cases before reasoning about a larger count."
+      ],
+      "takeaway": "Count successful body entries and the extra false test that ends this loop.",
+      "table": {
+        "headers": [
+          "Test using round",
+          "Boolean result",
+          "Next action"
+        ],
+        "rows": [
+          [
+            "1 <= 3",
+            "true",
+            "Print 1, then store 2."
+          ],
+          [
+            "2 <= 3",
+            "true",
+            "Print 2, then store 3."
+          ],
+          [
+            "3 <= 3",
+            "true",
+            "Print 3, then store 4."
+          ],
+          [
+            "4 <= 3",
+            "false",
+            "Skip the body; print Finished."
+          ]
+        ]
+      },
+      "lab": "while-trace",
+      "labPaper": "Draw columns for round before testing, condition result, output and round after updating. Trace limits 0, 1 and 3. For limit 3, keep a final row for 4 <= 3 being false. The body runs three times, there are four tests, and the output is 1, 2, 3, Finished.",
+      "question": {
+        "prompt": "With limit = 0 and round starting at 1, what prints?",
+        "options": [
+          "1, then Finished",
+          "Nothing at all",
+          "Only Finished"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The first condition is false, so println(round) is skipped.",
+          "The statement after the loop still executes.",
+          "Correct. The body executes zero times; the continuation still runs."
+        ]
+      }
+    },
+    {
+      "id": "loops-stop",
+      "shortTitle": "Make progress",
+      "title": "Explain how the loop reaches a false condition",
+      "goal": "Recognise a missing update and a stale boolean value.",
+      "paragraphs": [
+        "In CountRounds, round increases towards a fixed small limit. After printing the limit, round becomes limit + 1 and the next test is false. That is the stopping explanation. A loop is not correct merely because its first iteration looks right.",
+        "The fragment below deliberately omits the update. Do not run it unchanged in your terminal. Trace two visits on paper: round remains 1, so the condition stays true and 1 keeps printing. There is no normal exit for this fragment. If you accidentally start such a run, press Ctrl+C in the terminal or use the IDE Stop button, then repair and recompile."
+      ],
+      "takeaway": "Name the changing value and show how it makes the next test eventually false.",
+      "code": "int round = 1;\nwhile (round <= 3) {\n    System.out.println(round);\n}",
+      "after": [
+        "Repair the body by adding round = round + 1 after printing. Updating only after the loop cannot help: that statement is reached only after the loop ends. Updating in the wrong direction can also prevent the intended exit. Keep counts within the small limits in this lesson; integer overflow is not a valid stopping strategy.",
+        "Do not add a semicolon immediately after while (...). That semicolon would be an empty loop body; a later braced block would not perform the update inside it.",
+        "A stored boolean is not a live formula. If you calculate boolean keepGoing = round <= 3 once and later change round, keepGoing keeps its stored value until reassigned. while (round <= 3) evaluates the comparison at every test; while (keepGoing) only reads the boolean currently stored."
+      ],
+      "question": {
+        "prompt": "Why does a previously stored keepGoing not automatically change when round changes?",
+        "options": [
+          "Booleans cannot be used in loops",
+          "Assignment stores a result; it does not keep an expression live",
+          "while ignores all boolean values"
+        ],
+        "answer": 1,
+        "feedback": [
+          "A boolean is valid as a condition. Its current stored value matters.",
+          "Correct. Re-evaluate the comparison or deliberately reassign the boolean when needed.",
+          "while requires a boolean condition; it does not ignore it."
+        ]
+      }
+    },
+    {
+      "id": "loops-sum",
+      "shortTitle": "Keep a running total",
+      "title": "Give the counter and the total different jobs",
+      "goal": "Keep accumulated work outside the repeated body.",
+      "paragraphs": [
+        "A counter tracks how many records or rounds have been considered. An accumulator is a running total: each update combines its previous value with a new contribution. The names should show those different jobs.",
+        "Here each of three days contributes 4 pages. day starts at 1; totalPages starts at 0 before the loop. Each iteration adds 4 to the existing total and advances the day. Trace totals 4, 8 and 12. On exit, day is 4 and totalPages is 12.",
+        "If you reset totalPages to 0 at the start of every iteration, you discard earlier work. If you declare it inside the body, its scope is that body and you cannot print it afterwards. A per-record value may be local to the body, but the total must survive between visits."
+      ],
+      "takeaway": "Initialise a running total once before the loop; update it inside.",
+      "code": "int day = 1;\nint totalPages = 0;\nwhile (day <= 3) {\n    totalPages = totalPages + 4;\n    day = day + 1;\n}\nSystem.out.println(totalPages);\nSystem.out.println(day);",
+      "question": {
+        "prompt": "Why is totalPages initialised before while?",
+        "options": [
+          "So each iteration can add to the work already accumulated",
+          "Because Java prohibits declarations inside any loop",
+          "So the total automatically counts the iterations"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. It keeps the earlier sum and remains in scope after the loop.",
+          "Local declarations inside a body are allowed; their scope and repeated initialisation matter.",
+          "The total changes only when an assignment updates it."
+        ]
+      }
+    },
+    {
+      "id": "loops-input",
+      "shortTitle": "Read repeated inputs",
+      "title": "Use each new line as the next contribution",
+      "goal": "Trace a complete reading log through several distinct answers.",
+      "paragraphs": [
+        "ReadingLog first reads how many days to record. It accepts 0 through 3 inclusive; another day count prints Check days and skips all daily reads. For an accepted count, the loop reads one new pages value per iteration and adds it to totalPages.",
+        "The daily inputs for this example must already be whole numbers from 0 through 100. This version validates the number of days only; the next step teaches a decision inside the repeated body. Malformed number text or input ending too early can still fail while parsing or reading.",
+        "pages is declared inside the loop because it belongs to this record. Each visit obtains a fresh line and initialises that local value again. totalPages and day are outside the body so the sum and progress survive. A read inside a loop can wait for Enter on each visit; waiting for input is different from endlessly printing."
+      ],
+      "takeaway": "Read inside the body to obtain a new value for each requested record.",
+      "source": "examples/ReadingLog.java",
+      "pdfBreakBeforeAfter": "Run and trace the reading log",
+      "after": [
+        "From examples run javac ReadingLog.java, then java ReadingLog. Supply 3, 4, 0 and 7 as four separate lines. The program prints Days to record:, Pages today: three times, Total pages:, 11, Log finished. Input text you type is separate from program output.",
+        "Now supply only 0. No Pages today: prompt appears; the output is Days to record:, Total pages:, 0, Log finished. Supply only 4 to get Days to record:, Check days, Log finished. These zero and invalid cases should not wait for daily input.",
+        "Move neither the daily read nor the total reset outside or inside the loop casually: their positions change which work repeats. Record day, pages and totalPages after each body visit in a table before asking for help."
+      ],
+      "question": {
+        "prompt": "Why is input.nextLine() for pages inside the loop?",
+        "options": [
+          "To reset the total for every day",
+          "To read a new answer for each day being recorded",
+          "To make invalid numeric text parse successfully"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Reading a line does not reset the total; only an assignment would do that.",
+          "Correct. Every body visit consumes its own input line.",
+          "A loop does not make malformed text valid; parsing can still fail."
+        ]
+      }
+    },
+    {
+      "id": "loops-choose",
+      "shortTitle": "Choose within a loop",
+      "title": "Decide whether to add a record, then advance",
+      "goal": "Keep record progress separate from whether a value contributes.",
+      "paragraphs": [
+        "An if statement can be inside a while body. For each visit, the loop decides whether another record exists; the inner if decides what to do with that record. These are different questions.",
+        "In the short example, the three calculated minute values are 10, 20 and 30. Only values at most 20 are added, so the final total is 30. The third record still counts as processed. record advances after the if for both accepted and skipped contributions.",
+        "In the independent input task, you will use the same structure to skip an out-of-range minute value. Skipping that contribution means counting the input as processed and adding nothing. It does not mean requesting a replacement. Retry loops are a later topic."
+      ],
+      "takeaway": "Process each requested record once, even when its contribution is rejected.",
+      "code": "int record = 1;\nint total = 0;\nwhile (record <= 3) {\n    int minutes = record * 10;\n    if (minutes <= 20) {\n        total = total + minutes;\n    }\n    record = record + 1;\n}\nSystem.out.println(total);\nSystem.out.println(record);",
+      "question": {
+        "prompt": "Why is record = record + 1 after the inner if?",
+        "options": [
+          "So only accepted contributions advance the loop",
+          "So every processed record advances, including a skipped one",
+          "So the loop always runs once more than requested"
+        ],
+        "answer": 1,
+        "feedback": [
+          "That would leave progress unchanged for a rejected record and alter the input contract.",
+          "Correct. Counting processed records is separate from accepting contributions.",
+          "The condition and start value control the count; the placement preserves progress on both paths."
+        ]
+      }
+    },
+    {
+      "id": "loops-build",
+      "shortTitle": "Build practice minutes",
+      "title": "Add valid minutes across a requested number of sessions",
+      "goal": "Write a bounded repeated-input program and explain every update.",
+      "paragraphs": [
+        "Complete practice/PracticeMinutes.java. At Sessions to record:, read a trimmed int. Accept 0 through 5 inclusive. An invalid count prints Check sessions, then Practice finished, and performs no minute reads.",
+        "For an accepted count, use a while loop to process exactly that many minute lines. Before each read print Minutes practised:. Read and parse a fresh trimmed int. Values from 0 through 120 inclusive add to a running total; another value prints Skipped invalid minutes and adds nothing. The invalid record still uses one of the requested sessions; do not ask for a replacement.",
+        "After processing the requested records, print Total minutes: and the total on separate lines. For zero sessions, print total 0 without any minute prompts. Print Practice finished once after the whole decision. No summary total is printed for an invalid session count.",
+        "All supplied lines are whole-number text within int range. You need not handle malformed text or early end of input. Keep the import, Scanner setup and class/main wrapper. Write the loop, range decision and updates yourself; no arrays, custom methods or shorthand increments are needed."
+      ],
+      "takeaway": "Separate the input count, current record, accepted contribution and running total.",
+      "table": {
+        "headers": [
+          "Input lines (separated here by /)",
+          "Expected result after the prompts"
+        ],
+        "rows": [
+          [
+            "0",
+            "Total minutes: then 0; no minute prompts."
+          ],
+          [
+            "1 / 25",
+            "Total minutes: then 25."
+          ],
+          [
+            "3 / 10 / 20 / 30",
+            "Three minute prompts; total 60."
+          ],
+          [
+            "3 / -1 / 15 / 121",
+            "Skip the first and third contributions; total 15."
+          ],
+          [
+            "6",
+            "Check sessions; no minute prompts or total."
+          ]
+        ]
+      },
+      "pdfBreakBeforeAfter": "Test your practice program",
+      "practiceDownload": true,
+      "after": [
+        "From practice run javac PracticeMinutes.java CheckPracticeMinutes.java. After successful compilation, run java PracticeMinutes and enter your own lines. Slashes in the table separate lines; do not type them. Predict complete output, including prompts and the final line, before each run.",
+        "After your attempt, run java CheckPracticeMinutes. It supplies twelve cases automatically without typing. Each case runs separately; the checker stops a run that exceeds ten seconds, including a runaway loop or excessive output. Read its diagnostic, check progress and input placement, then recompile. A timeout is a reason to investigate, not proof of one particular bug; a very slow machine may also need a manual run.",
+        "A full match exits with status 0; a mismatch or timeout exits with status 1. The checker uses process and stream APIs as supplied infrastructure. You are assessed on your loop and explanation, not on reproducing the checker. Attempt before revealing the reference."
+      ],
+      "hints": [
+        "Start the record counter at 1 and total at 0 before while. Compare the counter with the accepted session count.",
+        "Read one minute value inside the body. Add it only when it is in the inclusive range; otherwise print the skip message.",
+        "Advance the record counter after the if/else so both paths progress. Print the summary after the loop and the final message after the outer decision."
+      ],
+      "reference": "solutions/PracticeMinutes.java",
+      "referenceNote": "The counter advances for every input, while the total changes only for accepted minutes. Starting the total at 0 preserves the zero-session case. Valid limits keep the largest original total at 5 * 120 = 600. Compile the same-named reference in its own folder. The checker remains in practice and checks that folder's PracticeMinutes after compilation.",
+      "pdfReferenceBreakBeforeCode": true
+    },
+    {
+      "id": "loops-test",
+      "shortTitle": "Test and change it",
+      "title": "Use zero, one, many and skipped records to expose faults",
+      "goal": "Keep regression cases and test a fresh limit.",
+      "paragraphs": [
+        "Start loop tests with zero visits, one visit and several visits. Zero reveals work that wrongly happens before or after the body. One exposes a start-value or endpoint error. Different contributions such as 10, 20 and 30 reveal a total being reset or one input being reused.",
+        "For PracticeMinutes also test 5 sessions; initial counts -1 and 6; minute values 0, 120, -1 and 121; mixed accepted/skipped records; and all-skipped records. With two skipped records, the program must finish after two reads with total 0. Preserve both the skip messages and the final continuation.",
+        "If output stops after fewer rounds, trace the comparison and counter. If it repeats without progress, trace the update. If it waits unexpectedly, count the input reads and make sure the body is not requesting one extra line. Confirm your saved file compiled successfully before trusting a rerun.",
+        "Fresh change: raise the session maximum from 5 to 7 while keeping the minute range unchanged. Predict and run 7 sessions with minute values 1 through 7, then 8 sessions with no further lines, then 0 sessions. The results should be total 28, Check sessions, and total 0 respectively, with the appropriate prompts and final line. The original checker still targets maximum 5; restore that rule before using it again."
+      ],
+      "takeaway": "Check the number of visits, the contributions and the exit path separately.",
+      "question": {
+        "prompt": "Which input best exposes a running total being reset every iteration?",
+        "options": [
+          "Only zero sessions",
+          "Three distinct valid contributions, such as 10, 20 and 30",
+          "Only an invalid session count"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The body never runs, so this cannot expose a reset inside it.",
+          "Correct. A reset loses earlier contributions; the required total is 60, not the last contribution alone.",
+          "The loop is skipped, so this does not test accumulation."
+        ]
+      }
+    },
+    {
+      "id": "loops-review",
+      "shortTitle": "Trace and revisit",
+      "title": "Explain a loop that counts down",
+      "goal": "Apply the same test-body-update reasoning to a different direction.",
+      "paragraphs": [
+        "Predict the two printed values. left decreases by 1 on each visit; done increases by 1. Explain why the condition eventually becomes false and why the program does not print each intermediate value.",
+        "Revisit after 1, 7 and 30 calendar days. Change the initial left value to 0 and then 1, predict before running, and explain the number of body visits and condition tests. Use a fresh repeated-input task to assess transfer beyond this short trace."
+      ],
+      "takeaway": "A stopping explanation connects the update with the condition.",
+      "code": "int left = 3;\nint done = 0;\nwhile (left > 0) {\n    left = left - 1;\n    done = done + 1;\n}\nSystem.out.println(left);\nSystem.out.println(done);"
+    }
+  ],
+  "review": {
+    "answer": "0,3",
+    "label": "Enter the two printed values, separated by a comma",
+    "explanation": "The outputs are 0 and 3. Three body visits reduce left to 0 and increase done to 3. A fourth condition test is false; only the two statements after the loop print.",
+    "incorrect": "Trace left and done after each body visit. The condition is tested before the body; output happens only after the loop."
+  },
+  "completionChecks": [
+    "I traced zero, one and several visits, including the final false condition test.",
+    "I wrote and tested PracticeMinutes, including mixed and all-skipped records.",
+    "I explained counter progress, accumulation and the changed session limit without relying on the reference."
+  ],
+  "teacherNote": "Ask the learner to trace CountRounds at limits 0 and 3 and explain why the test count differs from body visits. In PracticeMinutes, ask why a skipped record still advances and why the total is initialised outside the loop. Ask for a changed maximum and distinct fresh input values. Use zero, one, many, endpoints and skipped records as evidence. Recover with one counter and a paper trace if the learner cannot explain termination. Output checks and self-reported completion do not establish understanding. The process-based checker and its timeout are supplied infrastructure; exception handling, for/do-while, break and continue remain later material.",
+  "next": "Next in Block 1: open Unit 12, Counted loops with for. Connect the same setup, condition and update to a compact counted-loop form. Keep practising while traces if the execution order is still unclear.",
+  "nextRoute": "for-loops"
+}

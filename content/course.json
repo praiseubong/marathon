@@ -1,0 +1,295 @@
+{
+  "title": "Java Marathon",
+  "edition": "Foundation preview · 01",
+  "version": "2026.11.14",
+  "blocks": [
+    {
+      "number": 1,
+      "title": "Think like a programmer",
+      "description": "Make execution visible. Work with values, decisions, loops and small methods.",
+      "topics": [
+        "Values & execution",
+        "Decisions & loops",
+        "Debugging & methods"
+      ],
+      "hours": [
+        60,
+        42.5,
+        0,
+        15,
+        2.5
+      ],
+      "gate": "Write, trace and debug a small program from a fresh requirement. Explain a change.",
+      "prerequisites": "Basic files, folders and typing; no programming experience."
+    },
+    {
+      "number": 2,
+      "title": "Give your code structure",
+      "description": "Break problems into methods. Reason about arrays, text, references and algorithm costs.",
+      "topics": [
+        "Methods & arrays",
+        "Searching & complexity",
+        "Strings & recursion"
+      ],
+      "hours": [
+        52,
+        50.5,
+        0,
+        15,
+        2.5
+      ],
+      "gate": "Decompose a task; explain mutation versus reassignment; process an array and justify cost.",
+      "prerequisites": "Block 1: variables, scope, decisions, loops, simple methods and tracing."
+    },
+    {
+      "number": 3,
+      "title": "Design with objects",
+      "description": "Build collaborating objects with clear responsibilities, valid state and meaningful tests.",
+      "topics": [
+        "Objects & composition",
+        "Interfaces & contracts",
+        "Exceptions & testing"
+      ],
+      "hours": [
+        58,
+        44.5,
+        0,
+        15,
+        2.5
+      ],
+      "gate": "Build and test collaborating classes; defend responsibilities; implement a changed requirement.",
+      "prerequisites": "Block 2: methods, references, arrays, strings and call-stack reasoning."
+    },
+    {
+      "number": 4,
+      "title": "Build with confidence",
+      "description": "Choose collections, understand representative structures and ship your first application.",
+      "topics": [
+        "Generics & collections",
+        "Data structures",
+        "Persistence & project"
+      ],
+      "hours": [
+        45,
+        32.5,
+        25,
+        15,
+        2.5
+      ],
+      "gate": "Deliver a tested console application with load/save behaviour; explain its collection choices.",
+      "prerequisites": "Block 3: objects, interfaces, equality contracts, exceptions and tests."
+    }
+  ],
+  "units": [
+    {
+      "id": "runtime",
+      "number": "01",
+      "title": "How Java runs",
+      "route": "runtime",
+      "status": "Lesson ready",
+      "description": "Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors."
+    },
+    {
+      "id": "ide",
+      "number": "02",
+      "title": "IntelliJ, compiler errors & the debugger",
+      "route": "ide",
+      "status": "Lesson ready",
+      "description": "Create an IntelliJ project, check run configurations, read errors in the IDE and step through a program."
+    },
+    {
+      "id": "variables",
+      "number": "03",
+      "title": "Variables & assignment",
+      "description": "Start with one quiz score. Learn why variables help and how to read, change and use them.",
+      "route": "lesson",
+      "status": "Complete sample lesson"
+    },
+    {
+      "id": "arithmetic",
+      "number": "04",
+      "title": "Arithmetic & integer division",
+      "description": "Choose a calculation, count full groups and explain leftovers with tested Java programs.",
+      "route": "arithmetic",
+      "status": "Lesson ready"
+    },
+    {
+      "id": "types",
+      "number": "05",
+      "title": "Types, names & conversions",
+      "description": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+      "route": "types",
+      "status": "Lesson ready"
+    },
+    {
+      "id": "input",
+      "number": "06",
+      "title": "Keyboard input",
+      "description": "Prompt, read complete lines, parse whole-number text and rerun a program with new answers.",
+      "route": "input",
+      "status": "Lesson ready"
+    },
+    {
+      "id": "booleans",
+      "number": "07",
+      "title": "Comparisons & boolean expressions",
+      "status": "Lesson ready",
+      "route": "booleans",
+      "description": "Translate rules into comparisons, combine boolean answers, trace short-circuiting and test boundaries."
+    },
+    {
+      "id": "decisions",
+      "number": "08",
+      "title": "Decisions with if/else",
+      "status": "Lesson ready",
+      "route": "decisions",
+      "description": "Choose actions with if/else, trace branches and write ordered advice from input rules."
+    },
+    {
+      "id": "boundaries",
+      "number": "09",
+      "title": "Boundaries & debugging",
+      "status": "Lesson ready",
+      "route": "boundaries",
+      "description": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs."
+    },
+    {
+      "id": "checkpoint",
+      "number": "10",
+      "title": "Your first independent checkpoint",
+      "status": "Checkpoint ready",
+      "route": "checkpoint",
+      "description": "Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence."
+    },
+    {
+      "id": "loops",
+      "number": "11",
+      "title": "Repetition with while",
+      "route": "loops",
+      "status": "Lesson ready",
+      "description": "Trace repeated tests and updates, accumulate values and read a requested number of records."
+    },
+    {
+      "id": "for-loops",
+      "number": "12",
+      "title": "Counted loops with for",
+      "status": "Lesson ready",
+      "description": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+      "route": "for-loops"
+    },
+    {
+      "id": "input-loops",
+      "number": "13",
+      "title": "Input loops and stopping rules",
+      "status": "Lesson ready",
+      "description": "Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.",
+      "route": "input-loops"
+    },
+    {
+      "id": "nested-loops",
+      "number": "14",
+      "title": "Nested loops and loop control",
+      "status": "Lesson ready",
+      "description": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan.",
+      "route": "nested-loops"
+    },
+    {
+      "id": "debugger",
+      "number": "15",
+      "title": "Debugging loops with breakpoints",
+      "status": "Lesson ready",
+      "description": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+      "route": "debugger"
+    },
+    {
+      "id": "methods",
+      "number": "16",
+      "title": "Simple methods and parameters",
+      "status": "Lesson ready",
+      "description": "Trace calls, pass values, return results and write a tested workshop booking using helpers.",
+      "route": "methods"
+    },
+    {
+      "id": "console-integration",
+      "number": "17",
+      "title": "Build a console program with methods",
+      "status": "Lesson ready",
+      "description": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+      "route": "console-integration"
+    },
+    {
+      "id": "git",
+      "number": "18",
+      "title": "Save meaningful versions with Git",
+      "status": "Lesson ready",
+      "description": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+      "route": "git"
+    },
+    {
+      "id": "choices",
+      "number": "19",
+      "title": "Readable updates and menu choices",
+      "status": "Lesson ready",
+      "description": "Trace shorthand, compare switch forms and write an independently tested ticket menu.",
+      "route": "choices"
+    },
+    {
+      "id": "primitive-output",
+      "number": "20",
+      "title": "Primitive details and output reference",
+      "status": "Lesson ready",
+      "description": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
+      "route": "primitive-output"
+    },
+    {
+      "id": "algorithm-practice",
+      "number": "21",
+      "title": "Algorithm design and bounded practice",
+      "status": "Lesson ready",
+      "description": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
+      "route": "algorithm-practice"
+    },
+    {
+      "id": "git-sharing",
+      "number": "22",
+      "title": "Share a repository with Git remotes",
+      "status": "Lesson ready",
+      "description": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+      "route": "git-sharing"
+    },
+    {
+      "id": "block1-gate",
+      "number": "23",
+      "title": "Block 1 independent gate and recovery",
+      "status": "Assessment ready",
+      "description": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
+      "route": "block1-gate"
+    }
+  ],
+  "later": [
+    {
+      "title": "Modern Java & data",
+      "topics": "Functional Java, standard APIs, SQL, JDBC, HTTP and application design."
+    },
+    {
+      "title": "Backend & delivery",
+      "topics": "Spring, persistence, security, testing, deployment and operational debugging."
+    },
+    {
+      "title": "Professional practice",
+      "topics": "Unfamiliar codebases, collaboration, problem solving, technical communication and interviews."
+    }
+  ],
+  "extensions": [
+    "Full JavaFX application",
+    "Second enterprise implementation with Jakarta EE",
+    "Deeper reactive programming"
+  ],
+  "hourLabels": [
+    "Teaching & guided practice",
+    "Problem solving & DSA",
+    "Graded project",
+    "Questions & retrieval",
+    "Observed assessment"
+  ]
+}

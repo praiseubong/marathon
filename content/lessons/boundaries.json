@@ -1,0 +1,642 @@
+{
+  "id": "boundaries",
+  "number": "09",
+  "title": "Boundaries & debugging",
+  "subtitle": "Choose tests that reveal mistakes, explain the cause, and verify the repair.",
+  "introduction": "A program can compile, run and produce a plausible answer while breaking its requirement. Your next skill is to challenge that answer deliberately. Write what should happen, choose a revealing input, trace the first disagreement and repair the cause.",
+  "pdf": "boundaries-and-debugging.pdf",
+  "previous": {
+    "route": "decisions",
+    "label": "Decisions with if/else"
+  },
+  "prerequisites": [
+    "Trace if/else, ordered chains and independent if statements.",
+    "Evaluate inclusive limits, &&, || and !.",
+    "Read input, compile successfully and run the intended Java class."
+  ],
+  "readiness": "A rule accepts 1 through 4 inclusive. Should 0, 1, 4 and 5 pass? The answers are no, yes, yes and no. Explain each endpoint, then revisit Unit 07 or 08 if needed.",
+  "outcomes": [
+    "Derive expected output from a written requirement before running code.",
+    "Choose representative cases and values below, at and above boundaries.",
+    "Isolate a failed condition while keeping other inputs valid.",
+    "Reproduce, trace and repair a fault with a small justified change.",
+    "Rerun earlier tests and explain what a passing test set does and does not show."
+  ],
+  "studyAdvice": "Use four study parts: steps 1-3 design tests; 4-6 reproduce, trace and repair a guided bug; 7-8 diagnose the environment and repair a fresh program; 9-10 record evidence and revisit. Several files are deliberately faulty and clearly labelled. Attempt a repair before opening the reference. No loops, custom test framework or debugger setup are required for this unit.",
+  "explanationPrompt": "Which input exposed each defect? Identify the first wrong condition or calculation, justify the correction, and list the cases you reran.",
+  "pdfAnswerBreakBefore": [
+    "boundaries-trace"
+  ],
+  "pdfBreakBeforeTeacher": true,
+  "labCases": [
+    {
+      "value": -1,
+      "expected": "Enter zero or more pages",
+      "initial": true
+    },
+    {
+      "value": 0,
+      "expected": "Keep reading"
+    },
+    {
+      "value": 5,
+      "expected": "Keep reading",
+      "initial": true
+    },
+    {
+      "value": 9,
+      "expected": "Keep reading"
+    },
+    {
+      "value": 10,
+      "expected": "Target met"
+    },
+    {
+      "value": 11,
+      "expected": "Target met"
+    },
+    {
+      "value": 15,
+      "expected": "Target met",
+      "initial": true
+    },
+    {
+      "value": 19,
+      "expected": "Target met"
+    },
+    {
+      "value": 20,
+      "expected": "Stretch target met"
+    },
+    {
+      "value": 21,
+      "expected": "Stretch target met"
+    },
+    {
+      "value": 25,
+      "expected": "Stretch target met",
+      "initial": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "boundaries-purpose",
+      "shortTitle": "Start with the rule",
+      "title": "Write the expected result before looking at the actual one",
+      "goal": "Keep the requirement independent of the program being tested.",
+      "paragraphs": [
+        "Testing compares an observed result with the result the requirement calls for. Debugging investigates why they differ and repairs the cause. You need an expected result before a passing or failing result means anything.",
+        "Do not copy the faulty program's output into your expected-answer table. Work from the requirement. For the reading advice: negative counts need correction, 0-9 means Keep reading, 10-19 means Target met, and 20 or more means Stretch target met."
+      ],
+      "table": {
+        "headers": [
+          "Record",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Requirement",
+            "At least 10 pages earns Target met unless the stretch target applies."
+          ],
+          [
+            "Input",
+            "One line containing 10."
+          ],
+          [
+            "Expected selected message",
+            "Target met."
+          ],
+          [
+            "Actual selected message",
+            "Record what the program really prints after running."
+          ],
+          [
+            "Comparison",
+            "A different message is evidence of a defect or a misunderstood requirement."
+          ]
+        ]
+      },
+      "after": [
+        "In the reading examples, the complete output also includes Pages read: and Check finished. Record those lines when checking the whole program; some tables here focus only on the selected message.",
+        "If the wording is ambiguous, resolve it before changing the code. For example, 'at least 10' includes 10, while 'more than 10' excludes it. A test cannot decide which policy the author intended without a clear requirement."
+      ],
+      "question": {
+        "prompt": "Where should an expected result come from?",
+        "options": [
+          "The output of the program you suspect is faulty",
+          "The written requirement, interpreted for that input",
+          "Whichever result is easiest to produce"
+        ],
+        "answer": 1,
+        "feedback": [
+          "That would repeat the program's mistake in your test expectation.",
+          "Correct. The expectation must be independent of the implementation being checked.",
+          "Convenience does not determine whether the program meets its requirement."
+        ]
+      },
+      "takeaway": "Requirement first, expected result second, actual run third."
+    },
+    {
+      "id": "boundaries-partitions",
+      "shortTitle": "Cover useful cases",
+      "title": "Test the regions and the places where the answer changes",
+      "goal": "Select representative inputs and boundary neighbours deliberately.",
+      "paragraphs": [
+        "A group of inputs expected to behave similarly is an input class, sometimes called a partition. Reading advice has an invalid negative class and three valid result classes. Testing one value from each is a useful start.",
+        "A boundary is where the result can change. For whole-number counts, test just below, exactly at and just above each relevant threshold. At 10, use 9, 10 and 11. At 20, use 19, 20 and 21. Around the non-negative limit, use -1, 0 and 1."
+      ],
+      "table": {
+        "headers": [
+          "Purpose",
+          "Inputs",
+          "Expected messages"
+        ],
+        "rows": [
+          [
+            "Representative class tests",
+            "-1, 5, 15, 25",
+            "Correction, Keep reading, Target met, Stretch target met."
+          ],
+          [
+            "Normal target boundary",
+            "9, 10, 11",
+            "Keep reading, Target met, Target met."
+          ],
+          [
+            "Stretch boundary",
+            "19, 20, 21",
+            "Target met, Stretch target met, Stretch target met."
+          ],
+          [
+            "Validity boundary",
+            "-1, 0, 1",
+            "Correction, Keep reading, Keep reading."
+          ]
+        ]
+      },
+      "after": [
+        "A few carefully chosen inputs often reveal more than repeatedly running 15. Remove duplicate cases from your written test list if the same input serves several purposes, but keep a note of the purpose it serves.",
+        "Passing through every branch is not the same as testing every boundary. The four representative values can all pass even if an incorrect > 10 comparison rejects exactly 10. The guided faulty program demonstrates this shortly."
+      ],
+      "question": {
+        "prompt": "Which set directly checks whether the threshold 10 is inclusive?",
+        "options": [
+          "100, 200, 300",
+          "15, 16, 17",
+          "9, 10, 11"
+        ],
+        "answer": 2,
+        "feedback": [
+          "These values are far above the boundary, so > and >= may agree on all of them.",
+          "These middle values do not test the endpoint itself.",
+          "Correct. The exact endpoint distinguishes > from >=; its neighbours check the surrounding behaviour."
+        ]
+      },
+      "takeaway": "Test representative regions and exact boundaries; one does not replace the other."
+    },
+    {
+      "id": "boundaries-isolate",
+      "shortTitle": "Isolate one rule",
+      "title": "Keep other requirements satisfied while testing one condition",
+      "goal": "Avoid letting an earlier failure hide the condition you intended to test.",
+      "paragraphs": [
+        "When several rules are combined, choose inputs that expose one rule at a time. In Unit 08, invalid parcel weight has priority over unsupported destination. A bad weight can therefore prevent the destination branch from being reached.",
+        "To test the destination rule, hold the weight at a valid value such as 500. To test the maximum weight, use an accepted destination such as local. Then add a separate case where both rules fail to verify priority."
+      ],
+      "table": {
+        "headers": [
+          "Input: weight; destination",
+          "Purpose",
+          "Expected selected message"
+        ],
+        "rows": [
+          [
+            "500; local",
+            "A valid baseline",
+            "Ready to send"
+          ],
+          [
+            "2001; local",
+            "Isolate upper-weight failure",
+            "Check the weight"
+          ],
+          [
+            "500; far",
+            "Isolate destination failure",
+            "Destination unavailable"
+          ],
+          [
+            "-1; far",
+            "Check failure priority",
+            "Check the weight"
+          ]
+        ]
+      },
+      "after": [
+        "The both-invalid case is valuable, but it cannot replace the isolated destination test. It tells you which failure wins, not whether the destination response works when reached.",
+        "For one experiment, vary one relevant input or one source statement while holding the rest steady. Once you understand those individual effects, include combinations and priority cases in the complete test set."
+      ],
+      "question": {
+        "prompt": "Why is -1/far insufficient for testing the destination-unavailable branch?",
+        "options": [
+          "The earlier invalid-weight branch wins and skips it",
+          "far is accepted text",
+          "Negative numbers cannot be parsed"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Use a valid weight with far to reach the destination branch, then test both failures separately for priority.",
+          "far is unsupported by this requirement.",
+          "-1 is valid int text. It fails the task rule after parsing."
+        ]
+      },
+      "takeaway": "Reach the rule you intend to test; test competing failures separately."
+    },
+    {
+      "id": "boundaries-reproduce",
+      "shortTitle": "Reproduce a failure",
+      "title": "Run an intentionally faulty program with a revealing input",
+      "goal": "Record a reproducible mismatch using the exact source, input and output.",
+      "paragraphs": [
+        "ReadingBoundaryBug is deliberately faulty. Its intended behaviour is the same reading-advice requirement from step 1. Before running it, write the expected message for 10 pages. Then inspect the actual result without editing anything yet.",
+        "The shorter input statement still performs familiar operations: nextLine reads text, trim removes surrounding whitespace, parseInt converts it, and assignment stores the int. Omitting the intermediate text variable does not change those steps."
+      ],
+      "source": "examples/ReadingBoundaryBug.java",
+      "pdfBreakBeforeAfter": "Record the smallest useful failing run",
+      "after": [
+        "In the downloaded examples folder, run javac ReadingBoundaryBug.java, confirm compilation succeeded, then java ReadingBoundaryBug. Type 10 and press Enter. Expected full output: Pages read:, Target met, Check finished. Actual full output: Pages read:, Keep reading, Check finished. Each item is on its own line; typed input is separate from program output.",
+        "Record the file name, input line and both outputs in practice/DebuggingNotes.md or your notebook. This is a reproducible failing case: someone else can run the same program with the same input and observe the mismatch.",
+        "Try -1, 5, 15 and 25. Each intended result class is exercised and those four cases match, yet 10 still fails. A test set can miss a defect even when it reaches every branch."
+      ],
+      "question": {
+        "prompt": "What is the next useful step after reproducing the mismatch at 10?",
+        "options": [
+          "Change several comparisons until this input passes",
+          "Trace the conditions using the stored value 10",
+          "Change the expected result to Keep reading"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Changing several things hides which one caused the defect and can introduce new faults.",
+          "Correct. Find the first point where the code disagrees with the requirement before editing.",
+          "The requirement includes exactly 10. The observed faulty output must not redefine it."
+        ]
+      },
+      "takeaway": "Make a failure repeatable before trying to fix it."
+    },
+    {
+      "id": "boundaries-trace",
+      "shortTitle": "Locate the cause",
+      "title": "Find the first wrong condition, not just the final wrong message",
+      "goal": "Use a concrete value to justify one precise correction.",
+      "paragraphs": [
+        "Trace the faulty chain with pagesRead equal to 10. The invalid-input test is false. The stretch-target test is false. The normal-target test is also false because 10 is not greater than 10. That third test is the first disagreement with the requirement: 'at least 10' should accept the value.",
+        "The final else is doing what the preceding conditions told it to do. Changing its message to Target met would hide this failing case while breaking smaller counts such as 9. Repair the comparison that selected the wrong route."
+      ],
+      "table": {
+        "headers": [
+          "Condition at pagesRead = 10",
+          "Faulty result",
+          "What the requirement needs"
+        ],
+        "rows": [
+          [
+            "pagesRead < 0",
+            "false",
+            "false"
+          ],
+          [
+            "pagesRead >= 20",
+            "false",
+            "false"
+          ],
+          [
+            "pagesRead > 10",
+            "false",
+            "true for the normal target"
+          ]
+        ]
+      },
+      "code": "int pagesRead = 10;\nSystem.out.println(pagesRead < 0);\nSystem.out.println(pagesRead >= 20);\nSystem.out.println(pagesRead > 10);",
+      "after": [
+        "These temporary diagnostic prints evaluate the comparisons separately and produce false, false, false. At this particular input the original chain also reaches all three conditions. For a different input, a chain may skip later comparisons; do not confuse the diagnostic experiment with the original execution order.",
+        "The justified repair changes the normal-target comparison from > 10 to >= 10. Keep the other conditions and messages unchanged. Recompile, rerun 10, then run neighbouring and earlier cases.",
+        "If temporary prints are added to a program, keep them clearly labelled and remove them before comparing its required final output. Diagnostics help you investigate; they are not automatically part of the application's output contract."
+      ],
+      "question": {
+        "prompt": "Why would changing the final else message be a poor repair?",
+        "options": [
+          "It would also change valid low-count results such as 9",
+          "Java does not allow text in else",
+          "The normal comparison is never reached"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. It treats the symptom while breaking another required case. The incorrect normal-target comparison is the cause.",
+          "Printing text in else is valid; the problem is whether the message matches the requirement.",
+          "At 10, the normal comparison is reached and produces the wrong boolean answer."
+        ]
+      },
+      "takeaway": "Trace the first disagreement and make a change justified by the requirement."
+    },
+    {
+      "id": "boundaries-regression",
+      "shortTitle": "Retest the repair",
+      "title": "Keep earlier cases so a repair cannot quietly break them",
+      "goal": "Distinguish fixing one example from preserving the required behaviour across a test set.",
+      "paragraphs": [
+        "Rerunning previous tests after a change is regression testing. It checks that behaviour which was correct has stayed correct. First rerun the failing 10-page case, then 9 and 11, then the other validity and stretch-target cases.",
+        "ReadingBoundaryFixed contains the reference correction. Attempt your own edit first. Compile it with javac ReadingBoundaryFixed.java and run java ReadingBoundaryFixed for the same inputs. Both the buggy and fixed class names remain available so you can compare versions deliberately."
+      ],
+      "table": {
+        "headers": [
+          "Page count",
+          "Expected message",
+          "Why keep it?"
+        ],
+        "rows": [
+          [
+            "-1",
+            "Enter zero or more pages",
+            "Protect invalid-input handling."
+          ],
+          [
+            "0 and 9",
+            "Keep reading",
+            "Protect lower valid results."
+          ],
+          [
+            "10 and 11",
+            "Target met",
+            "Verify the repair and its neighbour."
+          ],
+          [
+            "19",
+            "Target met",
+            "Protect the top of the normal range."
+          ],
+          [
+            "20 and 21",
+            "Stretch target met",
+            "Protect the stretch boundary."
+          ]
+        ]
+      },
+      "after": [
+        "The model begins with four representative cases that the faulty program passes. Run them, then include 10 and run again. The extra case reveals the defect. Switch to the repaired version and rerun the same cases before expanding the set.",
+        "The model compares selected messages only; both Java files also print the Pages read: prompt and Check finished. It uses a small fixed set of cases and is not a Java runner. Run the downloaded files for real execution.",
+        "A matching selected set is evidence about those cases. It does not prove that every possible input works or that the student understands the repair. Explain the changed condition and try a fresh requirement."
+      ],
+      "lab": "test-matrix",
+      "labPaper": "Create columns for input, expected message, buggy message and repaired message. Start with -1, 5, 15 and 25: both versions match all four. Add 10: the buggy version says Keep reading while the repaired version says Target met. Add 0, 9, 11, 19, 20 and 21 and compare again. Keep expected results tied to the requirement.",
+      "question": {
+        "prompt": "After repairing the 10-page case, why rerun 9 and 20?",
+        "options": [
+          "A change could accidentally damage neighbouring or other required behaviour",
+          "Tests only work when repeated exactly twice",
+          "Passing 10 guarantees both already work"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Retain earlier cases so the fix is checked alongside behaviour that must stay correct.",
+          "The number of repetitions is not the reason. The chosen cases exercise different requirements.",
+          "One successful input does not establish the result for a different input."
+        ]
+      },
+      "takeaway": "Keep the failing case and earlier correct cases in the test set after a repair."
+    },
+    {
+      "id": "boundaries-environment",
+      "shortTitle": "Check what ran",
+      "title": "Separate source, build, input and logic problems",
+      "goal": "Choose the next diagnostic action from the observed failure stage.",
+      "paragraphs": [
+        "If an edit appears to make no difference, first confirm that you saved the intended file, compiled it successfully and ran the matching class from the expected folder. With two example versions, java ReadingBoundaryBug and java ReadingBoundaryFixed run different classes.",
+        "A failed javac command can leave an older .class file in place. A later java command may then run that older compiled version. A run after a compilation failure is not evidence that the latest source works."
+      ],
+      "table": {
+        "headers": [
+          "Observation",
+          "First investigation"
+        ],
+        "rows": [
+          [
+            "Compiler error",
+            "Read the first relevant diagnostic; fix source and compile successfully."
+          ],
+          [
+            "NumberFormatException",
+            "Inspect the supplied numeric text and where parsing happens."
+          ],
+          [
+            "NoSuchElementException",
+            "Check whether all required input lines were supplied."
+          ],
+          [
+            "Wrong message with valid input",
+            "Trace actual values and the conditions in order."
+          ],
+          [
+            "Old message after an edit",
+            "Check saved file, successful compilation, folder and class name."
+          ]
+        ]
+      },
+      "after": [
+        "The booking and reading programs still expect whole-number text. Decisions on parsed values cannot repair malformed text that failed earlier. Record the exact error rather than replacing every failure with the label 'my if is wrong'.",
+        "Write a useful help request: file and folder, run command, input lines, expected output, actual output or exact error, and what you already checked. This makes occasional teacher support much more effective."
+      ],
+      "question": {
+        "prompt": "javac reported an error, but java still produced output. What can you conclude?",
+        "options": [
+          "The latest source must have compiled",
+          "The run may be using an older class; first obtain a successful compilation",
+          "Compiler errors are safe to ignore"
+        ],
+        "answer": 1,
+        "feedback": [
+          "A running old class does not prove that the current source compiled.",
+          "Correct. Verify the saved file, folder and successful build before trusting that run as evidence of your edit.",
+          "A compiler error means the requested compilation did not succeed."
+        ]
+      },
+      "takeaway": "Verify what was saved, compiled, run and supplied before blaming a condition."
+    },
+    {
+      "id": "boundaries-build",
+      "shortTitle": "Repair a fresh program",
+      "title": "Find three defects in workshop booking",
+      "goal": "Design revealing tests, repair causes and preserve the booking contract.",
+      "paragraphs": [
+        "WorkshopBooking is a deliberately faulty starter. Availability must be a non-negative int. A request must be from 1 through 4 seats inclusive and must not exceed availability. Exact availability is enough to book. On success print Booked and the remaining seat count on separate lines.",
+        "Use this priority: negative availability prints Check availability; otherwise an out-of-range request prints Check request; otherwise an excessive request prints Not enough seats; otherwise book. Print Check finished once after the choice. For an error case, do not print a remaining count.",
+        "Open practice/WorkshopBooking.java. It already reads Seats available: and Seats requested: as two whole-number lines and contains three logical defects. Preserve the prompt text and output contract. Before editing, write expected results for the table below and record at least one mismatch. Repair one cause at a time."
+      ],
+      "source": "practice/WorkshopBooking.java",
+      "pdfBreakBeforeTable": "Choose cases that expose one booking rule at a time",
+      "table": {
+        "headers": [
+          "Available; requested",
+          "Expected result before Check finished",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "6; 0",
+            "Check request",
+            "Below request minimum."
+          ],
+          [
+            "6; 1",
+            "Booked; 5",
+            "Minimum request and subtraction."
+          ],
+          [
+            "6; 4",
+            "Booked; 2",
+            "Maximum request."
+          ],
+          [
+            "6; 5",
+            "Check request",
+            "Above request maximum."
+          ],
+          [
+            "1; 2",
+            "Not enough seats",
+            "Request exceeds availability."
+          ],
+          [
+            "2; 2",
+            "Booked; 0",
+            "Exact availability is accepted."
+          ],
+          [
+            "3; 2",
+            "Booked; 1",
+            "One more seat than needed."
+          ],
+          [
+            "-1; 1",
+            "Check availability",
+            "Invalid availability."
+          ],
+          [
+            "0; 1",
+            "Not enough seats",
+            "Valid availability, insufficient seats."
+          ],
+          [
+            "1; 1",
+            "Booked; 0",
+            "Single-seat exact fit."
+          ],
+          [
+            "-1; 0",
+            "Check availability",
+            "Both invalid; availability wins."
+          ],
+          [
+            "0; 0",
+            "Check request",
+            "Request validation before capacity."
+          ]
+        ]
+      },
+      "pdfBreakBeforeAfter": "Run, repair and retain the test cases",
+      "after": [
+        "In practice, run javac WorkshopBooking.java CheckWorkshopBooking.java, then java WorkshopBooking. Type each row as two separate lines at the prompts; the semicolon separates answers and must not be typed. The starter compiles, but compilation alone does not show that its decisions or calculation are correct.",
+        "After recording your own failing case, run java CheckWorkshopBooking. It supplies twelve input pairs automatically and reports the first mismatch. Do not type into it. A complete match exits with status 0; a mismatch exits with status 1. Its arrays, loop and stream handling are supplied test infrastructure.",
+        "After every change, compile successfully and rerun the failing input. Once it matches, keep that case and run the checker again. A later mismatch may reveal a separate defect. Do not change the checker expectations to match faulty output.",
+        "Before opening the reference, explain which wrong condition, which wrong boundary and which wrong calculation caused the failures you saw. Write each repair down in practice/DebuggingNotes.md."
+      ],
+      "hints": [
+        "A request cannot be below 1 and above 4 at the same time. How do you express either invalid range instead? Test requests 0 and 5 with availability 6.",
+        "At 2 available and 2 requested, booking should succeed. The insufficient-seats condition must reject only a request that is greater than availability.",
+        "After booking, seatsRemaining is availability minus the accepted request. Test 6/1, 6/4 and an exact fit, then rerun the earlier invalid cases."
+      ],
+      "reference": "solutions/WorkshopBooking.java",
+      "referenceNote": "The corrections are || for the two invalid-request alternatives, > for insufficient capacity, and subtraction for remaining seats. Other inputs and output wording stay the same. Each correction should be explained through a failing case. Compile the same-named reference in its own folder.",
+      "takeaway": "Use counterexamples to justify each repair, then keep those cases as regression tests."
+    },
+    {
+      "id": "boundaries-evidence",
+      "shortTitle": "Explain and change it",
+      "title": "Leave a useful debugging record and test a new limit",
+      "goal": "Demonstrate ownership through evidence and a changed requirement.",
+      "paragraphs": [
+        "A useful repair note says more than 'fixed the if'. Write down the requirement, the exact input, the expected and actual outputs, the first wrong statement, why it was wrong, your correction and your retest. Also note any help you used, so you can see later which repairs you managed on your own.",
+        "Now close the reference and change the maximum request to 6 seats. Write fresh expectations before editing: 8 available with 5 requested books 3 remaining; 6 with 6 books 0; 8 with 7 gives Check request. Also keep 6/0 invalid and 4/4 as a successful exact fit."
+      ],
+      "table": {
+        "headers": [
+          "Evidence",
+          "What it demonstrates"
+        ],
+        "rows": [
+          [
+            "A reproducible mismatch",
+            "The original requirement was violated for a concrete input."
+          ],
+          [
+            "A trace and justified edit",
+            "The learner understands the cause."
+          ],
+          [
+            "Rerun failing and earlier cases",
+            "The repair works for those cases without observed regression."
+          ],
+          [
+            "Fresh limit and new predictions",
+            "The learner can adapt the reasoning beyond the original answer."
+          ]
+        ]
+      },
+      "after": [
+        "Recompile after changing the limit. The supplied checker still targets the original maximum of 4; do not use it as the authority for the new rule. Record your new expected results separately and restore the original rule before using the original checker again.",
+        "Keep an exact-fit case and the priority cases in the new set. Changing the request maximum should not change which failure wins or how remaining seats are calculated. A smaller, purposeful set is easier to explain than a long list of unexplained runs."
+      ],
+      "question": {
+        "prompt": "Why should you not use the original checker to validate the new maximum-6 rule?",
+        "options": [
+          "A checker automatically knows the new requirement",
+          "The checker still encodes the original maximum of 4",
+          "The new rule is impossible to implement"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Changing application code does not update a checker's stored expectations.",
+          "Correct. Use a new expectation for the changed requirement and keep the original checker for the original rule.",
+          "The new rule is valid; its tests must reflect the new requirement."
+        ]
+      },
+      "takeaway": "Keep code, requirements and expected results aligned, and explain the evidence for a repair."
+    },
+    {
+      "id": "boundaries-review",
+      "shortTitle": "Trace & revisit",
+      "title": "Distinguish a passing middle value from a correct boundary",
+      "goal": "Predict a boundary mismatch and propose another revealing case.",
+      "paragraphs": [
+        "The rule accepts 1 through 4 inclusive. Predict the two outputs at requested equal to 4. Explain why an earlier test with requested equal to 2 would not expose either endpoint error in the first expression.",
+        "Revisit after 1, 7 and 30 calendar days. Use a fresh accepted range such as 2 through 6, write expected results first, and identify tests that distinguish strict and inclusive comparisons."
+      ],
+      "code": "int requested = 4;\nboolean original = requested > 1 && requested < 4;\nboolean corrected = requested >= 1 && requested <= 4;\nSystem.out.println(original);\nSystem.out.println(corrected);",
+      "takeaway": "A passing middle value cannot tell you whether either endpoint is correct."
+    }
+  ],
+  "review": {
+    "answer": "false,true",
+    "label": "Enter the two boolean outputs, separated by a comma",
+    "explanation": "The outputs are false and true. The original expression excludes 4; the corrected expression includes it. Both accept 2, so a middle-value test misses the defect. Testing 1 reveals the other excluded endpoint.",
+    "incorrect": "Substitute 4 into each comparison. The first upper test is 4 < 4; the second is 4 <= 4. Combine each pair with &&."
+  },
+  "completionChecks": [
+    "I recorded failing inputs and causes before revealing the booking reference.",
+    "I repaired the starter and reran boundary, ordinary, invalid and priority cases.",
+    "I explained the fresh maximum-6 requirement and wrote new expectations before editing."
+  ],
+  "teacherNote": "Ask for a concrete failing input, the first wrong statement and the reason for each of the three repairs. Give the maximum-6 change and ask for predictions at requests 5, 6 and 7 with enough availability, plus an exact-fit and a both-invalid case. Ask why reaching every branch or passing a middle value does not establish endpoint correctness. If reasoning is weak, recover with one input, one rule and a two-column expected/actual table. Record assistance and revisit a fresh range after a delay. Test results alone do not establish understanding; the supplied checker infrastructure is not student-assessed code.",
+  "next": "Next in Block 1: Your first independent checkpoint is ready. Open Unit 10 to read unfamiliar code, write a small program, diagnose a bug and plan recovery.",
+  "nextRoute": "checkpoint"
+}

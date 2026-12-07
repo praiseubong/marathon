@@ -1,0 +1,515 @@
+{
+  "id": "decisions",
+  "number": "08",
+  "title": "Decisions with if/else",
+  "subtitle": "Use a true-or-false answer to choose which instructions run.",
+  "introduction": "Your parcel checker can report false, but the person using it still needs to know what to do. A decision lets the program choose a useful message or action. Start with one condition and follow the exact path Java takes before writing a longer choice.",
+  "pdf": "decisions-with-if-else.pdf",
+  "previous": {
+    "route": "booleans",
+    "label": "Comparisons and booleans"
+  },
+  "prerequisites": [
+    "Evaluate numeric comparisons and &&, || and !.",
+    "Explain stored boolean values, = versus ==, and String.equals.",
+    "Read input lines and parse a whole-number count."
+  ],
+  "readiness": "For pagesRead equal to 9, pagesRead >= 10 is false. For 10 it is true. Can you explain the boundary without running Java? Revisit Unit 07 if this is unclear.",
+  "outcomes": [
+    "Trace an if, an if/else and an ordered else-if chain.",
+    "Distinguish one exclusive choice from separate independent checks.",
+    "Use braces and scope correctly, and assign a result on every needed path.",
+    "Turn input rules into useful messages with explicit priority.",
+    "Test every branch and a fresh requirement change."
+  ],
+  "studyAdvice": "Use four study parts: steps 1-3 choose and trace two paths; 4-5 store a result and extend the choice; 6-8 distinguish structures, diagnose and run; 9-10 build and revisit. Take breaks between parts. These programs run once per launch. Repeated prompting needs loops, and malformed numeric text still needs exception handling later.",
+  "explanationPrompt": "Which condition is checked first, which branch runs, which statements are skipped, and what runs after the choice? Explain an input where two rules fail.",
+  "pdfAnswerBreakBefore": [
+    "decisions-independent"
+  ],
+  "steps": [
+    {
+      "id": "decisions-if",
+      "shortTitle": "Choose an action",
+      "title": "Run a block only when its condition is true",
+      "goal": "Separate evaluating a condition from executing its body.",
+      "paragraphs": [
+        "A condition is a boolean expression used to decide what happens next. The keyword if checks the expression in parentheses. If the answer is true, Java runs the statements between the following braces. If it is false, Java skips that block.",
+        "A block is a group of statements enclosed by { and }. Indent its statements four spaces so the structure is easy to read. The braces define the block; indentation helps people see it."
+      ],
+      "code": "int pagesRead = 10;\nif (pagesRead >= 10) {\n    System.out.println(\"Target met\");\n}\nSystem.out.println(\"Check finished\");",
+      "table": {
+        "headers": [
+          "Current pagesRead",
+          "Condition",
+          "Printed lines in order"
+        ],
+        "rows": [
+          [
+            "10",
+            "true",
+            "Target met; Check finished"
+          ],
+          [
+            "9",
+            "false",
+            "Check finished only"
+          ]
+        ]
+      },
+      "after": [
+        "The last println is outside the braces, so it runs after the choice in both cases. A false condition does not end the whole program. It only skips the controlled block.",
+        "The condition itself does not print true or false. Printing and choosing are different actions. These fragments go inside main in a temporary Snippet.java, using the class/main wrapper from earlier lessons. Change 10 to 9, predict, then compile and run both versions."
+      ],
+      "question": {
+        "prompt": "With pagesRead equal to 9, which line prints?",
+        "options": [
+          "Target met only",
+          "Check finished only",
+          "Nothing; false ends the program"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The target condition is false, so that println is skipped.",
+          "Correct. The if body is skipped, but the statement after it still runs.",
+          "A false if condition skips its body. It does not stop this program."
+        ]
+      },
+      "takeaway": "Evaluate the condition, run or skip its block, then continue after the block."
+    },
+    {
+      "id": "decisions-else",
+      "shortTitle": "Choose the alternative",
+      "title": "Give the false case its own action",
+      "goal": "Read a complete if/else program and identify its common continuation.",
+      "paragraphs": [
+        "Use else for the alternative when the if condition is false. It has no separate condition. For one execution of this if/else, Java chooses one body: the if body when true, or the else body when false.",
+        "This first reading decision expects a non-negative whole-number page count. It asks for the count and chooses a message. Step 8 adds a separate response for negative counts."
+      ],
+      "source": "examples/ReadingDecision.java",
+      "pdfBreakBeforeAfter": "Read the choice and run both paths",
+      "after": [
+        "Read if (pagesRead >= 10) as 'if at least ten pages were read'. Read else as 'otherwise'. The closing brace before else ends the first body; the opening brace after else begins the alternative body.",
+        "In the downloaded examples folder, run javac ReadingDecision.java, then java ReadingDecision. At Pages read:, type 10 and press Enter. It prints Target met and then Check finished. Run the same compiled program again with 9: it prints Keep reading and then Check finished.",
+        "Use braces around both bodies even when each contains only one statement. Do not put a semicolon after if (...) or after else. The println statements inside the bodies end with semicolons.",
+        "The final Check finished line belongs after the entire if/else. It is not part of either branch. Testing only 10 would miss mistakes in the alternative path, so predict and run both 9 and 10."
+      ],
+      "question": {
+        "prompt": "When pagesRead is 10, what happens to the else body?",
+        "options": [
+          "It runs after the if body",
+          "It is skipped because the if condition is true",
+          "Its own condition is checked again"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The bodies are alternatives in one choice; they do not both run.",
+          "Correct. The true condition selects the if body and skips the else body.",
+          "else has no condition of its own. It handles a false result from its if."
+        ]
+      },
+      "takeaway": "An if/else selects one alternative, then execution continues after the entire choice."
+    },
+    {
+      "id": "decisions-trace",
+      "shortTitle": "Trace the selected path",
+      "title": "Follow a run one action at a time",
+      "goal": "Distinguish a selected branch from a statement that has already executed.",
+      "paragraphs": [
+        "Before running, make three predictions: the condition's answer, the message that will print, and the next statement outside the choice. A code trace records execution in order instead of guessing from the indentation.",
+        "The model starts after ReadingDecision has read pagesRead. It leaves out the input prompt so you can focus on the decision. Start a run, then advance one action at a time: evaluate, execute the selected message, and continue."
+      ],
+      "table": {
+        "headers": [
+          "Action",
+          "With 9 pages",
+          "With 10 pages"
+        ],
+        "rows": [
+          [
+            "Evaluate pagesRead >= 10",
+            "false; select else",
+            "true; select if"
+          ],
+          [
+            "Execute selected body",
+            "Print Keep reading",
+            "Print Target met"
+          ],
+          [
+            "Continue after if/else",
+            "Print Check finished",
+            "Print Check finished"
+          ]
+        ]
+      },
+      "after": [
+        "A branch marked selected has not printed yet. Advance again to execute its statement. The other body remains skipped. Starting another run clears the old output and takes a new snapshot of the page count.",
+        "Editing the count while a trace is running does not change that run's stored pagesRead. Start a new run to use the edited value. Try 0, 9, 10 and 20 and explain both paths without relying on the model."
+      ],
+      "lab": "branches",
+      "labPaper": "For pagesRead values 9 and 10, draw three rows: condition evaluation, chosen println, final println. Mark the unused body skipped. At the condition row there is no new output yet. For 9, the later rows print Keep reading and Check finished; for 10 they print Target met and Check finished.",
+      "question": {
+        "prompt": "The condition was just evaluated as false. Has Keep reading already printed?",
+        "options": [
+          "Yes, evaluating the condition also prints the message",
+          "No, the else statement still needs to execute",
+          "No, the final statement runs before either branch"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Evaluation selects a path. The println on that path is a separate action.",
+          "Correct. Selection and execution are different steps in the trace.",
+          "The selected body runs before the statement after the choice."
+        ]
+      },
+      "takeaway": "Trace evaluation, selected statements and the common continuation in their actual order."
+    },
+    {
+      "id": "decisions-values",
+      "shortTitle": "Keep the result",
+      "title": "Assign a value that is needed after the choice",
+      "goal": "Use block scope and assign a local variable on every path before reading it.",
+      "paragraphs": [
+        "Sometimes a decision should choose a value for later code to use. Declare that variable before the if/else, assign it inside either body, then read it after the choice.",
+        "Scope is the part of the code where a declared name can be used. A local variable declared inside a branch's braces is available from its declaration to the end of that block; it cannot be read after that block closes."
+      ],
+      "code": "int pagesRead = 9;\nString message;\nif (pagesRead >= 10) {\n    message = \"Target met\";\n} else {\n    message = \"Keep reading\";\n}\nSystem.out.println(message);",
+      "table": {
+        "headers": [
+          "Code choice",
+          "Can the later println read message?"
+        ],
+        "rows": [
+          [
+            "Declare before; assign in both bodies",
+            "Yes. Each possible path supplies a value."
+          ],
+          [
+            "Declare message inside a body",
+            "No. That name is outside its scope after the body."
+          ],
+          [
+            "Declare before; assign only in if",
+            "Not unless another assignment guarantees a value on the false path."
+          ]
+        ]
+      },
+      "after": [
+        "This code prints Keep reading. Change pagesRead to 10 and it prints Target met. String message; declares a name and type without a value. Java can see that either branch assigns it before the println.",
+        "Inside each branch use message = ..., not String message = ... again. The variable already exists. Adding a second declaration does not update it and may produce a duplicate-declaration error.",
+        "If you remove the else assignment, Java rejects a later read when it cannot prove message was assigned. Do not add a meaningless default just to silence that diagnostic. Decide what the false path should mean and implement it."
+      ],
+      "question": {
+        "prompt": "Why is message declared before the if/else in this example?",
+        "options": [
+          "So the code after the choice can use that same variable",
+          "So it automatically starts as empty text",
+          "Because variables cannot be declared in blocks"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. The surrounding scope includes both branches and the later println.",
+          "A local String without an initializer is not automatically usable as empty text.",
+          "Variables can be declared in blocks, but their names are then limited to those scopes."
+        ]
+      },
+      "takeaway": "Declare a result where it will be used, and provide a meaningful value on every required path."
+    },
+    {
+      "id": "decisions-chain",
+      "shortTitle": "Choose among three",
+      "title": "Put overlapping conditions in the right order",
+      "goal": "Trace an else-if chain and explain first-match priority.",
+      "paragraphs": [
+        "An else if continues the choice only when the preceding condition was false. Java checks conditions from top to bottom and runs the body of the first true condition. It skips the rest of that chain. A final else handles the case where none matched.",
+        "A reading goal has a stretch target at 20 pages and a normal target at 10. A count of 25 satisfies both minimums. Check the higher target first so the more specific result wins."
+      ],
+      "code": "int pagesRead = 25;\nif (pagesRead >= 20) {\n    System.out.println(\"Stretch target met\");\n} else if (pagesRead >= 10) {\n    System.out.println(\"Target met\");\n} else {\n    System.out.println(\"Keep reading\");\n}",
+      "table": {
+        "headers": [
+          "Pages",
+          "First true condition, or else",
+          "Selected message"
+        ],
+        "rows": [
+          [
+            "9",
+            "Both comparisons false",
+            "Keep reading"
+          ],
+          [
+            "10 or 19",
+            ">= 20 false, then >= 10 true",
+            "Target met"
+          ],
+          [
+            "20 or 25",
+            ">= 20 true; later condition skipped",
+            "Stretch target met"
+          ]
+        ]
+      },
+      "after": [
+        "Once the >= 20 branch runs, Java does not continue looking for more true conditions in this chain. For 25, only Stretch target met prints.",
+        "If >= 10 were checked first, 25 would be classified as Target met and the stretch branch would never be chosen for any value. This can compile successfully while violating the requirement.",
+        "The chain uses } else if (...) { to connect alternatives. The final else has no condition. If you omit the final else and all conditions are false, no body in that chain runs. Use a final alternative here because every valid count needs a message."
+      ],
+      "question": {
+        "prompt": "Why must >= 20 come before >= 10 for these messages?",
+        "options": [
+          "Java always requires larger numbers first",
+          "The conditions overlap, and the first true one wins",
+          "The second condition must be false for every input"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Ordering follows the requirement, not a general Java rule about number size.",
+          "Correct. A value of 20 or more also satisfies >= 10, so the specific stretch case must win first.",
+          "The second condition is true for values such as 10 and 19 when it is reached."
+        ]
+      },
+      "takeaway": "For overlapping alternatives, order conditions to match the intended priority."
+    },
+    {
+      "id": "decisions-independent",
+      "shortTitle": "Separate checks",
+      "title": "Know when more than one action may run",
+      "goal": "Choose independent if statements or an exclusive chain deliberately.",
+      "paragraphs": [
+        "Two separate if statements are two separate decisions. Reaching the second statement causes its condition to be evaluated even if the first body already ran. This is useful when the task allows more than one action.",
+        "Suppose a progress screen should display every achievement earned. With 25 pages, the learner has earned both messages. The two separate checks below implement that requirement."
+      ],
+      "code": "int pagesRead = 25;\nif (pagesRead >= 10) {\n    System.out.println(\"Target met\");\n}\nif (pagesRead >= 20) {\n    System.out.println(\"Stretch target met\");\n}",
+      "table": {
+        "headers": [
+          "Requirement",
+          "Structure",
+          "At 25 pages"
+        ],
+        "rows": [
+          [
+            "Show every earned achievement",
+            "Two independent if statements",
+            "Both messages print."
+          ],
+          [
+            "Show only the highest achievement",
+            "Ordered if / else if / else",
+            "Only the stretch message prints."
+          ]
+        ]
+      },
+      "after": [
+        "Neither structure is universally better. Choose the one that matches whether the actions may occur together. Replacing else if with a new if can accidentally print conflicting messages when the task requires exactly one.",
+        "Each later condition uses the stored values at the moment it is evaluated. If an earlier branch changes a count, trace the update before evaluating a later independent if. An else in the original if/else is not rechecked because a variable changed inside its selected body.",
+        "Use braces consistently so each else visibly belongs to the intended if. Avoid relying on indentation to attach an else; the Java grammar, not spaces, determines that attachment."
+      ],
+      "question": {
+        "prompt": "At 25 pages, what does the code above print?",
+        "options": [
+          "Target met only",
+          "Stretch target met only",
+          "Target met, then Stretch target met"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The second if is independent and its condition is also true.",
+          "The first if is true too, and it is reached first.",
+          "Correct. Both independent conditions are evaluated and both bodies run in order."
+        ]
+      },
+      "takeaway": "One chain selects an alternative; separate if statements can select multiple actions."
+    },
+    {
+      "id": "decisions-debug",
+      "shortTitle": "Read the real structure",
+      "title": "Find a decision that compiles but behaves incorrectly",
+      "goal": "Diagnose an accidental empty if body instead of trusting indentation.",
+      "paragraphs": [
+        "The next fragment is deliberately wrong for the requirement 'print Target met only at 10 or more pages'. It compiles, but it prints that message for 9. Find the extra punctuation before changing the comparison.",
+        "The semicolon immediately after if (pagesRead >= 10) is an empty statement. That becomes the if's entire body. The braced block after it is a separate block, so it runs regardless of the comparison."
+      ],
+      "code": "int pagesRead = 9;\nif (pagesRead >= 10); {\n    System.out.println(\"Target met\");\n}\nSystem.out.println(\"Check finished\");",
+      "after": [
+        "Remove only the semicolon after the condition. Keep the braces and the semicolons after println calls. For 9, the repaired version prints Check finished only. For 10, it prints Target met and Check finished.",
+        "A condition must be boolean. if (1) is a compiler error in Java; 1 is not shorthand for true. Use a comparison such as pagesRead > 0. Also keep = for assignment and == for equality as taught in Unit 07.",
+        "A reported 'else without if' often means punctuation or braces disconnected the else from its intended if. Read the braces and statement endings around the error instead of deleting the else at random.",
+        "Testing a true condition alone would not reveal this particular mistake. Compare one false case and one true case, write the intended outputs first, then investigate the first statement that differs."
+      ],
+      "question": {
+        "prompt": "Which edit repairs the deliberately wrong fragment?",
+        "options": [
+          "Delete the semicolon directly after if (...)",
+          "Delete the semicolon after the first println",
+          "Change >= to > and leave the semicolon"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. The braces then become the controlled body of the if.",
+          "The println statement needs its own semicolon. Removing it causes a compilation error.",
+          "The empty if body would remain, so the separate block would still run unconditionally."
+        ]
+      },
+      "takeaway": "Braces and statement endings control execution; a plausible indentation is not enough."
+    },
+    {
+      "id": "decisions-run",
+      "shortTitle": "Give useful advice",
+      "title": "Handle an invalid count before classifying progress",
+      "goal": "Run a complete ordered decision and test every route through it.",
+      "paragraphs": [
+        "ReadingAdvice extends the earlier program. A negative page count gets a correction message. Valid counts of at least 20 get the stretch message, counts of at least 10 get the target message, and other non-negative counts get Keep reading.",
+        "Check the invalid case first so it cannot fall into an ordinary progress category. The final Check finished line remains after the whole choice. It means this run finished checking; it does not mean the entered count passed."
+      ],
+      "source": "examples/ReadingAdvice.java",
+      "pdfBreakBeforeTable": "Test each branch and the values around its boundary",
+      "table": {
+        "headers": [
+          "Input count",
+          "Chosen message",
+          "Last line"
+        ],
+        "rows": [
+          [
+            "-1",
+            "Enter zero or more pages",
+            "Check finished"
+          ],
+          [
+            "0 or 9",
+            "Keep reading",
+            "Check finished"
+          ],
+          [
+            "10 or 19",
+            "Target met",
+            "Check finished"
+          ],
+          [
+            "20 or 21",
+            "Stretch target met",
+            "Check finished"
+          ]
+        ]
+      },
+      "after": [
+        "In examples, run javac ReadingAdvice.java, then java ReadingAdvice. Supply one whole-number line at Pages read:. Predict and run -1, 0, 9, 10, 19, 20 and 21. You do not need source edits between runs.",
+        "For -1, the first branch prints the correction message and the rest of the chain is skipped. For 19, Java rejects the first two conditions, selects >= 10, then skips else. For 20, the stretch branch wins and the later >= 10 condition is not evaluated.",
+        "The program gives one response and finishes; it does not automatically ask again. A numeric word such as ten still causes NumberFormatException during parsing, before the decisions. Reading after input has ended still fails. Decisions about parsed numbers do not replace input-error handling."
+      ],
+      "question": {
+        "prompt": "After the correction message for -1, what happens in this program?",
+        "options": [
+          "It automatically reads another count",
+          "It runs every remaining else-if condition",
+          "It prints Check finished and ends the run"
+        ],
+        "answer": 2,
+        "feedback": [
+          "No loop or second read was written. A correction message alone does not repeat input.",
+          "The first true branch finishes the chain; later alternatives are skipped.",
+          "Correct. The shared final statement still runs, then main finishes."
+        ]
+      },
+      "takeaway": "Handle invalid values deliberately, then classify valid ones in the required order."
+    },
+    {
+      "id": "decisions-build",
+      "shortTitle": "Build parcel advice",
+      "title": "Choose one message when several rules may fail",
+      "goal": "Translate a priority requirement into one decision chain.",
+      "paragraphs": [
+        "The parcel service still accepts 1 through 2000 grams inclusive, and exactly local or nearby as lowercase destination text. Now it wants a useful message instead of four boolean outputs. If the weight is invalid, print Check the weight. Otherwise, if the destination is unsupported, print Destination unavailable. Otherwise print Ready to send.",
+        "Weight takes priority: when both rules fail, print only Check the weight. After whichever message is chosen, print Check finished once. This checks a request; it does not actually send a parcel.",
+        "Open practice/ParcelDecision.java. The import, class, main and Scanner are supplied. Prompt with Weight in grams: and Destination: in that order. Read both lines before deciding; trim only the numeric line. Reuse the two named requirement checks from Unit 07, then write the decision chain yourself."
+      ],
+      "table": {
+        "headers": [
+          "Weight; destination",
+          "Chosen message",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "1; local",
+            "Ready to send",
+            "Both requirements pass."
+          ],
+          [
+            "2000; nearby",
+            "Ready to send",
+            "Upper endpoint is included."
+          ],
+          [
+            "0; local",
+            "Check the weight",
+            "Below the lower endpoint."
+          ],
+          [
+            "2001; nearby",
+            "Check the weight",
+            "Above the upper endpoint."
+          ],
+          [
+            "500; far",
+            "Destination unavailable",
+            "Valid weight, unsupported text."
+          ],
+          [
+            "500; Local",
+            "Destination unavailable",
+            "Case must match exactly."
+          ],
+          [
+            "-1; far",
+            "Check the weight",
+            "Both fail; weight has priority."
+          ]
+        ]
+      },
+      "pdfBreakBeforeAfter": "Verify the selected message and the common continuation",
+      "after": [
+        "In practice, run javac ParcelDecision.java CheckParcelDecision.java, then java ParcelDecision. Type each row as two separate answers, one per line. The semicolon in the table separates answers and is not part of either input. A successful run prints two prompts, exactly one chosen message and Check finished.",
+        "After your attempt, run java CheckParcelDecision. It supplies all seven cases automatically. Do not type into this checker. It prints the first mismatch and exits with status 1, or reports all seven matches and exits with status 0. Its arrays, loop and stream-handling code remain supplied infrastructure.",
+        "Test fresh cases: 1999/local, 1/nearby, 500 with an empty destination, and 0/far. Try spaces around the weight and then the destination. The original exact-text rule remains in force; spaces around destination text are not removed.",
+        "Close the reference. Change the requirement so an unsupported destination takes priority over an invalid weight. For -1/far, the new answer should be Destination unavailable; for 0/local, it should still be Check the weight. Recompile and test the change. Restore the original priority before using the supplied checker again."
+      ],
+      "hints": [
+        "Name the two existing facts weightInRange and destinationSupported. Reuse their comparisons from Unit 07; a failed rule is expressed with !.",
+        "Start with if (!weightInRange). Only when that is false should the chain test !destinationSupported. The final else means both requirements passed.",
+        "Put Check finished after the whole chain. Test both-invalid input to expose priority mistakes and confirm that exactly one advice line prints."
+      ],
+      "reference": "solutions/ParcelDecision.java",
+      "referenceNote": "The first failed rule selects its message. A both-invalid parcel receives Check the weight, while an unsupported destination with valid weight receives Destination unavailable. The common final line is outside all three bodies. Compile this same-named reference in its own folder.",
+      "takeaway": "Make priority explicit, select one response, and test the case where requirements overlap or fail together."
+    },
+    {
+      "id": "decisions-review",
+      "shortTitle": "Trace & revisit",
+      "title": "A chosen branch can change a value without choosing again",
+      "goal": "Trace an update inside a selected branch and the value used afterwards.",
+      "paragraphs": [
+        "Predict both printed lines. The if checks seats once when execution reaches it. Follow the update inside the selected body before reading the value after the choice.",
+        "Review after 1, 7 and 30 calendar days. Ask for a new starting seat count and explain the path before running. Also repeat a fresh parcel-priority change without the reference."
+      ],
+      "code": "int seats = 1;\nif (seats > 0) {\n    seats = seats - 1;\n    System.out.println(\"Booked\");\n} else {\n    System.out.println(\"Full\");\n}\nSystem.out.println(seats);",
+      "takeaway": "Select the branch when its condition is reached; later changes do not reselect that same if/else."
+    }
+  ],
+  "review": {
+    "answer": "Booked,0",
+    "label": "Enter the two printed lines, separated by a comma; keep Java's spelling and case",
+    "explanation": "The outputs are Booked and 0. seats starts at 1, so the if body is selected. It subtracts one and prints Booked. The else body stays skipped, and the final println reads the updated 0.",
+    "incorrect": "Evaluate seats > 0 using the starting 1. Trace the subtraction inside that selected body. The else is not a new decision after the subtraction."
+  },
+  "completionChecks": [
+    "I wrote and ran ParcelDecision before revealing the reference.",
+    "I tested every branch, both boundaries and a case where both rules fail.",
+    "I can explain branch priority, skipped statements, shared continuation and the scope of a result variable."
+  ],
+  "teacherNote": "Ask the learner to reverse the parcel-error priority and predict -1/far and 0/local before editing. Ask why two independent if statements could print conflicting advice, and why a statement after the chain runs for every completed branch. Check the seat update trace with 0 and 2, and ask where a result variable must be declared if it is printed later. If needed, recover with one if and one false input before extending the chain. Record assistance and revisit a fresh task after a delay. Do not assess writing loops, arrays, custom methods or exception handlers through the supplied checker.",
+  "next": "Next in Block 1: Boundaries & debugging is ready. Open Unit 09 to choose revealing tests, trace incorrect conditions and verify a repair.",
+  "pdfBreakBeforeTeacher": true,
+  "nextRoute": "boundaries"
+}

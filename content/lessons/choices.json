@@ -1,0 +1,338 @@
+{
+  "id": "choices",
+  "number": "19",
+  "title": "Readable updates and menu choices",
+  "subtitle": "Trace changing values, choose one action and explain the code you write.",
+  "pdf": "readable-updates-and-menu-choices.pdf",
+  "introduction": "You can already build a menu with if/else and methods. Now read common shorthand carefully, compare the two switch forms and choose a clear expression for one returned value. Keep every update and input path visible.",
+  "studyAdvice": "Study steps 1-3 for names and updates, 4-7 for value and action choices, then 8-10 for real programs, independent practice and review. Allow about 3-5 active study hours with breaks; this estimate awaits beginner-pilot evidence.",
+  "previous": {
+    "route": "git",
+    "label": "local Git practice"
+  },
+  "prerequisites": [
+    "Run Java 21 programs from a terminal and distinguish source from compiled output.",
+    "Use int arithmetic, comparisons, if/else, while and ordinary local updates.",
+    "Call int/String helpers, use return values and explain local scope (Units 16-17)."
+  ],
+  "readiness": "Trace total = total + 3 and one if/else. Explain where a menu reads its next choice. Recover with Units 03, 08 or 17 if these are unclear.",
+  "outcomes": [
+    "Explain compound updates and prefix/postfix results using a state table.",
+    "Read classic fall-through and use arrow actions without unintended extra actions.",
+    "Return a switch expression value with default and yield, and choose a simple ternary.",
+    "Write and test a fresh menu, preserving totals and refreshing every continuing input path."
+  ],
+  "supportPrompt": "Keep predictions, source and assistance in ChoicesRecord. Attempt the task before revealing its reference.",
+  "explanationPrompt": "Where does each value come from? What changes state, what only observes it, and where does execution continue after the selected arm?",
+  "steps": [
+    {
+      "id": "choices-names",
+      "shortTitle": "Names and comments",
+      "title": "Make the intention easy to read",
+      "goal": "Choose useful names and explain a reason that the code alone does not show.",
+      "paragraphs": [
+        "A shorter program is not automatically clearer. Compare totalCredits with x: a reader can connect the first name to a requirement. Keep braces even around a single branch so later edits do not silently attach an else to a different if.",
+        "A line comment begins with // and ends at the end of that source line. A block comment starts with /* and ends with */; it cannot nest. Neither executes. A Javadoc comment begins with /** and describes a declaration for readers and documentation tools. Its presence does not test that a method works.",
+        "Comment a reason or contract: why every continuing path must read again, or what a helper returns for an unknown choice. A comment saying add one beside count++ repeats the code. Update explanations when the requirement changes.",
+        "A final local value is assigned once. It makes a fixed rule visible and prevents reassignment. UPPER_SNAKE_CASE is a common convention for named constants; ordinary changing locals use camelCase. This unit uses simple local values, not class fields."
+      ],
+      "takeaway": "Use names for meaning and comments for reasons.",
+      "code": "final int STANDARD_PRICE = 6;\nint totalCredits = 0;\n// Keep the running total outside the repeated action.\ntotalCredits = totalCredits + STANDARD_PRICE;",
+      "question": {
+        "prompt": "What does final protect here?",
+        "options": [
+          "The price cannot be reassigned after its first assignment.",
+          "The entire program stops changing.",
+          "The value is automatically saved in Git."
+        ],
+        "answer": 0,
+        "feedback": [
+          "final prevents reassignment of that variable; execution and Git are separate.",
+          "Try tracing each statement. final prevents reassignment of that variable; execution and Git are separate.",
+          "Try tracing each statement. final prevents reassignment of that variable; execution and Git are separate."
+        ]
+      }
+    },
+    {
+      "id": "choices-compound",
+      "shortTitle": "Shorthand updates",
+      "title": "Read the old value, then store the new one",
+      "goal": "Connect compound assignment to an explicit arithmetic update.",
+      "paragraphs": [
+        "For the int values here, total += amount reads the old total, adds amount and stores the result in total. Likewise -= subtracts, *= multiplies, /= divides and %= stores the remainder. They do not create a new variable. An int /= int still performs integer division.",
+        "Trace each update from the current value, not the initial one. Starting at 12, adding 5 gives 17; subtracting 2 gives 15; dividing by 2 gives 7, not 7.5. Our small nonnegative tasks stay within int range; shorthand does not prevent overflow.",
+        "The explicit rewrite is a learning aid for simple int locals. Compound assignment also contains a conversion back to the left-hand type: a byte += 1 can compile when byte = byte + 1 needs a cast. Do not generalise equivalence to every type or an expression with side effects; broader primitive details follow in Unit 20."
+      ],
+      "takeaway": "Shorthand changes a stored value using its current value.",
+      "code": "int total = 12;\ntotal += 5;\ntotal -= 2;\ntotal /= 2;\nSystem.out.println(total);",
+      "question": {
+        "prompt": "What is printed?",
+        "options": [
+          "7.5",
+          "7",
+          "12"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Try tracing each statement. The total changes to 17, then 15, then integer division stores 7.",
+          "The total changes to 17, then 15, then integer division stores 7.",
+          "Try tracing each statement. The total changes to 17, then 15, then integer division stores 7."
+        ]
+      }
+    },
+    {
+      "id": "choices-increments",
+      "shortTitle": "Prefix and postfix",
+      "title": "Separate the value used from the value stored",
+      "goal": "Trace ++ and -- without hiding their effect in larger expressions.",
+      "paragraphs": [
+        "count++ increases count by one. ++count also increases it by one. Used as standalone statements, both leave the same stored value. The distinction matters when another expression uses their result.",
+        "In int before = count++, the expression supplies the old count, then count increases. In int after = ++count, count increases first and the expression supplies that new value. Decrement works the same way with subtraction: count-- supplies the old value; --count supplies the decreased value.",
+        "UpdateTrace begins at 3. before receives 3 while count becomes 4; then count becomes 5 and after receives 5; subtracting 2 leaves count at 3. Predict the three output lines before compiling. Use the model one action at a time, then repeat on paper with a start of 0.",
+        "Prefer count++ on its own in a loop or menu action. Separate a mutation from calculations you need to explain. A complex line can be legal and still be a poor way to express a requirement."
+      ],
+      "takeaway": "Postfix supplies the old value; prefix supplies the updated value.",
+      "source": "examples/UpdateTrace.java",
+      "commands": "javac UpdateTrace.java\njava UpdateTrace",
+      "lab": "update-trace",
+      "labPaper": "Start count at 3 and then at 0. Make columns for count, before and after. Trace assignments and write the three outputs. For start 0 they are 0, 2 and 0.",
+      "question": {
+        "prompt": "With count initially 3, what do before and after hold?",
+        "options": [
+          "4 and 5",
+          "3 and 5",
+          "3 and 4"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Try tracing each statement. Postfix stores the old 3 in before; the later prefix update supplies 5 to after.",
+          "Postfix stores the old 3 in before; the later prefix update supplies 5 to after.",
+          "Try tracing each statement. Postfix stores the old 3 in before; the later prefix update supplies 5 to after."
+        ]
+      }
+    },
+    {
+      "id": "choices-ternary",
+      "shortTitle": "One selected value",
+      "title": "Choose a value without hiding the decision",
+      "goal": "Use a simple ternary and group calculations clearly.",
+      "paragraphs": [
+        "condition ? valueIfTrue : valueIfFalse is an expression: it produces one selected value. The condition is boolean. Java evaluates only the chosen branch. String label = tickets == 1 ? \"First ticket\" : \"Another ticket\" has the same choice as a two-branch if/else assigning label.",
+        "Keep the two alternatives short and of an appropriate result type. Use if/else for several actions or validation with explanations. A ternary is not a retry loop, and nested ternaries are unnecessary in this practice.",
+        "Precedence decides how different operators group. In 2 + 3 * 4, multiplication groups first. Associativity decides grouping at the same precedence: 20 / 5 / 2 groups as (20 / 5) / 2 and gives 2, while 20 / (5 / 2) gives 10 with int division. Assignments and nested ternaries group right to left; use separate statements instead of relying on clever chains.",
+        "Use parentheses to make the intended grouping visible. They change grouping, not integer types or overflow. For a guarded average, sessions == 0 ? 0 : points / sessions selects zero without executing the division when sessions is zero."
+      ],
+      "takeaway": "A ternary selects one value; parentheses make grouping explicit.",
+      "code": "int sessions = 0;\nint points = 9;\nint average = sessions == 0 ? 0 : points / sessions;\nSystem.out.println(average);",
+      "question": {
+        "prompt": "What happens with sessions equal to zero?",
+        "options": [
+          "Division throws an exception.",
+          "Only the zero branch is evaluated.",
+          "Both branches are evaluated and the first wins."
+        ],
+        "answer": 1,
+        "feedback": [
+          "Try tracing each statement. The true condition selects zero; the division branch is skipped.",
+          "The true condition selects zero; the division branch is skipped.",
+          "Try tracing each statement. The true condition selects zero; the division branch is skipped."
+        ]
+      }
+    },
+    {
+      "id": "choices-classic",
+      "shortTitle": "Classic switch",
+      "title": "Follow a matching label and every statement after it",
+      "goal": "Recognise fall-through and the exact exit caused by break.",
+      "paragraphs": [
+        "An if chain can test ranges and different conditions. A basic switch compares one selector to discrete labels. In switch (choice), case 1: is a possible entry point when choice equals 1. It is not a fresh condition checked before every following statement.",
+        "With colon labels, execution continues into the next case unless break or another exit stops it. This is called fall-through. In SwitchPaths, choice 1 prints First and Second in the classic switch; choice 2 starts at Second. An unmatched choice uses default.",
+        "An unlabeled break exits the nearest enclosing switch or loop. A break in a switch inside while exits that switch, so the while body can continue to its next input read. It does not necessarily end the while. Use the sentinel condition to end our menu.",
+        "In nested decisions, else belongs to the nearest unmatched if, regardless of indentation. Braces show the relationship; validation first can reduce nesting."
+      ],
+      "takeaway": "A colon case is an entry label; break determines where its execution stops.",
+      "source": "examples/SwitchPaths.java",
+      "commands": "javac SwitchPaths.java\njava SwitchPaths",
+      "question": {
+        "prompt": "At choice 1, what does the classic switch print?",
+        "options": [
+          "First only",
+          "First then Second",
+          "Second only"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Try tracing each statement. There is deliberately no break after First, so it falls through to Second.",
+          "There is deliberately no break after First, so it falls through to Second.",
+          "Try tracing each statement. There is deliberately no break after First, so it falls through to Second."
+        ]
+      }
+    },
+    {
+      "id": "choices-arrows",
+      "shortTitle": "Arrow actions",
+      "title": "Run one selected action group",
+      "goal": "Use an arrow switch statement for simple menu actions.",
+      "paragraphs": [
+        "case 1 -> action runs the selected action and does not fall through into case 2. A block after an arrow can contain several statements. case 1, 2 -> groups two labels that share the same action; it does not mean a range.",
+        "A switch statement performs actions. It need not produce a value and can omit default, in which case an unmatched selector does nothing. Our menu includes default so a rejected choice gives useful feedback.",
+        "The ordinary Java 21 switches here use int selectors; String selectors also compare contents with case labels. Basic selectors can also use byte, short, char and enum values, with certain wrappers. boolean, long and double are not supported by this basic switch form on JDK 21. Use if/else for ranges or compound rules. Pattern matching and null selectors are outside this unit."
+      ],
+      "takeaway": "Arrow cases execute one selected group without fall-through.",
+      "code": "int choice = 2;\nswitch (choice) {\n    case 1, 2 -> System.out.println(\"Record one entry\");\n    case 3 -> System.out.println(\"Show totals\");\n    default -> System.out.println(\"Check choice\");\n}\nSystem.out.println(\"Read next choice\");",
+      "question": {
+        "prompt": "With choice 2, which lines print?",
+        "options": [
+          "Record one entry, then Show totals",
+          "Record one entry, then Read next choice",
+          "Only Read next choice"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Try tracing each statement. The grouped label selects one action; execution then continues after the switch.",
+          "The grouped label selects one action; execution then continues after the switch.",
+          "Try tracing each statement. The grouped label selects one action; execution then continues after the switch."
+        ]
+      }
+    },
+    {
+      "id": "choices-values",
+      "shortTitle": "Switch values and yield",
+      "title": "Produce one result on every normal path",
+      "goal": "Distinguish a switch expression from a switch statement.",
+      "paragraphs": [
+        "A switch expression produces a value that can be assigned or returned. In int pages = switch (choice) { ... }; the final semicolon ends the assignment. A simple arrow arm supplies its expression value. Every possible selector must be covered, so our int switch expression includes default.",
+        "When an arm needs intermediate statements, use a block and yield the result. yield ends that selected expression arm and supplies its value. It is not a loop break or a return from the whole method. A local declared inside the arm block stays inside that block.",
+        "pagesFor in ReadingActions returns the switch result to its caller. At choice 2 it calculates 5 - 3 and yields 2. At choice 9 it produces 0. The caller decides whether a choice should contribute: returning 0 from an unknown choice does not itself print an error."
+      ],
+      "takeaway": "A switch expression supplies a value; a block arm uses yield to supply it.",
+      "code": "int choice = 2;\nint pages = switch (choice) {\n    case 1 -> 5;\n    case 2 -> {\n        int shortSession = 5;\n        yield shortSession - 3;\n    }\n    default -> 0;\n};\nSystem.out.println(pages);",
+      "question": {
+        "prompt": "What does yield do here?",
+        "options": [
+          "Returns from main.",
+          "Supplies 2 as the selected switch expression value.",
+          "Starts another loop visit."
+        ],
+        "answer": 1,
+        "feedback": [
+          "Try tracing each statement. yield supplies the switch result; the assignment and println continue.",
+          "yield supplies the switch result; the assignment and println continue.",
+          "Try tracing each statement. yield supplies the switch result; the assignment and println continue."
+        ]
+      }
+    },
+    {
+      "id": "choices-worked",
+      "shortTitle": "A complete menu",
+      "title": "Apply the choices without losing the running state",
+      "goal": "Connect the helpers, action selection, updates and fresh input.",
+      "paragraphs": [
+        "Copy ReadingActions from examples into a practice folder. Its helpers and main remain separate methods in one class, as in Unit 16. Read the pseudocode aloud: start totals, read choice, repeat while not zero, select one action, read again, then print Finished.",
+        "Sessions and totalPages are initialised before the while so they survive every visit. Choices 1 and 2 call pagesFor, update the total with += and advance sessions with a standalone ++. The label is selected after that update. Choice 3 observes totals; default rejects without changing them.",
+        "Predict inputs 3 / 1 / 2 / 3 / 0. The first summary is Sessions: 0 and Pages: 0. The accepted messages are First session and Another session. The next summary is Sessions: 2 and Pages: 7. Every continuing action has one next prompt; choice 0 produces Finished without another read.",
+        "The input contract is complete int lines, eventual choice 0 and at most 100 accepted sessions. Bad numeric text or early EOF are parsing/input failures, not handled by switch. We use small totals and do not enforce the cap in the program. Save a tested milestone using the local Git workflow."
+      ],
+      "takeaway": "Selection changes one action; the shared next read keeps repetition moving.",
+      "source": "examples/ReadingActions.java",
+      "pdfBreakBeforeSource": "ReadingActions: complete source",
+      "commands": "javac ReadingActions.java\njava ReadingActions",
+      "question": {
+        "prompt": "Which action changes neither sessions nor totalPages?",
+        "options": [
+          "Recording choice 1",
+          "Showing choice 3",
+          "Recording choice 2"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Try tracing each statement. A summary observes state and leaves it unchanged.",
+          "A summary observes state and leaves it unchanged.",
+          "Try tracing each statement. A summary observes state and leaves it unchanged."
+        ]
+      }
+    },
+    {
+      "id": "choices-build",
+      "shortTitle": "Your ticket menu",
+      "title": "Write TicketMenu from the requirement",
+      "goal": "Build, test and explain fresh actions with the reference closed.",
+      "paragraphs": [
+        "Download the Java pack and copy practice/TicketMenu.java, CheckTicketMenu.java and ChoicesRecord.md into your own folder. Write your pseudocode and expected transcripts in the record before running. Start with one helper, test it, then add one action at a time.",
+        "ticketPrice(int choice) must return 6 for choice 1, 4 for choice 2 and 0 otherwise. Use a switch expression; calculate the student price in a block that uses yield. ticketLabel(int tickets) must use a ternary returning First ticket for exactly 1 and Another ticket otherwise. Add one helpful Javadoc contract or reason comment.",
+        "main starts tickets and totalCredits at zero. Print exactly Choice (1=standard, 2=student, 3=summary, 0=finish):, then read an int line. While choice is not 0, use an arrow switch. Choices 1 and 2 call ticketPrice, add its result to totalCredits with +=, increment tickets with a standalone ++ and print ticketLabel(tickets).",
+        "Choice 3 prints Tickets: followed by a space and the count, then Credits: followed by a space and the total. Any other nonzero choice prints Check choice and changes neither total. After every continuing action print the same choice prompt and read again. Choice 0 exits and prints Finished, without another prompt or read.",
+        "Inputs are complete int lines with eventual 0 and at most 100 accepted tickets; whitespace around numeric lines is allowed. Malformed text and early EOF are outside the contract. The checker tests helper values and twelve original transcripts with a separate Java process and a ten-second limit per case. It is supplied infrastructure; its arrays/process code are not assessed.",
+        "Test zero tickets, each price, repeated summaries, mixed ticket types, invalid then valid choices and stopping after rejection. Source inspection must also verify actual helper calls and the required syntax. Keep your first failure and repair. A pass does not establish understanding."
+      ],
+      "takeaway": "Build from the rule, then explain both the output and the code that produces it.",
+      "practiceDownload": true,
+      "commands": "javac TicketMenu.java CheckTicketMenu.java\njava TicketMenu\njava CheckTicketMenu",
+      "table": {
+        "headers": [
+          "Input lines",
+          "Summary or result to predict"
+        ],
+        "rows": [
+          [
+            "0",
+            "One prompt, then Finished"
+          ],
+          [
+            "3 / 0",
+            "Tickets: 0; Credits: 0"
+          ],
+          [
+            "1 / 2 / 3 / 0",
+            "First ticket; Another ticket; Tickets: 2; Credits: 10"
+          ],
+          [
+            "9 / 3 / 0",
+            "Check choice; Tickets: 0; Credits: 0"
+          ]
+        ]
+      },
+      "hints": [
+        "Keep both totals outside the while. ticketPrice returns a value; it does not print.",
+        "Group case 1, 2 in the arrow action. Update the count before choosing its label.",
+        "Put one next prompt/read after the switch so summary and rejection also refresh."
+      ],
+      "reference": "solutions/TicketMenu.java",
+      "pdfReferenceBreakBeforeCode": true,
+      "referenceNote": "The helpers produce values; main performs the shared input workflow. The count update is separate from choosing its label. Unknown choices do not call the price helper in main. Inspect actual calls as well as output."
+    },
+    {
+      "id": "choices-review",
+      "shortTitle": "Change and revisit",
+      "title": "Keep a repair and a fresh prediction",
+      "goal": "Verify a new requirement and return after a delay.",
+      "paragraphs": [
+        "Change the standard price to 7 while keeping the student price at 4. At inputs 1 / 2 / 3 / 0, predict Credits: 11 before editing. Change the standard arm and the student calculation independently; merely changing their shared base would accidentally make the student price 5.",
+        "Write new expectations and test both ticket choices, mixed tickets, zero and repeated summaries, plus rejection. The supplied checker expects the original 6 / 4 rule, so restore that version before using it again or maintain a separate changed copy. Explain the first failing statement and your focused repair.",
+        "Predict the snippet below before running. Start with count 3: saved receives the old 3 and count becomes 4; case 3 yields 4, so the outputs are 4 and 4. Explain why yield does not prevent the later prints.",
+        "Complete the checklist only after keeping source, predictions, tests and help details in ChoicesRecord. Browser completion is self-reported. Reviews after 1, 7 and 30 days help retrieval; a teacher must request an unfamiliar task to assess independent transfer."
+      ],
+      "takeaway": "A changed requirement and explanation give stronger evidence than a repeated answer.",
+      "code": "int count = 3;\nint saved = count++;\nint cost = switch (saved) {\n    case 3 -> {\n        int base = 6;\n        yield base - 2;\n    }\n    default -> 0;\n};\nSystem.out.println(count);\nSystem.out.println(cost);"
+    }
+  ],
+  "completionChecks": [
+    "I predicted and checked the update/switch traces before consulting answers.",
+    "I built TicketMenu, tested the original and changed prices, and explained its actual helpers and syntax.",
+    "I saved source, failing/passing cases and assistance in ChoicesRecord and scheduled a fresh review."
+  ],
+  "review": {
+    "label": "Enter the last snippet's two output values, separated by a comma.",
+    "answer": "4,4",
+    "explanation": "saved receives 3 while count becomes 4; case 3 yields 4. The prints give 4 and 4.",
+    "incorrect": "Trace the postfix result separately from count, then the selected yield. Enter the two outputs separated by a comma."
+  },
+  "pdfReviewLabel": "Your predicted count and cost: __________ , __________",
+  "teacherNote": "Inspect actual helper calls, standalone ++, compound update, ternary and both switch forms. Request a fresh starting count, menu sequence and independent price change with references closed. A helper/output checker cannot establish syntax choice or ownership. Read ChoicesRecord for predictions, first divergence, minimal repair, regression and help. Recover one explicit assignment or if/else before adding shorthand. Real Git milestones apply Unit 18. Arrays, pattern matching, fields, malformed-input recovery and checker infrastructure are not assessed.",
+  "next": "Next: Unit 20, primitive details and output reference. Algorithm practice, remote sharing and the full Block 1 gate remain ahead.",
+  "pdfAnswerBreakBefore": [
+    "choices-classic"
+  ],
+  "pdfHintsOnAnswerPage": true,
+  "nextRoute": "primitive-output"
+}

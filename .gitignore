@@ -1,0 +1,9 @@
+tmp/
+__pycache__/
+*.class
+node_modules/
+
+
+Marathon/
+Rust Marathon/
+.vscode/

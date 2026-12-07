@@ -1,0 +1,253 @@
+{
+  "id": "checkpoint",
+  "number": "10",
+  "title": "Your first independent checkpoint",
+  "subtitle": "Read, build, debug and explain. Use evidence to choose your next step.",
+  "introduction": "This is a small assessment of the foundations you have studied. It asks what you can do with unfamiliar code and a fresh requirement. Keep your first attempt, compare it with the requirement, then use any gaps to choose specific practice.",
+  "pdf": "first-independent-checkpoint.pdf",
+  "previous": {
+    "route": "boundaries",
+    "label": "Boundaries & debugging"
+  },
+  "prerequisites": [
+    "Run a saved Java source file and distinguish compiler, input and logic errors.",
+    "Trace variables and expressions, including /, %, casts and stored boolean values.",
+    "Read lines, parse integers, select branches and test boundaries."
+  ],
+  "readiness": "If you cannot yet run a program or trace a simple if/else, revisit the relevant unit before starting. No loops, arrays, new classes of your own design or exception handling are required.",
+  "outcomes": [
+    "Predict unfamiliar code and justify its stored values and output.",
+    "Write a small input-driven program from a requirement using taught concepts.",
+    "Design tests, reproduce a bug and explain a correction.",
+    "Separate supported completion from independent evidence and plan recovery."
+  ],
+  "studyAdvice": "Use four parts: prepare and read (steps 1-2), write and debug (3-4), compare and recover (5-6), then change and revisit (7-8). Take breaks between tasks. Record active study time rather than racing a deadline. Attempt tasks A-C before opening hints or reference answers.",
+  "supportPrompt": "Used notes, teacher help, AI or a solution during a task? Record the details in CheckpointRecord.md and mark support here. Help is useful; it changes the evidence for that attempt.",
+  "completionLabel": "Record checkpoint completion & schedule review",
+  "completionNote": "Record completion after attempting, comparing and planning recovery. Completion can include supported work; it does not certify independent readiness.",
+  "explanationPrompt": "Which evidence supports your level for reading, writing and debugging? Which fresh task will address the weakest dimension?",
+  "pdfBreakBeforeTeacher": true,
+  "steps": [
+    {
+      "id": "checkpoint-prepare",
+      "shortTitle": "Prepare your attempt",
+      "title": "Keep evidence of what you can do before getting help",
+      "goal": "Make an honest first attempt that leads to useful feedback.",
+      "paragraphs": [
+        "Download and extract the Java practice ZIP. Use examples/KitTrace.java, practice/PracticePlanner.java, practice/AccessDecision.java and practice/CheckpointRecord.md. Keep same-named solution files in their own folder. Copy the record for this attempt and save your work locally.",
+        "During your first attempt you may use the task description, the supplied class, main and Scanner setup, the run commands and the compiler's messages. Try it without earlier examples, hints, solution code or AI answers. If you need help, take it and write down where. That task then counts as practice with help, until you do a fresh version on your own.",
+        "A: predict the reading task before running. B: write and test the planner before using its checker. C: record a failing case and repair the access decision. Save each original attempt before comparing with step 5. No automatic time limit or total score decides readiness.",
+        "The website saves completion, support use and review attempts. Your Java files, trace answers, tests and written record are separate files: save and back them up yourself. Exporting browser progress does not copy them."
+      ],
+      "takeaway": "An honest unsupported or supported attempt is more useful than a copied perfect answer.",
+      "practiceDownload": true
+    },
+    {
+      "id": "checkpoint-read",
+      "shortTitle": "A: Read unfamiliar code",
+      "title": "Predict KitTrace without running it first",
+      "goal": "Trace stored calculations and a decision through one later assignment.",
+      "paragraphs": [
+        "Read the complete program below. In your record, predict all five output lines in order. Also record fullKits, spareItems, kitsAsDecimal and fitsExactly after supplies changes. Explain when each value was calculated.",
+        "Explain which body executes, which is skipped and why the cast is placed before division. Then predict a second run in which the initial supplies value is 16. Change only that initial value after saving your original predictions."
+      ],
+      "takeaway": "A trace explains the values a program stores, not only the message it eventually prints.",
+      "source": "examples/KitTrace.java",
+      "after": [
+        "After writing both predictions, run javac KitTrace.java and java KitTrace from examples. Keep the original outputs in your record. Change the initial supplies to 16, compile successfully and rerun. Compare with your predictions, then restore 14 for the original task. Do not erase a wrong prediction: explain the mismatch."
+      ]
+    },
+    {
+      "id": "checkpoint-build",
+      "shortTitle": "B: Write a program",
+      "title": "Plan practice sessions from three input lines",
+      "goal": "Combine input, validation, integer arithmetic and a fractional average.",
+      "paragraphs": [
+        "A learner wants to spread practice questions across sessions. Write practice/PracticePlanner.java from the requirement below. The supplied import, class, main method and Scanner setup are scaffolding; write the remaining statements yourself.",
+        "Read three complete lines in this order: learner name, questions available, practice sessions. Preserve the name exactly, including spaces; no name-validation rule is assessed here. Trim the numeric lines and parse them as int values. The task inputs are whole-number text; malformed text and missing lines need not be handled or retried.",
+        "Questions must be 0 through 60 inclusive. Sessions must be 1 through 6 inclusive. If questions are invalid, print Check questions. Otherwise, if sessions are invalid, print Check sessions. If both are invalid, the questions error wins. In either error case print no plan heading, name or calculated results.",
+        "For valid counts, print Practice plan:, then the learner name, whole questions per session, leftover questions, and the fractional average, each on its own line. Use int for the whole share and remainder, and double for the average. Only calculate after both counts are valid. Print Plan finished once after the choice on every completed valid-text run."
+      ],
+      "takeaway": "Build from the input rules and required outputs; keep calculations on a path where they are valid.",
+      "table": {
+        "headers": [
+          "Output contract",
+          "Exact text or value"
+        ],
+        "rows": [
+          [
+            "First prompt",
+            "Learner name:"
+          ],
+          [
+            "Second prompt",
+            "Questions available:"
+          ],
+          [
+            "Third prompt",
+            "Practice sessions:"
+          ],
+          [
+            "Question error",
+            "Check questions"
+          ],
+          [
+            "Session error",
+            "Check sessions"
+          ],
+          [
+            "Successful plan heading",
+            "Practice plan:"
+          ],
+          [
+            "Final line",
+            "Plan finished"
+          ]
+        ]
+      },
+      "pdfBreakBeforeAfter": "Design your own tests before the checker",
+      "after": [
+        "One example: Ada Okafor, 11, 2 as three input lines must produce these nine output lines: Learner name:; Questions available:; Practice sessions:; Practice plan:; Ada Okafor; 5; 1; 5.5; Plan finished. Semicolons separate output lines here; do not print them or type them between answers.",
+        "Write a test table before running. Include a fractional average, an exact division, zero questions, both question endpoints and outside neighbours, both session endpoints and outside neighbours, and a case where both counts are invalid. Keep the other count valid when isolating one rule. Record expected prompts and final output, not only the numbers.",
+        "From practice run javac PracticePlanner.java CheckPracticePlanner.java. After successful compilation, run java PracticePlanner and enter your own three lines. Rerun with new inputs without editing constants into the source. Keep your failing cases when repairing the code.",
+        "Only after your own attempt, run java CheckPracticePlanner. It tries twelve sets of input for you and reports the first mismatch; you do not type anything. You do not need to understand the checker's own code. Exit status 0 means a match and 1 means a mismatch. A match means your output is right for those inputs. It does not mean you understand why, so be ready to explain your code."
+      ],
+      "practiceDownload": true
+    },
+    {
+      "id": "checkpoint-debug",
+      "shortTitle": "C: Diagnose a bug",
+      "title": "Repair AccessDecision using a concrete failure",
+      "goal": "Trace a faulty decision and protect the other required outcomes.",
+      "paragraphs": [
+        "The requirement: after the Exercises completed: prompt, read a trimmed whole-number int. Negative counts print Check count. Counts 0 through 4 print Keep practising. Counts 5 or more print Ready for review. Every completed valid-text run prints Check finished once after its selected message.",
+        "The supplied practice/AccessDecision.java deliberately contains a logic defect. Write your own expected results and find an input that exposes it. Record the actual output before editing. Trace conditions in order, including conditions that are skipped, and identify the cause.",
+        "Repair the cause and explain why the new order or condition follows the requirement. Recompile and rerun the failing input, then protect the other result classes and the values below, at and above the review threshold. Do not change the requirement to match the faulty output."
+      ],
+      "takeaway": "A repair needs a failing case, a reason and retest evidence.",
+      "source": "practice/AccessDecision.java",
+      "after": [
+        "From practice run javac AccessDecision.java, then java AccessDecision. Supply one whole-number line. Keep your original source and debugging record before checking the reference. Malformed number text and missing input are outside this task, as in the earlier input lessons."
+      ]
+    },
+    {
+      "id": "checkpoint-compare",
+      "shortTitle": "Compare after attempting",
+      "title": "Use hints and references after saving tasks A-C",
+      "goal": "Explain differences between your work and the requirement.",
+      "paragraphs": [
+        "First save your predictions, your original planner, your access bug report and your test table. A different correct implementation is acceptable when it satisfies the same contract. Compare behaviour and reasoning, not whether your variable names match the reference.",
+        "The hints and reference below contain the answers. Opening them is recorded as help in your progress. In your written record, note whether you opened them before or after your own attempt. Reading answers after a saved attempt does not undo that attempt.",
+        "The reference includes the code-reading answers, one planner implementation and an access repair. When you find a difference, write what you believed, what the run or requirement showed, and the rule you need to practise. Then close the reference and work on a fresh variation."
+      ],
+      "takeaway": "Use feedback to identify a skill to practise, not just a line to copy.",
+      "hints": [
+        "Reading: calculate each stored value where its assignment appears. A later change to supplies does not rerun earlier assignments.",
+        "Planner: check both ranges before division. / gives the whole share, % gives leftovers, and converting an operand before / preserves a fractional result.",
+        "Access: trace a count that should earn review. In an else-if chain, the first true condition skips the later alternatives."
+      ],
+      "reference": "solutions/PracticePlanner.java",
+      "referenceNote": "This implementation guards the calculations with both ranges and gives question errors priority. For Ada Okafor / 11 / 2 it prints 5, 1 and 5.5 after the heading and name. The final line is outside the choice. Compile this reference in solutions, separate from the same-named practice file.",
+      "referenceNotes": [
+        "Task A, initial 14: the five output lines are 3, 2, 3.5, Pack extras, 16. After supplies becomes 16, fullKits is still 3, spareItems is still 2, kitsAsDecimal is still 3.5 and fitsExactly is still false. These were calculated before the update. The else body runs; the if body is skipped.",
+        "Task A, initial 16: the outputs become 4, 0, 4.0, Exact fit, 18. Converting supplies before division allows a fractional result; casting an already computed int quotient would not restore the discarded fraction.",
+        "Task B test anchors (questions/sessions): 0/2 gives 0, 0, 0.0; 60/6 gives 10, 0, 10.0; 12/3 gives 4, 0, 4.0; 1/6 gives 0, 1, 0.16666666666666666. Negative questions or 61 fail the question rule. With valid questions, 0 or 7 sessions fail the session rule. With both invalid, Check questions wins. Preserve all prompts, the name on success and the final line.",
+        "Task C: count 5 should print Ready for review but the starter prints Keep practising. The completed >= 0 condition is already true, so the review test is skipped. Moving the >= 5 alternative before the remaining non-negative case repairs the cause. Keep -1, 0, 4, 5 and 6: their messages should be Check count, Keep practising, Keep practising, Ready for review and Ready for review."
+      ],
+      "referenceSources": [
+        {
+          "source": "solutions/AccessDecision.java",
+          "title": "AccessDecision reference",
+          "note": "Another valid repair restricts the earlier Keep practising condition to completed < 5. Justify whichever repair you choose and test all result classes. Merely changing >= 5 to > 5 does not fix the earlier branch stealing the input."
+        }
+      ],
+      "pdfReferenceBreakBeforeCode": true
+    },
+    {
+      "id": "checkpoint-recover",
+      "shortTitle": "Choose recovery",
+      "title": "Judge each skill separately and practise the gap",
+      "goal": "Choose a next action from concrete evidence rather than a total score.",
+      "paragraphs": [
+        "In CheckpointRecord.md, assess three dimensions separately: reading and tracing; writing and explaining; testing and debugging. Use the levels below. Do not average a weak tracing or debugging result into a passing overall score.",
+        "Independent means: a fresh task, no solution help, you can explain every statement, and you tested sensible inputs. Retained means you can still do a changed task after a delay. A checker pass alone shows neither.",
+        "If any of the three skills (reading, writing, debugging) is Not yet or With support, pick the focused practice for that skill, then retry with changed numbers or a changed rule, without the reference. Keep your note about the earlier help. Move on to the later Block 1 units once all three skills are Independent; if a teacher is available, ask them to check one."
+      ],
+      "takeaway": "Recover the specific missing skill, then collect fresh evidence.",
+      "table": {
+        "headers": [
+          "Level",
+          "Evidence and next action"
+        ],
+        "rows": [
+          [
+            "Not yet",
+            "Cannot finish or explain a key step. Revisit one concept and trace a small example."
+          ],
+          [
+            "With support",
+            "Succeeds using hints, notes or a solution. Close the help and attempt a fresh variation."
+          ],
+          [
+            "Independent",
+            "Fresh task works; learner explains choices and tests without solution help. Schedule delayed review."
+          ],
+          [
+            "Retained",
+            "A changed task and explanation succeed after a delay without help. Keep practising in new contexts."
+          ]
+        ]
+      },
+      "pdfBreakBeforeAfter": "Target the gap before repeating the checkpoint",
+      "after": [
+        "Reading gap: revisit Unit 03 variables, then Unit 04 operations and Unit 05 conversion. Trace one assignment per row and explain a stored value after an input changes.",
+        "Writing gap: revisit Unit 06 input and Units 07-08 conditions and choices. Write a three-line input conversation and a two-branch decision before returning to the full planner.",
+        "Testing or debugging gap: revisit Unit 09. Write expected and actual columns, isolate one failed rule and trace the first wrong condition. Keep the failing case after the repair.",
+        "Useful teacher review: ask for one source file, the original predictions, a failing case, the correction and a live changed requirement. Ask why zero sessions cannot reach division and why a later variable update does not change an earlier stored result."
+      ]
+    },
+    {
+      "id": "checkpoint-change",
+      "shortTitle": "Try a changed rule",
+      "title": "Change the planner limit and the review threshold",
+      "goal": "Show that you can adapt the reasoning after closing the reference.",
+      "paragraphs": [
+        "Close the answers. Change the maximum number of practice sessions from 6 to 8; the question range remains 0-60. Before editing, write complete expected outputs for 16/8, 17/8, 18/9, 0/8 and -1/9 using any learner name. Explain which condition changes, which calculations stay the same and which error wins.",
+        "Compile the changed planner, run the cases and record the results. The supplied checker still uses the original maximum 6, so it cannot certify this changed requirement. Restore the original limit before using that checker again.",
+        "In your repaired AccessDecision, raise the readiness threshold from 5 to 8. Predict and test 7, 8 and 9 as well as -1 and 0. Explain why invalid-count handling and the final line stay the same.",
+        "If these variants have already been practised with help, ask a teacher to choose unseen valid limits and inputs, or choose a new variation after a delay. Repeat the record; do not relabel a copied solution as a fresh independent attempt."
+      ],
+      "takeaway": "A changed requirement tests ownership of the reasoning.",
+      "after": [
+        "Record actual output, your explanation and assistance for each change. Keep the original requirement and tests separately so each version is checked against its own rules."
+      ]
+    },
+    {
+      "id": "checkpoint-review",
+      "shortTitle": "Record & revisit",
+      "title": "Schedule review without turning completion into certification",
+      "goal": "Keep the evidence record and revisit a stored-value trace.",
+      "paragraphs": [
+        "Before completing this checkpoint, save tasks A-C, compare your results, and record a level plus a next action for each of the three dimensions. Completion here includes supported attempts and a recovery plan; it is not an automatic pass into advanced material.",
+        "For the short review below, predict the two printed values and explain why spare is unchanged. This is only a retrieval prompt. A full delayed checkpoint also needs a fresh planner requirement and a new debugging explanation.",
+        "The website schedules reviews after 1, 7 and 30 days. At the 7-day review, change the task's inputs or limits and solve it fresh before looking at old answers. Then note, for each skill, whether it is Independent, and whether it is now Retained."
+      ],
+      "takeaway": "Completion, independence and retention are different records.",
+      "code": "int questions = 13;\nint sessions = 4;\nint spare = questions % sessions;\nquestions = questions + 3;\nSystem.out.println(spare);\nSystem.out.println(questions);"
+    }
+  ],
+  "review": {
+    "answer": "1,16",
+    "label": "Enter the two printed values, separated by a comma",
+    "explanation": "The outputs are 1 and 16. spare was calculated from 13 % 4 before questions changed. It is a stored result, not an automatically updating formula. This short answer does not assess the whole checkpoint.",
+    "incorrect": "Calculate 13 % 4 where spare is assigned. Then update questions. No later statement recalculates spare."
+  },
+  "completionChecks": [
+    "I saved my original reading, programming and debugging attempts, with assistance recorded.",
+    "I compared my work with the requirements and kept failing cases and retest results.",
+    "I recorded a level and a recovery or delayed-review action for each dimension."
+  ],
+  "teacherNote": "Use the record and source files to judge reading, writing and debugging separately. Ask the learner to explain a stored result after a later assignment, validation before division, and the first true condition in the access chain. Observe a fresh limit change and boundary tests. If any dimension needs help, prescribe focused recovery and another fresh attempt. Treat completion and a passing output checker as evidence of activity, not independent readiness. Retention requires a changed task after a delay. The supplied checker internals are not assessed.",
+  "next": "After addressing checkpoint gaps, open Unit 11: Repetition with while. Counted loops with for, debugger use and basic methods follow later in Block 1. This checkpoint is not yet the full Block 1 mastery gate.",
+  "nextRoute": "loops"
+}

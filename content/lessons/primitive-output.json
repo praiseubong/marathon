@@ -1,0 +1,523 @@
+{
+  "id": "primitive-output",
+  "number": "20",
+  "title": "Primitive details and output reference",
+  "subtitle": "Choose the value model, trace the calculation and display the result clearly.",
+  "pdf": "primitive-details-and-output-reference.pdf",
+  "introduction": "Extend the types and input you already use. This unit supplies the remaining primitive/literal details, conversion and precision hazards, Unicode/reference beginnings, formatting, text blocks, token/line behavior and basic bitwise operations required in Block 1.",
+  "studyAdvice": "Study four parts with breaks: steps 1-3 on types and calculation, 4-6 on precision/text/formatting, 7-9 on output/input/bits, and 10-12 on real programs and independent evidence. Allow about 6-10 active study hours; this provisional estimate awaits beginner-pilot measurement. This is a study unit, not one calendar day.",
+  "previous": {
+    "route": "choices",
+    "label": "updates and menu choices"
+  },
+  "prerequisites": [
+    "Use int/double arithmetic, casts, comparisons and boolean range checks (Units 04-09).",
+    "Read complete input lines, use while/if and explain local state (Units 06-14).",
+    "Call typed helpers and explain returned values and formatted String labels (Units 16-19)."
+  ],
+  "readiness": "Explain integer division, a cast before division and a positive inclusive range. Trace one helper call and one complete line read. Revisit the corresponding lesson if any of these steps is unclear.",
+  "outcomes": [
+    "Recognise all eight primitives, literal forms and type/range/precision hazards.",
+    "Explain char code units, String/null beginnings and input token versus line behavior.",
+    "Use formatted output, escape sequences and text blocks with exact argument types.",
+    "Predict basic bitwise operations and apply simple masks.",
+    "Build and explain an independently tested stock report with large totals and a fresh bound."
+  ],
+  "supportPrompt": "Record help and predictions in PrimitiveOutputRecord. Use the range/format reference while learning; close independent-task solutions for a fresh attempt.",
+  "explanationPrompt": "Why do these types fit the required values? When does conversion happen, which input is consumed, and what does formatting change?",
+  "steps": [
+    {
+      "id": "primitive-types",
+      "shortTitle": "The eight primitives",
+      "title": "Choose a type from the values it must hold",
+      "goal": "Recognise every primitive and justify an appropriate choice.",
+      "paragraphs": [
+        "Java has eight primitive types. byte, short, int and long hold signed whole numbers with different ranges. float and double hold floating-point values. char holds one unsigned UTF-16 code unit. boolean holds true or false. String is a reference type, not a ninth primitive.",
+        "Use int for ordinary small whole-number calculations and long when a required count can exceed int range. A smaller type is not automatically better for arithmetic: byte and short calculations are usually promoted to int. Choose from the stated input and result range, rather than guessing from a sample.",
+        "float and double can represent large magnitudes and fractions, but cannot represent every real or decimal value exactly. The ranges below describe finite magnitudes; they also support infinities and NaN. Their precision is limited even far below the maximum magnitude. Smallest positive means a value above zero, not the most negative value.",
+        "The table gives the value model and ranges, not a promise about the storage size of an entire variable or object. In particular, Java specifies boolean values without fixing one universal storage size. Predict all eight outputs from PrimitiveValues before running."
+      ],
+      "takeaway": "Choose a type for the required range and meaning, then verify its operations.",
+      "source": "examples/PrimitiveValues.java",
+      "pdfBreakBeforeSource": "Eight primitive values: complete example",
+      "commands": "javac PrimitiveValues.java\njava PrimitiveValues",
+      "table": {
+        "headers": [
+          "Type",
+          "Values / range",
+          "Typical role"
+        ],
+        "pdfColWidths": [
+          50,
+          235,
+          210
+        ],
+        "rows": [
+          [
+            "byte",
+            "-128 to 127",
+            "Small bounded whole value; arithmetic promotes it"
+          ],
+          [
+            "short",
+            "-32,768 to 32,767",
+            "Larger bounded whole value"
+          ],
+          [
+            "int",
+            "-2,147,483,648 to 2,147,483,647",
+            "Ordinary counters and whole calculations"
+          ],
+          [
+            "long",
+            "-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807",
+            "Large whole totals"
+          ],
+          [
+            "float",
+            "Finite magnitude up to about 3.4028235e38; smallest positive about 1.4e-45; roughly 6-7 decimal significant digits",
+            "Approximate value when this type is specifically needed"
+          ],
+          [
+            "double",
+            "Finite magnitude up to about 1.7976931348623157e308; smallest positive about 4.9e-324; roughly 15-16 decimal significant digits",
+            "Ordinary approximate measurements"
+          ],
+          [
+            "char",
+            "0 to 65,535, one UTF-16 code unit",
+            "One code unit, not every complete character"
+          ],
+          [
+            "boolean",
+            "true or false",
+            "A condition or stored yes/no result"
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "A required total can reach four billion whole units. Which choice fits without rounding?",
+        "options": [
+          "int",
+          "long",
+          "float because it is larger"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the types and actions again. Four billion exceeds int range. long represents this whole count exactly; float can round whole values.",
+          "Four billion exceeds int range. long represents this whole count exactly; float can round whole values.",
+          "Trace the types and actions again. Four billion exceeds int range. long represents this whole count exactly; float can round whole values."
+        ]
+      }
+    },
+    {
+      "id": "primitive-literals",
+      "shortTitle": "Write literal values",
+      "title": "Make a literal's type and base visible",
+      "goal": "Use suffixes, separators and literal forms correctly.",
+      "paragraphs": [
+        "A literal is a value written directly in source. 2000 is normally an int literal; 4_000_000_000L is a long literal. Use uppercase L so it cannot be confused with the digit 1. A decimal floating literal such as 0.25 is normally double; 0.5F makes it float. D is an optional double suffix. Suffixes describe a literal type; they do not change a destination after evaluation.",
+        "Underscores separate numeric digits for readability: 2_000_000 has the same value as 2000000. They cannot start or end the digits, sit next to the decimal point or replace a required digit. 1_000.25 is valid; 1_.25 and 1000_ are not.",
+        "Decimal is the usual base. 0b1010 is binary ten; 0xA is hexadecimal ten; 012 is octal ten because of its leading zero. Do not pad ordinary decimal counts with a leading zero. The prefixes and base are source notation; printing with %d or println still shows a decimal value.",
+        "Whole-number literals have no B or S suffix. A byte or short can receive a fitting int constant such as byte small = 120; a computed int expression generally needs an explicit conversion. char uses single quotes, String uses double quotes, and boolean literals are the words true and false. This is a reference to consult when diagnosing a compiler error."
+      ],
+      "takeaway": "The written literal has its own type and base before assignment.",
+      "code": "long units = 4_000_000_000L;\nfloat portion = 0.5F;\ndouble mass = 1_000.25;\nint binary = 0b1010;\nint hex = 0xA;\nint octal = 012;\nSystem.out.println(units);\nSystem.out.println(binary + hex + octal);",
+      "question": {
+        "prompt": "What whole value does 012 mean in Java source?",
+        "options": [
+          "Twelve",
+          "Ten",
+          "A text value"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the types and actions again. A leading zero introduces octal notation, so 012 is decimal ten. Use 12 for decimal twelve.",
+          "A leading zero introduces octal notation, so 012 is decimal ten. Use 12 for decimal twelve.",
+          "Trace the types and actions again. A leading zero introduces octal notation, so 012 is decimal ten. Use 12 for decimal twelve."
+        ]
+      }
+    },
+    {
+      "id": "primitive-wide",
+      "shortTitle": "Widen before calculating",
+      "title": "A large destination cannot repair an earlier overflow",
+      "goal": "Trace promotion, overflow and narrowing before the stored result.",
+      "paragraphs": [
+        "The destination type does not decide the arithmetic of the expression on its right. In long tooLate = lots * unitsPerLot, both operands are int, so the product is calculated as int first. With 2000 and 2000000, that calculation overflows to -294967296; assigning it to long preserves that wrong whole value.",
+        "In (long) lots * unitsPerLot, one operand is converted before multiplication, so the other is promoted and the product is long. The correct result is 4000000000. A long can still overflow outside its range; our stated limits keep the total within range. A cast around the already computed product is too late.",
+        "For arithmetic, byte, short and char commonly promote to int. byte count = 127; count += 1; includes narrowing back to byte and stores -128. The explicit count = count + 1 is rejected without a cast because the right side is int. Compound assignment compiles but does not make an out-of-range result safe.",
+        "Widening preserves range but can lose precision when converting a large integer to float or double. Narrowing a fraction to int truncates toward zero, so (int) -2.9 is -2. Do not use casts to silence an error without identifying the lost range or precision. Revisit Unit 05 for the original conversion trace."
+      ],
+      "takeaway": "Determine operand types before the operation; then consider the destination.",
+      "source": "examples/WideTotals.java",
+      "commands": "javac WideTotals.java\njava WideTotals",
+      "question": {
+        "prompt": "Which expression produces the correct large product?",
+        "options": [
+          "(long) (lots * unitsPerLot)",
+          "(long) lots * unitsPerLot",
+          "Both always do"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the types and actions again. Converting lots before multiplication makes the operation long. Casting an overflowing int result afterwards is too late.",
+          "Converting lots before multiplication makes the operation long. Casting an overflowing int result afterwards is too late.",
+          "Trace the types and actions again. Converting lots before multiplication makes the operation long. Casting an overflowing int result afterwards is too late."
+        ]
+      }
+    },
+    {
+      "id": "primitive-precision",
+      "shortTitle": "Approximate values",
+      "title": "Separate a stored value from its displayed rounding",
+      "goal": "Recognise floating-point limitations and choose a suitable comparison.",
+      "paragraphs": [
+        "Binary floating point approximates many decimal fractions. On this Java setup, 0.1 + 0.2 prints 0.30000000000000004 and its == comparison with 0.3 is false. This is a representation effect, not a compiler bug. Printing fewer decimal places changes presentation, not the stored calculation.",
+        "float rounds sooner than double. Converting 16777217 to float and printing it gives 1.6777216E7, representing 16777216. double also has a limit: 9007199254740993L converts to 9.007199254740992E15, representing 9007199254740992. Widening to a type with a larger magnitude range can still lose integer precision.",
+        "For an approximate measurement, choose an absolute error tolerance that fits its units and required accuracy. Math.abs(value - expected) gives the nonnegative size of the difference. With the small sample below, a tolerance of 0.000000001 accepts the rounding difference. This is an explained library helper, not a universal formula for every magnitude or domain.",
+        "NaN means not a number. It does not compare equal to itself, and ordered comparisons with NaN are false. Infinity is outside a finite 0-100 range. A check mass >= 0 && mass <= 100 rejects both; checking only mass < 0 || mass > 100 would miss NaN. For exact money calculations, use whole smallest units within a checked integer range; further decimal tools are later material."
+      ],
+      "takeaway": "Floating-point range, precision and displayed rounding are different questions.",
+      "code": "double value = 0.1 + 0.2;\nSystem.out.println(value);\nSystem.out.println(value == 0.3);\nSystem.out.println(Math.abs(value - 0.3) <= 0.000000001);",
+      "question": {
+        "prompt": "Does printing a double with %.2f make its stored value exact?",
+        "options": [
+          "Yes, it replaces the value.",
+          "No, it formats the displayed result.",
+          "It changes it to long."
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the types and actions again. Formatting controls the displayed digits; the stored floating-point value is unchanged.",
+          "Formatting controls the displayed digits; the stored floating-point value is unchanged.",
+          "Trace the types and actions again. Formatting controls the displayed digits; the stored floating-point value is unchanged."
+        ]
+      }
+    },
+    {
+      "id": "primitive-text",
+      "shortTitle": "char, String and null",
+      "title": "Distinguish one code unit, text and an absent reference",
+      "goal": "Explain the introductory Unicode and reference model.",
+      "paragraphs": [
+        "char stores one unsigned UTF-16 code unit. A literal such as 'S' or '\\u0053' denotes the same code unit. A Unicode escape has four hexadecimal digits. char arithmetic promotes to int: '2' + 1 is 51 because the code unit for '2' has numeric value 50; it is not parsing the number two.",
+        "Some complete Unicode characters need two UTF-16 code units. The smiling symbol in TextCard uses the pair \\uD83D\\uDE42 inside a String. String.length() is a method that counts UTF-16 code units, so it returns 2. It is not a general count of visible characters. Deeper text/reference processing follows in Block 2.",
+        "String is a reference type: its variable can refer to text, or hold null to indicate no reference. null is different from \"\", which is an existing empty String with length 0. A primitive such as int cannot hold null. Calling a method such as length() through a null reference throws NullPointerException; check the reference first when absence is possible.",
+        "For this introduction, predict the category, code-unit count and null comparison in TextCard. Do not infer that arrays or objects have been taught. The wrapper and supplied library use remain explained scaffolding; full reference behavior waits for its prerequisite lessons."
+      ],
+      "takeaway": "A char is one code unit; String text and null are different reference values.",
+      "source": "examples/TextCard.java",
+      "commands": "javac TextCard.java\njava TextCard",
+      "question": {
+        "prompt": "What is the length of an existing empty String \"\"?",
+        "options": [
+          "0",
+          "null",
+          "It always throws an exception."
+        ],
+        "answer": 0,
+        "feedback": [
+          "An empty String exists and has zero code units. null is the absence of a reference, not empty text.",
+          "Trace the types and actions again. An empty String exists and has zero code units. null is the absence of a reference, not empty text.",
+          "Trace the types and actions again. An empty String exists and has zero code units. null is the absence of a reference, not empty text."
+        ]
+      }
+    },
+    {
+      "id": "primitive-format",
+      "shortTitle": "Format a readable result",
+      "title": "Match each format code to its argument",
+      "goal": "Use print, println and printf with predictable presentation.",
+      "paragraphs": [
+        "print displays its value without automatically ending the line. println ends the line. printf uses a format string followed by arguments: each conversion such as %d takes the next argument. Use %n for a platform line ending and %% for a literal percent sign. Missing or incompatible arguments cause a runtime formatting error.",
+        "The table lists the conversions used here. %.2f displays two digits after the decimal point with rounding; %8d requests a minimum field width of eight, adding leading spaces for a shorter whole number. Width does not truncate a longer number. %s preserves the supplied name, including spaces.",
+        "Locale is a standard library type imported from java.util. Locale.ROOT is a supplied stable locale value passed as printf's first argument so our decimal separator is a dot on different computers. It does not convert the number or change its stored precision. Omitting it can use local formatting conventions.",
+        "The boolean arguments here use %b to display true or false. Use %c with a char and %d with int or long; %.2f needs a floating-point argument. Copy the snippet into main with import java.util.Locale; above the class. Predict the complete line, including the spaces and percent sign."
+      ],
+      "takeaway": "Formatting describes presentation; the argument types still matter.",
+      "code": "long units = 4_000_000_000L;\ndouble mass = 2.5;\nSystem.out.printf(java.util.Locale.ROOT,\n    \"Units: %d; mass: %.2f kg; ready: %b; 100%%%n\",\n    units, mass, true);",
+      "table": {
+        "headers": [
+          "Format",
+          "Argument / effect",
+          "Example result"
+        ],
+        "rows": [
+          [
+            "%d",
+            "int or long, decimal whole value",
+            "4000000000"
+          ],
+          [
+            "%.2f",
+            "float or double, two decimal places",
+            "2.50"
+          ],
+          [
+            "%s",
+            "text argument here",
+            "Ada"
+          ],
+          [
+            "%c",
+            "char argument here",
+            "S"
+          ],
+          [
+            "%b",
+            "boolean argument here",
+            "true"
+          ],
+          [
+            "%8d",
+            "Minimum width eight, leading spaces",
+            "Seven leading spaces before 3"
+          ],
+          [
+            "%n",
+            "Line ending; consumes no argument",
+            "Next output starts on a new line"
+          ],
+          [
+            "%%",
+            "Literal percent sign; consumes no argument",
+            "%"
+          ]
+        ]
+      },
+      "question": {
+        "prompt": "Which argument type fits %.2f in this lesson?",
+        "options": [
+          "long",
+          "double",
+          "char"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the types and actions again. The f conversion formats a floating-point value; an incompatible whole/char argument is a runtime error.",
+          "The f conversion formats a floating-point value; an incompatible whole/char argument is a runtime error.",
+          "Trace the types and actions again. The f conversion formats a floating-point value; an incompatible whole/char argument is a runtime error."
+        ]
+      }
+    },
+    {
+      "id": "primitive-escapes",
+      "shortTitle": "Escapes and text blocks",
+      "title": "Write line breaks and quotation marks deliberately",
+      "goal": "Read escape sequences and a multiline String.",
+      "paragraphs": [
+        "In an ordinary String literal, \\n means a line-feed character, \\t a tab, \\\" a double quote and \\\\ a backslash. The backslash introduces notation in the source; it is not always a printed backslash. In a char literal, \\' represents a single quote. \\r is carriage return and \\b is backspace; their visible effect depends on the output display, so avoid them for our ordinary report layout.",
+        "Tabs do not promise the same alignment in every viewer. Use field widths or a simple label/value layout for predictable output. TextCard prints the quote marks around Ada and one backslash in C:\\Java, with a line break between those two lines.",
+        "A text block is still a String. Its opening triple quotes must be followed by a line terminator. Java removes incidental indentation, letting source remain indented without that common indent appearing in the text. The closing delimiter on a separate line leaves a final newline after the last content line in our example.",
+        "Move the closing delimiter onto the last content line to omit that final newline; then check the next printed output. Text blocks do not substitute variables automatically. Use format arguments or ordinary expressions when values must change. Predict the two card lines from TextCard before running; compare exact newlines as well as words."
+      ],
+      "takeaway": "Source escapes and text-block layout determine the characters actually displayed.",
+      "code": "String message = \"A\\nB\";\nSystem.out.print(message);\nSystem.out.println(\"!\");",
+      "question": {
+        "prompt": "What does the snippet display?",
+        "options": [
+          "A, then B! on the next line",
+          "The characters A\\nB! on one line",
+          "A and B on one line"
+        ],
+        "answer": 0,
+        "feedback": [
+          "The escape creates a newline. print leaves B on the current line, so the later println adds ! there.",
+          "Trace the types and actions again. The escape creates a newline. print leaves B on the current line, so the later println adds ! there.",
+          "Trace the types and actions again. The escape creates a newline. print leaves B on the current line, so the later println adds ! there."
+        ]
+      }
+    },
+    {
+      "id": "primitive-input",
+      "shortTitle": "Tokens versus complete lines",
+      "title": "Explain what a read consumes and what remains",
+      "goal": "Diagnose nextInt followed by nextLine and identify resource ownership.",
+      "paragraphs": [
+        "Scanner.nextInt() reads an integer token, not necessarily the rest of its line. With input lines 7 then Ada, it consumes 7 and leaves the line ending. The following nextLine() returns the empty remainder of that first line, so TokenLineTrap prints Name: []. Ada has not been consumed as the name.",
+        "With 7 Ada on one line, nextLine() returns the remaining text including its leading space. This is why blindly discarding a line can lose real data. The behavior depends on the input layout; it is not that nextLine always returns an empty String.",
+        "Our required contract puts each value on a complete line. TokenLineFixed reads that whole numeric line, trims surrounding whitespace and parses it separately, then reads the next complete name line without trimming. For double, Double.parseDouble supplies the corresponding parser; Long.parseLong reads a long when needed. Bad text can fail parsing before range checks; error-handling lessons come later.",
+        "For a token-based contract that requires the name on the next line, one deliberate nextLine after nextInt consumes the current remainder before the name read. Explain what is discarded. Prefer the course's complete-line approach here, and compare the two runnable files before repairing the trap.",
+        "A Scanner is a resource. Closing a Scanner constructed over System.in also closes that shared input stream, which can stop later reads. A helper should not close a scanner passed by its caller. The top-level owner decides when all reads are finished. Our standalone programs let their input lifetime end with the program; explicit resource ownership and file cleanup receive fuller treatment later."
+      ],
+      "takeaway": "A token read and a line read consume different portions of the input.",
+      "source": "examples/TokenLineTrap.java",
+      "commands": "javac TokenLineTrap.java TokenLineFixed.java\njava TokenLineTrap\njava TokenLineFixed",
+      "additionalSources": [
+        {
+          "title": "TokenLineFixed: complete-line repair",
+          "source": "examples/TokenLineFixed.java"
+        }
+      ],
+      "after": [
+        "Use 7 then Ada as separate input lines. TokenLineFixed prints Count: 7 and Name: [Ada]. Both prompts appear before their reads. Repeat with a spaced name, then explain why the name is not trimmed."
+      ],
+      "question": {
+        "prompt": "After nextInt reads 7 from the first of two input lines, what can the next nextLine return?",
+        "options": [
+          "The name from the second line automatically",
+          "The empty remainder of the integer's line",
+          "The number 7 again"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the types and actions again. The token read leaves its line ending, so nextLine consumes that first line's empty remainder.",
+          "The token read leaves its line ending, so nextLine consumes that first line's empty remainder.",
+          "Trace the types and actions again. The token read leaves its line ending, so nextLine consumes that first line's empty remainder."
+        ]
+      }
+    },
+    {
+      "id": "primitive-bits",
+      "shortTitle": "A first look at bits",
+      "title": "Combine individual 0/1 positions",
+      "goal": "Predict bitwise results and distinguish them from boolean logic.",
+      "paragraphs": [
+        "A small whole value can be written in binary: 12 is 1100 and 10 is 1010. Bitwise & keeps a 1 where both inputs have 1; | keeps a 1 where either has 1; ^ keeps a 1 where exactly one has 1. Position by position these give 1000 (8), 1110 (14) and 0110 (6). Predict before using the model.",
+        "A mask names the bit positions to inspect. With flags 0-3, mask 1 (0001) means fragile in the lowest bit and mask 2 (0010) means express in the next bit. (flags & 1) != 0 tests the first flag. flags == 1 would wrongly reject flags 3, where both flags are set. This is a small concrete use; it does not require arrays or formal complexity.",
+        "Java int uses a signed 32-bit two's-complement value model for these operations. ~ flips every one of those bits, not just the four displayed low positions: ~12 is -13. << shifts left and inserts zeros; >> shifts right while keeping the sign; >>> shifts right while inserting zeros. Thus -8 >> 1 is -4, while -8 >>> 1 is 2147483644. Left shifts can discard high bits and overflow.",
+        "For int shifts only the low five bits of the shift distance are used; shifting by 32 behaves like shifting by 0. The examples use distance 1. Do not treat arbitrary shifts as always-safe multiplication/division. Run BitwiseFlags and explain the signed results with the reference open.",
+        "&& and || combine boolean conditions and can short-circuit. & and | operate on integer bits here; on boolean operands they evaluate both sides rather than short-circuiting. Keep bit tests such as (flags & 1) != 0 separate from the boolean && used to validate a range."
+      ],
+      "takeaway": "Work one bit position at a time, then read the signed result correctly.",
+      "source": "examples/BitwiseFlags.java",
+      "commands": "javac BitwiseFlags.java\njava BitwiseFlags",
+      "lab": "bitwise-values",
+      "labPaper": "Write 12 as 1100 and 10 as 1010. Apply &, | and ^ to each column: 1000, 1110 and 0110. Repeat with 3 (0011) and 1 (0001): 0001, 0011 and 0010. ~ flips all 32 int bits, so ~3 is -4.",
+      "question": {
+        "prompt": "With flags 3, does (flags & 1) != 0 report fragile?",
+        "options": [
+          "Yes, the first flag is set.",
+          "No, because flags is not exactly 1.",
+          "It cannot produce a boolean."
+        ],
+        "answer": 0,
+        "feedback": [
+          "3 is binary 0011; masking with 0001 produces 0001, which is not zero.",
+          "Trace the types and actions again. 3 is binary 0011; masking with 0001 produces 0001, which is not zero.",
+          "Trace the types and actions again. 3 is binary 0011; masking with 0001 produces 0001, which is not zero."
+        ]
+      }
+    },
+    {
+      "id": "primitive-worked",
+      "shortTitle": "A large formatted total",
+      "title": "Build DispatchSummary from typed inputs",
+      "goal": "Connect long multiplication, a finite range and formatted output.",
+      "paragraphs": [
+        "Copy DispatchSummary from examples into a practice folder. Plan: read item, lots, units per lot and mass per unit; validate in that order; compute a long unit total and a double measurement; print a report and shared final line. Each input is a complete line.",
+        "The accepted lots are 0-2000, units per lot 0-2000000 and mass per unit 0-100 inclusive. Validation applies even when lots or units are zero. The positive range conjunction rejects non-finite mass. All four lines are parsed before branch validation, so malformed numeric text and early EOF remain outside this program's contract.",
+        "totalUnits returns long, and its cast changes an operand before multiplication. For Ada / 2000 / 2000000 / 0.25, predict Units: 4000000000 and Mass: 1000000000.00 kg. For zero lots the formatted total is zero, while an invalid mass still gets its error message.",
+        "Locale.ROOT and %.2f make the report presentation stable; neither changes the measurement's stored precision. The largest stated mass is within finite double range. Save the prediction, real output and a tested local Git milestone. Inspect the helper call as well as the printed answer."
+      ],
+      "takeaway": "Validate the input contract and calculate in the right type before formatting.",
+      "source": "examples/DispatchSummary.java",
+      "pdfBreakBeforeSource": "DispatchSummary: complete source",
+      "commands": "javac DispatchSummary.java\njava DispatchSummary",
+      "question": {
+        "prompt": "With zero lots and an invalid mass, which behavior matches the rule?",
+        "options": [
+          "Print a zero report without validating mass.",
+          "Report the mass error.",
+          "Skip all remaining input reads."
+        ],
+        "answer": 1,
+        "feedback": [
+          "Trace the types and actions again. Validation applies to every parsed input even when the resulting count would be zero.",
+          "Validation applies to every parsed input even when the resulting count would be zero.",
+          "Trace the types and actions again. Validation applies to every parsed input even when the resulting count would be zero."
+        ]
+      }
+    },
+    {
+      "id": "primitive-build",
+      "shortTitle": "Your stock report",
+      "title": "Write StockReport from a fresh requirement",
+      "goal": "Produce and explain large totals, finite measurements and flag meanings.",
+      "paragraphs": [
+        "Download the Java pack. Copy practice/StockReport.java, CheckStockReport.java and PrimitiveOutputRecord.md into your own folder. Plan before editing and keep expected transcripts in the record. Use the supplied imports; arrays and process management inside the checker are not assessed.",
+        "totalUnits(int lots, int unitsPerLot) must return their mathematical product as long within the stated task bounds. hasFlag(int flags, int mask) must return whether the bit named by mask is set; use masks 1 and 2. main must actually call both helpers, calculate the measurement as double and format the result with Locale.ROOT.",
+        "Print Item:, Lots:, Units per lot:, Mass per unit: and Flags: on separate lines immediately before the corresponding reads. Read five complete lines: the item name as entered, two ints, a double and an int. Trim surrounding numeric whitespace, but preserve name whitespace and allow an empty name.",
+        "Validate in this order after parsing: lots 0-2000, units per lot 0-2000000, finite mass 0-100, flags 0-3. Print only the first failed message: Lots must be 0 to 2000; Units per lot must be 0 to 2000000; Mass must be 0 to 100; or Flags must be 0 to 3. These checks apply even for zero totals.",
+        "For valid input, print Stock for: followed by a space and the item; Units: followed by a space and the long total; Mass: followed by a space, the total mass with exactly two decimal places and a space then kg; Fragile: followed by a space and true/false for mask 1; Express: followed by a space and true/false for mask 2. Use printf, the listed specifiers and %n. Finish every successfully parsed path with Report finished on its own line.",
+        "The required input contract is five complete parseable numeric/text lines. The mass guard must also reject parser-accepted NaN and infinities. Ordinary malformed numeric text and early EOF remain parsing/input failures; do not write exception recovery or assess checker internals here. The checker tests helpers directly and twelve original console cases in separate ten-second processes. A correct output alone cannot establish your chosen types or actual helper calls."
+      ],
+      "takeaway": "Choose the types, derive expected output, then verify the complete report.",
+      "practiceDownload": true,
+      "commands": "javac StockReport.java CheckStockReport.java\njava StockReport\njava CheckStockReport",
+      "table": {
+        "headers": [
+          "Input: item / lots / units / mass / flags",
+          "Key report or error"
+        ],
+        "rows": [
+          [
+            "Ada / 2000 / 2000000 / 0.25 / 3",
+            "Units 4000000000; mass 1000000000.00 kg; both flags true"
+          ],
+          [
+            "Box / 0 / 12 / 0.5 / 0",
+            "Units 0; mass 0.00 kg; both flags false"
+          ],
+          [
+            "Box / 1 / 2 / 0.25 / 2",
+            "Units 2; mass 0.50 kg; fragile false, express true"
+          ],
+          [
+            "Box / 2001 / -1 / 101 / 4",
+            "Lots error first"
+          ],
+          [
+            "Box / 0 / 0 / NaN / 0",
+            "Mass error despite zero units"
+          ]
+        ]
+      },
+      "hints": [
+        "Compute (long) lots * unitsPerLot inside totalUnits; the result type alone cannot repair int overflow.",
+        "Use (flags & mask) != 0 for each flag. Validate with a positive inclusive mass range before computing.",
+        "Preserve the name line. Match each printf argument to %s, %d, %.2f or %b and use Locale.ROOT and %n."
+      ],
+      "reference": "solutions/StockReport.java",
+      "pdfReferenceBreakBeforeCode": true,
+      "referenceNote": "main calls both helpers only after ordered validation. The long operand prevents int overflow within the contract; the double total is formatted for presentation. The mask tests recognise both flags at value 3. Source, predictions, errors, fixes and fresh changes remain separate from browser backups."
+    },
+    {
+      "id": "primitive-review",
+      "shortTitle": "Change and revisit",
+      "title": "Check a new bound without losing the value model",
+      "goal": "Explain a fresh type and formatting change after a delay.",
+      "paragraphs": [
+        "Change the maximum lots to 3000. Predict the report for Ada / 3000 / 2000000 / 0.25 / 2 before editing: Units: 6000000000, Mass: 1500000000.00 kg, Fragile: false and Express: true. Test 2999, 3000 and 3001 and preserve the original other input limits and validation priority.",
+        "The original checker expects a maximum of 2000. Keep the changed version separately, derive new expectations and use manual runs for the variation. A reviewer should also ask for a fresh type choice and a new flag combination with the reference closed.",
+        "Predict the snippet below. The cast happens before multiplication and printf shows the long count plus a one-place decimal fraction. Explain why using 5 / 2 would change the second result, and why placing the cast after multiplication would change the first.",
+        "Complete the checklist after saving the written record and Java source. Reviews after 1, 7 and 30 calendar days support retrieval; they do not establish unseen transfer. Recover the specific gap with a small range choice, operand trace, input remainder or format argument before retrying."
+      ],
+      "takeaway": "Use a fresh bound and explanation to test understanding beyond the visible example.",
+      "code": "long count = (long) 2000 * 2_000_000;\nSystem.out.printf(java.util.Locale.ROOT, \"%d,%.1f%n\", count, 5.0 / 2);"
+    }
+  ],
+  "completionChecks": [
+    "I predicted and checked the primitive, conversion, text/input and bit examples.",
+    "I built StockReport, tested the original and changed bounds, and explained actual types, helpers and output.",
+    "I saved source, predictions, repairs and help in PrimitiveOutputRecord and scheduled a fresh review."
+  ],
+  "review": {
+    "label": "Enter the final snippet's count and fraction, separated by a comma.",
+    "answer": "4000000000,2.5",
+    "placeholder": "Count,fraction",
+    "explanation": "The early long conversion gives 4000000000; 5.0 / 2 gives 2.5. Formatting changes presentation, not arithmetic.",
+    "incorrect": "Trace the operand types before multiplication and division. Enter the two displayed values separated by a comma."
+  },
+  "pdfReviewLabel": "Your predicted count and fraction: __________ , __________",
+  "pdfAnswerBreakBefore": [
+    "primitive-input"
+  ],
+  "pdfHintsOnAnswerPage": true,
+  "pdfCompact": true,
+  "pdfBreakBeforeTeacher": true,
+  "teacherNote": "Inspect the actual helpers and types, early long multiplication, finite range check, flag masks and format arguments. Ask for an unfamiliar large count, input layout, Unicode/null explanation and fresh bound. Evaluate type choice, value tracing, output and bits separately. A checker pass, a browser model or completion tick does not establish independent ownership. Recover one operand trace, code-unit distinction, line remainder or format code at a time. Record substantial help and observe delayed fresh work. Full arrays/objects, exception recovery, persistence and checker infrastructure are not assessed here.",
+  "next": "Next: Unit 21, algorithm design and bounded practice. Remote Git sharing and the full block gate still follow. Block 1 remains open.",
+  "nextRoute": "algorithm-practice"
+}

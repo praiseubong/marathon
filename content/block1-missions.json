@@ -1,0 +1,1139 @@
+{
+  "version": 1,
+  "missions": [
+    {
+      "id": "u01-mini",
+      "unit": "01",
+      "route": "runtime",
+      "step": "runtime-main",
+      "kind": "mini",
+      "title": "Send your first signal",
+      "story": "A research station needs three clear startup messages.",
+      "requirements": [
+        "In Mission01.java, write a main method that prints three lines in this exact order: Station ready, Java online, Mission accepted.",
+        "Use three println statements. This mission needs no variables or keyboard input.",
+        "For Unit 01, compile and run with the JDK as the lesson explains. From Unit 02 onward, use IntelliJ."
+      ],
+      "cases": [
+        {
+          "input": "",
+          "output": "Station ready\nJava online\nMission accepted\n"
+        }
+      ],
+      "className": "Mission01",
+      "hints": [
+        "Each message goes between double quotes inside System.out.println(...);."
+      ],
+      "stretch": "Add a fourth message, recompile and explain why the old class file does not update itself."
+    },
+    {
+      "id": "u01-main",
+      "unit": "01",
+      "route": "runtime",
+      "step": "runtime-build",
+      "kind": "main",
+      "title": "DayOnePlan",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Write the three-line day-one plan from an empty file and run its supplied checker.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u02-mini",
+      "unit": "02",
+      "route": "ide",
+      "step": "ide-debug",
+      "kind": "mini",
+      "title": "Rescue the launch console",
+      "story": "The station code has two small compiler faults. You are its error detective.",
+      "requirements": [
+        "Open Mission02.java in your IntelliJ Java project configured for JDK 21. Replace its contents with faults/Mission02.java.txt from the pack; this deliberately introduces two compiler faults.",
+        "Fix the first compiler error, rebuild, then fix the remaining error. Preserve the three messages and their order.",
+        "Run the repaired main method. Put a breakpoint on the second println and explain which message has printed when execution pauses."
+      ],
+      "cases": [
+        {
+          "input": "",
+          "output": "Systems checked\nLaunch cleared\nCrew ready\n"
+        }
+      ],
+      "className": "Mission02",
+      "hints": [
+        "Read the first error location. Check statement punctuation, then the spelling of println."
+      ],
+      "stretch": "Change the third message and prove that your run configuration executes Mission02."
+    },
+    {
+      "id": "u02-main",
+      "unit": "02",
+      "route": "ide",
+      "step": "ide-build",
+      "kind": "main",
+      "title": "ToolCheck",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build, deliberately break, repair and debug ToolCheck in IntelliJ. Preserve your IDE evidence.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u03-mini",
+      "unit": "03",
+      "route": "lesson",
+      "step": "increase",
+      "kind": "mini",
+      "title": "Keep the arcade hearts",
+      "story": "A tiny arcade game must remember its changing number of hearts.",
+      "requirements": [
+        "Create an int variable hearts with value 3 and print it.",
+        "Subtract one from its current value, store the result in hearts, then print it.",
+        "Add two to its current value, store the result, then print it. Calculate using hearts; do not print three hard-coded answers."
+      ],
+      "cases": [
+        {
+          "input": "",
+          "output": "3\n2\n4\n"
+        }
+      ],
+      "className": "Mission03",
+      "hints": [
+        "The right-hand side reads the old value before the assignment replaces it."
+      ],
+      "stretch": "Start with 5 hearts instead. Predict all three outputs before running again."
+    },
+    {
+      "id": "u03-main",
+      "unit": "03",
+      "route": "lesson",
+      "step": "first-build",
+      "kind": "main",
+      "title": "QuizPractice",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build the quiz-score exercise yourself, then retry with the changed starting score.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u04-mini",
+      "unit": "04",
+      "route": "arithmetic",
+      "step": "arithmetic-remainder",
+      "kind": "mini",
+      "title": "Pack the loot pouch",
+      "story": "You have 29 coins. Each full pouch holds 6.",
+      "requirements": [
+        "Store 29 in an int coins and 6 in an int perPouch.",
+        "Print the number of full pouches, then the loose coins, on separate lines.",
+        "Use / and % with the variables. Check 0 coins and 30 coins by changing the starting value and predicting first."
+      ],
+      "cases": [
+        {
+          "input": "",
+          "output": "4\n5\n"
+        }
+      ],
+      "className": "Mission04",
+      "hints": [
+        "Integer division counts full groups. Remainder counts what is left."
+      ],
+      "stretch": "Use 8 coins per pouch. Explain why / and % answer different questions."
+    },
+    {
+      "id": "u04-main",
+      "unit": "04",
+      "route": "arithmetic",
+      "step": "arithmetic-build",
+      "kind": "main",
+      "title": "BraceletPlanner",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Calculate full bracelets and leftover beads from the complete requirement in this step.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u05-mini",
+      "unit": "05",
+      "route": "types",
+      "step": "types-division",
+      "kind": "mini",
+      "title": "Measure the training average",
+      "story": "A player earned 7 points across 2 rounds. Keep the fraction.",
+      "requirements": [
+        "Store points and rounds as int values 7 and 2.",
+        "Calculate a double average by converting an operand before division. Print the average.",
+        "On the next line print points / rounds. Explain why the results differ."
+      ],
+      "cases": [
+        {
+          "input": "",
+          "output": "3.5\n3\n"
+        }
+      ],
+      "className": "Mission05",
+      "hints": [
+        "Converting the result after integer division cannot restore a discarded fraction."
+      ],
+      "stretch": "Change to 10 points and 4 rounds. Predict the double and int results separately."
+    },
+    {
+      "id": "u05-main",
+      "unit": "05",
+      "route": "types",
+      "step": "types-build",
+      "kind": "main",
+      "title": "ReadingSummary",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build the independent reading summary, keeping counts, fractions, text and facts distinct.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u06-mini",
+      "unit": "06",
+      "route": "input",
+      "step": "input-numbers",
+      "kind": "mini",
+      "title": "Build a player check-in",
+      "story": "Let a real player supply a name and two round scores.",
+      "requirements": [
+        "Read three complete lines: player name, first score, second score. Scores are valid integers from 0 to 50.",
+        "Use nextLine for each read and Integer.parseInt for the two score lines.",
+        "Print the name on one line, then the sum on another. Print no prompts for this checker."
+      ],
+      "cases": [
+        {
+          "input": "Ada\n7\n5\n",
+          "output": "Ada\n12\n"
+        },
+        {
+          "input": "Sam Lee\n0\n8\n",
+          "output": "Sam Lee\n8\n"
+        },
+        {
+          "input": "Jo\n50\n50\n",
+          "output": "Jo\n100\n"
+        }
+      ],
+      "className": "Mission06",
+      "hints": [
+        "Reading a line gives text. Parse each score before you add it."
+      ],
+      "stretch": "Add a third score. Keep reading complete lines; predict the new total for three cases."
+    },
+    {
+      "id": "u06-main",
+      "unit": "06",
+      "route": "input",
+      "step": "input-build",
+      "kind": "main",
+      "title": "BasketPlanner",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Read the requested lines, calculate the basket plan and run the supplied checks.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u07-mini",
+      "unit": "07",
+      "route": "booleans",
+      "step": "booleans-short-circuit",
+      "kind": "mini",
+      "title": "Check the challenge pass",
+      "story": "A challenge accepts levels 5 through 10, inclusive, and at least 2 tokens.",
+      "requirements": [
+        "Read level then tokens on two lines. Both are valid integers from 0 to 20.",
+        "Store a boolean accepted using both inclusive level boundaries and the token rule.",
+        "Print that boolean only. Do not use if yet."
+      ],
+      "cases": [
+        {
+          "input": "5\n2\n",
+          "output": "true\n"
+        },
+        {
+          "input": "10\n2\n",
+          "output": "true\n"
+        },
+        {
+          "input": "4\n2\n",
+          "output": "false\n"
+        },
+        {
+          "input": "11\n2\n",
+          "output": "false\n"
+        },
+        {
+          "input": "7\n1\n",
+          "output": "false\n"
+        }
+      ],
+      "className": "Mission07",
+      "hints": [
+        "All three conditions must hold. Keep the exact accepted endpoints in your tests."
+      ],
+      "stretch": "Change the maximum level to 12. Name the two new neighbouring boundary cases."
+    },
+    {
+      "id": "u07-main",
+      "unit": "07",
+      "route": "booleans",
+      "step": "booleans-build",
+      "kind": "main",
+      "title": "ParcelCheck",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Combine the parcel rules and prove that accepted and rejected boundaries behave correctly.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u08-mini",
+      "unit": "08",
+      "route": "decisions",
+      "step": "decisions-chain",
+      "kind": "mini",
+      "title": "Open the potion stall",
+      "story": "The stall offers one item based on a player's coins.",
+      "requirements": [
+        "Read a valid int coins from 0 to 50.",
+        "Print Potion if coins is at least 10; otherwise print Bandage if coins is at least 5; otherwise print Save.",
+        "Use an ordered if / else if / else chain. Print exactly one message."
+      ],
+      "cases": [
+        {
+          "input": "0\n",
+          "output": "Save\n"
+        },
+        {
+          "input": "4\n",
+          "output": "Save\n"
+        },
+        {
+          "input": "5\n",
+          "output": "Bandage\n"
+        },
+        {
+          "input": "9\n",
+          "output": "Bandage\n"
+        },
+        {
+          "input": "10\n",
+          "output": "Potion\n"
+        },
+        {
+          "input": "50\n",
+          "output": "Potion\n"
+        }
+      ],
+      "className": "Mission08",
+      "hints": [
+        "Check the most expensive item first. A selected branch skips the remaining alternatives."
+      ],
+      "stretch": "Add a 20-coin Shield tier. Test 19, 20 and 21 before showing anyone your code."
+    },
+    {
+      "id": "u08-main",
+      "unit": "08",
+      "route": "decisions",
+      "step": "decisions-build",
+      "kind": "main",
+      "title": "ParcelDecision",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Give the correct single parcel message, including the stated priority when two rules fail.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u09-mini",
+      "unit": "09",
+      "route": "boundaries",
+      "step": "boundaries-regression",
+      "kind": "mini",
+      "title": "Catch the missing last seat",
+      "story": "The shuttle accepts groups of 1 through 5. Its code accidentally rejects 5.",
+      "requirements": [
+        "Read a valid int groupSize from 0 to 6. Print Ready for 1 through 5, inclusive; otherwise print Try again.",
+        "Run the supplied faulty starter with 5 first and save its failing output.",
+        "Repair the boundary and retest 0, 1, 4, 5 and 6. Explain the changed comparison."
+      ],
+      "cases": [
+        {
+          "input": "0\n",
+          "output": "Try again\n"
+        },
+        {
+          "input": "1\n",
+          "output": "Ready\n"
+        },
+        {
+          "input": "4\n",
+          "output": "Ready\n"
+        },
+        {
+          "input": "5\n",
+          "output": "Ready\n"
+        },
+        {
+          "input": "6\n",
+          "output": "Try again\n"
+        }
+      ],
+      "className": "Mission09",
+      "hints": [
+        "Compare the inclusive wording with the upper-bound operator."
+      ],
+      "stretch": "Change the capacity to 7 and write five useful test inputs before editing the program."
+    },
+    {
+      "id": "u09-main",
+      "unit": "09",
+      "route": "boundaries",
+      "step": "boundaries-build",
+      "kind": "main",
+      "title": "WorkshopBooking",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Reproduce and repair the fresh booking fault. Preserve failing and repaired test evidence.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u10-mini",
+      "unit": "10",
+      "route": "checkpoint",
+      "step": "checkpoint-change",
+      "kind": "mini",
+      "title": "Design the bonus round",
+      "story": "After the independent checkpoint, try a fresh rule without a worked solution.",
+      "requirements": [
+        "Read a valid int points from 0 to 100.",
+        "If points is at least 20, add 5; otherwise keep it unchanged. Print the final points.",
+        "Plan the variable and decision before writing. Use the checkpoint to attempt unfamiliar work independently first."
+      ],
+      "cases": [
+        {
+          "input": "0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "19\n",
+          "output": "19\n"
+        },
+        {
+          "input": "20\n",
+          "output": "25\n"
+        },
+        {
+          "input": "21\n",
+          "output": "26\n"
+        },
+        {
+          "input": "100\n",
+          "output": "105\n"
+        }
+      ],
+      "className": "Mission10",
+      "hints": [
+        "Name the rule in English, then test the values immediately below and at the threshold."
+      ],
+      "stretch": "Change the threshold and bonus together. Produce new expectations without consulting the old output."
+    },
+    {
+      "id": "u10-main",
+      "unit": "10",
+      "route": "checkpoint",
+      "step": "checkpoint-build",
+      "kind": "main",
+      "title": "Independent checkpoint",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Attempt PracticePlanner, the unfamiliar trace and AccessDecision repair before consulting references.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u11-mini",
+      "unit": "11",
+      "route": "loops",
+      "step": "loops-sum",
+      "kind": "mini",
+      "title": "Count the treasure ladder",
+      "story": "Step 1 earns 1 coin, step 2 earns 2, and so on.",
+      "requirements": [
+        "Read a valid int steps from 0 to 8.",
+        "Use a while loop to add the numbers 1 through steps to a running total. Print only the total.",
+        "For 0 steps, the body must not run. Explain the counter update and stopping rule."
+      ],
+      "cases": [
+        {
+          "input": "0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "3\n",
+          "output": "6\n"
+        },
+        {
+          "input": "8\n",
+          "output": "36\n"
+        }
+      ],
+      "className": "Mission11",
+      "hints": [
+        "Initialise the total before the loop. Each body visit must move the counter toward stopping."
+      ],
+      "stretch": "Start rewards at 2 instead of 1. Trace the zero-step case and a three-step case."
+    },
+    {
+      "id": "u11-main",
+      "unit": "11",
+      "route": "loops",
+      "step": "loops-build",
+      "kind": "main",
+      "title": "PracticeMinutes",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Write the running-total program, test zero visits and explain why the loop stops.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u12-mini",
+      "unit": "12",
+      "route": "for-loops",
+      "step": "for-bounds",
+      "kind": "mini",
+      "title": "Light the even beacons",
+      "story": "Light a chosen number of beacons labelled with consecutive even numbers.",
+      "requirements": [
+        "Read a valid int count from 0 to 5.",
+        "Use a for loop to print the first count positive even numbers, one per line.",
+        "For count 0, print nothing. Keep the loop counter in its header."
+      ],
+      "cases": [
+        {
+          "input": "3\n",
+          "output": "2\n4\n6\n"
+        },
+        {
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "input": "1\n",
+          "output": "2\n"
+        },
+        {
+          "input": "5\n",
+          "output": "2\n4\n6\n8\n10\n"
+        }
+      ],
+      "className": "Mission12",
+      "hints": [
+        "The first beacon is 1 and its label is 1 * 2. Count body visits separately from labels."
+      ],
+      "stretch": "Print the first count odd numbers instead. Test count 0, 1 and 5."
+    },
+    {
+      "id": "u12-main",
+      "unit": "12",
+      "route": "for-loops",
+      "step": "for-build",
+      "kind": "main",
+      "title": "SavingsPlan",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build and test the counted savings plan, including its zero and boundary cases.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u13-mini",
+      "unit": "13",
+      "route": "input-loops",
+      "step": "until-combine",
+      "kind": "mini",
+      "title": "Keep the expedition log",
+      "story": "Collect each treasure amount until the stop signal -1 arrives.",
+      "requirements": [
+        "Read valid integer lines: amounts from 0 to 20, terminated by -1. At most 10 amounts arrive.",
+        "Print the number of amounts, then their total. A zero is an amount; -1 is never counted or added.",
+        "Read a fresh line on every continuing iteration. Do not require a record count first."
+      ],
+      "cases": [
+        {
+          "input": "5\n0\n3\n-1\n",
+          "output": "3\n8\n"
+        },
+        {
+          "input": "-1\n",
+          "output": "0\n0\n"
+        },
+        {
+          "input": "0\n-1\n",
+          "output": "1\n0\n"
+        },
+        {
+          "input": "20\n20\n-1\n",
+          "output": "2\n40\n"
+        }
+      ],
+      "className": "Mission13",
+      "hints": [
+        "Test the stop signal before adding the value, and refresh the value before testing again."
+      ],
+      "stretch": "Change the stop signal to -9. Keep zero valid and retest an immediate stop."
+    },
+    {
+      "id": "u13-main",
+      "unit": "13",
+      "route": "input-loops",
+      "step": "until-build",
+      "kind": "main",
+      "title": "PracticeLog",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Keep valid data, rejected data and the stop signal separate in a complete input log.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u14-mini",
+      "unit": "14",
+      "route": "nested-loops",
+      "step": "nested-scope",
+      "kind": "mini",
+      "title": "Label the arena seats",
+      "story": "Each row needs its own sequence of seat labels.",
+      "requirements": [
+        "Read rows then seatsPerRow, each a valid int from 0 to 3.",
+        "Use nested loops and print each label as row,seat, starting both numbers at 1.",
+        "Reset the seat counter for each new row. If either dimension is 0, print nothing."
+      ],
+      "cases": [
+        {
+          "input": "2\n2\n",
+          "output": "1,1\n1,2\n2,1\n2,2\n"
+        },
+        {
+          "input": "0\n2\n",
+          "output": ""
+        },
+        {
+          "input": "2\n0\n",
+          "output": ""
+        },
+        {
+          "input": "1\n3\n",
+          "output": "1,1\n1,2\n1,3\n"
+        }
+      ],
+      "className": "Mission14",
+      "hints": [
+        "The inner counter is created again on every outer-loop body visit."
+      ],
+      "stretch": "Skip seat 2 in each row using continue. Predict the exact labels before running."
+    },
+    {
+      "id": "u14-main",
+      "unit": "14",
+      "route": "nested-loops",
+      "step": "nested-build",
+      "kind": "main",
+      "title": "WorkshopSeats",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build the seating plan, inspect both counters and test the changed seating rules.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u15-mini",
+      "unit": "15",
+      "route": "debugger",
+      "step": "debug-repair",
+      "kind": "mini",
+      "title": "Find the disappearing supplies",
+      "story": "The running supply total keeps forgetting earlier deliveries.",
+      "requirements": [
+        "The starter reads three valid integer deliveries from 0 to 20. It should print their combined total once.",
+        "Reproduce the wrong answer. In IntelliJ Debug, pause before each total reset and inspect delivery and total.",
+        "Move the reset to the correct scope, rerun the tests and explain the first incorrect state transition."
+      ],
+      "cases": [
+        {
+          "input": "4\n6\n2\n",
+          "output": "12\n"
+        },
+        {
+          "input": "0\n0\n0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "20\n1\n0\n",
+          "output": "21\n"
+        }
+      ],
+      "className": "Mission15",
+      "hints": [
+        "A running total starts once, before repetition. Step Over executes the highlighted line."
+      ],
+      "stretch": "Read four deliveries instead. Explain why moving the reset is still necessary."
+    },
+    {
+      "id": "u15-main",
+      "unit": "15",
+      "route": "debugger",
+      "step": "debug-build",
+      "kind": "main",
+      "title": "WeekTotals",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Investigate the weekly subtotal in IntelliJ and preserve real debugger states before repairing it.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u16-mini",
+      "unit": "16",
+      "route": "methods",
+      "step": "methods-return",
+      "kind": "mini",
+      "title": "Give the reward one job",
+      "story": "A reward helper should calculate a result and return it to its caller.",
+      "requirements": [
+        "Write static int addBonus(int score, int bonus) returning score + bonus. It must not print.",
+        "In main, read score then bonus as valid ints from 0 to 20. Call your helper and print the returned value.",
+        "At a breakpoint in addBonus, explain how its parameters relate to the main variables."
+      ],
+      "cases": [
+        {
+          "input": "7\n3\n",
+          "output": "10\n"
+        },
+        {
+          "input": "0\n0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "20\n20\n",
+          "output": "40\n"
+        }
+      ],
+      "className": "Mission16",
+      "hints": [
+        "Return a value from the helper; let main decide where it is displayed."
+      ],
+      "stretch": "Add a second helper that decides whether the returned score meets a target."
+    },
+    {
+      "id": "u16-main",
+      "unit": "16",
+      "route": "methods",
+      "step": "methods-build",
+      "kind": "main",
+      "title": "WorkshopCost",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Implement the required helpers, call them from main and run the direct-helper and console checks.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u17-mini",
+      "unit": "17",
+      "route": "console-integration",
+      "step": "console-milestones",
+      "kind": "mini",
+      "title": "Build the training desk",
+      "story": "A tiny menu stores training minutes between commands.",
+      "requirements": [
+        "Read valid integer command lines until 0: 1 reads one more line containing minutes (0 to 20), 2 prints the current total, any other command prints Unknown choice.",
+        "Use a helper static int addMinutes(int total, int minutes) to calculate each new total. Start the total at 0 and preserve it across commands.",
+        "Print no menu prompts for this checker. At most 10 commands arrive and the final command is 0. Build add, display and stop as separate milestones."
+      ],
+      "cases": [
+        {
+          "input": "1\n5\n1\n3\n2\n0\n",
+          "output": "8\n"
+        },
+        {
+          "input": "2\n0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "9\n1\n0\n2\n0\n",
+          "output": "Unknown choice\n0\n"
+        },
+        {
+          "input": "0\n",
+          "output": ""
+        }
+      ],
+      "className": "Mission17",
+      "hints": [
+        "Keep total outside the menu loop. Each command has one clear responsibility."
+      ],
+      "stretch": "Add a reset command. Write an input sequence that proves earlier totals do not survive a reset."
+    },
+    {
+      "id": "u17-main",
+      "unit": "17",
+      "route": "console-integration",
+      "step": "console-build",
+      "kind": "main",
+      "title": "WorkshopSales",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build the complete menu program in milestones, then run all supplied input sequences.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u18-mini",
+      "unit": "18",
+      "route": "git",
+      "step": "git-first",
+      "kind": "mini",
+      "title": "Save your first tested snapshot",
+      "story": "Make your working Java program recoverable.",
+      "requirements": [
+        "Use the separate version-control starter folder from this lesson. Run HelloVersions in IntelliJ and save the output.",
+        "Follow this step to initialise Git, inspect the exact staged source and commit the tested version.",
+        "Record the commit ID and explain the difference between the working source, staged source and saved commit."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u18-main",
+      "unit": "18",
+      "route": "git",
+      "step": "git-build",
+      "kind": "main",
+      "title": "Two independently tested commits",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Make two meaningful Java changes, run each in IntelliJ, inspect staging and preserve the two commits.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u19-mini",
+      "unit": "19",
+      "route": "choices",
+      "step": "choices-values",
+      "kind": "mini",
+      "title": "Choose a daily quest",
+      "story": "Turn a small choice into exactly one quest label.",
+      "requirements": [
+        "Read a valid int choice from 0 to 4.",
+        "Use a switch expression to select 1 -> Train, 2 -> Rest, 3 -> Review, and default -> Unknown.",
+        "Store the result in a String quest, then print it once."
+      ],
+      "cases": [
+        {
+          "input": "1\n",
+          "output": "Train\n"
+        },
+        {
+          "input": "2\n",
+          "output": "Rest\n"
+        },
+        {
+          "input": "3\n",
+          "output": "Review\n"
+        },
+        {
+          "input": "0\n",
+          "output": "Unknown\n"
+        },
+        {
+          "input": "4\n",
+          "output": "Unknown\n"
+        }
+      ],
+      "className": "Mission19",
+      "hints": [
+        "A switch expression supplies a value. Its assignment ends with a semicolon."
+      ],
+      "stretch": "Make choice 3 calculate a points value in a block and yield its label."
+    },
+    {
+      "id": "u19-main",
+      "unit": "19",
+      "route": "choices",
+      "step": "choices-build",
+      "kind": "main",
+      "title": "TicketMenu",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build the ticket menu and explain the selected branches and state updates.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u20-mini",
+      "unit": "20",
+      "route": "primitive-output",
+      "step": "primitive-format",
+      "kind": "mini",
+      "title": "Count the enormous shipment",
+      "story": "The supply count is too large for an int result.",
+      "requirements": [
+        "Read crates (0 to 3000) then itemsPerCrate (0 to 1000000) as valid int lines.",
+        "Calculate long totalItems, converting an operand to long before multiplication. Print it.",
+        "Each item costs 0.25. Calculate the cost and print it to two decimal places on the next line using printf. The checker uses an English decimal point."
+      ],
+      "cases": [
+        {
+          "input": "3000\n1000000\n",
+          "output": "3000000000\n750000000.00\n"
+        },
+        {
+          "input": "0\n1000000\n",
+          "output": "0\n0.00\n"
+        },
+        {
+          "input": "3\n7\n",
+          "output": "21\n5.25\n"
+        }
+      ],
+      "className": "Mission20",
+      "hints": [
+        "A long destination cannot repair multiplication that already overflowed as int."
+      ],
+      "stretch": "Try casting after multiplication. Preserve the large failing result and explain the order of operations."
+    },
+    {
+      "id": "u20-main",
+      "unit": "20",
+      "route": "primitive-output",
+      "step": "primitive-build",
+      "kind": "main",
+      "title": "StockReport",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Build a formatted large stock report and prove the calculation remains safe at its stated bounds.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u21-mini",
+      "unit": "21",
+      "route": "algorithm-practice",
+      "step": "algorithm-digits",
+      "kind": "mini",
+      "title": "Reverse the vault number",
+      "story": "Rebuild a number by taking its digits from right to left.",
+      "requirements": [
+        "Read a valid nonnegative int number from 0 to 999999.",
+        "Use % 10 and / 10 in a loop to reverse its decimal digits. Print the resulting int.",
+        "A reversed leading zero disappears: 120 becomes 21. Input 0 must produce 0. Use no arrays or String conversion."
+      ],
+      "cases": [
+        {
+          "input": "9070\n",
+          "output": "709\n"
+        },
+        {
+          "input": "120\n",
+          "output": "21\n"
+        },
+        {
+          "input": "0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1234\n",
+          "output": "4321\n"
+        },
+        {
+          "input": "9\n",
+          "output": "9\n"
+        }
+      ],
+      "className": "Mission21",
+      "hints": [
+        "Make room for one new digit by multiplying the partial result by 10."
+      ],
+      "stretch": "Trace 1002 in a state table. Explain why the input bound keeps the reversed int safe."
+    },
+    {
+      "id": "u21-main",
+      "unit": "21",
+      "route": "algorithm-practice",
+      "step": "algorithm-build",
+      "kind": "main",
+      "title": "AlgorithmTasks",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Implement the twelve required helpers and justify their state, progress and boundaries.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u22-mini",
+      "unit": "22",
+      "route": "git-sharing",
+      "step": "sharing-rehearse",
+      "kind": "mini",
+      "title": "Deliver a local rehearsal",
+      "story": "Practise receiving somebody else's Java source before using a hosted remote.",
+      "requirements": [
+        "Follow the local remote rehearsal in this step, using the separate remote-sharing starter.",
+        "Open the received source in IntelliJ on JDK 21 and run ShareWelcome. Save the received output and source commit ID.",
+        "Explain which folder is the sender, which is the receiver, and what the remote stores. This rehearsal does not establish hosted sharing."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u22-main",
+      "unit": "22",
+      "route": "git-sharing",
+      "step": "sharing-build",
+      "kind": "main",
+      "title": "Independent hosted delivery",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Complete the real hosted push, clone and receive route. Run received Java in IntelliJ and preserve two-way evidence.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u23-mini",
+      "unit": "23",
+      "route": "block1-gate",
+      "step": "gate-gcd",
+      "kind": "mini",
+      "title": "Rehearse a real debugger trace",
+      "story": "Prepare with a taught example before the independent gate starts.",
+      "requirements": [
+        "Open examples/GcdSubtract.java in IntelliJ and predict the changes to its two values.",
+        "Use a breakpoint and Step Over to compare your prediction with real states. Save two inspected transitions.",
+        "Explain why subtraction preserves the common divisor and why the values make progress. Keep this rehearsal separate from your independent gate evidence."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    },
+    {
+      "id": "u23-main",
+      "unit": "23",
+      "route": "block1-gate",
+      "step": "gate-write",
+      "kind": "main",
+      "title": "Independent Block 1 gate",
+      "story": "Your main mission: combine this unit's ideas in a program you can explain.",
+      "requirements": [
+        "Complete the writing, trace, repair, reasoning and Git evidence. Use the assessor criteria and fresh retry route after your attempt.",
+        "Use the complete requirements, test cases and evidence template in this lesson step.",
+        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+      ],
+      "cases": [],
+      "hints": [],
+      "stretch": "After recording this attempt, try a changed requirement on another day and explain it without the old answer."
+    }
+  ]
+}

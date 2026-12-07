@@ -1,0 +1,401 @@
+{
+  "id": "arithmetic",
+  "number": "04",
+  "title": "Arithmetic & integer division",
+  "subtitle": "Turn a practical question into a calculation. Count full groups and explain what is left over.",
+  "introduction": "You have 17 pencils. A gift bag holds 5 pencils. How many full bags can you make, and how many pencils will remain? We will teach Java to answer both questions, one step at a time.",
+  "prerequisites": [
+    "Create, update and print an int variable.",
+    "Read the right-hand side of an assignment before storing its result.",
+    "Compile and run a Java file using its supplied class and main structure."
+  ],
+  "outcomes": [
+    "Choose +, -, *, / or % from the question being asked.",
+    "Explain multiplication before addition, and use parentheses to make an intended grouping clear.",
+    "Distinguish the number of full groups from the number of leftover items.",
+    "Write a small program and check exact groups, fewer-than-one-group and zero-item cases."
+  ],
+  "steps": [
+    {
+      "id": "arithmetic-purpose",
+      "shortTitle": "Choose an operation",
+      "title": "Start with the question, then choose the operation",
+      "goal": "Explain what a calculation means before writing its symbols.",
+      "paragraphs": [
+        "A variable remembers a value. Arithmetic lets us calculate another value from it. An operator is a symbol that tells Java which calculation to perform.",
+        "Suppose you have 3 packs, with 4 pencils in every pack. There are 4 + 4 + 4 pencils: 12 altogether. Multiplication is a shorter way to write that repeated addition. Java uses * for multiplication, not the letter x.",
+        "Name the facts first, then name the answer. In this example packs and pencilsPerPack are facts; totalPencils stores the result."
+      ],
+      "code": "int packs = 3;\nint pencilsPerPack = 4;\nint totalPencils = packs * pencilsPerPack;\nSystem.out.println(totalPencils);",
+      "table": {
+        "headers": [
+          "Question",
+          "Java expression",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Combine 3 pencils and 4 pencils",
+            "3 + 4",
+            "7 pencils"
+          ],
+          [
+            "Take 4 pencils away from 12",
+            "12 - 4",
+            "8 pencils"
+          ],
+          [
+            "Count 3 packs of 4 pencils",
+            "3 * 4",
+            "12 pencils"
+          ]
+        ]
+      },
+      "after": [
+        "The program prints 12. Read the assignment as: read 3 and 4, multiply to get 12, then store 12 in totalPencils. Printing is a separate instruction.",
+        "The name and the question give a number its meaning. Adding packs to pencils would combine different kinds of quantities. Decide what your answer should measure before choosing an operator."
+      ],
+      "question": {
+        "prompt": "There are 6 packets with 4 stickers in each. Which expression counts all the stickers?",
+        "options": [
+          "6 + 4",
+          "6 * 4",
+          "6 - 4"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Addition combines the two numbers once. Here 4 stickers occurs six times, so use multiplication.",
+          "Yes. Six groups of four gives 24 stickers. * means multiply.",
+          "Subtraction would remove four from six. It does not count six groups of four."
+        ]
+      },
+      "takeaway": "Choose the operation from the story. Use meaningful names for the facts and the result."
+    },
+    {
+      "id": "arithmetic-order",
+      "shortTitle": "Control the order",
+      "title": "Java follows an order inside a calculation",
+      "goal": "Distinguish statement order from the order of arithmetic operations.",
+      "paragraphs": [
+        "Now there are 2 loose pencils and 3 packs containing 4 pencils each. Work out the pencils inside the packs, then add the loose pencils: 2 + 3 * 4.",
+        "Although the + is written first, multiplication happens before addition in this expression. This rule is called precedence. Statements still run one after another; precedence tells us how the expression inside a statement is grouped."
+      ],
+      "code": "int totalPencils = 2 + 3 * 4;\nSystem.out.println(totalPencils);",
+      "table": {
+        "headers": [
+          "Expression",
+          "Work it out",
+          "Result"
+        ],
+        "rows": [
+          [
+            "2 + 3 * 4",
+            "3 * 4 gives 12; then 2 + 12",
+            "14"
+          ],
+          [
+            "(2 + 3) * 4",
+            "2 + 3 gives 5; then 5 * 4",
+            "20"
+          ],
+          [
+            "20 - 6 - 2",
+            "20 - 6 gives 14; then 14 - 2",
+            "12"
+          ]
+        ]
+      },
+      "after": [
+        "Parentheses ( ) group the enclosed calculation first. Use them when you mean a different grouping, or to make the intended grouping easy to read: 2 + (3 * 4).",
+        "Addition and subtraction have the same precedence and group from left to right. That is why 20 - 6 - 2 means (20 - 6) - 2. It does not mean 20 - (6 - 2).",
+        "You do not need to memorise every Java operator today. We will add division and remainder next; they share multiplication's precedence and group from left to right."
+      ],
+      "question": {
+        "prompt": "What does 5 + 2 * 3 produce?",
+        "options": [
+          "21",
+          "11",
+          "15"
+        ],
+        "answer": 1,
+        "feedback": [
+          "21 is the result of (5 + 2) * 3. Without those parentheses, multiply 2 by 3 first.",
+          "Correct: 2 * 3 gives 6, then 5 + 6 gives 11.",
+          "Write the intermediate result: 2 * 3 is 6. The remaining calculation is 5 + 6."
+        ]
+      },
+      "takeaway": "Work out multiplication before addition. Use parentheses to show the grouping you intend."
+    },
+    {
+      "id": "arithmetic-divide",
+      "shortTitle": "Count full groups",
+      "title": "Integer division counts the full groups",
+      "goal": "Explain why 17 / 5 gives 3 when both numbers are int values.",
+      "paragraphs": [
+        "Return to the gift bags. With 17 pencils and 5 pencils per bag, you can fill one bag using 5, two using 10, or three using 15. Four bags would need 20, which you do not have.",
+        "Division asks how many groups fit. Java uses / for division. When both values are int, Java performs integer division: the result has no fractional part. Here 17 / 5 produces 3, the number of full bags."
+      ],
+      "code": "int pencils = 17;\nint pencilsPerBag = 5;\nint fullBags = pencils / pencilsPerBag;\nSystem.out.println(fullBags);",
+      "table": {
+        "headers": [
+          "Pencils / pencils per bag",
+          "Full bags",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "17 / 5",
+            "3",
+            "Three bags use 15; four would need 20."
+          ],
+          [
+            "20 / 5",
+            "4",
+            "Four bags use exactly 20."
+          ],
+          [
+            "3 / 5",
+            "0",
+            "There are not enough pencils for one full bag."
+          ],
+          [
+            "0 / 5",
+            "0",
+            "No pencils means no full bags."
+          ]
+        ]
+      },
+      "after": [
+        "This is not rounding to the nearest whole number. For example, 19 / 5 still produces 3, not 4. Java discards the fractional part. These packing examples use non-negative counts; with negative integers, division truncates toward zero as well.",
+        "The calculation depends on the operand types: the values on either side of /. Simply wanting a decimal answer does not change int division. Decimal types and conversions come in the next unit.",
+        "The group size must be greater than zero for this task. Dividing an int by zero compiles when the zero comes from a variable, but fails when that statement runs with ArithmeticException. That is a runtime error: the program started, then could not continue. Use a positive group size; learning to validate keyboard input comes later."
+      ],
+      "question": {
+        "prompt": "There are 19 pencils and 5 per bag. What does int fullBags = 19 / 5; store?",
+        "options": [
+          "3",
+          "4",
+          "3.8"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Yes. Three full groups fit. Integer division discards the fractional part.",
+          "Integer division does not round to the nearest whole number. Four bags would require 20 pencils.",
+          "3.8 is the ordinary fractional result. Both operands here are int, so Java produces the integer 3."
+        ]
+      },
+      "takeaway": "For non-negative item counts and a positive group size, / gives the number of complete groups."
+    },
+    {
+      "id": "arithmetic-remainder",
+      "shortTitle": "Find what remains",
+      "title": "Remainder answers the second question",
+      "goal": "Use % to find the items left after making full groups.",
+      "paragraphs": [
+        "Three bags use 3 * 5 = 15 of the 17 pencils. There are 17 - 15 = 2 left. Java has an operator for that leftover amount: %.",
+        "Here % means remainder. It does not mean 'percent of'. The expression pencils % pencilsPerBag produces 2, while pencils / pencilsPerBag produces 3. Those answers measure different things: leftover pencils and full bags."
+      ],
+      "code": "int pencils = 17;\nint pencilsPerBag = 5;\nint leftoverPencils = pencils % pencilsPerBag;\nSystem.out.println(leftoverPencils);",
+      "table": {
+        "headers": [
+          "Pencils",
+          "Full bags: / 5",
+          "Leftover pencils: % 5"
+        ],
+        "rows": [
+          [
+            "17",
+            "3",
+            "2"
+          ],
+          [
+            "20",
+            "4",
+            "0"
+          ],
+          [
+            "3",
+            "0",
+            "3"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "after": [
+        "Check the result by putting the quantities back together: fullBags * pencilsPerBag + leftoverPencils must equal pencils. For 17 pencils that is 3 * 5 + 2 = 17.",
+        "With non-negative counts and a positive group size, the remainder is at least zero and less than the group size. If five pencils remained, they would make another full bag. Remainder by zero also fails at runtime.",
+        "The operators *, / and % share precedence and group from left to right. For example, 18 / 4 * 2 gives 4 * 2, which is 8. Parentheses change it: 18 / (4 * 2) gives 18 / 8, which is 2."
+      ],
+      "lab": true,
+      "question": {
+        "prompt": "There are 3 pencils and a bag needs 5. What do 3 / 5 and 3 % 5 produce, in that order?",
+        "options": [
+          "0 and 3",
+          "3 and 0",
+          "0 and 0"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. There are no full bags, and all three pencils remain.",
+          "The first expression counts full bags, not pencils. Three pencils cannot fill three five-pencil bags.",
+          "No full bag fits, but the pencils do not disappear. All three remain."
+        ]
+      },
+      "takeaway": "/ counts the complete groups. % counts the leftover items."
+    },
+    {
+      "id": "arithmetic-run",
+      "shortTitle": "Run & trace",
+      "title": "Read a complete packing program",
+      "goal": "Trace each stored result, then run the same program locally.",
+      "paragraphs": [
+        "This program answers both gift-bag questions. It uses only int variables, arithmetic, assignment and output. The class and main lines are the runnable structure from the setup guide.",
+        "Before running, predict the two output lines: first fullBags, then leftoverPencils. Remember that calculating and printing are separate statements."
+      ],
+      "source": "examples/PencilBags.java",
+      "table": {
+        "headers": [
+          "After this instruction",
+          "Stored result",
+          "New output"
+        ],
+        "rows": [
+          [
+            "int pencils = 17;",
+            "pencils is 17",
+            "None"
+          ],
+          [
+            "int pencilsPerBag = 5;",
+            "pencilsPerBag is 5",
+            "None"
+          ],
+          [
+            "int fullBags = pencils / pencilsPerBag;",
+            "fullBags is 3",
+            "None"
+          ],
+          [
+            "int leftoverPencils = pencils % pencilsPerBag;",
+            "leftoverPencils is 2",
+            "None"
+          ],
+          [
+            "System.out.println(fullBags);",
+            "Values stay the same",
+            "3"
+          ],
+          [
+            "System.out.println(leftoverPencils);",
+            "Values stay the same",
+            "2"
+          ]
+        ]
+      },
+      "after": [
+        "Download the Java pack. In its examples folder, run javac PencilBags.java, then java PencilBags. The output should be 3 and 2 on separate lines.",
+        "Change only pencils from 17 to 20. Predict 4 and 0, then compile and run again. Change it to 3; predict 0 and 3. These checks test exact groups and fewer items than one group needs.",
+        "Do not type the predicted answers directly into println. The calculation should keep working when the input values change."
+      ],
+      "question": {
+        "prompt": "If the initial pencils value becomes 22, with 5 per bag, what should the program print?",
+        "options": [
+          "4 then 2",
+          "2 then 4",
+          "4 then 0"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Yes. Four bags use 20 pencils, leaving 2.",
+          "Those are the correct quantities in the wrong order. The program prints fullBags first.",
+          "22 is not an exact multiple of 5. After using 20, two pencils remain."
+        ]
+      },
+      "takeaway": "Trace first, then use Java to check your prediction. Change an input to test your reasoning."
+    },
+    {
+      "id": "arithmetic-build",
+      "shortTitle": "Build independently",
+      "title": "Plan bracelets from a written requirement",
+      "goal": "Choose the calculations yourself and test a changed requirement.",
+      "paragraphs": [
+        "A club has 29 beads. Every bracelet needs 6 beads. Write a program that prints the number of complete bracelets, followed by the number of beads left. Each answer goes on its own line.",
+        "Open practice/BraceletPlanner.java. It supplies the class, main and two starting variables. Write the calculations and output statements yourself. You may reuse the pattern of the worked example, but explain what each name and operator means in this new task.",
+        "The original output should be 4 and 5. After your first attempt, run javac BraceletPlanner.java CheckBracelets.java, then java BraceletPlanner and java CheckBracelets. The checker is a supplied output-comparison tool; its imports and helper code are not concepts you need to write yet. It checks only the original 29-bead task.",
+        "Now change beads to each value in the table. Predict, recompile and run java BraceletPlanner each time. Keep beadsPerBracelet at 6. Restore beads to 29 before using the original checker again."
+      ],
+      "table": {
+        "headers": [
+          "Starting beads",
+          "Complete bracelets",
+          "Beads left"
+        ],
+        "rows": [
+          [
+            "29",
+            "4",
+            "5"
+          ],
+          [
+            "30",
+            "5",
+            "0"
+          ],
+          [
+            "3",
+            "0",
+            "3"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "after": [
+        "A changed requirement: bracelets now need 4 beads each, and you have 29 beads. Change only beadsPerBracelet. The same calculations should produce 7 and 1. Explain why those calculations still work.",
+        "A boundary case sits at the edge of a rule: exactly enough for a full group, fewer than one group, or no items. Trying these cases helps find mistakes that an ordinary example may hide.",
+        "Do not use a group size of zero. This task assumes beads is non-negative and beadsPerBracelet is positive, with small counts that fit in int. Input validation and overflow need later teaching.",
+        "A correct output can be copied. Before marking this task complete, close the reference and explain why each operator was chosen, then implement the changed group size yourself.",
+        "When BraceletPlanner passes your own predictions and the checker, commit it: git add BraceletPlanner.java, then git commit -m with a message that says what you built. One commit per exercise, every time."
+      ],
+      "hints": [
+        "Name the two answers in words: complete bracelets and leftover beads.",
+        "Use division for complete groups, and remainder for leftover items. Both expressions use beads and beadsPerBracelet.",
+        "The expressions are beads / beadsPerBracelet and beads % beadsPerBracelet. Store each result in its own int variable, then print them in the required order."
+      ],
+      "reference": "solutions/BraceletPlanner.java",
+      "takeaway": "A reusable calculation answers the requirement even when the starting numbers change."
+    },
+    {
+      "id": "arithmetic-review",
+      "shortTitle": "Debug & revisit",
+      "title": "Explain the mistake, then try a fresh problem",
+      "goal": "Distinguish the two answers and retain the skill beyond this session.",
+      "paragraphs": [
+        "A learner writes int fullBags = pencils % pencilsPerBag; and says the result counts full bags. With 17 and 5 it stores 2. The code runs, but answers the wrong question: % counts leftover pencils. Replace % with / for the number of full bags. This is a logic error.",
+        "A different learner uses int pencilsPerBag = 0;. Division fails when the program runs because groups of zero do not define a useful group count. This is a runtime error. Use a valid positive group size for this lesson; do not guess a replacement output.",
+        "For review, a hall has 26 seats arranged in rows of 4. Predict how many complete rows can be made and how many seats remain. Work it out before revealing the answer, and explain both operators.",
+        "Revisit after 1, 7 and 30 calendar days. For a stronger check, ask a teacher to choose fresh item and group counts. Solve it from a blank main body and explain a case with no leftovers and a case with no full group."
+      ],
+      "code": "int seats = 26;\nint seatsPerRow = 4;\nint fullRows = seats / seatsPerRow;\nint leftoverSeats = seats % seatsPerRow;\nSystem.out.println(fullRows);\nSystem.out.println(leftoverSeats);",
+      "takeaway": "Check what each answer means, explain mistakes, and solve a changed problem after a break."
+    }
+  ],
+  "review": {
+    "answer": "6,2",
+    "explanation": "Six rows use 24 seats, leaving 2. / gives full rows; % gives leftover seats."
+  },
+  "completionChecks": [
+    "I wrote and ran the bracelet program before opening its reference.",
+    "I tested the four bead counts and the changed group size.",
+    "I can explain precedence, integer division, remainder and the zero-divisor error."
+  ],
+  "teacherNote": "Ask for 29 beads with 4 per bracelet, then a fresh count below the group size. Require the learner to choose the operators and explain the result before running. Record whether they worked independently, used hints, or needed the worked example. A correct output alone does not establish understanding. If division and remainder are confused, physically group 17 objects into fives before revisiting the symbols.",
+  "next": "Next in Block 1: Types, names & conversions is ready. Open Unit 05 from the curriculum to learn why changing the result variable's type alone does not change integer division."
+}

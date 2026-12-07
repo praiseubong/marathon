@@ -1,0 +1,69 @@
+# class	base64 UTF-8 input	base64 UTF-8 expected output
+Mission01		U3RhdGlvbiByZWFkeQpKYXZhIG9ubGluZQpNaXNzaW9uIGFjY2VwdGVkCg==
+Mission02		U3lzdGVtcyBjaGVja2VkCkxhdW5jaCBjbGVhcmVkCkNyZXcgcmVhZHkK
+Mission03		MwoyCjQK
+Mission04		NAo1Cg==
+Mission05		My41CjMK
+Mission06	QWRhCjcKNQo=	QWRhCjEyCg==
+Mission06	U2FtIExlZQowCjgK	U2FtIExlZQo4Cg==
+Mission06	Sm8KNTAKNTAK	Sm8KMTAwCg==
+Mission07	NQoyCg==	dHJ1ZQo=
+Mission07	MTAKMgo=	dHJ1ZQo=
+Mission07	NAoyCg==	ZmFsc2UK
+Mission07	MTEKMgo=	ZmFsc2UK
+Mission07	NwoxCg==	ZmFsc2UK
+Mission08	MAo=	U2F2ZQo=
+Mission08	NAo=	U2F2ZQo=
+Mission08	NQo=	QmFuZGFnZQo=
+Mission08	OQo=	QmFuZGFnZQo=
+Mission08	MTAK	UG90aW9uCg==
+Mission08	NTAK	UG90aW9uCg==
+Mission09	MAo=	VHJ5IGFnYWluCg==
+Mission09	MQo=	UmVhZHkK
+Mission09	NAo=	UmVhZHkK
+Mission09	NQo=	UmVhZHkK
+Mission09	Ngo=	VHJ5IGFnYWluCg==
+Mission10	MAo=	MAo=
+Mission10	MTkK	MTkK
+Mission10	MjAK	MjUK
+Mission10	MjEK	MjYK
+Mission10	MTAwCg==	MTA1Cg==
+Mission11	MAo=	MAo=
+Mission11	MQo=	MQo=
+Mission11	Mwo=	Ngo=
+Mission11	OAo=	MzYK
+Mission12	Mwo=	Mgo0CjYK
+Mission12	MAo=	
+Mission12	MQo=	Mgo=
+Mission12	NQo=	Mgo0CjYKOAoxMAo=
+Mission13	NQowCjMKLTEK	Mwo4Cg==
+Mission13	LTEK	MAowCg==
+Mission13	MAotMQo=	MQowCg==
+Mission13	MjAKMjAKLTEK	Mgo0MAo=
+Mission14	MgoyCg==	MSwxCjEsMgoyLDEKMiwyCg==
+Mission14	MAoyCg==	
+Mission14	MgowCg==	
+Mission14	MQozCg==	MSwxCjEsMgoxLDMK
+Mission15	NAo2CjIK	MTIK
+Mission15	MAowCjAK	MAo=
+Mission15	MjAKMQowCg==	MjEK
+Mission16	NwozCg==	MTAK
+Mission16	MAowCg==	MAo=
+Mission16	MjAKMjAK	NDAK
+Mission17	MQo1CjEKMwoyCjAK	OAo=
+Mission17	MgowCg==	MAo=
+Mission17	OQoxCjAKMgowCg==	VW5rbm93biBjaG9pY2UKMAo=
+Mission17	MAo=	
+Mission19	MQo=	VHJhaW4K
+Mission19	Mgo=	UmVzdAo=
+Mission19	Mwo=	UmV2aWV3Cg==
+Mission19	MAo=	VW5rbm93bgo=
+Mission19	NAo=	VW5rbm93bgo=
+Mission20	MzAwMAoxMDAwMDAwCg==	MzAwMDAwMDAwMAo3NTAwMDAwMDAuMDAK
+Mission20	MAoxMDAwMDAwCg==	MAowLjAwCg==
+Mission20	Mwo3Cg==	MjEKNS4yNQo=
+Mission21	OTA3MAo=	NzA5Cg==
+Mission21	MTIwCg==	MjEK
+Mission21	MAo=	MAo=
+Mission21	MTIzNAo=	NDMyMQo=
+Mission21	OQo=	OQo=

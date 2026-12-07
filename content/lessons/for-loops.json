@@ -1,0 +1,344 @@
+{
+  "id": "for-loops",
+  "number": "12",
+  "title": "Counted loops with for",
+  "subtitle": "Put setup, condition and update together, then reason about every visit.",
+  "introduction": "You already know how a while loop repeats work. A for loop can keep a counting loop's setup, condition and update in one header. The work still happens in a precise order; learning that order helps you read, write and check a schedule without copying statements.",
+  "pdf": "counted-loops-with-for.pdf",
+  "previous": {
+    "route": "loops",
+    "label": "Repetition with while"
+  },
+  "prerequisites": [
+    "Trace a while loop, including its final false condition test.",
+    "Explain counter updates, a running total and block scope.",
+    "Read trimmed whole-number input and use ordered if/else validation."
+  ],
+  "readiness": "Trace CountRounds for limit 0 and limit 3. Explain why round = round + 1 follows printing. Revisit Unit 11 if the order or stopping explanation is unclear.",
+  "outcomes": [
+    "Read a for header and explain setup, test, body and update in execution order.",
+    "Choose consistent starting values and endpoints for a requested number of visits.",
+    "Explain the scope of a header counter and a total declared outside the loop.",
+    "Trace increasing, decreasing and step-size patterns.",
+    "Write and test a counted savings schedule, then change its requirement."
+  ],
+  "studyAdvice": "Use four parts with breaks: steps 1-3 connect and trace; 4-6 check bounds, scope and patterns; 7-8 apply and build; 9-10 test and revisit. Keep full assignments such as week = week + 1. Shorthand increments, nested loops and retry rules can follow once this order is clear.",
+  "explanationPrompt": "Why does this header produce the requested weeks? When is the total updated and printed? What happens for zero weeks? Where are week and total in scope?",
+  "pdfAnswerBreakBefore": [
+    "for-scope"
+  ],
+  "pdfBreakBeforeTeacher": true,
+  "steps": [
+    {
+      "id": "for-purpose",
+      "shortTitle": "Connect to while",
+      "title": "Group the three parts of a counting loop",
+      "goal": "See the reason for a for header.",
+      "paragraphs": [
+        "A list of numbered rounds has a starting number, a rule for another round, and a change after each round. In Unit 11, these were spread across the declaration, while condition and body. A for header groups them where a reader can find them together.",
+        "The while version below prints 1, 2 and 3. Read it first. In the next step we move the initial declaration and final update into a for header. The printing stays inside the body. We are preserving this small loop's behaviour, not making it run faster.",
+        "Choose for when the setup, test and regular update form a clear counting pattern. Choose while when checking changing state or obtaining a stopping signal reads more naturally. Both can express many of the same loops."
+      ],
+      "takeaway": "A for header makes a counting rule easy to inspect.",
+      "code": "int round = 1;\nwhile (round <= 3) {\n    System.out.println(round);\n    round = round + 1;\n}",
+      "question": {
+        "prompt": "What does grouping the counter parts in a for header help a reader see?",
+        "options": [
+          "The starting value, condition and update together",
+          "That the body always runs once",
+          "That variables update without a statement"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Those three parts describe the counting pattern.",
+          "The condition is still checked before the body; zero visits are possible.",
+          "The update is a statement you supply in the header."
+        ]
+      }
+    },
+    {
+      "id": "for-header",
+      "shortTitle": "Read the header",
+      "title": "Read setup; condition; update",
+      "goal": "Understand the two separating semicolons.",
+      "paragraphs": [
+        "In for (int round = 1; round <= limit; round = round + 1), the first part declares and initialises round once. The middle part is a boolean condition checked before every visit. The last part updates round after the body finishes normally, before testing again.",
+        "The two semicolons separate the three header parts. There is no extra semicolon after the closing parenthesis. The braces enclose the repeated body. Here the body prints round; the update is in the header, so remove the old body update.",
+        "Although the update is written above the body, it runs after the body. Read execution order as setup, test, body, update, test. If a test is false, neither the body nor that visit's update runs. Finished is printed after the loop."
+      ],
+      "takeaway": "Written position is not execution order: the header update follows the body.",
+      "source": "examples/CountRoundsFor.java",
+      "after": [
+        "In examples run javac CountRoundsFor.java, then java CountRoundsFor. Predict 1, 2, 3, Finished on separate lines. Compare with CountRounds.java. Recompile after changing limit."
+      ],
+      "question": {
+        "prompt": "When does round = round + 1 first execute in this program?",
+        "options": [
+          "Before the first condition test",
+          "After printing the first round",
+          "After Finished"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The setup is first, then the condition. The update waits for the body.",
+          "Correct. Print 1, update to 2, then test again.",
+          "The update is part of each normally completed iteration."
+        ]
+      }
+    },
+    {
+      "id": "for-trace",
+      "shortTitle": "Trace the order",
+      "title": "Watch setup once and the final false test",
+      "goal": "Trace the exact sequence without skipping the update.",
+      "paragraphs": [
+        "For limit 3, setup stores 1. A true test leads to printing 1, then updating to 2. The same sequence prints 2 and 3. Updating after printing 3 gives 4; 4 <= 3 is false. There are three body visits, three updates and four tests.",
+        "For limit 0, setup still executes. The first test, 1 <= 0, is false. There are no body visits and no updates. Finished still prints. For limit 1, there is one print, one update and two tests.",
+        "A counter declared in this header belongs to the for statement. Once execution leaves it, the name round is out of scope. The model keeps the last condition text as an observation, not as a variable the following Java statement can read."
+      ],
+      "takeaway": "Include setup, each update, and the final false test in your trace.",
+      "lab": "for-trace",
+      "labPaper": "Make columns for action, round, condition tests, body visits, updates and output. Trace limits 0, 1 and 3. At limit 3 the totals are four tests, three visits and three updates. After the false test, round is out of scope; Finished prints once.",
+      "question": {
+        "prompt": "For limit 0, how many times does the header update execute?",
+        "options": [
+          "Once because setup ran",
+          "Zero times",
+          "Four times"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Setup and update are separate parts. A false first test skips the body and update.",
+          "Correct. Setup runs once, but neither body nor update runs.",
+          "Count from the first false condition, which ends the loop immediately."
+        ]
+      }
+    },
+    {
+      "id": "for-bounds",
+      "shortTitle": "Count the visits",
+      "title": "Match the starting value to the endpoint",
+      "goal": "Avoid one too many or one too few visits.",
+      "paragraphs": [
+        "To label three days as 1, 2 and 3, start at 1 and test day <= days. To count three positions as 0, 1 and 2, start at 0 and test position < count. Both produce three visits for a count of 3, but they print different labels.",
+        "Mixing those rules changes the count: starting at 0 with <= 3 gives four visits; starting at 1 with < 3 gives two. Choose the labels from the requirement, then trace zero, one and several requested visits.",
+        "The example below prints positions 0, 1 and 2. No arrays are involved yet. If you need user-facing labels 1 through 3, printing position + 1 is a separate choice from the loop's stored counter."
+      ],
+      "takeaway": "A start value and comparison work as a pair.",
+      "code": "int count = 3;\nfor (int position = 0; position < count; position = position + 1) {\n    System.out.println(position);\n}",
+      "question": {
+        "prompt": "With count 3, what does starting at 0 and testing position <= count do?",
+        "options": [
+          "Three visits: 0, 1, 2",
+          "Four visits: 0, 1, 2, 3",
+          "No visits"
+        ],
+        "answer": 1,
+        "feedback": [
+          "That is the result with < count. The equality also admits position 3.",
+          "Correct. The extra accepted endpoint causes a fourth visit.",
+          "The first test, 0 <= 3, is true."
+        ]
+      }
+    },
+    {
+      "id": "for-scope",
+      "shortTitle": "Keep a total",
+      "title": "Give the counter and the accumulated result their own scope",
+      "goal": "Keep results available after the loop.",
+      "paragraphs": [
+        "The counter day below is needed only during the for statement, so it is declared in the header. totalPages is needed after the loop, so it is declared before it. Each body adds 4 pages to the earlier total. The final output is 12.",
+        "A new declaration of totalPages inside the body would not be visible after the loop; resetting an outside total to 0 on every visit would lose earlier work. Declare it once before the loop and update it inside.",
+        "Unlike the while version whose counter was declared before while, this header declaration does not let a later statement read day. If a task truly needs the final counter, declare it before for and assign it in the setup part. Prefer the smaller scope when no later statement needs it."
+      ],
+      "takeaway": "A header counter ends with the loop; a result needed afterwards belongs outside.",
+      "code": "int totalPages = 0;\nfor (int day = 1; day <= 3; day = day + 1) {\n    totalPages = totalPages + 4;\n}\nSystem.out.println(totalPages);",
+      "question": {
+        "prompt": "Which name can the statement after this loop read?",
+        "options": [
+          "day only",
+          "totalPages only",
+          "Both names"
+        ],
+        "answer": 1,
+        "feedback": [
+          "day was declared in the header and is out of scope after for.",
+          "Correct. totalPages was declared before for in the enclosing block.",
+          "The header limits day to the for statement."
+        ]
+      }
+    },
+    {
+      "id": "for-patterns",
+      "shortTitle": "Change the pattern",
+      "title": "Count down and move in steps",
+      "goal": "Make the update approach an exit.",
+      "paragraphs": [
+        "A for loop need not add 1. The first loop below starts at 3, subtracts 1, and prints 3, 2, 1. The next test is 0 > 0, which is false. The second starts at 2, adds 2, and prints 2, 4, 6.",
+        "For a step size of 2, a limit of 5 prints 2 and 4, then tests 6 <= 5. The limit does not have to be printed for the loop to be correct. Explain the generated sequence before choosing the condition.",
+        "A wrong direction or no change can prevent the intended exit. Writing round + 1 without assigning it is not a valid standalone Java update statement. Adding 1 both in the header and body skips numbers. Keep one intentional counter update in these simple patterns."
+      ],
+      "takeaway": "Reason about the next stored value, not only the first printed value.",
+      "code": "for (int left = 3; left > 0; left = left - 1) {\n    System.out.println(left);\n}\nfor (int even = 2; even <= 6; even = even + 2) {\n    System.out.println(even);\n}",
+      "question": {
+        "prompt": "Starting at 2, adding 2 and testing even <= 5 prints which sequence?",
+        "options": [
+          "2, 4, 5",
+          "2, 4",
+          "2, 3, 4, 5"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The update adds 2; it does not change to reach the exact limit.",
+          "Correct. The next value is 6, which fails the condition.",
+          "That sequence would require adding 1 instead."
+        ]
+      }
+    },
+    {
+      "id": "for-input",
+      "shortTitle": "Repeat input with for",
+      "title": "Preserve the reading log behaviour",
+      "goal": "Translate a familiar loop without changing its contract.",
+      "paragraphs": [
+        "ReadingLogFor uses the same input and output rules as ReadingLog. An accepted day count is known before repetition. The header controls which day is being recorded, while the body reads that day's value and adds it to the total.",
+        "Moving the counter setup and update does not move the input read. It must remain in the body to obtain a fresh line for each requested day. Do not retain the old day update in the body as well as the new one in the header.",
+        "The example validates days from 0 through 3. Daily page values are assumed whole numbers from 0 through 100. It does not retry, validate daily values or catch malformed text. Those policies are separate from choosing for or while."
+      ],
+      "takeaway": "A translation must preserve reads, updates, output and the zero-visit path.",
+      "source": "examples/ReadingLogFor.java",
+      "pdfBreakBeforeAfter": "Compare the two reading logs",
+      "after": [
+        "In examples run javac ReadingLogFor.java, then java ReadingLogFor. Supply 3, 4, 0 and 7 as separate lines: three daily prompts, total 11 and Log finished. Compare the complete output with ReadingLog using the same inputs.",
+        "Supply only 0: no daily reads, total 0. Supply only 4: Check days and no daily reads or total. Both runs finish Log finished. A skipped loop must not wait for another daily line."
+      ],
+      "question": {
+        "prompt": "After moving day = day + 1 into the header, should it remain in the body too?",
+        "options": [
+          "Yes, so progress is faster",
+          "No, because that would advance twice per visit",
+          "Only when the page value is zero"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Advancing twice skips requested days and reads too few lines.",
+          "Correct. Each requested day needs one visit and one update.",
+          "A zero contribution still counts as a recorded day."
+        ]
+      }
+    },
+    {
+      "id": "for-build",
+      "shortTitle": "Build a savings plan",
+      "title": "Print the balance after every planned week",
+      "goal": "Write a useful counted schedule from a complete requirement.",
+      "paragraphs": [
+        "Complete practice/SavingsPlan.java. Print Weeks to plan:, then read and parse a trimmed int. Print Weekly deposit:, then read and parse a second trimmed int. Always read both lines before validation, even if weeks is invalid. Amounts are whole units, so no decimal or currency formatting is needed.",
+        "Accept weeks from 0 through 5 inclusive and deposit from 0 through 100 inclusive. If weeks is invalid, print Check weeks. Otherwise, if deposit is invalid, print Check deposit. If both are invalid, the weeks message wins. Invalid inputs produce no schedule or total.",
+        "For accepted inputs, start total at 0. Use a for loop to label weeks 1 through the requested count. On each visit add deposit to total first, then print Week:, the week number, Saved:, and the updated total, each on its own line. Do not ask for another deposit: the one input applies to every week.",
+        "After the loop print Total saved: and total on separate lines. For zero weeks, there are no Week: or Saved: lines and total is 0. Print Plan finished once after the whole decision. All required inputs are whole-number text within int range; malformed text and missing lines are outside this task."
+      ],
+      "takeaway": "Keep the weekly update, weekly display and final summary in their correct positions.",
+      "table": {
+        "headers": [
+          "Input lines (separated by / here)",
+          "Schedule and final total"
+        ],
+        "rows": [
+          [
+            "0 / 10",
+            "No weekly rows; total 0."
+          ],
+          [
+            "1 / 25",
+            "Week 1 saved 25; total 25."
+          ],
+          [
+            "3 / 10",
+            "Weeks 1, 2, 3 saved 10, 20, 30; total 30."
+          ],
+          [
+            "2 / 0",
+            "Weeks 1 and 2 each saved 0; total 0."
+          ],
+          [
+            "6 / 101",
+            "Check weeks; no schedule or total."
+          ],
+          [
+            "0 / -1",
+            "Check deposit; no schedule or total."
+          ]
+        ]
+      },
+      "practiceDownload": true,
+      "pdfBreakBeforeAfter": "Run and check your savings plan",
+      "after": [
+        "In practice run javac SavingsPlan.java CheckSavingsPlan.java. After successful compilation, run java SavingsPlan and enter two separate lines. Slashes in the table separate answers; do not type them. Predict all prompt, schedule and final lines before running.",
+        "After your attempt run java CheckSavingsPlan. It supplies twelve original cases without typing. Each case has its own Java process and a ten-second limit. A timeout can indicate a loop or input error; a very slow computer can also need a manual run. Inspect the diagnostic and recompile after repairs.",
+        "The checker compares output and exit status; it cannot prove that you used a for loop or understood it. Matching output exits 0; a mismatch or timeout exits 1. Explain your source and a fresh requirement. The checker's process APIs are supplied infrastructure, not assessed material."
+      ],
+      "hints": [
+        "Read both inputs before the ordered validation. Declare total inside the accepted branch, before the loop.",
+        "Use week starting at 1, test week <= weeks, and update week in the header. Add the deposit before printing the weekly balance.",
+        "Print the total after the loop, still inside the accepted branch. Put Plan finished after the whole if/else chain."
+      ],
+      "reference": "solutions/SavingsPlan.java",
+      "referenceNote": "The counter changes in the header; the money total changes in the body. deposit is read once. total starts at 0 even for zero visits. At the original maximum, 5 * 100 = 500. Compile this same-named reference in its own folder; the checker in practice checks that folder's compiled SavingsPlan.",
+      "pdfReferenceBreakBeforeCode": true
+    },
+    {
+      "id": "for-test",
+      "shortTitle": "Test and change",
+      "title": "Expose wrong bounds, order and repeated updates",
+      "goal": "Use failures to explain the repair.",
+      "paragraphs": [
+        "Check zero weeks, one week and several weeks. One week at 25 must show Saved: 25, not 0: that exposes printing before adding. Three weeks at 10 must label 1, 2, 3 and show 10, 20, 30: this exposes a reset total, an extra update or the wrong endpoint.",
+        "Retain tests for 5 weeks, deposits 0 and 100, rejected weeks -1 and 6, rejected deposits -1 and 101, both invalid, and zero weeks with an invalid deposit. Zero repetitions do not cancel the validation requirement.",
+        "A semicolon after for (...) creates an empty body. With the counter update in the header, this empty loop can finish; the following braced block is separate and runs once. It is still wrong for a repeated body. If the separate block tries to read a counter declared in the header, it fails to compile.",
+        "Fresh requirement: raise the maximum weeks from 5 to 7, leaving deposits unchanged. For 7 and 3, expect week labels 1 through 7, saved amounts 3, 6, 9, 12, 15, 18, 21 and total 21. For 8 and 3, expect Check weeks; for 0 and 3, total 0. Preserve the final line. The original checker still rejects 6, so restore maximum 5 before using it again."
+      ],
+      "takeaway": "A passing total alone is insufficient; inspect every weekly row and rejected case.",
+      "question": {
+        "prompt": "A three-week plan prints only weeks 1 and 3. Which change should you investigate first?",
+        "options": [
+          "A second counter update inside the body",
+          "Declaring total before the loop",
+          "Reading deposit once"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Correct. Updating in both places skips week 2. Trace to confirm the cause.",
+          "An outside total is needed to keep prior contributions.",
+          "The requirement uses the same deposit every week."
+        ]
+      }
+    },
+    {
+      "id": "for-review",
+      "shortTitle": "Trace and revisit",
+      "title": "Explain an unfamiliar step-size total",
+      "goal": "Retrieve the execution order after a break.",
+      "paragraphs": [
+        "Predict the two printed values below. The header adds 2 to number after each body visit. Explain the visited numbers, the last false test, and why visits and total have different final values.",
+        "Revisit after 1, 7 and 30 calendar days. Change the limit from 5 to 1, then to 0. Predict before running and explain why the zero case executes setup but no body or update. Use a fresh counted schedule to assess transfer beyond this trace."
+      ],
+      "takeaway": "Explain the sequence and each update, then check the output.",
+      "code": "int limit = 5;\nint visits = 0;\nint total = 0;\nfor (int number = 1; number <= limit; number = number + 2) {\n    visits = visits + 1;\n    total = total + number;\n}\nSystem.out.println(visits);\nSystem.out.println(total);"
+    }
+  ],
+  "review": {
+    "answer": "3,9",
+    "label": "Enter the two printed values, separated by a comma",
+    "explanation": "The outputs are 3 and 9. The body uses 1, 3 and 5, so visits reaches 3 and total is 1 + 3 + 5 = 9. After the third update, 7 <= 5 is false. number is out of scope after for.",
+    "incorrect": "List the visited values of number. Count them separately from adding them. The update happens after each body visit."
+  },
+  "completionChecks": [
+    "I traced setup, tests, body and updates for zero, one and several visits.",
+    "I wrote and tested SavingsPlan, including each weekly row and invalid boundaries.",
+    "I explained scope, update order and the changed week limit without relying on the reference."
+  ],
+  "teacherNote": "Ask for a paper trace at limits 0 and 3, including setup and the last false test. Ask why the header counter is unavailable afterwards but the outside total survives. In SavingsPlan, check a for loop is actually used, ask for a fresh amount and maximum, and inspect the weekly rows, not only the final total. Recover with the equivalent small while loop if execution order is unclear. Output checks and self-reported completion are practice evidence; independent readiness needs an explanation and a fresh task. The supplied checker internals, nested loops, shorthand updates and exception handling are not assessed here.",
+  "next": "Next in Block 1: open Unit 13, Input loops and stopping rules. Distinguish a requested count from reading until a signal or retrying a rejected value. Debugger use, basic methods and the full Block 1 assessment remain ahead.",
+  "nextRoute": "input-loops"
+}
