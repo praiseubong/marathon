@@ -30,6 +30,8 @@ DEPTH = {}
 PRACTICE = {}
 
 
+from think import think_boxes, think_boxes_pdf
+
 def commit_text(reference):
     name = Path(reference).name
     return (f'git status\ngit add {name}\ngit commit -m "Complete {Path(reference).stem} and its tests"',
@@ -64,6 +66,7 @@ def render_unit(data, code, read_java):
             content+=f'<h3>{esc(extra["title"])}</h3>'+code(read_java(extra['source']))
         if step.get('table'):content+=table_html(step['table'])
         content+=''.join(f'<p>{esc(p)}</p>' for p in step.get('after',[]))
+        # Optional plain-language boxes (WRITING_STYLE.md): the one idea to hold on to, and the mistake beginners really make.
         if step.get('practiceDownload'):
             content+='<p><a class="button button-green" href="downloads/java-practice.zip" download>Download the Java files and record template</a></p>'
         if i==0 and data.get('supportPrompt'):
@@ -90,6 +93,7 @@ def render_unit(data, code, read_java):
             content+=f'''<div class="score-lab" id="{uid}-lab"><h3>Compare when the conversion happens</h3><p>Choose 0-100 total points and 1-10 sessions. Predict the three results before calculating.</p><form id="{uid}-lab-form" novalidate><div class="packing-inputs"><label for="{uid}-total">Total points (int)<input id="{uid}-total" type="number" min="0" max="100" step="1" value="7" required></label><label for="{uid}-sessions">Completed sessions (int)<input id="{uid}-sessions" type="number" min="1" max="10" step="1" value="2" required></label></div><button class="button button-green" type="submit">Compare the calculations</button></form><p id="{uid}-lab-feedback" class="feedback" aria-live="polite"></p><div id="{uid}-lab-results"><div class="teaching-table-wrap"><table class="teaching-table"><thead><tr><th>Stored in a double</th><th>What happened first?</th><th>Result</th></tr></thead><tbody><tr><td>points / sessions</td><td>Integer division</td><td id="{uid}-integer-result">3.0</td></tr><tr><td>(double) (points / sessions)</td><td>Integer division, then a cast</td><td id="{uid}-late-result">3.0</td></tr><tr><td>(double) points / sessions</td><td>Convert an operand, then divide</td><td id="{uid}-early-result">3.5</td></tr></tbody></table></div><p id="{uid}-lab-explanation" aria-live="polite"></p></div><p class="small-note">This teaching model compares the restricted small inputs above. Run LearningSummary.java to execute the Java version. It is not a browser Java compiler.</p></div>'''
         if step.get('question'):
             q=step['question'];content+=f'<form class="foundation-check" data-{uid}-check="{sid}"><fieldset><legend>Pause and check: {esc(q["prompt"])}</legend>'+''.join(f'<label class="answer-option"><input type="radio" name="{sid}" value="{n}"><span>{esc(a)}</span></label>' for n,a in enumerate(q['options']))+f'</fieldset><button class="button button-outline" type="submit">Check this step</button><p id="{sid}-feedback" class="feedback" aria-live="polite"></p></form>'
+        content+=think_boxes(step)
         content+=render_mission_step(uid,sid)
         if step.get('hints'):content+=f'<button class="hint-button" type="button" id="{uid}-hint">Give me a small hint</button><p id="{uid}-hint-text" aria-live="polite"></p>'
         if step.get('reference'):
@@ -169,10 +173,10 @@ def make_unit_pdf(path,data,read_java):
         if s.get('lab'):story += [p('Paper version of the model','Sub'),p(s.get('labPaper','Use 7 points over 2 sessions, then 9 over 2. For each case write the value after integer division, after casting that result, and after converting an operand before division. Check using the table above and a Java program.'))]
         if s.get('question'):
             q=s['question'];story.append(KeepTogether([p('Pause and check','Sub'),p(q['prompt'])]+[p(f'{chr(65+n)}. {a}') for n,a in enumerate(q['options'])]))
-        story += [p('Keep this idea','Sub'),p(s['takeaway'])]
+        story.append(KeepTogether(think_boxes_pdf(s,p)+[p('Keep this idea','Sub'),p(s['takeaway'])]))
         if s.get('reference') and data['id'] not in NO_COMMIT_BOX:
             commands,advice=commit_text(s['reference']);story += [p('Commit this version','Sub'),p(advice),code(commands)]
-        if s.get('reference') or s.get('referenceCommands'):story += [p('Your explanation','Sub'),p(data.get('explanationPrompt','Why did you choose each type? Where does the conversion happen?')),p('________________________________________________________')]
+        if s.get('reference') or s.get('referenceCommands'):story.append(KeepTogether([p('Your explanation','Sub'),p(data.get('explanationPrompt','Why did you choose each type? Where does the conversion happen?')),p('________________________________________________________')]))
         if i==len(data['steps']) and PRACTICE.get(data['id'],{}).get('prove'):
             from practice_page import prove_pdf
             story += prove_pdf(PRACTICE[data['id']]['prove'],p,code)

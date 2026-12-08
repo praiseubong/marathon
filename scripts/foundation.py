@@ -3,6 +3,9 @@ import html
 from missions import render_step as render_mission_step
 
 
+
+from think import think_boxes, think_boxes_pdf
+
 def render_foundation(data, render_code, read_java):
     esc=html.escape
     parts=[]
@@ -25,7 +28,7 @@ def render_foundation(data, render_code, read_java):
             content+='<a class="button button-green" href="downloads/java-practice.zip" download>Download the Java examples and starter</a><details class="foundation-reference"><summary>I have tried the task. Show the reference.</summary>'+render_code(read_java(s['reference']))+'<p>After reading this, close it and try the 10-point starting value from a blank main body. The expected outputs are 12 and 14.</p></details>'
         back=f'<a class="button button-outline" href="#lesson/{data["steps"][i-1]["id"]}">Previous step</a>' if i else '<a class="text-link" href="#setup">Need help running Java?</a>'
         next_link=f'<a class="button button-green" href="#lesson/{data["steps"][i+1]["id"]}">Next: {esc(data["steps"][i+1]["shortTitle"])}</a>' if i+1<len(data['steps']) else '<a class="button button-green" href="#lesson/understand">Continue: combine two values</a>'
-        parts.append(f'<section class="foundation-step" data-foundation-step="{s["id"]}" id="{s["id"]}"><span class="step-label">SMALL STEP {i+1} OF {len(data["steps"])}</span><h2>{esc(s["title"])}</h2><p class="step-goal">In this step: {esc(s["goal"])}</p>{content}<div class="takeaway"><strong>Keep this idea</strong><p>{esc(s["takeaway"])}</p></div><div class="foundation-buttons">{back}{next_link}</div></section>')
+        parts.append(f'<section class="foundation-step" data-foundation-step="{s["id"]}" id="{s["id"]}"><span class="step-label">SMALL STEP {i+1} OF {len(data["steps"])}</span><h2>{esc(s["title"])}</h2><p class="step-goal">In this step: {esc(s["goal"])}</p>{content}{think_boxes(s,esc)}<div class="takeaway"><strong>Keep this idea</strong><p>{esc(s["takeaway"])}</p></div><div class="foundation-buttons">{back}{next_link}</div></section>')
     value_table='<div class="teaching-table-wrap"><table class="teaching-table"><thead><tr><th>Skill being built</th><th>Evidence to look for</th></tr></thead><tbody>'+''.join(f'<tr><td>{esc(v["skill"])}</td><td>{esc(v["evidence"])}</td></tr>' for v in data['value'])+'</tbody></table></div>'
     return f'<div class="foundation-intro"><span class="eyebrow">PART A / START FROM THE BEGINNING</span><h2>{esc(data["title"])}</h2><p>{esc(data["introduction"])}</p><p>{esc(data["studyAdvice"])}</p></div><nav class="foundation-nav" aria-label="Small lesson steps">{navigation}</nav>'+''.join(parts)+f'<details class="learning-value"><summary>What should this lesson help me do?</summary>{value_table}<p>{esc(data["teacherNote"])}</p></details>'
 
@@ -56,7 +59,7 @@ def pdf_foundation(data, p, styles, read_java):
         if s.get('question'):
             q=s['question']; group=[p('Pause and check','Sub'),p(q['prompt'])]+[p(f'{chr(65+j)}. {a}') for j,a in enumerate(q['options'])]
             story.append(KeepTogether(group))
-        story += [p('Keep this idea','Sub'),p(s['takeaway'])]
+        story.append(KeepTogether(think_boxes_pdf(s,p)+[p('Keep this idea','Sub'),p(s['takeaway'])]))
     story += [PageBreak(),p('What improvement should we look for?','Heading')]
     for v in data['value']:story += [p(v['skill'],'Sub'),p(v['evidence'])]
     story += [p(data['teacherNote']),p('Next: combine two values','Sub'),p('Continue only when you can explain the single-variable example and complete the small quiz task. The next part applies the same ideas to several named values.'),PageBreak()]

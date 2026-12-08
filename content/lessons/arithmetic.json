@@ -69,7 +69,19 @@
           "Subtraction would remove four from six. It does not count six groups of four."
         ]
       },
-      "takeaway": "Choose the operation from the story. Use meaningful names for the facts and the result."
+      "takeaway": "Choose the operation from the story. Use meaningful names for the facts and the result.",
+      "keyIdea": "First say the question in words (\"how many pencils altogether?\"), then pick the operation that answers it. The symbols come last.",
+      "mistake": "Picking an operator because the numbers \"look like\" a multiplication problem. Ask what the answer means first; the meaning decides the operation.",
+      "yourTurn": {
+        "tasks": [
+          "A class has 4 tables with 6 chairs each. Which operation answers \"how many chairs altogether\"?",
+          "Write the Java lines with good names: one variable for tables, one for chairs per table, one for the total."
+        ],
+        "answer": [
+          "Multiplication: 4 tables x 6 chairs = 24.",
+          "`int tables = 4;` then `int chairsPerTable = 6;` then `int totalChairs = tables * chairsPerTable;` (stores 24)."
+        ]
+      }
     },
     {
       "id": "arithmetic-order",
@@ -78,7 +90,7 @@
       "goal": "Distinguish statement order from the order of arithmetic operations.",
       "paragraphs": [
         "Now there are 2 loose pencils and 3 packs containing 4 pencils each. Work out the pencils inside the packs, then add the loose pencils: 2 + 3 * 4.",
-        "Although the + is written first, multiplication happens before addition in this expression. This rule is called precedence. Statements still run one after another; precedence tells us how the expression inside a statement is grouped."
+        "The + is written first, but Java multiplies before it adds. This rule about which operation goes first is called precedence. Your statements still run one after another, top to bottom; precedence only decides the order of the work inside one calculation."
       ],
       "code": "int totalPencils = 2 + 3 * 4;\nSystem.out.println(totalPencils);",
       "table": {
@@ -124,7 +136,19 @@
           "Write the intermediate result: 2 * 3 is 6. The remaining calculation is 5 + 6."
         ]
       },
-      "takeaway": "Work out multiplication before addition. Use parentheses to show the grouping you intend."
+      "takeaway": "Work out multiplication before addition. Use parentheses to show the grouping you intend.",
+      "keyIdea": "Java does * / and % before + and -, just like maths. When in doubt, add parentheses: they make your intention clear to Java and to every reader.",
+      "mistake": "Working left to right: 2 + 3 * 4 as (2 + 3) * 4 = 20. Java multiplies first: 3 * 4 = 12, then adds 2, giving 14.",
+      "yourTurn": {
+        "tasks": [
+          "Work out each value the way Java does: `2 + 3 * 4`, `(2 + 3) * 4`, `10 - 4 - 3`, `20 / 4 * 2`.",
+          "A shop sells 3 bags of 5 apples plus 2 loose apples. Write one expression for the total, with parentheses that make your intention clear."
+        ],
+        "answer": [
+          "`2 + 3 * 4` = **14** (multiply first). `(2 + 3) * 4` = **20**. `10 - 4 - 3` = **3** (left to right: 6, then 3). `20 / 4 * 2` = **10** (left to right: 5, then 10).",
+          "`(3 * 5) + 2` = **17**. The parentheses are not required, but they show the reader the grouping you meant."
+        ]
+      }
     },
     {
       "id": "arithmetic-divide",
@@ -166,8 +190,8 @@
         ]
       },
       "after": [
-        "This is not rounding to the nearest whole number. For example, 19 / 5 still produces 3, not 4. Java discards the fractional part. These packing examples use non-negative counts; with negative integers, division truncates toward zero as well.",
-        "The calculation depends on the operand types: the values on either side of /. Simply wanting a decimal answer does not change int division. Decimal types and conversions come in the next unit.",
+        "This is not rounding. 19 / 5 still gives 3, not 4: Java simply drops everything after the decimal point. These packing examples only use counts of 0 or more. (With negative numbers Java also just drops the fraction, so -7 / 2 gives -3.)",
+        "What decides the kind of division is the two numbers on each side of the /, called the operands. If both are int, you get integer division. Wanting a decimal answer does not change that. Decimal types and conversions come in the next unit.",
         "The group size must be greater than zero for this task. Dividing an int by zero compiles when the zero comes from a variable, but fails when that statement runs with ArithmeticException. That is a runtime error: the program started, then could not continue. Use a positive group size; learning to validate keyboard input comes later."
       ],
       "question": {
@@ -184,7 +208,19 @@
           "3.8 is the ordinary fractional result. Both operands here are int, so Java produces the integer 3."
         ]
       },
-      "takeaway": "For non-negative item counts and a positive group size, / gives the number of complete groups."
+      "takeaway": "For non-negative item counts and a positive group size, / gives the number of complete groups.",
+      "keyIdea": "When both numbers are int, / gives only the number of complete groups. 17 / 5 is 3, because only three full bags of 5 fit into 17.",
+      "mistake": "Expecting 17 / 5 to give 3.4. With two int values Java keeps only the whole part. It does not round: 24 / 5 is 4, not 5.",
+      "yourTurn": {
+        "tasks": [
+          "Both values are int. Work out: `23 / 4`, `20 / 4`, `7 / 10`, `0 / 3`.",
+          "Explain in one sentence why `23 / 4` is not 6."
+        ],
+        "answer": [
+          "`23 / 4` = **5**. `20 / 4` = **5**. `7 / 10` = **0**. `0 / 3` = **0**.",
+          "Integer division only counts complete groups: 5 groups of 4 use 20, and a sixth group would need 24, which is more than 23. Java does not round up."
+        ]
+      }
     },
     {
       "id": "arithmetic-remainder",
@@ -245,7 +281,21 @@
           "No full bag fits, but the pencils do not disappear. All three remain."
         ]
       },
-      "takeaway": "/ counts the complete groups. % counts the leftover items."
+      "takeaway": "/ counts the complete groups. % counts the leftover items.",
+      "keyIdea": "/ answers \"how many full groups?\" and % answers \"how many left over?\". Together they describe the whole situation: 17 = 3 * 5 + 2.",
+      "mistake": "Thinking % means percent. In Java, % is the remainder after division. 17 % 5 is 2, not 17 percent of 5.",
+      "yourTurn": {
+        "tasks": [
+          "Work out: `23 % 4`, `20 % 4`, `7 % 10`, `30 % 6`.",
+          "25 pencils are packed 4 per box. Write the two expressions for full boxes and pencils left over, and their values.",
+          "Check your answer with: full boxes x 4 + left over = 25."
+        ],
+        "answer": [
+          "`23 % 4` = **3**. `20 % 4` = **0**. `7 % 10` = **7** (no full group fits, so everything is left over). `30 % 6` = **0**.",
+          "Full boxes: `25 / 4` = **6**. Left over: `25 % 4` = **1**.",
+          "6 x 4 + 1 = 25. It matches, so both answers fit together."
+        ]
+      }
     },
     {
       "id": "arithmetic-run",
@@ -315,7 +365,19 @@
           "22 is not an exact multiple of 5. After using 20, two pencils remain."
         ]
       },
-      "takeaway": "Trace first, then use Java to check your prediction. Change an input to test your reasoning."
+      "takeaway": "Trace first, then use Java to check your prediction. Change an input to test your reasoning.",
+      "keyIdea": "Predict every stored value on paper first, then run. The program is there to check your thinking, not to replace it.",
+      "mistake": "Running the program first and then \"explaining\" the output. You learn far more when your prediction can be wrong.",
+      "yourTurn": {
+        "tasks": [
+          "In the packing program, change the pencils to 31 and keep 5 per bag. Predict both printed numbers before running.",
+          "Run it and compare."
+        ],
+        "answer": [
+          "Full bags: 31 / 5 = **6**. Left over: 31 % 5 = **1**. Check: 6 x 5 + 1 = 31.",
+          "If your run shows other numbers, check that you saved and recompiled after editing."
+        ]
+      }
     },
     {
       "id": "arithmetic-build",
@@ -370,7 +432,19 @@
         "The expressions are beads / beadsPerBracelet and beads % beadsPerBracelet. Store each result in its own int variable, then print them in the required order."
       ],
       "reference": "solutions/BraceletPlanner.java",
-      "takeaway": "A reusable calculation answers the requirement even when the starting numbers change."
+      "takeaway": "A reusable calculation answers the requirement even when the starting numbers change.",
+      "keyIdea": "Use variables for the starting numbers, not the numbers themselves in the calculation. Then a changed requirement needs one changed line, not a rewrite.",
+      "mistake": "Writing System.out.println(4); because you worked out 29 / 6 in your head. The program must calculate the answer, so it still works when the numbers change.",
+      "yourTurn": {
+        "tasks": [
+          "Same bracelet program, new numbers: 50 beads, 7 per bracelet. Predict both outputs.",
+          "Then try 42 beads, 7 per bracelet. Which output should be 0?"
+        ],
+        "answer": [
+          "50 / 7 = **7** bracelets, 50 % 7 = **1** bead left (7 x 7 = 49).",
+          "42 / 7 = **6** bracelets and 42 % 7 = **0** beads left, because 42 divides exactly."
+        ]
+      }
     },
     {
       "id": "arithmetic-review",
@@ -384,7 +458,19 @@
         "Revisit after 1, 7 and 30 calendar days. For a stronger check, ask a teacher to choose fresh item and group counts. Solve it from a blank main body and explain a case with no leftovers and a case with no full group."
       ],
       "code": "int seats = 26;\nint seatsPerRow = 4;\nint fullRows = seats / seatsPerRow;\nint leftoverSeats = seats % seatsPerRow;\nSystem.out.println(fullRows);\nSystem.out.println(leftoverSeats);",
-      "takeaway": "Check what each answer means, explain mistakes, and solve a changed problem after a break."
+      "takeaway": "Check what each answer means, explain mistakes, and solve a changed problem after a break.",
+      "keyIdea": "A program that runs is not necessarily correct. Check that each answer means what the question asked.",
+      "mistake": "Mixing up / and %. Say the question aloud: \"how many full?\" uses /, \"how many left?\" uses %.",
+      "yourTurn": {
+        "tasks": [
+          "A program should print how many full teams of 5 can be made from 23 players. It prints 3. What is wrong?",
+          "Write the correct line, and the line for the players left without a team."
+        ],
+        "answer": [
+          "It used `%` (left over = 3) instead of `/` (full teams). The program runs but answers the wrong question.",
+          "`int fullTeams = players / 5;` gives **4**. `int leftOver = players % 5;` gives **3**."
+        ]
+      }
     }
   ],
   "review": {

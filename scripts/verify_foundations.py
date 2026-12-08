@@ -191,8 +191,10 @@ def verify_plan(check, ROOT):
     stage_routes = re.findall(r'data-plan-route="([^"]+)"', html)
     check(stage_routes == [r for d in days for r in [t['route'] for t in d['tasks']] + [f'drills/{x}' for x in d['drills']]],
           'Every day shows its tasks and drills in the planned order.')
-    check(html.count('data-plan-finish=') == 120 and html.count('data-plan-donewhen') == sum(len(d['doneWhen']) for d in days),
-          'Every day ends with its own self-check before the next day unlocks.')
+    tests = json.loads((ROOT / 'content/day-tests.json').read_text(encoding='utf-8'))['days']
+    check(html.count('data-plan-finish=') == 120 and html.count('data-plan-test="') == len(tests)
+          and html.count('data-plan-donewhen') == sum(len(d['doneWhen']) for d in days if str(d['day']) not in tests),
+          'Every day ends with its own written test before the next day unlocks.')
     before = (ROOT / 'content/block1-calendar.json').read_text(encoding='utf-8')
     import subprocess, sys
     subprocess.run([sys.executable, str(ROOT / 'scripts/calendar_plan.py')], check=True, capture_output=True)

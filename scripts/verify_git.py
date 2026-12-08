@@ -11,12 +11,14 @@ from pypdf import PdfReader
 
 def verify_git(source, run_folder, javac, java, qa, check):
     root=Path(__file__).resolve().parents[1]
+    root_had_git=(root/'.git').exists()  # the course folder may itself be a repository (it is pushed to GitHub)
     starter=source('version-control/HelloVersions.java')
     run_folder('git-java-baseline',{'HelloVersions.java':starter},'HelloVersions','Hello, Java!')
     git=shutil.which('git')
     assert git, 'Install Git before verifying Unit 18.'
     env={**os.environ,'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull,'GIT_TERMINAL_PROMPT':'0'}
     folder=Path(tempfile.mkdtemp(prefix='git-workflow-',dir=qa))
+    env['GIT_CEILING_DIRECTORIES']=str(folder.parent)  # the course folder is itself a repository; practice must not see it
     for file in (root/'java/version-control').iterdir():
         if file.is_file():shutil.copyfile(file,folder/file.name)
     def cmd(*args, ok=True):
@@ -137,7 +139,7 @@ def verify_git(source, run_folder, javac, java, qa, check):
     check(cmd('cat-file','-e',tracked_commit+':HelloVersions.class',ok=False).returncode==0,'A tracking correction retains the generated file in earlier history.')
     check((folder/'HelloVersions.class').read_bytes()==generated,'Committing the tracking correction leaves the generated file intact.')
     compile_run('Hello, recovery!')
-    check(not (root/'.git').exists(),'Verification does not initialize the shared course workspace.')
+    check((root/'.git').exists()==root_had_git,'Verification does not initialize the shared course workspace.')
     data=json.loads((root/'content/lessons/git.json').read_text(encoding='utf-8'))
     reader=PdfReader(root/'output/pdf'/data['pdf'])
     text='\n'.join(page.extract_text() for page in reader.pages)

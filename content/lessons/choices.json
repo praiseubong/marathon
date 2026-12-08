@@ -33,7 +33,7 @@
       "paragraphs": [
         "A shorter program is not automatically clearer. Compare totalCredits with x: a reader can connect the first name to a requirement. Keep braces even around a single branch so later edits do not silently attach an else to a different if.",
         "A line comment begins with // and ends at the end of that source line. A block comment starts with /* and ends with */; it cannot nest. Neither executes. A Javadoc comment begins with /** and describes a declaration for readers and documentation tools. Its presence does not test that a method works.",
-        "Comment a reason or contract: why every continuing path must read again, or what a helper returns for an unknown choice. A comment saying add one beside count++ repeats the code. Update explanations when the requirement changes.",
+        "Use a comment to explain a reason or a promise the code makes: for example, why every path that keeps the menu going must read a new choice, or what a helper returns for an unknown choice. A comment such as add one beside count++ only repeats the code. When the requirement changes, update the comments too.",
         "A final local value is assigned once. It makes a fixed rule visible and prevents reassignment. UPPER_SNAKE_CASE is a common convention for named constants; ordinary changing locals use camelCase. This unit uses simple local values, not class fields."
       ],
       "takeaway": "Use names for meaning and comments for reasons.",
@@ -51,6 +51,16 @@
           "Try tracing each statement. final prevents reassignment of that variable; execution and Git are separate.",
           "Try tracing each statement. final prevents reassignment of that variable; execution and Git are separate."
         ]
+      },
+      "keyIdea": "Names explain what a value means; comments explain why the code does something unusual. Always use braces, even for one-line if bodies.",
+      "mistake": "Leaving out braces: if (ok) a(); b(); runs b() every time, whatever the indentation suggests.",
+      "yourTurn": {
+        "tasks": [
+          "Rename for clarity: `int t = 0;` (total credits) and `int p = 5;` (price of one ticket). Why add braces to a one-line if?"
+        ],
+        "answer": [
+          "`int totalCredits = 0;` and `int ticketPrice = 5;`. Braces stop a later extra line from silently falling outside the if."
+        ]
       }
     },
     {
@@ -61,7 +71,7 @@
       "paragraphs": [
         "For the int values here, total += amount reads the old total, adds amount and stores the result in total. Likewise -= subtracts, *= multiplies, /= divides and %= stores the remainder. They do not create a new variable. An int /= int still performs integer division.",
         "Trace each update from the current value, not the initial one. Starting at 12, adding 5 gives 17; subtracting 2 gives 15; dividing by 2 gives 7, not 7.5. Our small nonnegative tasks stay within int range; shorthand does not prevent overflow.",
-        "The explicit rewrite is a learning aid for simple int locals. Compound assignment also contains a conversion back to the left-hand type: a byte += 1 can compile when byte = byte + 1 needs a cast. Do not generalise equivalence to every type or an expression with side effects; broader primitive details follow in Unit 20."
+        "Reading total += amount as total = total + amount is a helpful way to think about simple int variables. It is not exactly the same in every case: += also converts the result back to the variable's type, so for a byte, b += 1 compiles while b = b + 1 needs a cast. Do not assume the two forms are always identical for every type. Unit 20 covers the smaller number types in more detail."
       ],
       "takeaway": "Shorthand changes a stored value using its current value.",
       "code": "int total = 12;\ntotal += 5;\ntotal -= 2;\ntotal /= 2;\nSystem.out.println(total);",
@@ -77,6 +87,16 @@
           "Try tracing each statement. The total changes to 17, then 15, then integer division stores 7.",
           "The total changes to 17, then 15, then integer division stores 7.",
           "Try tracing each statement. The total changes to 17, then 15, then integer division stores 7."
+        ]
+      },
+      "keyIdea": "total += amount is short for total = total + amount. It reads the old value, adds and stores, just like the long form.",
+      "mistake": "Thinking += creates a new variable. The variable must already exist, and int /= still does integer division.",
+      "yourTurn": {
+        "tasks": [
+          "Start with `int total = 10;`. Apply in order: `total += 5;` `total -= 3;` `total *= 2;` `total /= 5;` `total %= 3;`. Give the value after each."
+        ],
+        "answer": [
+          "**15, 12, 24, 4, 1.** Note that `24 / 5` is 4: `/=` still does integer division."
         ]
       }
     },
@@ -109,6 +129,16 @@
           "Postfix stores the old 3 in before; the later prefix update supplies 5 to after.",
           "Try tracing each statement. Postfix stores the old 3 in before; the later prefix update supplies 5 to after."
         ]
+      },
+      "keyIdea": "On a line by itself, count++ and ++count both just add 1. The difference only matters inside a bigger expression.",
+      "mistake": "Using count++ inside a calculation or println. It is easy to misread, so keep increments on their own line.",
+      "yourTurn": {
+        "tasks": [
+          "`int count = 5;` What does `System.out.println(count++);` print, and what is count afterwards? Same for `++count` starting again from 5."
+        ],
+        "answer": [
+          "`count++` prints **5** and count becomes **6**. `++count` makes count **6** first and prints **6**."
+        ]
       }
     },
     {
@@ -137,6 +167,16 @@
           "The true condition selects zero; the division branch is skipped.",
           "Try tracing each statement. The true condition selects zero; the division branch is skipped."
         ]
+      },
+      "keyIdea": "condition ? a : b picks one of two values. Use it for short, simple choices; use if/else for anything longer.",
+      "mistake": "Nesting ternaries inside ternaries. It compiles, but nobody can read it. Use an if/else chain instead.",
+      "yourTurn": {
+        "tasks": [
+          "Write a ternary that stores \"Free\" if `age < 5`, otherwise \"Paid\". What does it give for 4 and for 5?"
+        ],
+        "answer": [
+          "`String price = age < 5 ? \"Free\" : \"Paid\";` For 4: **Free**. For 5: **Paid**."
+        ]
       }
     },
     {
@@ -147,7 +187,7 @@
       "paragraphs": [
         "An if chain can test ranges and different conditions. A basic switch compares one selector to discrete labels. In switch (choice), case 1: is a possible entry point when choice equals 1. It is not a fresh condition checked before every following statement.",
         "With colon labels, execution continues into the next case unless break or another exit stops it. This is called fall-through. In SwitchPaths, choice 1 prints First and Second in the classic switch; choice 2 starts at Second. An unmatched choice uses default.",
-        "An unlabeled break exits the nearest enclosing switch or loop. A break in a switch inside while exits that switch, so the while body can continue to its next input read. It does not necessarily end the while. Use the sentinel condition to end our menu.",
+        "A plain break leaves the nearest switch or loop it is inside. So a break inside a switch, inside a while, leaves only the switch; the while body carries on to its next input read. It does not end the while. To end our menu, use the loop condition: the user types 0.",
         "In nested decisions, else belongs to the nearest unmatched if, regardless of indentation. Braces show the relationship; validation first can reduce nesting."
       ],
       "takeaway": "A colon case is an entry label; break determines where its execution stops.",
@@ -166,6 +206,16 @@
           "There is deliberately no break after First, so it falls through to Second.",
           "Try tracing each statement. There is deliberately no break after First, so it falls through to Second."
         ]
+      },
+      "keyIdea": "In an old-style switch, case 1: is a place where execution starts. Without break, it keeps going into the next case.",
+      "mistake": "Forgetting break. Choice 1 then also runs the code for choice 2. This is called fall-through.",
+      "yourTurn": {
+        "tasks": [
+          "Classic switch without any break: `case 1: print \"A\"; case 2: print \"B\"; case 3: print \"C\";`. What prints when choice is 2?"
+        ],
+        "answer": [
+          "**B** and **C**. Execution enters at case 2 and falls through into case 3, because nothing stops it."
+        ]
       }
     },
     {
@@ -176,7 +226,7 @@
       "paragraphs": [
         "case 1 -> action runs the selected action and does not fall through into case 2. A block after an arrow can contain several statements. case 1, 2 -> groups two labels that share the same action; it does not mean a range.",
         "A switch statement performs actions. It need not produce a value and can omit default, in which case an unmatched selector does nothing. Our menu includes default so a rejected choice gives useful feedback.",
-        "The ordinary Java 21 switches here use int selectors; String selectors also compare contents with case labels. Basic selectors can also use byte, short, char and enum values, with certain wrappers. boolean, long and double are not supported by this basic switch form on JDK 21. Use if/else for ranges or compound rules. Pattern matching and null selectors are outside this unit."
+        "The switches here choose using an int. A switch can also choose using a String, which compares the text with each case label. byte, short, char and enum values work too. boolean, long and double do not work in this kind of switch on JDK 21; use if/else for those, and for ranges or rules that combine several conditions. Newer switch features (pattern matching and null cases) are not covered in this unit."
       ],
       "takeaway": "Arrow cases execute one selected group without fall-through.",
       "code": "int choice = 2;\nswitch (choice) {\n    case 1, 2 -> System.out.println(\"Record one entry\");\n    case 3 -> System.out.println(\"Show totals\");\n    default -> System.out.println(\"Check choice\");\n}\nSystem.out.println(\"Read next choice\");",
@@ -192,6 +242,16 @@
           "Try tracing each statement. The grouped label selects one action; execution then continues after the switch.",
           "The grouped label selects one action; execution then continues after the switch.",
           "Try tracing each statement. The grouped label selects one action; execution then continues after the switch."
+        ]
+      },
+      "keyIdea": "With arrows, case 1 -> runs only its own action. There is no fall-through and no break needed.",
+      "mistake": "Reading case 1, 2 -> as \"from 1 to 2\". It means \"1 or 2\", only those two exact values.",
+      "yourTurn": {
+        "tasks": [
+          "Arrow switch: `case 1 -> print \"A\"; case 2 -> print \"B\"; case 3 -> print \"C\";`. What prints when choice is 2?"
+        ],
+        "answer": [
+          "Only **B**. Arrow cases never fall through."
         ]
       }
     },
@@ -220,6 +280,16 @@
           "yield supplies the switch result; the assignment and println continue.",
           "Try tracing each statement. yield supplies the switch result; the assignment and println continue."
         ]
+      },
+      "keyIdea": "A switch expression gives back one value. Every possible input must be covered, usually with default. In a block arm, yield gives the value.",
+      "mistake": "Forgetting the semicolon after the closing brace of a switch expression used in an assignment.",
+      "yourTurn": {
+        "tasks": [
+          "Write a switch expression that stores 5 for choice 1, 4 for choice 2, and 0 otherwise, in `int price`."
+        ],
+        "answer": [
+          "`int price = switch (choice) { case 1 -> 5; case 2 -> 4; default -> 0; };` Note the semicolon at the very end."
+        ]
       }
     },
     {
@@ -231,7 +301,7 @@
         "Copy ReadingActions from examples into a practice folder. Its helpers and main remain separate methods in one class, as in Unit 16. Read the pseudocode aloud: start totals, read choice, repeat while not zero, select one action, read again, then print Finished.",
         "Sessions and totalPages are initialised before the while so they survive every visit. Choices 1 and 2 call pagesFor, update the total with += and advance sessions with a standalone ++. The label is selected after that update. Choice 3 observes totals; default rejects without changing them.",
         "Predict inputs 3 / 1 / 2 / 3 / 0. The first summary is Sessions: 0 and Pages: 0. The accepted messages are First session and Another session. The next summary is Sessions: 2 and Pages: 7. Every continuing action has one next prompt; choice 0 produces Finished without another read.",
-        "The input contract is complete int lines, eventual choice 0 and at most 100 accepted sessions. Bad numeric text or early EOF are parsing/input failures, not handled by switch. We use small totals and do not enforce the cap in the program. Save a tested milestone using the local Git workflow."
+        "This program assumes every input line is a whole number, the user eventually types 0, and there are at most 100 accepted sessions. If someone types a word or the input ends early, the program crashes while reading; switch cannot prevent that. Our totals stay small and the program does not enforce the 100-session limit. When it works, save a tested milestone with Git as in the previous unit."
       ],
       "takeaway": "Selection changes one action; the shared next read keeps repetition moving.",
       "source": "examples/ReadingActions.java",
@@ -250,6 +320,16 @@
           "A summary observes state and leaves it unchanged.",
           "Try tracing each statement. A summary observes state and leaves it unchanged."
         ]
+      },
+      "keyIdea": "The switch picks one action for this visit. The read at the end of the loop is shared by all actions and keeps the menu moving.",
+      "mistake": "Putting the next read inside only some of the cases. The other choices then repeat forever.",
+      "yourTurn": {
+        "tasks": [
+          "In ReadingActions, why is the next `readChoice` placed after the switch, not inside each case?"
+        ],
+        "answer": [
+          "Every action needs the next read. One read after the switch covers them all and cannot be forgotten in one case."
+        ]
       }
     },
     {
@@ -262,7 +342,7 @@
         "ticketPrice(int choice) must return 6 for choice 1, 4 for choice 2 and 0 otherwise. Use a switch expression; calculate the student price in a block that uses yield. ticketLabel(int tickets) must use a ternary returning First ticket for exactly 1 and Another ticket otherwise. Add one helpful Javadoc contract or reason comment.",
         "main starts tickets and totalCredits at zero. Print exactly Choice (1=standard, 2=student, 3=summary, 0=finish):, then read an int line. While choice is not 0, use an arrow switch. Choices 1 and 2 call ticketPrice, add its result to totalCredits with +=, increment tickets with a standalone ++ and print ticketLabel(tickets).",
         "Choice 3 prints Tickets: followed by a space and the count, then Credits: followed by a space and the total. Any other nonzero choice prints Check choice and changes neither total. After every continuing action print the same choice prompt and read again. Choice 0 exits and prints Finished, without another prompt or read.",
-        "Inputs are complete int lines with eventual 0 and at most 100 accepted tickets; whitespace around numeric lines is allowed. Malformed text and early EOF are outside the contract. The checker tests helper values and twelve original transcripts with a separate Java process and a ten-second limit per case. It is supplied infrastructure; its arrays/process code are not assessed.",
+        "You may assume every input line is a whole number, the user eventually types 0, and there are at most 100 accepted tickets; spaces around the number are allowed. You do not need to handle words or input that ends early. The checker tests your helper results and twelve full transcripts of the original rules, each with a ten-second limit. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it.",
         "Test zero tickets, each price, repeated summaries, mixed ticket types, invalid then valid choices and stopping after rejection. Source inspection must also verify actual helper calls and the required syntax. Keep your first failure and repair. A pass does not establish understanding."
       ],
       "takeaway": "Build from the rule, then explain both the output and the code that produces it.",
@@ -299,7 +379,17 @@
       ],
       "reference": "solutions/TicketMenu.java",
       "pdfReferenceBreakBeforeCode": true,
-      "referenceNote": "The helpers produce values; main performs the shared input workflow. The count update is separate from choosing its label. Unknown choices do not call the price helper in main. Inspect actual calls as well as output."
+      "referenceNote": "The helpers produce values; main performs the shared input workflow. The count update is separate from choosing its label. Unknown choices do not call the price helper in main. Inspect actual calls as well as output.",
+      "keyIdea": "Add one action at a time and test it before the next one. Write the expected transcript first.",
+      "mistake": "Writing every case at once and then debugging all of them together.",
+      "yourTurn": {
+        "tasks": [
+          "ticketPrice gives 6 for a standard ticket and 4 for a student ticket. Inputs 1 (standard), 2 (student), 3 (summary), 0. Predict the credits shown."
+        ],
+        "answer": [
+          "6 + 4 = **10** credits. Choice 3 only shows the summary; it does not add anything."
+        ]
+      }
     },
     {
       "id": "choices-review",
@@ -310,10 +400,20 @@
         "Change the standard price to 7 while keeping the student price at 4. At inputs 1 / 2 / 3 / 0, predict Credits: 11 before editing. Change the standard arm and the student calculation independently; merely changing their shared base would accidentally make the student price 5.",
         "Write new expectations and test both ticket choices, mixed tickets, zero and repeated summaries, plus rejection. The supplied checker expects the original 6 / 4 rule, so restore that version before using it again or maintain a separate changed copy. Explain the first failing statement and your focused repair.",
         "Predict the snippet below before running. Start with count 3: saved receives the old 3 and count becomes 4; case 3 yields 4, so the outputs are 4 and 4. Explain why yield does not prevent the later prints.",
-        "Complete the checklist only after keeping source, predictions, tests and help details in ChoicesRecord. Browser completion is self-reported. Reviews after 1, 7 and 30 days help retrieval; a teacher must request an unfamiliar task to assess independent transfer."
+        "Tick the checklist only after you have saved your source, predictions, tests and a note of any help in ChoicesRecord. The browser trusts your ticks. Reviews after 1, 7 and 30 days help you remember; to be sure you can do it alone, have a teacher or friend give you a task you have not seen."
       ],
       "takeaway": "A changed requirement and explanation give stronger evidence than a repeated answer.",
-      "code": "int count = 3;\nint saved = count++;\nint cost = switch (saved) {\n    case 3 -> {\n        int base = 6;\n        yield base - 2;\n    }\n    default -> 0;\n};\nSystem.out.println(count);\nSystem.out.println(cost);"
+      "code": "int count = 3;\nint saved = count++;\nint cost = switch (saved) {\n    case 3 -> {\n        int base = 6;\n        yield base - 2;\n    }\n    default -> 0;\n};\nSystem.out.println(count);\nSystem.out.println(cost);",
+      "keyIdea": "When a rule changes, change exactly the code for that rule and predict the new output before running.",
+      "mistake": "Changing a shared number that two rules use, and accidentally changing both rules.",
+      "yourTurn": {
+        "tasks": [
+          "The standard price changes from 6 to 7 and the student price stays 4. Same inputs 1, 2, 3, 0. Predict the credits."
+        ],
+        "answer": [
+          "7 + 4 = **11** credits. Change only the standard rule; the student rule must not move."
+        ]
+      }
     }
   ],
   "completionChecks": [

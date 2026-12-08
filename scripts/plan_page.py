@@ -53,6 +53,17 @@ KIND_HOW = {
                'Mark honestly. Anything you could not do goes on a list for extra practice.'],
 }
 
+# Days made only of the paper-and-pen "Before Java" lessons get their own, accurate briefing.
+PAPER_WHAT = ('This is a learning day, and there is no computer work today. You will learn to think like a program on paper first: '
+              'describe a task step by step, then follow your own steps exactly, writing down every value. '
+              'Every Java lesson after this builds on that habit. Each task explains one idea, walks through a worked example, '
+              'then gives you a short task with the answer right after it, so you can check yourself straight away.')
+PAPER_HOW = ['Read the task from the top. Do not skim: every sentence carries one idea.',
+             'Follow the worked example with your pen, writing the values yourself instead of only reading them.',
+             'Do "Your turn" on paper, completely, before you open "Check it".',
+             'Compare with the answer. If yours differs, find the first line where it differs and work out why.',
+             'Read "Before you move on". Press "Done, next task" only when every sentence there is true for you.']
+
 STUCK = ['Reread the step from the top. Most confusion comes from one sentence that was skimmed.',
          'Go back one step. The idea you need is usually in the step just before.',
          'Write the values of every variable after every line, in a small table. The computer does exactly this.',
@@ -77,6 +88,10 @@ def step_info():
     variables = json.loads((ROOT / 'content/lessons/variables.json').read_text(encoding='utf-8'))
     for section in variables['sections']:
         info.setdefault(section['id'], {'goal': section['title'] + '.', 'takeaway': None})
+    pilot = json.loads((ROOT / 'content/block1-pilot.json').read_text(encoding='utf-8'))
+    for section in pilot['sections']:
+        if section.get('goal'):
+            info[section['id']] = {'goal': section['goal'], 'takeaway': section.get('takeaway')}
     builds = json.loads((ROOT / 'content/block1-builds.json').read_text(encoding='utf-8'))
     for build in builds['builds']:
         info[build['id']] = {'goal': f'Build a complete {build["title"].lower()} that uses {build["uses"]}.',
@@ -117,6 +132,8 @@ def render_stage(n, total, stage, day, info, drills_by_id):
         how = 'Write your answer on paper first. Then open the answer and compare.'
     elif stage['kind'] == 'build':
         how = 'Write your expected outputs before you write code. Build a little, run, then build a little more.'
+    elif stage['route'].startswith('setup/thinking-'):
+        how = 'Keep a pen and paper beside you. Follow the worked example, then do "Your turn" before you open the answer.'
     else:
         how = 'Work through the part below. If it has a "Pause and check" question, you must answer it correctly before you can go on.'
     view = stage['route'].split('/')[0]
@@ -131,6 +148,42 @@ def render_stage(n, total, stage, day, info, drills_by_id):
             f'<div class="plan-stage-buttons"><button type="button" class="button button-outline" data-plan-back>Back</button>'
             f'<button type="button" class="button button-green" data-plan-next>Done, next task</button></div>'
             f'<p class="small-note">Prefer the full page? <a href="#{esc(stage["route"])}" data-plan-open-page data-plan-view="{esc(view)}">Open this on its own page</a>.</p>'
+            '</section>')
+
+
+TESTS_PATH = ROOT / 'content/day-tests.json'
+DAY_TESTS = json.loads(TESTS_PATH.read_text(encoding='utf-8'))['days'] if TESTS_PATH.exists() else {}
+
+
+def code_html(text):
+    return f'<pre class="plan-q-code"><code>{esc(text)}</code></pre>'
+
+
+def render_test(day, test, count, nxt):
+    """The end-of-day written test. Every answer must be right to unlock the next day."""
+    n = day['day']
+    qs = ''
+    for i, q in enumerate(test, 1):
+        rows = q.get('rows', 4 if q.get('match') in ('lines', 'code') else 2)
+        qs += (f'<div class="plan-q" data-plan-q="{i - 1}"><p class="plan-q-prompt"><strong>Question {i}.</strong> {esc(q["prompt"])}</p>'
+               + (code_html(q['code']) if q.get('code') else '')
+               + f'<label>Your answer<textarea rows="{rows}" spellcheck="false" autocomplete="off" data-plan-answer></textarea></label>'
+               f'<p class="plan-q-mark" data-plan-q-mark aria-live="polite"></p>'
+               f'<div class="plan-q-model" data-plan-q-model hidden><strong>A model answer:</strong> {esc(q.get("model", q["accept"][0]))}</div></div>')
+    covers = ''.join(f'<li>{esc(w)}</li>' for w in day['doneWhen'])
+    return (f'<section class="plan-stage plan-finish plan-test" data-plan-stage="{count + 1}" hidden>'
+            f'<span class="download-type">FINISH DAY {n} · WRITTEN TEST</span><h2>Day {n} test</h2>'
+            '<p>Write your answers without looking back. You can write them your own way: extra spaces, line breaks and capital letters '
+            'do not matter unless a question says so. For output, write each printed line on its own line, or separate them with commas.</p>'
+            f'<p><strong>To unlock {esc(nxt)}, every answer must be correct.</strong> If any answer is wrong, you go back to the start of '
+            f'Day {n} and read the whole day again, then take the test again.</p>'
+            f'<details class="plan-covers"><summary>What this test checks</summary><ul>{covers}</ul></details>'
+            f'<form class="plan-test-form" data-plan-test="{n}" novalidate>{qs}'
+            f'<div class="plan-stage-buttons"><button type="button" class="button button-outline" data-plan-back>Back</button>'
+            f'<button type="submit" class="button button-green" data-plan-finish="{n}">Mark my answers</button></div></form>'
+            f'<p class="feedback" data-plan-finish-note aria-live="polite"></p>'
+            f'<div class="plan-stage-buttons" data-plan-retry hidden><button type="button" class="button button-green" data-plan-restart="{n}">Read Day {n} again from the start</button></div>'
+            f'<div class="plan-stage-buttons" data-plan-onward hidden><a class="button button-green" href="{"#plan/day-" + str(day["next"]) if day["next"] else "#plan"}" data-plan-go-next>Go to {esc(nxt)}</a></div>'
             '</section>')
 
 
@@ -150,22 +203,26 @@ def render_day(day, info, drills_by_id, total_days):
               f'Day {day["day"] - 1} must be finished. That day prepared what today needs.')
     kit = ('A notebook and a pen. No software is needed yet.' if day['day'] <= 2 else
            'A notebook and a pen, and IntelliJ with JDK 21 open, so you can type and run every example.')
+    paper = day['kind'] == 'learn' and all(s['route'].startswith('setup/thinking-') for s in stages)
+    what = PAPER_WHAT if paper else KIND_WHAT[day['kind']]
+    how_list = PAPER_HOW if paper else KIND_HOW[day['kind']]
     briefing = (f'<section class="plan-stage plan-briefing" data-plan-stage="0" hidden>'
                 f'<span class="download-type">{KIND_LABEL[day["kind"]]} · ABOUT {day["minutes"]} MINUTES</span>'
                 f'<h2>Before you start</h2>'
-                f'<p>{esc(KIND_WHAT[day["kind"]])}</p>'
+                f'<p>{esc(what)}</p>'
                 f'<h3>Today\'s goal</h3><p>{esc(day["focus"])}</p>'
                 + (f'<h3>By the end of today you will be able to</h3><ul>{"".join(f"<li>{esc(g)}</li>" for g in goals)}</ul>' if goals else '')
                 + f'<h3>What you need</h3><ul><li><strong>Finished first:</strong> {esc(before)}</li><li><strong>On your desk:</strong> {esc(kit)}</li>'
                 f'<li><strong>Time:</strong> about {day["minutes"]} minutes. Take a short break halfway if you need one.</li></ul>'
                 f'<h3>Today, one task at a time ({count} task{"s" if count != 1 else ""})</h3><ol class="plan-route">{route_list}</ol>'
-                f'<h3>How to work through each task</h3><ol>{"".join(f"<li>{esc(h)}</li>" for h in KIND_HOW[day["kind"]])}</ol>'
+                f'<h3>How to work through each task</h3><ol>{"".join(f"<li>{esc(h)}</li>" for h in how_list)}</ol>'
                 f'<details class="plan-stuck"><summary>If you get stuck</summary><ol>{"".join(f"<li>{esc(s)}</li>" for s in STUCK)}</ol></details>'
                 f'<div class="plan-stage-buttons"><button type="button" class="button button-green" data-plan-next>Start task 1</button></div></section>')
     body = ''.join(render_stage(n, count, s, day, info, drills_by_id) for n, s in enumerate(stages, 1))
     checks = ''.join(f'<label class="check-label"><input type="checkbox" data-plan-donewhen><span>{esc(w)}</span></label>' for w in day['doneWhen'])
     nxt = f'Day {day["next"]}' if day['next'] else 'Block 2'
-    finish = (f'<section class="plan-stage plan-finish" data-plan-stage="{count + 1}" hidden>'
+    test = DAY_TESTS.get(str(day['day']))
+    finish = render_test(day, test, count, nxt) if test else (f'<section class="plan-stage plan-finish" data-plan-stage="{count + 1}" hidden>'
               f'<span class="download-type">FINISH DAY {day["day"]}</span><h2>Check yourself before you finish</h2>'
               '<p>Tick each sentence only if it is true right now, without looking anything up. If one is not true yet, go back to that task: '
               'finishing a day honestly is what makes the next day possible.</p>'
@@ -210,7 +267,7 @@ def render_plan(plan, drills):
                 '<div class="callout"><strong>How it works</strong><ol>'
                 '<li><strong>Open your day.</strong> It starts with a short briefing: what today is for, what you will be able to do by the end, and what you need on your desk.</li>'
                 '<li><strong>Do one task at a time.</strong> The lesson part, drill or build appears right inside the day. When a task has a "Pause and check" question, you answer it correctly before the next task unlocks.</li>'
-                '<li><strong>Finish the day.</strong> Tick the short self-check honestly. That unlocks the next day.</li>'
+                '<li><strong>Finish the day with a short written test.</strong> Write your answers in your own words or code. Every answer must be correct to unlock the next day. If any answer is wrong, you go back to the start of that day, read it all again, and retake the test.</li>'
                 '<li><strong>Everything later stays locked</strong> until you reach it, so you never have to wonder what to study next, and you never meet an idea that needs something you have not learned yet.</li></ol>'
                 '<p><strong>The rhythm of every week:</strong> days 1-5 learn new material, day 6 is revision of those five days, day 7 is algorithm practice using everything so far. '
                 'Falling behind is fine: always continue from your next open day. Do not skip a revision day to catch up; it is what makes learning stay.</p></div>'
@@ -237,7 +294,7 @@ def render_plan(plan, drills):
 def plan_markdown(plan, drills):
     drills_by_id = {d['id']: d for d in drills['drills']}
     lines = ['# Java Marathon Block 1: your 120-day plan', '', plan['rhythm'], '',
-             'Tick each day when it is honestly finished. Always continue from the first unticked day.', '']
+             'Each day ends with a short written test in the course website. Every answer must be correct to unlock the next day. Always continue from the first day you have not passed.', '']
     for day in plan['days']:
         if day['day'] % 7 == 1:
             lines += [f'## Week {day["week"]}', '']

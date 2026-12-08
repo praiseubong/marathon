@@ -4,6 +4,9 @@ from pathlib import Path
 from missions import render_step as render_mission_step
 
 
+
+from think import think_boxes, think_boxes_pdf
+
 def table_html(table):
     return '<div class="teaching-table-wrap"><table class="teaching-table"><thead><tr>'+''.join(f'<th scope="col">{esc(h)}</th>' for h in table['headers'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{esc(c)}</td>' for c in row)+'</tr>' for row in table['rows'])+'</tbody></table></div>'
 
@@ -31,7 +34,7 @@ def render_arithmetic(data, code, read_java):
         if step['id']=='arithmetic-review':content+='<p><a class="button button-green" href="#types">Next unit: Types, names & conversions</a></p>'
         previous=f'<a class="button button-outline" href="#arithmetic/{data["steps"][i-1]["id"]}">Previous step</a>' if i else '<a class="button button-outline" href="#lesson/first-build">Revisit variables</a>'
         following=f'<a class="button button-green" href="#arithmetic/{data["steps"][i+1]["id"]}">Next: {esc(data["steps"][i+1]["shortTitle"])}</a>' if i+1<len(data['steps']) else '<a class="button button-outline" href="#curriculum">Return to the block map</a>'
-        parts.append(f'<section id="{step["id"]}" class="foundation-step" data-arithmetic-step><span class="step-label">SMALL STEP {i+1} OF {len(data["steps"])}</span><h2>{esc(step["title"])}</h2><p class="step-goal">In this step: {esc(step["goal"])}</p>{content}<div class="takeaway"><strong>Keep this idea</strong><p>{esc(step["takeaway"])}</p></div><div class="foundation-buttons">{previous}{following}</div></section>')
+        parts.append(f'<section id="{step["id"]}" class="foundation-step" data-arithmetic-step><span class="step-label">SMALL STEP {i+1} OF {len(data["steps"])}</span><h2>{esc(step["title"])}</h2><p class="step-goal">In this step: {esc(step["goal"])}</p>{content}{think_boxes(step,esc)}<div class="takeaway"><strong>Keep this idea</strong><p>{esc(step["takeaway"])}</p></div><div class="foundation-buttons">{previous}{following}</div></section>')
     nav=''.join(f'<a href="#arithmetic/{s["id"]}" data-arithmetic-link="{s["id"]}"><span>{i}</span>{esc(s["shortTitle"])}</a>' for i,s in enumerate(data['steps'],1))
     return f'''<section data-view="arithmetic" class="view narrow-view" aria-labelledby="arithmetic-title"><span class="eyebrow">BLOCK 01 / UNIT 04</span><h1 id="arithmetic-title">{esc(data['title'])}</h1><p class="lead">{esc(data['subtitle'])}</p><p>{esc(data['introduction'])}</p><p>Study one step at a time and take breaks as needed. Continue from variables when you can explain and change the one-variable program.</p><a class="button button-outline" href="downloads/arithmetic-and-integer-division.pdf" download>Download this lesson as PDF</a><details class="readiness"><summary>Check the prerequisites before starting</summary><div class="prerequisite-card"><ul>{''.join(f'<li>{esc(p)}</li>' for p in data['prerequisites'])}</ul><p>Quick retrieval: start score at 10, then execute score = score + 3;. Explain why it now holds 13. If this is unclear, <a href="#lesson/increase">revisit assignment</a> before continuing.</p></div></details><details><summary>What will this help me do?</summary><ul>{''.join(f'<li>{esc(p)}</li>' for p in data['outcomes'])}</ul></details><nav class="foundation-nav" aria-label="Arithmetic lesson steps">{nav}</nav>{''.join(parts)}<details><summary>Teacher evidence and recovery</summary><p>{esc(data['teacherNote'])}</p></details></section>'''
 
@@ -73,7 +76,7 @@ def make_arithmetic_pdf(path, data, read_java):
         if s.get('lab'):story += [p('Paper version of the packing model','Sub'),p('Draw 17 dots. Circle groups of 5. Count the full circles and the dots outside them. Repeat with 20, 3 and 0 dots. Compare your answers with the table above.')]
         if s.get('question'):
             q=s['question'];story.append(KeepTogether([p('Pause and check','Sub'),p(q['prompt'])]+[p(f'{chr(65+n)}. {a}') for n,a in enumerate(q['options'])]))
-        story += [p('Keep this idea','Sub'),p(s['takeaway'])]
+        story.append(KeepTogether(think_boxes_pdf(s,p)+[p('Keep this idea','Sub'),p(s['takeaway'])]))
         if s['id']=='arithmetic-build':
             story += [p('Your explanation','Sub'),p('Why do these operators answer the two questions?\n_____________________________________________________'),p('What changed when each bracelet needed 4 beads?\n_____________________________________________________')]
         if s['id']=='arithmetic-review':

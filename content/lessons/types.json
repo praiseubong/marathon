@@ -5,105 +5,605 @@
   "subtitle": "Choose a suitable kind of value, give it a useful name, and keep the information your calculation needs.",
   "introduction": "A learner earns 7 points over 2 practice sessions. The average is 3.5 points per session. Your previous int division gives 3. How can Java keep the fractional part? We will build a small learning summary and explain each choice.",
   "pdf": "types-names-and-conversions.pdf",
-  "previous": {"route": "arithmetic", "label": "Arithmetic and integer division"},
+  "previous": {
+    "route": "arithmetic",
+    "label": "Arithmetic and integer division"
+  },
   "readiness": "Explain why 7 / 2 produces 3 when both operands are int. If you are unsure, revisit integer division before continuing.",
-  "prerequisites": ["Declare, assign and print int variables.", "Predict integer division and explain parentheses.", "Compile and run a Java file with the supplied class and main structure."],
-  "outcomes": ["Choose int, double, String or boolean for a small requirement.", "Use meaningful, consistent variable names.", "Explain why the operand types determine division before a result is stored.", "Recognise information loss from a cast, integer overflow and approximate decimal representation.", "Build and adapt a summary program without copying fixed answers."],
+  "prerequisites": [
+    "Declare, assign and print int variables.",
+    "Predict integer division and explain parentheses.",
+    "Compile and run a Java file with the supplied class and main structure."
+  ],
+  "outcomes": [
+    "Choose int, double, String or boolean for a small requirement.",
+    "Use meaningful, consistent variable names.",
+    "Explain why the operand types determine division before a result is stored.",
+    "Recognise information loss from a cast, integer overflow and approximate decimal representation.",
+    "Build and adapt a summary program without copying fixed answers."
+  ],
   "studyAdvice": "Work in three parts: steps 1-3 choose values and names; steps 4-6 examine conversions and limits; steps 7-9 build, debug and revisit. Take breaks between parts. This unit focuses on four common types; other Java types receive teaching when later tasks need them.",
   "steps": [
     {
-      "id": "types-values", "shortTitle": "Counts & fractions", "title": "The kind of value matters",
+      "id": "types-values",
+      "shortTitle": "Counts & fractions",
+      "title": "The kind of value matters",
       "goal": "Choose between a whole-number count and a value that may include a fraction.",
-      "paragraphs": ["A type tells Java what kind of value a variable may hold. You have used int for whole-number counts. A completed-session count might be 0, 1 or 2; it does not need a fractional part.", "An average can have a fractional part. Java's double type represents floating-point numbers: numbers that can include fractions, with limited precision. Start by reading two declarations."],
+      "paragraphs": [
+        "A type tells Java what kind of value a variable may hold. You have used int for whole-number counts. A completed-session count might be 0, 1 or 2; it does not need a fractional part.",
+        "An average can have a fraction, such as 3.5. Java's double type holds numbers with a decimal point, called floating-point numbers. They are very precise, but not perfectly exact. Start by reading two declarations."
+      ],
       "code": "int completedSessions = 2;\ndouble averagePoints = 3.5;\nSystem.out.println(completedSessions);\nSystem.out.println(averagePoints);",
-      "table": {"headers": ["Piece", "Meaning"], "rows": [["int", "A whole-number type; suitable for this small session count."], ["double", "A numeric type that can represent fractional values."], ["completedSessions", "The chosen name for the session count."], ["averagePoints", "The chosen name for the average."], ["2", "The starting session count."], ["3.5", "The starting average, including its fractional part."]]},
-      "after": ["This prints 2 and 3.5 on separate lines. A value written directly in the code, such as 2 or 3.5, is called a literal. An ordinary decimal literal such as 3.5 has type double.", "Writing int averagePoints = 3.5; does not silently store 3. Java rejects that assignment because a double value cannot be stored in int without a conversion that may lose information. Later steps will show the conversion and when it is inappropriate."],
-      "question": {"prompt": "Which declaration can retain a measured distance of 2.5 kilometres?", "options": ["int distanceKm = 2.5;", "double distanceKm = 2.5;", "int distanceKm = 2;"], "answer": 1, "feedback": ["Java rejects assigning this double literal to int. The fractional value needs a suitable numeric type.", "Yes. double can represent 2.5, and the name includes the measurement unit.", "This stores 2 and loses the intended half-kilometre. It does not meet the requirement."]},
-      "takeaway": "Choose the type from the information you need to preserve."
+      "table": {
+        "headers": [
+          "Piece",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "int",
+            "A whole-number type; suitable for this small session count."
+          ],
+          [
+            "double",
+            "A numeric type that can represent fractional values."
+          ],
+          [
+            "completedSessions",
+            "The chosen name for the session count."
+          ],
+          [
+            "averagePoints",
+            "The chosen name for the average."
+          ],
+          [
+            "2",
+            "The starting session count."
+          ],
+          [
+            "3.5",
+            "The starting average, including its fractional part."
+          ]
+        ]
+      },
+      "after": [
+        "This prints 2 and 3.5 on separate lines. A value written directly in the code, such as 2 or 3.5, is called a literal. An ordinary decimal literal such as 3.5 has type double.",
+        "Writing int averagePoints = 3.5; does not silently store 3. Java rejects that assignment because a double value cannot be stored in int without a conversion that may lose information. Later steps will show the conversion and when it is inappropriate."
+      ],
+      "question": {
+        "prompt": "Which declaration can retain a measured distance of 2.5 kilometres?",
+        "options": [
+          "int distanceKm = 2.5;",
+          "double distanceKm = 2.5;",
+          "int distanceKm = 2;"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Java rejects assigning this double literal to int. The fractional value needs a suitable numeric type.",
+          "Yes. double can represent 2.5, and the name includes the measurement unit.",
+          "This stores 2 and loses the intended half-kilometre. It does not meet the requirement."
+        ]
+      },
+      "takeaway": "Choose the type from the information you need to preserve.",
+      "keyIdea": "The type is decided by what you need to keep. Counts of whole things use int. Values that can have a fraction, like an average, use double.",
+      "mistake": "Using double for everything \"to be safe\". A count of sessions can never be 2.5, so double hides mistakes that int would make obvious.",
+      "yourTurn": {
+        "tasks": [
+          "Choose int or double for each: number of siblings, height in metres, pages in a book, average mark."
+        ],
+        "answer": [
+          "Siblings: **int** (whole count). Height: **double** (for example 1.62). Pages: **int**. Average mark: **double** (it can be 72.5)."
+        ]
+      }
     },
     {
-      "id": "types-text", "shortTitle": "Text & facts", "title": "Names and yes-or-no facts are different kinds of values",
+      "id": "types-text",
+      "shortTitle": "Text & facts",
+      "title": "Names and yes-or-no facts are different kinds of values",
       "goal": "Store text with String and a true-or-false fact with boolean.",
-      "paragraphs": ["A learning summary also needs the learner's name. A number type is not suitable for a name. Use String, with a capital S, for text. Double quotation marks mark a text literal such as \"Ada\".", "To record whether practice is complete, use boolean. It has two possible values: true and false. Those words are written without quotation marks. We are storing a fact here; comparisons and decisions are taught in later units."],
+      "paragraphs": [
+        "A learning summary also needs the learner's name. A number type is not suitable for a name. Use String, with a capital S, for text. Double quotation marks mark a text literal such as \"Ada\".",
+        "To record whether practice is complete, use boolean. It has two possible values: true and false. Those words are written without quotation marks. We are storing a fact here; comparisons and decisions are taught in later units."
+      ],
       "code": "String learnerName = \"Ada\";\nboolean practiceComplete = true;\nSystem.out.println(learnerName);\nSystem.out.println(practiceComplete);",
-      "table": {"headers": ["Value", "Type", "Meaning"], "rows": [["7", "int", "A number you can use in integer arithmetic."], ["\"7\"", "String", "Text containing a digit; it is not an int."], ["true", "boolean", "A true-or-false value."], ["\"true\"", "String", "Text spelling the word true."]]},
-      "after": ["The code prints Ada and true. The quotation marks tell Java where the text begins and ends; they are not printed as part of the name.", "int, double and boolean are primitive types. String is a class supplied by Java. For this lesson, use it to hold text; how objects and text are represented comes later. Capitalisation matters: string is not the supplied String type.", "You cannot assign \"7\" directly to an int variable. Turning numeric text into a number is called parsing, which needs a later lesson. A numeric cast is not a general text-conversion tool."],
-      "question": {"prompt": "Which declaration stores a true-or-false fact rather than text?", "options": ["String submitted = \"true\";", "boolean submitted = true;", "boolean submitted = \"true\";"], "answer": 1, "feedback": ["This is valid text, but its type is String. It does not store a boolean value.", "Correct. boolean stores true or false, written without quotation marks.", "The quotation marks make this a String. Java will reject storing it in boolean."]},
-      "takeaway": "Use String for text and boolean for a true-or-false fact. Quotation marks change the kind of value."
+      "table": {
+        "headers": [
+          "Value",
+          "Type",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "7",
+            "int",
+            "A number you can use in integer arithmetic."
+          ],
+          [
+            "\"7\"",
+            "String",
+            "Text containing a digit; it is not an int."
+          ],
+          [
+            "true",
+            "boolean",
+            "A true-or-false value."
+          ],
+          [
+            "\"true\"",
+            "String",
+            "Text spelling the word true."
+          ]
+        ]
+      },
+      "after": [
+        "The code prints Ada and true. The quotation marks tell Java where the text begins and ends; they are not printed as part of the name.",
+        "int, double and boolean are Java's basic built-in types, called primitive types. String is different: it is a ready-made class that Java supplies for text. For now, just use it to hold text. Capital letters matter: string with a small s is not the same as String.",
+        "You cannot assign \"7\" directly to an int variable. Turning numeric text into a number is called parsing, which needs a later lesson. A numeric cast is not a general text-conversion tool."
+      ],
+      "question": {
+        "prompt": "Which declaration stores a true-or-false fact rather than text?",
+        "options": [
+          "String submitted = \"true\";",
+          "boolean submitted = true;",
+          "boolean submitted = \"true\";"
+        ],
+        "answer": 1,
+        "feedback": [
+          "This is valid text, but its type is String. It does not store a boolean value.",
+          "Correct. boolean stores true or false, written without quotation marks.",
+          "The quotation marks make this a String. Java will reject storing it in boolean."
+        ]
+      },
+      "takeaway": "Use String for text and boolean for a true-or-false fact. Quotation marks change the kind of value.",
+      "keyIdea": "\"7\" in quotes is text (a String). 7 without quotes is a number. true without quotes is a boolean. The quotes change the kind of value.",
+      "mistake": "Writing string with a small s, or boolean done = \"true\"; with quotes. Java needs String with a capital S, and true without quotes.",
+      "yourTurn": {
+        "tasks": [
+          "Write declarations for: a city name Lagos, a fact that the shop is open (yes), and a count of 12 shops.",
+          "What is wrong with `boolean open = \"true\";` and with `string city = \"Lagos\";`?"
+        ],
+        "answer": [
+          "`String city = \"Lagos\";` then `boolean shopOpen = true;` then `int shopCount = 12;`",
+          "`\"true\"` in quotes is text, not a boolean: write `true` without quotes. `string` must be `String` with a capital S."
+        ]
+      }
     },
     {
-      "id": "types-names", "shortTitle": "Name the meaning", "title": "A useful name helps another person read the code",
+      "id": "types-names",
+      "shortTitle": "Name the meaning",
+      "title": "A useful name helps another person read the code",
       "goal": "Choose readable names and keep their spelling consistent.",
-      "paragraphs": ["A type describes the kind of value. A name describes what that value means in your program. int x = 7; compiles, but int totalPoints = 7; tells a reader much more.", "Use this safe beginner naming rule: start a variable name with a lowercase English letter, then use letters or digits. For several words, start each later word with a capital: completedSessions. This style is called lower camel case. It is a convention; Java also permits some other identifier forms.", "Names cannot contain spaces, start with a digit, or use reserved keywords such as int or class. Java distinguishes uppercase and lowercase letters. totalPoints and totalpoints are different names."],
+      "paragraphs": [
+        "A type describes the kind of value. A name describes what that value means in your program. int x = 7; compiles, but int totalPoints = 7; tells a reader much more.",
+        "Use this safe beginner naming rule: start a variable name with a lowercase English letter, then use letters or digits. For several words, start each later word with a capital: completedSessions. This style is called lower camel case. It is a convention; Java also permits some other identifier forms.",
+        "Names cannot contain spaces, start with a digit, or use reserved keywords such as int or class. Java distinguishes uppercase and lowercase letters. totalPoints and totalpoints are different names."
+      ],
       "code": "int totalPoints = 7;\nint completedSessions = 2;\nSystem.out.println(totalPoints);",
-      "table": {"headers": ["Name", "Assessment"], "rows": [["totalPoints", "Clear purpose; follows the course naming style."], ["distanceKm", "Purpose plus measurement unit."], ["x", "Legal, but gives little context for this summary."], ["2sessions", "Invalid: begins with a digit."], ["completed sessions", "Invalid: contains a space."], ["class", "Invalid: a reserved keyword."]]},
-      "after": ["Before choosing a name, say what it means and, for measurements, which unit it uses. Use minutesStudied rather than time when the program needs a duration in minutes.", "When you rename a variable, update every use of that name. If the compiler reports cannot find symbol, compare the spelling and capitalisation with the declaration. Good names help people reason; they do not change the arithmetic."],
-      "question": {"prompt": "Which name best communicates a count of completed practice sessions?", "options": ["completedSessions", "value", "2sessions"], "answer": 0, "feedback": ["Yes. It states what is counted and follows a consistent naming style.", "value is legal, but a reader still has to discover what it represents.", "A Java variable name cannot start with a digit."]},
-      "takeaway": "Choose a name that explains the value's purpose, then use the same spelling everywhere."
+      "table": {
+        "headers": [
+          "Name",
+          "Assessment"
+        ],
+        "rows": [
+          [
+            "totalPoints",
+            "Clear purpose; follows the course naming style."
+          ],
+          [
+            "distanceKm",
+            "Purpose plus measurement unit."
+          ],
+          [
+            "x",
+            "Legal, but gives little context for this summary."
+          ],
+          [
+            "2sessions",
+            "Invalid: begins with a digit."
+          ],
+          [
+            "completed sessions",
+            "Invalid: contains a space."
+          ],
+          [
+            "class",
+            "Invalid: a reserved keyword."
+          ]
+        ]
+      },
+      "after": [
+        "Before choosing a name, say what it means and, for measurements, which unit it uses. Use minutesStudied rather than time when the program needs a duration in minutes.",
+        "When you rename a variable, update every use of that name. If the compiler reports cannot find symbol, compare the spelling and capitalisation with the declaration. Good names help people reason; they do not change the arithmetic."
+      ],
+      "question": {
+        "prompt": "Which name best communicates a count of completed practice sessions?",
+        "options": [
+          "completedSessions",
+          "value",
+          "2sessions"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Yes. It states what is counted and follows a consistent naming style.",
+          "value is legal, but a reader still has to discover what it represents.",
+          "A Java variable name cannot start with a digit."
+        ]
+      },
+      "takeaway": "Choose a name that explains the value's purpose, then use the same spelling everywhere.",
+      "keyIdea": "A good name says what the value means: totalPoints, not x. Java treats score and Score as two different names, so spell it the same way every time.",
+      "mistake": "Changing the spelling or capitals halfway through, such as totalpoints instead of totalPoints. Java reports \"cannot find symbol\", because to Java that is a different, unknown name.",
+      "yourTurn": {
+        "tasks": [
+          "Give better names for: `int a = 30;` (minutes of practice), `double b = 4.5;` (average pages), `boolean c = false;` (finished or not).",
+          "Why does `int totalPoints = 5;` followed by `System.out.println(totalpoints);` fail?"
+        ],
+        "answer": [
+          "For example `practiceMinutes`, `averagePages`, `finished`.",
+          "Java is case-sensitive. `totalpoints` (small p) is a different, unknown name, so the compiler reports \"cannot find symbol\"."
+        ]
+      }
     },
     {
-      "id": "types-division", "shortTitle": "Convert before dividing", "title": "The destination cannot recover a discarded fraction",
+      "id": "types-division",
+      "shortTitle": "Convert before dividing",
+      "title": "The destination cannot recover a discarded fraction",
       "pdfBreakBeforeTable": "Trace when each conversion happens",
       "goal": "Explain why conversion must happen before integer division loses information.",
-      "paragraphs": ["Consider double averagePoints = totalPoints / completedSessions;. If both operands are int, Java first performs integer division. With 7 and 2, it calculates 3. Only then is that result converted to double and stored as 3.0.", "A conversion changes a value's type for an operation or assignment. All int values can be converted to double without losing their integer value. For example, int count = 7; followed by double copiedCount = count; stores 7.0. This automatic conversion is called widening.", "To keep the fractional result, convert one operand before dividing. A cast is an explicit conversion written as a type in parentheses. In (double) totalPoints / completedSessions, the cast converts 7 to 7.0; Java also converts the other int operand to double for the division, producing 3.5. The original totalPoints variable is still an int holding 7."],
+      "paragraphs": [
+        "Look at double averagePoints = totalPoints / completedSessions;. Both numbers on the right are int, so Java does integer division first. With 7 and 2 it calculates 3. Only then does it turn 3 into a double, so the variable holds 3.0. The .5 was lost before the double was involved.",
+        "A conversion changes a value from one type to another. Every int can become a double without losing anything: int count = 7; followed by double copiedCount = count; stores 7.0. Java does this automatically, because the larger type can hold every value of the smaller one. This safe, automatic conversion is called widening.",
+        "To keep the .5, convert one of the numbers before dividing. A cast is a conversion you write yourself: the new type in parentheses, such as (double). In (double) totalPoints / completedSessions, the cast turns 7 into 7.0 first. Now one side of / is a double, so Java does decimal division and gets 3.5. The variable totalPoints itself is unchanged; it is still an int holding 7."
+      ],
       "code": "int totalPoints = 7;\nint completedSessions = 2;\ndouble truncatedAverage = totalPoints / completedSessions;\ndouble averagePoints = (double) totalPoints / completedSessions;\nSystem.out.println(truncatedAverage);\nSystem.out.println(averagePoints);",
-      "table": {"headers": ["Expression", "Order of work", "Result"], "rows": [["7 / 2", "int division", "3"], ["(double) (7 / 2)", "Divide first, then convert 3", "3.0"], ["(double) 7 / 2", "Convert an operand first, then divide", "3.5"], ["7 / 2.0", "A double operand makes this floating-point division", "3.5"]]},
-      "after": ["Casting the result afterwards cannot restore the missing fraction. Compare (double) (totalPoints / completedSessions) with (double) totalPoints / completedSessions.", "Do not change an int variable's declaration merely to make a calculation work. A whole-number count can remain int while one expression uses a double conversion. For this summary, completedSessions must be positive; input validation comes later."],
+      "table": {
+        "headers": [
+          "Expression",
+          "Order of work",
+          "Result"
+        ],
+        "rows": [
+          [
+            "7 / 2",
+            "int division",
+            "3"
+          ],
+          [
+            "(double) (7 / 2)",
+            "Divide first, then convert 3",
+            "3.0"
+          ],
+          [
+            "(double) 7 / 2",
+            "Convert an operand first, then divide",
+            "3.5"
+          ],
+          [
+            "7 / 2.0",
+            "A double operand makes this floating-point division",
+            "3.5"
+          ]
+        ]
+      },
+      "after": [
+        "Casting the result afterwards cannot restore the missing fraction. Compare (double) (totalPoints / completedSessions) with (double) totalPoints / completedSessions.",
+        "Do not change an int variable's declaration merely to make a calculation work. A whole-number count can remain int while one expression uses a double conversion. For this summary, completedSessions must be positive; input validation comes later."
+      ],
       "lab": true,
-      "question": {"prompt": "points and sessions are int variables holding 9 and 2. Which expression produces 4.5?", "options": ["points / sessions", "(double) (points / sessions)", "(double) points / sessions"], "answer": 2, "feedback": ["Both operands are int, so the result is 4. A later double destination would only store 4.0.", "This casts after integer division has already produced 4. The result is 4.0.", "Correct. Convert an operand before dividing: 9.0 / 2 produces 4.5."]},
-      "takeaway": "Work out the expression's types first. Converting after information was lost cannot bring it back."
+      "question": {
+        "prompt": "points and sessions are int variables holding 9 and 2. Which expression produces 4.5?",
+        "options": [
+          "points / sessions",
+          "(double) (points / sessions)",
+          "(double) points / sessions"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Both operands are int, so the result is 4. A later double destination would only store 4.0.",
+          "This casts after integer division has already produced 4. The result is 4.0.",
+          "Correct. Convert an operand before dividing: 9.0 / 2 produces 4.5."
+        ]
+      },
+      "takeaway": "Work out the expression's types first. Converting after information was lost cannot bring it back.",
+      "keyIdea": "Java works out the right-hand side first, using the types it finds there. If both sides of / are int, the fraction is gone before the answer reaches the double.",
+      "mistake": "Thinking that storing into a double makes the division keep its fraction. double average = 7 / 2; still stores 3.0, because 7 / 2 was already worked out as 3.",
+      "yourTurn": {
+        "tasks": [
+          "`int pages = 9;` and `int days = 2;`. What does `double avg = pages / days;` store?",
+          "Rewrite it so it stores 4.5."
+        ],
+        "answer": [
+          "**4.0**. `9 / 2` is worked out with two ints first, giving 4. Only then is 4 converted to 4.0.",
+          "`double avg = (double) pages / days;` converts 9 to 9.0 before dividing, so the result is **4.5**."
+        ]
+      }
     },
     {
-      "id": "types-casts", "shortTitle": "Notice lost information", "title": "A cast can discard information",
+      "id": "types-casts",
+      "shortTitle": "Notice lost information",
+      "title": "A cast can discard information",
       "goal": "Distinguish an intentional whole-number conversion from fixing a faulty calculation.",
-      "paragraphs": ["A double can contain a fraction that int cannot hold. Java therefore rejects int wholePoints = averagePoints; when averagePoints is double. Converting this value to int is a narrowing conversion.", "For ordinary finite values within the int range, an explicit (int) cast discards the fractional part toward zero. It does not round to the nearest whole number. Watch both signs in the example."],
+      "paragraphs": [
+        "A double can hold a fraction, but an int cannot. So Java refuses int wholePoints = averagePoints; when averagePoints is a double: the fraction would be lost without anyone noticing. Converting to a smaller type that may lose information is called a narrowing conversion, and Java makes you ask for it with a cast.",
+        "An (int) cast simply cuts off everything after the decimal point. It does not round: 7.9 becomes 7, and -7.9 becomes -7. In both cases the number moves towards zero. Look at both signs in the example."
+      ],
       "code": "double averagePoints = 7.9;\nint wholePoints = (int) averagePoints;\nint negativeWholePoints = (int) -7.9;\nSystem.out.println(wholePoints);\nSystem.out.println(negativeWholePoints);\nSystem.out.println(averagePoints);",
-      "table": {"headers": ["Expression", "Result", "Explanation"], "rows": [["(int) 7.9", "7", "Discard .9; do not round to 8."], ["(int) -7.9", "-7", "Discard the fraction toward zero."], ["averagePoints after the cast", "7.9", "Converting a value did not reassign this variable."]]},
-      "after": ["Use a narrowing cast only when discarding that information meets the requirement. A report that needs the average 7.9 should keep a suitable fractional type, not cast it to 7 to silence an error.", "The examples here use finite numbers inside the int range. Values outside that range and special floating-point values have additional conversion rules; do not use this short explanation as a substitute for those rules."],
-      "question": {"prompt": "The requirement is to retain an average of 7.9. What is the appropriate choice?", "options": ["Cast it to int so the compiler accepts it", "Keep the result in double", "Store 8 because casting rounds it"], "answer": 1, "feedback": ["That would discard useful information and change the required average to 7.", "Yes. This requirement needs the fractional part; a narrowing cast is unnecessary.", "Casting 7.9 to int produces 7. Rounding is a separate operation."]},
-      "takeaway": "A cast is a deliberate conversion, not a universal way to fix a compiler error."
+      "table": {
+        "headers": [
+          "Expression",
+          "Result",
+          "Explanation"
+        ],
+        "rows": [
+          [
+            "(int) 7.9",
+            "7",
+            "Discard .9; do not round to 8."
+          ],
+          [
+            "(int) -7.9",
+            "-7",
+            "Discard the fraction toward zero."
+          ],
+          [
+            "averagePoints after the cast",
+            "7.9",
+            "Converting a value did not reassign this variable."
+          ]
+        ]
+      },
+      "after": [
+        "Use a narrowing cast only when discarding that information meets the requirement. A report that needs the average 7.9 should keep a suitable fractional type, not cast it to 7 to silence an error.",
+        "The examples here use ordinary numbers that fit comfortably in an int. Very large values and special double values, such as infinity, follow extra rules that you will meet later. Do not rely on this short explanation for those."
+      ],
+      "question": {
+        "prompt": "The requirement is to retain an average of 7.9. What is the appropriate choice?",
+        "options": [
+          "Cast it to int so the compiler accepts it",
+          "Keep the result in double",
+          "Store 8 because casting rounds it"
+        ],
+        "answer": 1,
+        "feedback": [
+          "That would discard useful information and change the required average to 7.",
+          "Yes. This requirement needs the fractional part; a narrowing cast is unnecessary.",
+          "Casting 7.9 to int produces 7. Rounding is a separate operation."
+        ]
+      },
+      "takeaway": "A cast is a deliberate conversion, not a universal way to fix a compiler error.",
+      "keyIdea": "A cast like (int) is you telling Java \"I know I am throwing away the fraction\". Use it on purpose, never just to make a red error go away.",
+      "mistake": "Adding (int) or (double) in random places until the code compiles. The code then runs, but often gives the wrong answer. Decide where the conversion should happen first.",
+      "yourTurn": {
+        "tasks": [
+          "What does `(int) 7.9` give? And `(int) 7.1`?",
+          "`double avg = 3.75;` Which line compiles: `int whole = avg;` or `int whole = (int) avg;`? What does it store?"
+        ],
+        "answer": [
+          "Both give **7**. A cast to int cuts off the fraction; it does not round.",
+          "Only `int whole = (int) avg;` compiles. It stores **3**. Without the cast Java refuses, because the fraction would be lost silently."
+        ]
+      }
     },
     {
-      "id": "types-limits", "shortTitle": "Check representation limits", "title": "Numeric types have limits",
+      "id": "types-limits",
+      "shortTitle": "Check representation limits",
+      "title": "Numeric types have limits",
       "goal": "Recognise that a compiling calculation can still lose the intended meaning.",
-      "paragraphs": ["An int has a fixed range: -2,147,483,648 through 2,147,483,647. If an int calculation goes outside that range, it overflows. It does not automatically grow into a larger type or always throw an error.", "A double has finite precision and represents numbers using binary fractions. Some decimal fractions, including 0.1 and 0.2, cannot be represented exactly. A calculation may display a small approximation difference."],
+      "paragraphs": [
+        "An int has a fixed range: -2,147,483,648 through 2,147,483,647. If an int calculation goes outside that range, it overflows. It does not automatically grow into a larger type or always throw an error.",
+        "A double has finite precision and represents numbers using binary fractions. Some decimal fractions, including 0.1 and 0.2, cannot be represented exactly. A calculation may display a small approximation difference."
+      ],
       "code": "int largestCount = 2147483647;\nlargestCount = largestCount + 1;\nSystem.out.println(largestCount);\nSystem.out.println(0.1 + 0.2);",
-      "table": {"headers": ["Output", "What it demonstrates"], "rows": [["-2147483648", "int overflow after increasing its maximum by one."], ["0.30000000000000004", "A floating-point approximation in this calculation."]]},
-      "after": ["You do not need to memorise the bounds today. You need to know that type choice has limits and that plausible input sizes matter. Larger-count types and checked arithmetic receive later teaching.", "double is useful for approximate measurements and many averages. Use an exact representation for exact money calculations, such as integer smallest-currency units within an appropriate range, or BigDecimal after learning its API. Do not assume that printing fewer digits makes an underlying calculation exact.", "The small averages in this unit use positive session counts and totals within int range. Our tests include zero points, an exact whole-number average and a fractional average. We do not use zero sessions as a valid average."],
-      "question": {"prompt": "What should you conclude if a calculation compiles successfully?", "options": ["Its result must fit the intended real-world meaning", "It cannot overflow", "Its types passed compile-time checks; its behaviour still needs checking"], "answer": 2, "feedback": ["Compilation does not prove that the result answers the requirement. Overflow can still produce a wrong count.", "Ordinary int arithmetic can overflow without a compiler error.", "Correct. Check expected outputs, input limits and whether the representation suits the requirement."]},
-      "takeaway": "Choose a suitable representation and test its limits; compilation alone does not prove correctness."
+      "table": {
+        "headers": [
+          "Output",
+          "What it demonstrates"
+        ],
+        "rows": [
+          [
+            "-2147483648",
+            "int overflow after increasing its maximum by one."
+          ],
+          [
+            "0.30000000000000004",
+            "A floating-point approximation in this calculation."
+          ]
+        ]
+      },
+      "after": [
+        "You do not need to memorise the bounds today. You need to know that type choice has limits and that plausible input sizes matter. Larger-count types and checked arithmetic receive later teaching.",
+        "double is fine for measurements and most averages, where a tiny error does not matter. For money, where every cent must be exact, store whole cents in an int or long instead (for example 1999 for 19.99). Java also has a special type, BigDecimal, which you can learn later. Printing fewer decimal places only hides the error; it does not remove it.",
+        "The small averages in this unit use positive session counts and totals within int range. Our tests include zero points, an exact whole-number average and a fractional average. We do not use zero sessions as a valid average."
+      ],
+      "question": {
+        "prompt": "What should you conclude if a calculation compiles successfully?",
+        "options": [
+          "Its result must fit the intended real-world meaning",
+          "It cannot overflow",
+          "Its types passed compile-time checks; its behaviour still needs checking"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Compilation does not prove that the result answers the requirement. Overflow can still produce a wrong count.",
+          "Ordinary int arithmetic can overflow without a compiler error.",
+          "Correct. Check expected outputs, input limits and whether the representation suits the requirement."
+        ]
+      },
+      "takeaway": "Choose a suitable representation and test its limits; compilation alone does not prove correctness.",
+      "keyIdea": "Every number type has a largest value. Go past it and an int wraps round to a large negative number, with no error message.",
+      "mistake": "Assuming that \"it compiled\" means \"it is correct\". Overflow compiles and runs perfectly; only testing with large values reveals it.",
+      "yourTurn": {
+        "tasks": [
+          "The largest int is 2147483647. What do you think `int big = 2147483647; big = big + 1;` stores?",
+          "What would you use instead for a value that could reach 5 billion?"
+        ],
+        "answer": [
+          "It wraps round to **-2147483648**, the smallest int. There is no error message; the program just carries on with a wrong value.",
+          "Use `long`, which holds much larger whole numbers. You will meet it properly in Unit 20."
+        ]
+      }
     },
     {
-      "id": "types-run", "shortTitle": "Read & run", "title": "Build a small learning summary",
+      "id": "types-run",
+      "shortTitle": "Read & run",
+      "title": "Build a small learning summary",
       "goal": "Explain the purpose and type of every variable in a complete program.",
-      "paragraphs": ["This summary contains a learner's name, total points, session count, completion fact and average. The program uses only the declarations, conversions and output statements already explained.", "Predict the three output lines before running. The program prints the name first, the average second and the completion fact third. Each output is on its own line; combining labels with values is not needed for this task."],
+      "paragraphs": [
+        "This summary contains a learner's name, total points, session count, completion fact and average. The program uses only the declarations, conversions and output statements already explained.",
+        "Predict the three output lines before running. The program prints the name first, the average second and the completion fact third. Each output is on its own line; combining labels with values is not needed for this task."
+      ],
       "source": "examples/LearningSummary.java",
-      "table": {"headers": ["Variable", "Why this type?", "Value"], "rows": [["learnerName", "String stores text", "Ada"], ["totalPoints", "int counts whole points", "7"], ["completedSessions", "int counts sessions", "2"], ["practiceComplete", "boolean stores a fact", "true"], ["averagePoints", "double retains the fraction", "3.5"]]},
-      "after": ["Download the Java pack. In examples, run javac LearningSummary.java, then java LearningSummary. Expect Ada, 3.5 and true on separate lines.", "Change only totalPoints to 8. Predict Ada, 4.0 and true; compile and run again. Java prints this double whole-number value as 4.0. Changing practiceComplete to false changes only the final output line.", "Explain why the average uses a cast before division and why that cast does not change totalPoints or completedSessions."],
-      "takeaway": "The type states what can be stored; the name explains its purpose; the expression determines its value."
+      "table": {
+        "headers": [
+          "Variable",
+          "Why this type?",
+          "Value"
+        ],
+        "rows": [
+          [
+            "learnerName",
+            "String stores text",
+            "Ada"
+          ],
+          [
+            "totalPoints",
+            "int counts whole points",
+            "7"
+          ],
+          [
+            "completedSessions",
+            "int counts sessions",
+            "2"
+          ],
+          [
+            "practiceComplete",
+            "boolean stores a fact",
+            "true"
+          ],
+          [
+            "averagePoints",
+            "double retains the fraction",
+            "3.5"
+          ]
+        ]
+      },
+      "after": [
+        "Download the Java pack. In examples, run javac LearningSummary.java, then java LearningSummary. Expect Ada, 3.5 and true on separate lines.",
+        "Change only totalPoints to 8. Predict Ada, 4.0 and true; compile and run again. Java prints this double whole-number value as 4.0. Changing practiceComplete to false changes only the final output line.",
+        "Explain why the average uses a cast before division and why that cast does not change totalPoints or completedSessions."
+      ],
+      "takeaway": "The type states what can be stored; the name explains its purpose; the expression determines its value.",
+      "keyIdea": "For every variable, you should be able to say three things: its type (what kind of value), its name (what it means) and the expression that gives it its value.",
+      "mistake": "Reading the output and assuming every line is right. Check the average line especially: is it 3.5 or 3.0, and why?",
+      "yourTurn": {
+        "tasks": [
+          "In the summary program, change the total points to 9 and the sessions to 4. Predict the average before running."
+        ],
+        "answer": [
+          "Average = 9.0 / 4 = **2.25**, as long as one value is converted to double before dividing. If you see 2.0, the conversion happened too late."
+        ]
+      }
     },
     {
-      "id": "types-build", "shortTitle": "Build independently", "title": "Write a reading-session summary",
+      "id": "types-build",
+      "shortTitle": "Build independently",
+      "title": "Write a reading-session summary",
       "pdfBreakBeforeAfter": "Change the data and explain your choices",
       "goal": "Choose types and names from a written requirement and handle changed data.",
-      "paragraphs": ["Mina has read 11 pages over 2 reading sessions. Her reading log is not complete. Write a program that stores the reader's name, page count, session count and completion fact, then calculates average pages per session with its fractional part.", "Print the reader's name, average pages per session and completion fact, each on its own line. The original output should be Mina, 5.5 and false. Choose useful variable names; do not print a fixed 5.5 in place of calculating it.", "Open practice/ReadingSummary.java. It supplies only class, main and a task comment. Write the declarations, calculation and printing yourself. After attempting it, run javac ReadingSummary.java CheckReadingSummary.java, then java ReadingSummary and java CheckReadingSummary. The supplied checker validates the original three output lines; its output-capture internals are not part of your task."],
-      "table": {"headers": ["Input values", "Expected average", "What it checks"], "rows": [["11 pages; 2 sessions", "5.5", "Retains a fractional result."], ["12 pages; 2 sessions", "6.0", "Exact whole-number average in double."], ["11 pages; 4 sessions", "2.75", "Calculation adapts to a changed divisor."], ["0 pages; 2 sessions", "0.0", "Zero pages, with valid positive sessions."]]},
-      "after": ["Keep the name Mina and completion false while trying each table row. Predict, recompile and run java ReadingSummary each time. Restore 11 pages and 2 sessions before running the original checker again.", "Then change the reader's name to Tobi and the completion fact to true. Keep 11 pages over 2 sessions; expect Tobi, 5.5 and true. Explain why each new value fits its chosen type.", "Use non-negative page counts and positive session counts within the small int range used here. Keyboard input and validation come later. Close the reference and repeat a changed case from a blank main body before claiming independent understanding."],
-      "hints": ["List the required facts in words. Which are text, whole counts and a true-or-false fact? Which answer may need a fraction?", "Use String for the name, int for the two counts, boolean for completion and double for the average. Convert one count before division.", "For example: double averagePages = (double) pagesRead / readingSessions;. Print the name, averagePages and the completion variable in that order."],
+      "paragraphs": [
+        "Mina has read 11 pages over 2 reading sessions. Her reading log is not complete. Write a program that stores the reader's name, page count, session count and completion fact, then calculates average pages per session with its fractional part.",
+        "Print the reader's name, average pages per session and completion fact, each on its own line. The original output should be Mina, 5.5 and false. Choose useful variable names; do not print a fixed 5.5 in place of calculating it.",
+        "Open practice/ReadingSummary.java. It supplies only class, main and a task comment. Write the declarations, calculation and printing yourself. After attempting it, run javac ReadingSummary.java CheckReadingSummary.java, then java ReadingSummary and java CheckReadingSummary. The supplied checker validates the original three output lines; its output-capture internals are not part of your task."
+      ],
+      "table": {
+        "headers": [
+          "Input values",
+          "Expected average",
+          "What it checks"
+        ],
+        "rows": [
+          [
+            "11 pages; 2 sessions",
+            "5.5",
+            "Retains a fractional result."
+          ],
+          [
+            "12 pages; 2 sessions",
+            "6.0",
+            "Exact whole-number average in double."
+          ],
+          [
+            "11 pages; 4 sessions",
+            "2.75",
+            "Calculation adapts to a changed divisor."
+          ],
+          [
+            "0 pages; 2 sessions",
+            "0.0",
+            "Zero pages, with valid positive sessions."
+          ]
+        ]
+      },
+      "after": [
+        "Keep the name Mina and completion false while trying each table row. Predict, recompile and run java ReadingSummary each time. Restore 11 pages and 2 sessions before running the original checker again.",
+        "Then change the reader's name to Tobi and the completion fact to true. Keep 11 pages over 2 sessions; expect Tobi, 5.5 and true. Explain why each new value fits its chosen type.",
+        "Use non-negative page counts and positive session counts within the small int range used here. Keyboard input and validation come later. Close the reference and repeat a changed case from a blank main body before claiming independent understanding."
+      ],
+      "hints": [
+        "List the required facts in words. Which are text, whole counts and a true-or-false fact? Which answer may need a fraction?",
+        "Use String for the name, int for the two counts, boolean for completion and double for the average. Convert one count before division.",
+        "For example: double averagePages = (double) pagesRead / readingSessions;. Print the name, averagePages and the completion variable in that order."
+      ],
       "reference": "solutions/ReadingSummary.java",
       "referenceNote": "Original output: Mina, 5.5, false. With 11 pages over 4 sessions: Mina, 2.75, false. Close the reference and rebuild a variation yourself.",
-      "takeaway": "Demonstrate understanding by choosing the representation and adapting the program, not by copying its output."
+      "takeaway": "Demonstrate understanding by choosing the representation and adapting the program, not by copying its output.",
+      "keyIdea": "Choose each type from the information in the requirement before you write any code: name is text, pages is a whole number, the average may have a fraction.",
+      "mistake": "Writing double average = pages / sessions; with two int values. Convert one of them first: (double) pages / sessions.",
+      "yourTurn": {
+        "tasks": [
+          "New data: Tobi read 15 pages over 4 sessions and his log is complete. Write the four declarations and the average calculation.",
+          "Predict the average."
+        ],
+        "answer": [
+          "`String reader = \"Tobi\";` then `int pages = 15;` then `int sessions = 4;` then `boolean logComplete = true;` then `double average = (double) pages / sessions;`",
+          "Average: 15.0 / 4 = **3.75**."
+        ]
+      }
     },
     {
-      "id": "types-review", "shortTitle": "Debug & revisit", "title": "Explain where the fraction was lost",
+      "id": "types-review",
+      "shortTitle": "Debug & revisit",
+      "title": "Explain where the fraction was lost",
       "goal": "Diagnose the order of conversion and retain the idea after a break.",
-      "paragraphs": ["A learner expects 4.5 but gets 4.0 from the first calculation below. Read the operand types before looking at the destination type. Then explain why the second calculation works.", "For a compiler error about converting double to int, first ask whether the requirement needs the fraction. For cannot find symbol, compare the name's spelling and capitalisation with its declaration. Explain the cause before changing the code.", "Revisit after 1, 7 and 30 calendar days. Ask for a fresh average problem with new totals and a different session count. Choose the types, predict the output and explain your conversion before running."],
+      "paragraphs": [
+        "A learner expects 4.5 but gets 4.0 from the first calculation below. Look at the types of the two numbers on each side of the / first, before you look at the type of the variable on the left. Then explain why the second calculation works.",
+        "For a compiler error about converting double to int, first ask whether the requirement needs the fraction. For cannot find symbol, compare the name's spelling and capitalisation with its declaration. Explain the cause before changing the code.",
+        "Revisit after 1, 7 and 30 calendar days. Ask for a fresh average problem with new totals and a different session count. Choose the types, predict the output and explain your conversion before running."
+      ],
       "code": "int points = 9;\nint sessions = 2;\ndouble firstAverage = points / sessions;\ndouble correctedAverage = (double) points / sessions;\nSystem.out.println(firstAverage);\nSystem.out.println(correctedAverage);",
-      "takeaway": "Locate the operation that lost information. A later conversion cannot undo it."
+      "takeaway": "Locate the operation that lost information. A later conversion cannot undo it.",
+      "keyIdea": "To find a lost fraction, look at the operation, not the destination. Find the first / between two int values: that is where the fraction disappeared.",
+      "mistake": "Trying to fix the result afterwards, for example with (double) (pages / sessions). The cast happens after the integer division, so the fraction is already gone.",
+      "yourTurn": {
+        "tasks": [
+          "Which of these store 2.5, and which store 2.0? (a) `(double) 5 / 2` (b) `(double) (5 / 2)` (c) `5 / 2.0` (d) `5 / 2` stored in a double."
+        ],
+        "answer": [
+          "(a) **2.5**: 5 becomes 5.0 first. (b) **2.0**: 5 / 2 is already 2. (c) **2.5**: 2.0 is a double, so the division keeps the fraction. (d) **2.0**: integer division first, then converted."
+        ]
+      }
     }
   ],
-  "review": {"answer": "4.0,4.5", "explanation": "The first division uses two int operands, producing 4 before widening to 4.0. The second converts an operand first, so it produces 4.5.", "label": "Two printed values, separated by a comma", "incorrect": "Trace the division before the assignment. In the first expression both operands are int; in the second an operand is converted to double first. Enter the two printed values in order."},
-  "completionChecks": ["I wrote the reading summary before opening its reference.", "I tested all four average cases and changed the text and boolean values.", "I can explain type choices, naming, cast placement and possible information loss."],
+  "review": {
+    "answer": "4.0,4.5",
+    "explanation": "The first division uses two int operands, producing 4 before widening to 4.0. The second converts an operand first, so it produces 4.5.",
+    "label": "Two printed values, separated by a comma",
+    "incorrect": "Trace the division before the assignment. In the first expression both operands are int; in the second an operand is converted to double first. Enter the two printed values in order."
+  },
+  "completionChecks": [
+    "I wrote the reading summary before opening its reference.",
+    "I tested all four average cases and changed the text and boolean values.",
+    "I can explain type choices, naming, cast placement and possible information loss."
+  ],
   "teacherNote": "Ask for 11 pages over 4 sessions, then change the name and completion fact. Require an explanation of why casting before division matters and why String \"11\" differs from int 11. Ask the learner to diagnose a double destination receiving int division. If they struggle, trace the right-hand expression separately from the store. Record independent work, hints and a fresh attempt after a delay; output matching alone cannot establish understanding.",
   "nextRoute": "input",
   "next": "Next in Block 1: Keyboard input is ready. Open Unit 06 from the curriculum to learn how a running program obtains values from a person instead of requiring edits to the source."

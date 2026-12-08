@@ -45,7 +45,7 @@
       "code": "READ total, done\nSET left TO total minus done\nREPORT left\nREAD another\nSET done TO done plus another\nSET left TO total minus done\nREPORT left",
       "table": {
         "headers": [
-          "Reached action",
+          "Step just finished",
           "total",
           "done",
           "left",
@@ -100,6 +100,140 @@
         "My fresh plan and input/processing/output",
         "My variable table before running or seeing a key",
         "The deciding state change / help used"
+      ],
+      "goal": "Describe a task as inputs, steps and outputs, and trace it on paper, writing down every value after every step.",
+      "takeaway": "I can trace a plan step by step, and I can explain why a stored result keeps its old value until a step calculates it again.",
+      "lesson": [
+        {
+          "type": "h",
+          "text": "Why start without Java?"
+        },
+        {
+          "type": "p",
+          "text": "Programming is mostly thinking. Before you can tell a computer what to do, you need to describe the task so exactly that someone else could follow it without asking you a single question. Java is only the language you will write that description in later."
+        },
+        {
+          "type": "p",
+          "text": "So today there is no software. All you need is a pen and some paper."
+        },
+        {
+          "type": "h",
+          "text": "Three words you will use every day"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Input**: the information a task starts with. Example: a book has 12 pages, and you have read 4.",
+            "**Output**: the result the task gives back. Example: \"8 pages left\".",
+            "**Processing**: the steps that turn the inputs into the output. Example: 12 minus 4."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Whenever you meet a new task, ask these three questions first: what do I start with, what must I give back, and what steps get me from one to the other?"
+        },
+        {
+          "type": "h",
+          "text": "A plan is a list of steps, done in order"
+        },
+        {
+          "type": "p",
+          "text": "A computer does one step, then the next, from top to bottom. A list of steps like this is called a **sequence**. Here is a plan for a reading tracker. It is written in **pseudocode**: plain English laid out like a program. There is no special spelling to learn. It only has to be exact."
+        },
+        {
+          "type": "code"
+        },
+        {
+          "type": "p",
+          "text": "Read it slowly. In words: find out the total pages and the pages done, work out how many are left and show it. Then find out how many more pages were read, add them to the pages done, work out the pages left again and show it."
+        },
+        {
+          "type": "h",
+          "text": "Values live in named boxes"
+        },
+        {
+          "type": "p",
+          "text": "`total`, `done` and `left` are **variables**: named boxes that each hold one value. The plan uses three actions on them:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**READ** fills a box with a value the user types in.",
+            "**SET** puts a new value in a box. The old value is thrown away.",
+            "**REPORT** shows a value on the screen. That is the output."
+          ]
+        },
+        {
+          "type": "key",
+          "text": "A box only changes when a step changes it. Nothing updates by itself."
+        },
+        {
+          "type": "h",
+          "text": "Worked example: trace the plan"
+        },
+        {
+          "type": "p",
+          "text": "**Tracing** means acting as the computer. You follow the steps yourself and, after each one, write down what is in every box. Let us trace the plan with total 12, done 4, and then 3 more pages read."
+        },
+        {
+          "type": "p",
+          "text": "Each row of the table shows the boxes just after one step. Read it one row at a time, top to bottom."
+        },
+        {
+          "type": "table"
+        },
+        {
+          "type": "p",
+          "text": "Look closely at the fourth row. `done` went from 4 to 7, but `left` still says 8. That is not a mistake in the table. That is exactly what the computer does. `left` was worked out once, and it keeps that value until a step works it out again. That happens in the very next row, and only then does it become 5."
+        },
+        {
+          "type": "mistake",
+          "title": "Common mistake",
+          "text": "Changing `left` in your head as soon as `done` changes, and skipping the \"old result\" row. Real programs do show out-of-date numbers when someone forgets to recalculate, and you will only spot that bug if your trace shows the old value honestly."
+        },
+        {
+          "type": "h",
+          "text": "Your turn"
+        },
+        {
+          "type": "p",
+          "text": "Use pen and paper. Do all of it before you open the answer. Getting something wrong first is part of learning. Peeking first is not."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "A book has **18** pages. You have read **5**. Later you read **4** more.",
+            "Write the plan in your own words, then name the inputs, the processing and the outputs.",
+            "Draw a table like the one above, with one row after every step.",
+            "Write down the two numbers that get reported.",
+            "In one sentence: which step makes the second number different from the first?"
+          ]
+        },
+        {
+          "type": "answer",
+          "summary": "I have written my answer. Check it.",
+          "items": [
+            "**Inputs:** total 18, done 5, then another 4. **Output:** pages left, reported twice. **Processing:** subtract, add, subtract again.",
+            "Read 18 and 5. `left` is not worked out yet.",
+            "SET `left` to 18 minus 5, so `left` is **13**. REPORT shows **13**.",
+            "READ another: 4. SET `done` to 5 plus 4, so `done` is **9**. `left` is still **13**: the old result.",
+            "SET `left` to 18 minus 9, so `left` is **9**. REPORT shows **9**.",
+            "The second \"SET left TO total minus done\" step changes the answer. Without it, the program would wrongly report 13 again.",
+            "Got a different number? Find the first row where your table differs from this one. That row is where your thinking split from the computer."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Before you move on"
+        },
+        {
+          "type": "check",
+          "items": [
+            "I can name the inputs, processing and output of a small task.",
+            "I can trace a plan and write every value after every step.",
+            "I can explain why `left` stayed at its old value for one row."
+          ]
+        }
       ]
     },
     {
@@ -154,6 +288,131 @@
         "My IF/ELSE plan and four boundary rows",
         "Why AND / OR / NOT fit these meanings",
         "Misread phrase / comparison-key exposure"
+      ],
+      "goal": "Write a plan that chooses between two paths, and work out AND, OR and NOT one condition at a time.",
+      "takeaway": "I can decide which path an IF/ELSE plan takes by checking each condition separately, then combining them with AND, OR or NOT.",
+      "lesson": [
+        {
+          "type": "h",
+          "text": "Why plans need choices"
+        },
+        {
+          "type": "p",
+          "text": "So far every step ran, every time. Real tasks often need a choice: show \"Ready\" in one situation, \"Continue\" in another. A plan that picks one of two paths is called a **selection**. In pseudocode we write it with IF and ELSE."
+        },
+        {
+          "type": "h",
+          "text": "A condition is either true or false"
+        },
+        {
+          "type": "p",
+          "text": "A **condition** is a statement that is either true or false right now. \"pages is at least 10\" is true when pages is 10, 11 or more. It is false when pages is 9 or less."
+        },
+        {
+          "type": "key",
+          "text": "\"At least 10\" includes 10 itself. Words like \"at least\", \"more than\" and \"up to\" decide what happens exactly at the edge, so read them carefully."
+        },
+        {
+          "type": "p",
+          "text": "Here is a plan that chooses a message. If the condition is true, it follows the IF path. If it is false, it follows the ELSE path. It never follows both."
+        },
+        {
+          "type": "code"
+        },
+        {
+          "type": "h",
+          "text": "Joining conditions: AND, OR, NOT"
+        },
+        {
+          "type": "p",
+          "text": "The plan above joins two conditions. There are three ways to join or change conditions:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**AND** is true only when **both** parts are true.",
+            "**OR** is true when **at least one** part is true.",
+            "**NOT** flips a value: true becomes false, false becomes true."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The table below lists every possible case. A and B stand for any two conditions. Each row is one combination. For example, the second row says: when A is false and B is true, A AND B is false, A OR B is true, and NOT A is true."
+        },
+        {
+          "type": "table"
+        },
+        {
+          "type": "h",
+          "text": "Worked example: 9 pages, note complete"
+        },
+        {
+          "type": "p",
+          "text": "Which message does the plan show for 9 pages and a completed note? Work it out in small steps:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "First condition on its own: is 9 at least 10? No, so it is **false**.",
+            "Second condition on its own: is the note complete? Yes, so it is **true**.",
+            "Join them: false AND true is **false** (second row of the table).",
+            "The whole condition is false, so the plan follows ELSE and reports **Continue**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Now imagine the plan said OR instead of AND. False OR true is true, so it would report \"Ready\" with only 9 pages. One small word changed the meaning of the whole rule. That is why programmers read requirements so carefully."
+        },
+        {
+          "type": "mistake",
+          "title": "Common mistake",
+          "text": "Deciding from one value alone, such as \"the note is complete, so it must be Ready\". Always work out each condition separately first, write true or false for each, and only then join them."
+        },
+        {
+          "type": "h",
+          "text": "Your turn"
+        },
+        {
+          "type": "p",
+          "text": "A count is **inside the range** when it is from 5 to 12, including 5 and 12. Do all of this on paper before you open the answer."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Write an IF/ELSE plan that reports \"Inside\" or \"Outside\".",
+            "Make a table for the counts 4, 5, 12 and 13, with these columns: count, \"at least 5?\", \"at most 12?\", AND of the two, and the message.",
+            "Why do you think these four counts were chosen?",
+            "Write a rule for \"Outside\" using OR.",
+            "Write the same \"Outside\" rule using NOT."
+          ]
+        },
+        {
+          "type": "answer",
+          "summary": "I have written my answer. Check it.",
+          "items": [
+            "**Plan:** IF count is at least 5 AND count is at most 12, REPORT Inside. ELSE REPORT Outside.",
+            "**4:** at least 5? false. At most 12? true. AND: false. **Outside**.",
+            "**5:** true, true. AND: true. **Inside**.",
+            "**12:** true, true. AND: true. **Inside**.",
+            "**13:** true, false. AND: false. **Outside**.",
+            "**Why these four:** they sit on both sides of each edge. 4 and 5 test the lower edge; 12 and 13 test the upper edge. Edges are where mistakes hide.",
+            "**With OR:** Outside when count is less than 5 OR count is more than 12. Breaking either limit is enough.",
+            "**With NOT:** Outside when NOT (count is at least 5 AND count is at most 12).",
+            "Got a row wrong? Look at the two separate tests in that row first. The mistake is almost always in one of them, not in the AND."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Before you move on"
+        },
+        {
+          "type": "check",
+          "items": [
+            "I can say whether a single condition is true or false, including at the edge value.",
+            "I can join two conditions with AND or OR, and flip one with NOT.",
+            "I can follow an IF/ELSE plan to the right message for a given input."
+          ]
+        }
       ]
     },
     {
@@ -169,6 +428,192 @@
         "My reads / tests / state / output table",
         "Progress and stopping explanation",
         "Zero-data case / fresh unseen change / support"
+      ],
+      "goal": "Write a plan that repeats steps while a condition holds, and trace exactly when it stops.",
+      "takeaway": "I can trace a repeating plan, including the final check that stops it, and explain why the stop signal is never counted.",
+      "table": {
+        "headers": [
+          "Step just finished",
+          "value",
+          "Test: value is not END?",
+          "count",
+          "total"
+        ],
+        "rows": [
+          [
+            "Start",
+            "(none yet)",
+            "",
+            "0",
+            "0"
+          ],
+          [
+            "Read",
+            "4",
+            "true, so do the body",
+            "0",
+            "0"
+          ],
+          [
+            "Body",
+            "4",
+            "",
+            "1",
+            "4"
+          ],
+          [
+            "Read",
+            "0",
+            "true, so do the body",
+            "1",
+            "4"
+          ],
+          [
+            "Body",
+            "0",
+            "",
+            "2",
+            "4"
+          ],
+          [
+            "Read",
+            "7",
+            "true, so do the body",
+            "2",
+            "4"
+          ],
+          [
+            "Body",
+            "7",
+            "",
+            "3",
+            "11"
+          ],
+          [
+            "Read",
+            "END",
+            "false, so stop",
+            "3",
+            "11"
+          ],
+          [
+            "Report",
+            "END",
+            "",
+            "3",
+            "11"
+          ]
+        ]
+      },
+      "lesson": [
+        {
+          "type": "h",
+          "text": "Why plans need repetition"
+        },
+        {
+          "type": "p",
+          "text": "Imagine adding up the pages you read each day this month. You do not know in advance how many days you will type in. You need a plan that says \"keep doing this until I tell you to stop\". Doing the same steps again and again is called **repetition**, and the steps that repeat are called the **body**."
+        },
+        {
+          "type": "h",
+          "text": "Every repetition needs a way to stop"
+        },
+        {
+          "type": "p",
+          "text": "A plan that repeats forever is broken. So every repetition has a **condition** that is checked before each round. While the condition is true, the body runs again. As soon as it is false, the repetition stops and the plan moves on."
+        },
+        {
+          "type": "p",
+          "text": "Here, the user types numbers one at a time and types the word END when they have finished. END is a **stop signal**: a special value that means \"no more data\". It is not a number to add."
+        },
+        {
+          "type": "code"
+        },
+        {
+          "type": "p",
+          "text": "In words: start with count and total at zero. Read the first value. While that value is not END: add one to count, add the value to total, and read a fresh value. When END arrives, report count and total."
+        },
+        {
+          "type": "key",
+          "text": "The test happens before the body, every time. That is how END stops the plan before it is ever counted or added."
+        },
+        {
+          "type": "h",
+          "text": "Worked example: 4, 0, 7, END"
+        },
+        {
+          "type": "p",
+          "text": "Let us trace it. Each row shows the boxes just after one step. The test column shows each check of the condition and what it decided."
+        },
+        {
+          "type": "table"
+        },
+        {
+          "type": "p",
+          "text": "Notice three things:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**0 is real data.** The user really read 0 pages that day, so it is counted (count goes to 2) even though the total does not change.",
+            "The condition is checked **four** times, but the body runs only **three** times. The last check is the one that says false.",
+            "END is read, tested and then **ignored**. It never reaches count or total."
+          ]
+        },
+        {
+          "type": "mistake",
+          "title": "Common mistake",
+          "text": "Adding the value before checking whether it is the stop signal. Then END (or, in a number-only version, a stop value like -1) gets counted as data and the totals come out wrong. Always test first, then count."
+        },
+        {
+          "type": "mistake",
+          "title": "Another common mistake",
+          "text": "Forgetting the \"READ a fresh value\" at the end of the body. Then the value never changes, the condition stays true forever and the plan never stops."
+        },
+        {
+          "type": "h",
+          "text": "Your turn"
+        },
+        {
+          "type": "p",
+          "text": "Use pen and paper, and finish everything before you open the answer."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "The user types **2, 0, 5, END, 99**. Trace the plan with a table like the one above.",
+            "What are the final count and total?",
+            "Is 99 ever read? Explain why or why not.",
+            "Now trace it again when the user types **END** as the very first input. How many times is the condition checked? What is reported?",
+            "Compare: when would it be better to say \"repeat exactly 5 times\" instead of using a stop signal?"
+          ]
+        },
+        {
+          "type": "answer",
+          "summary": "I have written my answer. Check it.",
+          "items": [
+            "Read 2: the test is true. Body: count 1, total 2.",
+            "Read 0: true. Body: count 2, total 2. Zero is real data, so it is counted.",
+            "Read 5: true. Body: count 3, total 7.",
+            "Read END: the test is false, so stop. Report **count 3, total 7**.",
+            "**99 is never read.** The plan stopped at END and reported. Anything after the stop signal is not part of the data.",
+            "**END first:** read END, the test is false straight away, and the body never runs. The condition is checked **once**. Report count 0, total 0. That is correct: no data means nothing to count.",
+            "**Exactly 5 times** fits when you know the number of items in advance, for example 5 days in a school week. A stop signal fits when you do not know how many items will come.",
+            "Got a different total? Check whether you added END or 99, or forgot to count the 0."
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Before you move on"
+        },
+        {
+          "type": "check",
+          "items": [
+            "I can trace a repeating plan and show every check of its condition, including the last one.",
+            "I can explain why the stop signal is never counted or added.",
+            "I can say what happens when the stop signal comes first."
+          ]
+        }
       ]
     },
     {

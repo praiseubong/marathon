@@ -71,10 +71,33 @@ export async function checkFoundations({command,evaluate,click,fill,go,check,scr
   await click('#day-1 [data-plan-stage="1"] [data-plan-next]');
   await check(`${visible(1)}.dataset.planStage==='2' && !!document.querySelector('#day-1 [data-plan-stage="2"] #thinking-selection') && !document.querySelector('#day-1 [data-plan-stage="1"] #thinking-sequence') && !!document.querySelector('[data-view="setup"] #thinking-sequence')`,'Moving on shows the next task and puts the previous one back in its unit.');
   await click('#day-1 [data-plan-stage="2"] [data-plan-next]');
-  await check(`!!${visible(1)}.querySelector('[data-plan-finish]') && ${visible(1)}.querySelector('[data-plan-finish]').disabled`,'The finish button stays disabled until the self-check is ticked.');
-  await evaluate(`document.querySelectorAll('#day-1 [data-plan-donewhen]').forEach(b=>{b.checked=true;b.dispatchEvent(new Event('change',{bubbles:true}));})`);
-  await check(`!document.querySelector('#day-1 [data-plan-finish]').disabled`,'Ticking every self-check sentence enables Finish.');
+  // The day ends with a written test. Any wrong answer sends the learner back to the start of the day.
+  await check(`!!${visible(1)}.querySelector('form[data-plan-test="1"]') && ${visible(1)}.querySelectorAll('[data-plan-q] textarea').length===window.PLAN_DATA.tests['1'].length`,'Day 1 ends with a written test, one answer box per question.');
+  await check(`(()=>{const m=window.dayTestMatches,t=window.PLAN_DATA.tests;return Object.values(t).every(qs=>qs.every(q=>m(q.accept[0],q)))})()`,'Every written-test question accepts its own model answer.');
+  await check(`(()=>{const m=window.dayTestMatches,q1=window.PLAN_DATA.tests['1'][0],q3=window.PLAN_DATA.tests['1'][2],c=window.PLAN_DATA.tests['4'][2];
+    return m('14, 14',q1)&&m('14 then 14',q1)&&m(' 14\\n\\n14 ',q1)&&!m('14, 9',q1)&&m('CONTINUE.',q3)&&!m('Ready',q3)&&!m('',q3)
+      &&m('public class Echo{public static void main(String[] args){System.out.println("Ready");\\n System.out.println("Go");}}',c)
+      &&!m('public class Echo{public static void main(String[] args){System.out.println("ready");System.out.println("Go");}}',c)})()`,'Marking ignores spacing, line breaks, commas and capital letters, but not wrong values or wrong text inside quotes.');
+  const fillDay1 = answers => evaluate(`document.querySelectorAll('#day-1 [data-plan-q] textarea').forEach((b,i)=>{b.value=${JSON.stringify(answers)}[i]??''})`);
+  await fillDay1(['14\n14','11','Ready','true']);
   await click('#day-1 [data-plan-finish]');await wait(150);
+  await check(`(()=>{const s=JSON.parse(localStorage.getItem('java-marathon-progress-v1')).plan;const st=${visible(1)};
+    return !s.done.includes(1) && !s.steps.some(x=>x.startsWith('1.')) && st.querySelectorAll('.plan-q-mark.bad').length===1 && st.querySelector('[data-plan-q="2"] .plan-q-mark').classList.contains('bad')
+      && !st.querySelector('[data-plan-retry]').hidden && st.querySelector('[data-plan-finish-note]').textContent.includes('3 of 4') && st.querySelector('[data-plan-finish]').disabled
+      && document.querySelector('[data-plan-row="2"]').dataset.state==='locked'})()`,'One wrong answer keeps Day 2 locked, marks which question was wrong and resets the day to its start.');
+  await click('#day-1 [data-plan-restart]');
+  await check(`${visible(1)}.dataset.planStage==='0' && ${visible(1)}.querySelector('[data-plan-retake-note]').textContent.includes('3 of 4')`,'Retaking starts the day again from its briefing, with a note about the last score.');
+  await click('#day-1 [data-plan-stage="0"] [data-plan-next]');await click('#day-1 [data-plan-stage="1"] [data-plan-next]');await click('#day-1 [data-plan-stage="2"] [data-plan-next]');
+  await check(`${visible(1)}.querySelector('[data-plan-q] textarea').value==='' && !${visible(1)}.querySelector('[data-plan-finish]').disabled`,'The retake starts with empty answer boxes.');
+  await fillDay1(['14, 14','eleven? no: 11','continue','TRUE']);
+  await click('#day-1 [data-plan-finish]');await wait(150);
+  await check(`${visible(1)}.querySelector('[data-plan-q="1"] .plan-q-mark').classList.contains('bad') && !JSON.parse(localStorage.getItem('java-marathon-progress-v1')).plan.done.includes(1)`,'An answer with extra wrong words is not accepted.');
+  await click('#day-1 [data-plan-restart]');
+  for (const k of [0,1,2]) await click(`#day-1 [data-plan-stage="${k}"] [data-plan-next]`);
+  await fillDay1(['14, 14','11','continue','TRUE']);
+  await click('#day-1 [data-plan-finish]');await wait(150);
+  await check(`${visible(1)}.querySelectorAll('.plan-q-mark.good').length===4 && !${visible(1)}.querySelector('[data-plan-onward]').hidden && [...${visible(1)}.querySelectorAll('[data-plan-q-model]')].every(m=>!m.hidden) && localStorage.getItem('java-marathon-retake')===null`,'All answers correct finishes the day and shows the model answers.');
+  await click('#day-1 [data-plan-go-next]');await wait(150);
   await check(`JSON.parse(localStorage.getItem('java-marathon-progress-v1')).plan.done.join()==='1' && location.hash==='#plan/day-2' && !document.getElementById('day-2').hidden && document.querySelector('[data-plan-row="2"]').dataset.state==='next' && document.querySelector('[data-plan-row="1"]').dataset.state==='done'`,'Finishing Day 1 saves it, unlocks Day 2 and opens it.');
   // A "Pause and check" question must be answered correctly before the next task unlocks.
   await click('#day-2 [data-plan-stage="0"] [data-plan-next]');

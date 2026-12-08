@@ -60,7 +60,7 @@ async function evaluate(expression) {
 async function click(selector) { assert(await evaluate(`!!document.querySelector(${JSON.stringify(selector)})`),`Missing ${selector}`);await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);await wait(80); }
 async function fill(selector,value) { await evaluate(`document.querySelector(${JSON.stringify(selector)}).value=${JSON.stringify(value)}`); }
 async function go(hash) { await evaluate(`location.hash=${JSON.stringify(hash)}`);await wait(120); }
-async function check(expression,message) { const passed=await evaluate(expression);if(!passed&&errors.length)console.log('Browser exceptions:',JSON.stringify(errors));assert(passed,message);checks.push(message);console.log('PASS:',message); }
+async function check(expression,message) { let passed=await evaluate(expression);for(let i=0;!passed&&i<30&&!expression.includes('location.reload()');i++){await wait(100);passed=await evaluate(expression);}if(!passed&&errors.length)console.log('Browser exceptions:',JSON.stringify(errors));assert(passed,message);checks.push(message);console.log('PASS:',message); }
 async function screenshot(name) { const r=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(qa,name),Buffer.from(r.data,'base64')); }
 try {
   let targets;
@@ -222,7 +222,9 @@ try {
   const beforeInvalid=await evaluate(`localStorage.getItem('java-marathon-progress-v1')`);
   for(const [name,contents,message] of invalidBackups) {
     const candidate=path.join(qa,`${name}.json`);writeFileSync(candidate,contents);
-    await command('DOM.setFileInputFiles',{nodeId:inputNode.nodeId,files:[candidate]});await wait(120);
+    await command('DOM.setFileInputFiles',{nodeId:inputNode.nodeId,files:[candidate]});
+    // Wait for this file's message (up to 3 s) instead of a fixed delay, so a busy machine does not read the previous file's message.
+    for(let tries=0;tries<30&&!(await evaluate(`document.querySelector('#import-feedback').textContent.includes(${JSON.stringify(message)})`));tries++)await wait(100);
     await check(`document.querySelector('#import-feedback').textContent.includes(${JSON.stringify(message)}) && document.querySelector('#import-preview').hidden && localStorage.getItem('java-marathon-progress-v1')===${JSON.stringify(beforeInvalid)}`,`The ${name} backup is rejected without changing saved progress.`);
   }
   // A corrected attempt must repair the same overdue review.
@@ -303,9 +305,9 @@ try {
   await command('DOM.setFileInputFiles',{nodeId:freshInput.nodeId,files:[badArithmetic]});await wait(120);
   await check(`document.querySelector('#import-feedback').textContent.includes('arithmetic progress is invalid') && document.querySelector('#import-preview').hidden`,'Invalid arithmetic data cannot be imported.');
   const legacyPath=path.join(qa,'legacy-progress.json');writeFileSync(legacyPath,JSON.stringify(legacy));
-  await command('DOM.setFileInputFiles',{nodeId:freshInput.nodeId,files:[legacyPath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:freshInput.nodeId,files:[legacyPath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`JSON.parse(localStorage.getItem('java-marathon-progress-v1')).arithmetic.completedAt===null && [...document.querySelectorAll('#arithmetic-complete-form input')].every(input=>!input.checked)`,'Importing an old backup clears arithmetic completion and its checklist without losing variables.');
-  await command('DOM.setFileInputFiles',{nodeId:freshInput.nodeId,files:[bothPath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:freshInput.nodeId,files:[bothPath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`document.querySelector('#arithmetic-progress-summary').textContent.includes('Completed (self-reported)') && JSON.parse(localStorage.getItem('java-marathon-progress-v1')).arithmetic.reviewHistory.length===2`,'A two-lesson backup restores arithmetic completion and review attempts.');
   // Unit 5: content, conversion order and three-lesson progress compatibility.
   const twoLessonSnapshot=await evaluate(`JSON.parse(localStorage.getItem('java-marathon-progress-v1'))`);delete twoLessonSnapshot.types;
@@ -370,9 +372,9 @@ try {
   await command('DOM.setFileInputFiles',{nodeId:typesInput.nodeId,files:[badTypesPath]});await wait(120);
   await check(`document.querySelector('#import-feedback').textContent.includes('types progress is invalid') && document.querySelector('#import-preview').hidden && localStorage.getItem('java-marathon-progress-v1')===${JSON.stringify(beforeBadTypes)}`,'Invalid types progress is rejected without changing any lesson.');
   const twoPath=path.join(qa,'two-lesson-legacy.json');writeFileSync(twoPath,JSON.stringify(twoLessonSnapshot));
-  await command('DOM.setFileInputFiles',{nodeId:typesInput.nodeId,files:[twoPath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:typesInput.nodeId,files:[twoPath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`JSON.parse(localStorage.getItem('java-marathon-progress-v1')).types.completedAt===null && [...document.querySelectorAll('#types-complete-form input')].every(input=>!input.checked) && JSON.stringify(JSON.parse(localStorage.getItem('java-marathon-progress-v1')).arithmetic)===${JSON.stringify(JSON.stringify(twoLessonSnapshot.arithmetic))}`,'Importing a two-lesson backup clears only the missing types lesson and restores earlier progress.');
-  await command('DOM.setFileInputFiles',{nodeId:typesInput.nodeId,files:[threePath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:typesInput.nodeId,files:[threePath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`document.querySelector('#types-progress-summary').textContent.includes('Completed (self-reported)') && JSON.parse(localStorage.getItem('java-marathon-progress-v1')).types.reviewHistory.length===2`,'A three-lesson backup restores types completion and its review history.');
   await click('#open-search');await fill('#lesson-search','types');await evaluate(`document.querySelector('#lesson-search').dispatchEvent(new Event('input'))`);await click('#search-results a');
   await check(`location.hash==='#types' && !document.querySelector('#search-dialog').open`,'Search finds and opens the delivered types lesson.');
@@ -441,9 +443,9 @@ try {
   await command('DOM.setFileInputFiles',{nodeId:importInput.nodeId,files:[badInputPath]});await wait(120);
   await check(`document.querySelector('#import-feedback').textContent.includes('input progress is invalid') && document.querySelector('#import-preview').hidden && localStorage.getItem('java-marathon-progress-v1')===${JSON.stringify(savedBeforeBadInput)}`,'Malformed input-lesson progress cannot overwrite any saved lesson.');
   const threeLegacyPath=path.join(qa,'three-lesson-legacy.json');writeFileSync(threeLegacyPath,JSON.stringify(beforeInput));
-  await command('DOM.setFileInputFiles',{nodeId:importInput.nodeId,files:[threeLegacyPath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:importInput.nodeId,files:[threeLegacyPath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`JSON.parse(localStorage.getItem('java-marathon-progress-v1')).input.completedAt===null && [...document.querySelectorAll('#input-complete-form input')].every(input=>!input.checked) && JSON.stringify(JSON.parse(localStorage.getItem('java-marathon-progress-v1')).types)===${JSON.stringify(JSON.stringify(beforeInput.types))}`,'An older three-lesson backup restores previous work and clears the absent input lesson.');
-  await command('DOM.setFileInputFiles',{nodeId:importInput.nodeId,files:[fourPath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:importInput.nodeId,files:[fourPath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`document.querySelector('#input-progress-summary').textContent.includes('Completed (self-reported)') && JSON.parse(localStorage.getItem('java-marathon-progress-v1')).input.reviewHistory.length===2`,'A four-lesson backup restores input completion and review attempts.');
   await click('#open-search');await fill('#lesson-search','keyboard');await evaluate(`document.querySelector('#lesson-search').dispatchEvent(new Event('input'))`);await click('#search-results a');
   await check(`location.hash==='#input' && !document.querySelector('#search-dialog').open`,'Search opens the delivered keyboard-input lesson.');
@@ -522,9 +524,9 @@ try {
   await command('DOM.setFileInputFiles',{nodeId:booleanImport.nodeId,files:[badBooleanPath]});await wait(120);
   await check(`document.querySelector('#import-feedback').textContent.includes('booleans progress is invalid') && document.querySelector('#import-preview').hidden && localStorage.getItem('java-marathon-progress-v1')===${JSON.stringify(savedBeforeBadBoolean)}`,'Malformed comparisons progress cannot overwrite saved work.');
   const fourLegacyPath=path.join(qa,'four-lesson-legacy.json');writeFileSync(fourLegacyPath,JSON.stringify(beforeBooleans));
-  await command('DOM.setFileInputFiles',{nodeId:booleanImport.nodeId,files:[fourLegacyPath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:booleanImport.nodeId,files:[fourLegacyPath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`JSON.parse(localStorage.getItem('java-marathon-progress-v1')).booleans.completedAt===null && [...document.querySelectorAll('#booleans-complete-form input')].every(input=>!input.checked) && JSON.stringify(JSON.parse(localStorage.getItem('java-marathon-progress-v1')).input)===${JSON.stringify(JSON.stringify(beforeBooleans.input))}`,'An older four-lesson backup preserves input and clears the missing comparisons record.');
-  await command('DOM.setFileInputFiles',{nodeId:booleanImport.nodeId,files:[fivePath]});await wait(120);await click('#confirm-import');
+  await command('DOM.setFileInputFiles',{nodeId:booleanImport.nodeId,files:[fivePath]});for(let i=0;i<50&&await evaluate(`document.querySelector('#import-preview').hidden`);i++)await wait(100);await click('#confirm-import');
   await check(`document.querySelector('#booleans-progress-summary').textContent.includes('Completed (self-reported)') && JSON.parse(localStorage.getItem('java-marathon-progress-v1')).booleans.reviewHistory.length===2`,'A five-lesson backup restores comparisons completion and review attempts.');
   await click('#open-search');await fill('#lesson-search','comparisons');await evaluate(`document.querySelector('#lesson-search').dispatchEvent(new Event('input'))`);await click('#search-results a');
   await check(`location.hash==='#booleans' && !document.querySelector('#search-dialog').open`,'Search opens the delivered comparisons lesson.');

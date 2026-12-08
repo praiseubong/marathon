@@ -10,7 +10,7 @@ from arithmetic import render_arithmetic, make_arithmetic_pdf
 from lesson_unit import render_unit, make_unit_pdf
 from drills_page import render_drills, drills_markdown
 from builds_page import render_builds
-from plan_page import render_plan, plan_markdown
+from plan_page import render_plan, plan_markdown, DAY_TESTS
 from missions import BANK as MISSIONS, render_room as render_mission_room, render_introduction as mission_introduction, workbook as mission_workbook, make_pack as make_mission_pack
 from gate_pdf import make_teacher_gate
 from pilot_pack import make_pilot_pdf, readiness_html, pilot_card, protocol_markdown, first_round_markdown
@@ -146,6 +146,15 @@ def render_page():
 <script>window.COURSE_DATA={json.dumps(COURSE,ensure_ascii=False).replace('<','\\u003c')};window.LESSON_DATA={json.dumps(LESSON,ensure_ascii=False).replace('<','\\u003c')};</script><script src="assets/app.js"></script></body></html>'''
     next_unit='<div class="next-unit"><span class="eyebrow">NEXT IN BLOCK 01 / UNIT 04</span><h2>Arithmetic & integer division</h2><p>Use calculations to count full groups and find what remains. Start after you can explain and change variables.</p><a class="button button-green" href="#arithmetic">Open the arithmetic lesson</a></div>'
     page=page.replace('</main>',render_unit(RUNTIME,code,read_java)+render_unit(IDE,code,read_java)+render_plan(PLAN,DRILLS)+render_drills(DRILLS,code)+render_builds(BUILDS,code,read_java)+render_arithmetic(ARITHMETIC,code,read_java)+render_unit(TYPES,code,read_java)+render_unit(INPUT,code,read_java)+render_unit(BOOLEANS,code,read_java)+render_unit(DECISIONS,code,read_java)+render_unit(BOUNDARIES,code,read_java)+render_unit(CHECKPOINT,code,read_java)+render_unit(LOOPS,code,read_java)+render_unit(FOR,code,read_java)+render_unit(INPUT_LOOPS,code,read_java)+render_unit(NESTED_LOOPS,code,read_java)+render_unit(DEBUGGER,code,read_java)+render_unit(METHODS,code,read_java)+render_unit(CONSOLE,code,read_java)+render_unit(GIT,code,read_java)+render_unit(CHOICES,code,read_java)+render_unit(PRIMITIVE,code,read_java)+render_unit(ALGORITHMS,code,read_java)+render_unit(SHARING,code,read_java)+render_unit(GATE,code,read_java)+'</main>')
+    # Unit 03 Parts B and C: add the key-idea, mistake and Your turn boxes before each part closes.
+    from think import think_boxes
+    for s in LESSON['sections']:
+        extra = think_boxes(s)
+        if not extra: continue
+        start = page.index(f'<section id="{s["id"]}" class="lesson-section">')
+        end = page.index('</section>', start)
+        assert '<section' not in page[start + 8:end], s['id']
+        page = page[:end] + extra + page[end:]
     page=page.replace('<div class="section-heading"><div><span class="eyebrow">THE ROAD AHEAD',next_unit+'<div class="section-heading"><div><span class="eyebrow">THE ROAD AHEAD')
     page=page.replace('<aside class="lesson-toc">', '<aside class="lesson-toc"><a class="button button-outline" href="#arithmetic">Next unit: arithmetic</a>')
     page=page.replace('This preview contains one complete sample lesson and two prerequisite guides.', 'This preview contains fifteen foundation lessons, an independent checkpoint and two prerequisite guides.')
@@ -306,7 +315,7 @@ def render_page():
         page=page[:heading]+faded_html(PRACTICE['units'][route]['faded'],code)+page[heading:]
     # The 120-day plan: data, script, home 'continue' card and a plan banner on every unit.
     assert page.count('<script src="assets/app.js"></script>')==1
-    page=page.replace('<script src="assets/app.js"></script>','<script>window.PLAN_DATA='+json.dumps({'unitDays':PLAN['unitDays'],'days':[{'day':d['day'],'week':d['week'],'kind':d['kind'],'title':d['title'],'minutes':d['minutes'],'stages':[t['route'] for t in d['tasks']]+[f'drills/{x}' for x in d['drills']]} for d in PLAN['days']]},ensure_ascii=False).replace('<',chr(92)+'u003c')+';</script><script src="assets/plan.js"></script><script src="assets/app.js"></script>')
+    page=page.replace('<script src="assets/app.js"></script>','<script>window.PLAN_DATA='+json.dumps({'unitDays':PLAN['unitDays'],'days':[{'day':d['day'],'week':d['week'],'kind':d['kind'],'title':d['title'],'minutes':d['minutes'],'stages':[t['route'] for t in d['tasks']]+[f'drills/{x}' for x in d['drills']]} for d in PLAN['days']],'tests':{k:[{'match':q.get('match','text'),'accept':q['accept'],'case':q.get('case',False)} for q in v] for k,v in DAY_TESTS.items()}},ensure_ascii=False).replace('<',chr(92)+'u003c')+';</script><script src="assets/plan.js"></script><script src="assets/app.js"></script>')
     assert page.count('<div class="hero-grid">')==1
     page=page.replace('<div class="hero-grid">','<div id="home-today" class="plain-card plan-today"></div><div class="hero-grid">')
     for unit in COURSE['units']:
@@ -408,6 +417,8 @@ def make_pdf(path):
             story += [table,Spacer(1,14)]
         if s['id']=='guided': story += [Preformatted('int totalPages = 12;\nint pagesRead = 4;\nint pagesLeft = /* your expression */;\nSystem.out.println(pagesLeft);',styles['Code']),p('Your expression: ___________________________________'),p('Explain why it still works when the starting values change.\n___________________________________________________')]
         if s['id']=='independent': story += [Preformatted('javac ReadingTracker.java CheckPractice.java\njava ReadingTracker\njava CheckPractice',styles['Code']),p('Write your prediction for the 30-page variation: __________')]
+        from think import think_boxes_pdf
+        story += think_boxes_pdf(s, p)
         if s['id']=='explain': story.append(PageBreak())
     story += [p('Check your understanding','Heading'),p('Choose an answer before reading the reference notes. These questions provide practice evidence; they do not certify mastery.')]
     for i,q in enumerate(LESSON['questions'],1):

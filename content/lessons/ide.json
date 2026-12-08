@@ -78,7 +78,17 @@
           "The JVM never runs .java text. Source is always compiled into bytecode first."
         ]
       },
-      "takeaway": "The IDE automates save, compile and run with your JDK, and adds the debugger. Nothing about Java changes."
+      "takeaway": "The IDE automates save, compile and run with your JDK, and adds the debugger. Nothing about Java changes.",
+      "keyIdea": "An IDE is like a car with an automatic gearbox. The engine (javac and the JVM) is exactly the same one you drove by hand in Unit 01. The IDE only changes the gears for you, and adds a dashboard: the debugger.",
+      "mistake": "Believing the IDE \"runs Java differently\". When something goes wrong in IntelliJ, the cause is the same as in the terminal: a compiler error, the wrong class being run, or the wrong JDK.",
+      "yourTurn": {
+        "tasks": [
+          "When you press Run in IntelliJ, which three things happen that you did by hand in Unit 01?"
+        ],
+        "answer": [
+          "It **saves** the file, **compiles** it with javac, and **runs** it with the JVM."
+        ]
+      }
     },
     {
       "id": "ide-project",
@@ -145,7 +155,17 @@
           "Newer versions add language features and bytecode versions. Code can compile on one and not another."
         ]
       },
-      "takeaway": "New Project: Java, IntelliJ build system, JDK 21, no sample code. Then confirm the SDK in Project Structure."
+      "takeaway": "New Project: Java, IntelliJ build system, JDK 21, no sample code. Then confirm the SDK in Project Structure.",
+      "keyIdea": "A project is just a folder that IntelliJ looks after. The one setting that matters most is the JDK: it must be 21, in both the New Project form and Project Structure.",
+      "mistake": "Ticking \"Add sample code\" or choosing a build tool like Maven or Gradle \"because it looks professional\". They add files you have not learned yet. Choose plain Java with the IntelliJ build system.",
+      "yourTurn": {
+        "tasks": [
+          "You create a project and the JDK list does not show 21. What do you do?"
+        ],
+        "answer": [
+          "Choose **Add JDK** and select the JDK 21 folder (the one that contains bin). Then check File > Project Structure: SDK 21 and language level 21."
+        ]
+      }
     },
     {
       "id": "ide-structure",
@@ -175,7 +195,17 @@
           "Nothing is deleted. The file is simply ignored by the build."
         ]
       },
-      "takeaway": "src holds what you write; out holds the bytecode the IDE builds; .idea and .iml are IDE settings. Edit only src."
+      "takeaway": "src holds what you write; out holds the bytecode the IDE builds; .idea and .iml are IDE settings. Edit only src.",
+      "keyIdea": "You write in src. IntelliJ writes the bytecode into out. Everything else is IntelliJ's own settings, which you leave alone.",
+      "mistake": "Creating a class outside the blue src folder. IntelliJ never compiles it, so it shows no green Run triangle and \"does nothing\". Move it into src.",
+      "yourTurn": {
+        "tasks": [
+          "You made Test.java directly in the project folder, outside src. Why is there no green Run arrow?"
+        ],
+        "answer": [
+          "IntelliJ only compiles files inside **src**. Move Test.java into src."
+        ]
+      }
     },
     {
       "id": "ide-run",
@@ -202,7 +232,17 @@
           "The JVM runs whichever class the configuration names. There is no 'first class' rule."
         ]
       },
-      "takeaway": "Run with the gutter icon beside the main you mean. A run configuration names the class and JDK; check it when output surprises you."
+      "takeaway": "Run with the gutter icon beside the main you mean. A run configuration names the class and JDK; check it when output surprises you.",
+      "keyIdea": "The green triangle beside main runs the class in front of you. The Run button in the toolbar runs whatever its saved configuration says, which may be a different class.",
+      "mistake": "Editing one class and pressing the toolbar Run button, which still points at another class. You see the other class's output and think your change did nothing. Look at the configuration name next to the button.",
+      "yourTurn": {
+        "tasks": [
+          "You edited Greeting.java, but the output shows MachineTour's lines. What happened?"
+        ],
+        "answer": [
+          "The toolbar Run button still points at the **MachineTour** configuration. Use the green arrow next to Greeting's main, or switch the configuration."
+        ]
+      }
     },
     {
       "id": "ide-errors",
@@ -233,7 +273,17 @@
           "javac's first message does say ';' expected here, but a method declaration needs a body in braces. Read the message, then check the line against the main wrapper you know."
         ]
       },
-      "takeaway": "Red marks and the Build window show javac's messages. Fix the first cause, rebuild, re-read. Use Alt+Enter only for fixes you can explain."
+      "takeaway": "Red marks and the Build window show javac's messages. Fix the first cause, rebuild, re-read. Use Alt+Enter only for fixes you can explain.",
+      "keyIdea": "A red mark in IntelliJ is the same compiler message you read in the terminal, shown earlier. Same rule as before: fix the first one, rebuild, read the list again.",
+      "mistake": "Pressing Alt+Enter and accepting the first suggestion without reading it. A quick fix can make the red go away while changing what your program means. Only accept a fix you can explain in one sentence.",
+      "yourTurn": {
+        "tasks": [
+          "IntelliJ shows five red marks after you delete one `{`. Which one do you fix?"
+        ],
+        "answer": [
+          "The **first** one, where the brace is actually missing. Rebuild, and the others usually disappear."
+        ]
+      }
     },
     {
       "id": "ide-debug",
@@ -266,7 +316,17 @@
           "Pausing never resets values. You see exactly what the program has stored so far."
         ]
       },
-      "takeaway": "Breakpoint, Debug, then Step Over one line at a time. The highlighted line has not run yet. Predict before every step."
+      "takeaway": "Breakpoint, Debug, then Step Over one line at a time. The highlighted line has not run yet. Predict before every step.",
+      "keyIdea": "When the debugger stops on a line, that line has NOT run yet. The Variables panel shows the values just before it.",
+      "mistake": "Expecting to see the result of the highlighted line straight away. You must press Step Over (F8) first. Say your prediction out loud before every F8: that is what turns the debugger into a learning tool.",
+      "yourTurn": {
+        "tasks": [
+          "Breakpoint on `points = points + 5;` with points showing 3. What does the Variables panel show after one Step Over?"
+        ],
+        "answer": [
+          "**8.** The highlighted line had not run yet when the program paused."
+        ]
+      }
     },
     {
       "id": "ide-shortcuts",
@@ -347,7 +407,17 @@
           "A quick fix you cannot explain may change what the program means."
         ]
       },
-      "takeaway": "Run, Debug, breakpoint, Step Over, Resume, quick fix, reformat, comment, search. Nine shortcuts are enough for now."
+      "takeaway": "Run, Debug, breakpoint, Step Over, Resume, quick fix, reformat, comment, search. Nine shortcuts are enough for now.",
+      "keyIdea": "Nine shortcuts are enough for the whole of Block 1. Learn them by using them every day, not by memorising a list.",
+      "mistake": "Trying to learn every shortcut at once. Pick the three you use most (Run, Debug, Step Over), use them for a week, then add the next ones.",
+      "yourTurn": {
+        "tasks": [
+          "Which action does each do: Step Over, Resume, Toggle breakpoint, Reformat code?"
+        ],
+        "answer": [
+          "**Step Over:** run one line. **Resume:** run to the next breakpoint or the end. **Toggle breakpoint:** add or remove a stop point. **Reformat:** fix the indentation."
+        ]
+      }
     },
     {
       "id": "ide-build",
@@ -371,7 +441,17 @@
       ],
       "reference": "solutions/ToolCheck.java",
       "referenceNote": "The output check is the easy part. The evidence that matters is in IdeRecord.md: three first-error descriptions you read yourself, and debugger predictions written before you pressed Debug.",
-      "takeaway": "You can drive the whole cycle in the IDE and explain each step in terms of the JDK underneath."
+      "takeaway": "You can drive the whole cycle in the IDE and explain each step in terms of the JDK underneath.",
+      "keyIdea": "Breaking working code on purpose, one mistake at a time, is the fastest way to learn what each error message really means.",
+      "mistake": "Making two mistakes at once while practising. Then you cannot tell which message belongs to which mistake. Break one thing, read the error, repair it, then break the next.",
+      "yourTurn": {
+        "tasks": [
+          "You misspell println as printn. Predict the first error's description before building."
+        ],
+        "answer": [
+          "Something like **\"cannot find symbol\"**, pointing at `printn`, because Java knows no method with that name."
+        ]
+      }
     },
     {
       "id": "ide-review",

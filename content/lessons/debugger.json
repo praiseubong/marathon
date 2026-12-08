@@ -205,7 +205,7 @@
       "paragraphs": [
         "Requirement: add minutesPerDay once for every day from 1 through days. For 3 days at 10 minutes, the total must be 30. This example uses constants, so you can concentrate on execution rather than typing input into a debugger.",
         "DailyTotalBug is deliberately faulty. In examples run javac DailyTotalBug.java, then java DailyTotalBug. Its actual line is Total minutes: 10. Record expected 30 and actual 10 before investigating.",
-        "A successful compilation means Java can run this program; it does not establish that the total meets the requirement. Keep the failing source so you can explain the change later. The source line numbers shown here are guides, not part of the code to type."
+        "When javac finishes without errors, it only means Java can run the program. It does not mean the total is right. Keep the faulty file as it is, so you can later explain what you changed and why. The line numbers shown beside the code are there to help you find lines; do not type them."
       ],
       "takeaway": "Write the expected result before inspecting the actual execution.",
       "source": "examples/DailyTotalBug.java",
@@ -222,6 +222,16 @@
           "The faulty output does not define the requirement.",
           "Correct. The requirement includes all three days.",
           "A day count is not a minutes total."
+        ]
+      },
+      "keyIdea": "Write down the expected result first, then make the wrong result happen. Only then reach for the debugger.",
+      "mistake": "Starting the debugger without knowing what the right answer is. You cannot spot a wrong value if you do not know the right one.",
+      "yourTurn": {
+        "tasks": [
+          "Requirement: add 5 minutes for each of 4 days. Write the expected total before running anything."
+        ],
+        "answer": [
+          "Expected total **20** (4 x 5). Now any other result is clearly a bug."
         ]
       }
     },
@@ -274,6 +284,16 @@
           "Correct. Local-variable debug information supports the locals command.",
           "The purpose is inspection information, not a timing change."
         ]
+      },
+      "keyIdea": "Put breakpoints on lines that do something, such as an assignment. Compile with javac -g so the debugger can show your variable names.",
+      "mistake": "Putting a breakpoint on a blank line, a comment or a closing brace. The program never stops there.",
+      "yourTurn": {
+        "tasks": [
+          "Which lines can hold a useful breakpoint? (a) `// add today` (b) `total = total + minutes;` (c) a blank line (d) `}`"
+        ],
+        "answer": [
+          "Only **(b)**: it is a statement that does something. Comments, blank lines and closing braces are not places where the program pauses."
+        ]
       }
     },
     {
@@ -282,7 +302,7 @@
       "title": "The indicated statement has not executed yet",
       "goal": "Inspect values before and after one assignment.",
       "paragraphs": [
-        "At the first breakpoint on line 7, type locals. Ignore the supplied args wrapper for now. The relevant locals are days = 3, minutesPerDay = 10, total = 0 and day = 1. The debugger identifies the line about to execute; it has not yet performed that visit's total = 0.",
+        "When the program pauses at the breakpoint on line 7, type locals. This lists the variables that exist right now. You will also see args, which Java supplies to every main; ignore it for now. The ones that matter are days = 3, minutesPerDay = 10, total = 0 and day = 1. The pause happens before line 7 runs, so total = 0 has not been done yet on this pass.",
         "Type next. This executes the reset and pauses at line 8, before the addition. Type locals again: total is still 0. The first reset appears harmless because the total was already zero. This observation alone cannot explain the incorrect final total.",
         "Type cont and wait for the next breakpoint at line 7. Now locals shows day = 2 and total = 10. Predict what next will do. Type next, then locals: at line 8, total is 0. The reset has erased day 1's contribution. That is the first incorrect transition."
       ],
@@ -329,6 +349,16 @@
           "Inspection does not prevent later assignments.",
           "You must compare observations with the requirement."
         ]
+      },
+      "keyIdea": "When the program pauses on a line, that line has not run yet. The values you see are from just before it.",
+      "mistake": "Expecting to see the new total on the paused line. Step once first, then look.",
+      "yourTurn": {
+        "tasks": [
+          "Paused on `total = total + 10;` with total showing 20. What will total show after one Step Over?"
+        ],
+        "answer": [
+          "**30.** The paused line has not run yet; it runs when you step."
+        ]
       }
     },
     {
@@ -337,7 +367,7 @@
       "title": "Compare Next with Continue",
       "goal": "Use a model of the observed debugger states.",
       "paragraphs": [
-        "Start the faulty version. Start models run until its first breakpoint on line 7. Next moves to the next source-line pause observed in JDK 21; Continue runs to the next visit to the chosen breakpoint, or to program exit if there is no later hit.",
+        "Start with the faulty version. Pressing Start in the model runs the program until it first reaches the breakpoint on line 7. Next runs one line and pauses again, matching what jdb does with JDK 21. Continue runs until the breakpoint line is reached again, or until the program ends if it is never reached again.",
         "Continue can return to the same line number with different values. It has executed the intervening addition and loop update. A breakpoint on a line is reached each time that line executes; it is not a request to pause only once.",
         "The model also provides a read-only expression check. Inspecting total + minutesPerDay calculates a value without assigning it to total. The fixed version pauses on line 8 because line 7 is now a comment. Its total survives each day. Restart to apply a changed version."
       ],
@@ -357,6 +387,16 @@
           "Correct. The intervening code executed.",
           "The Java loop update changed day."
         ]
+      },
+      "keyIdea": "Next (Step Over) runs one line. Continue (Resume) runs until the next breakpoint. Choose the one that gets you to the evidence you need.",
+      "mistake": "Pressing Continue when you wanted to watch one line. The program runs to the end and the moment you needed is gone.",
+      "yourTurn": {
+        "tasks": [
+          "Your breakpoint is inside a loop that runs 5 times. You want to see total at the start of the fourth visit. Next or Continue, and how many times?"
+        ],
+        "answer": [
+          "Press **Continue** 3 times from the first pause. Each Continue runs until the breakpoint is hit again."
+        ]
       }
     },
     {
@@ -365,7 +405,7 @@
       "title": "Inspect without changing the experiment",
       "goal": "Distinguish values, control flow and source position.",
       "paragraphs": [
-        "Use locals to inspect variables in the selected stack frame. Here main[1] is the paused main thread's selected frame. where shows the current call stack, and list shows source near the pause when the source file is available.",
+        "Use locals to see the variables of the method you are paused in. The prompt main[1] means the program is paused in its main thread, looking at the top method call (number 1). where shows the chain of method calls that led to this line; for now that is just main. list shows the source code around the pause, if the .java file can be found.",
         "Use next to step over a source line. It usually executes calls on that line without stepping through their internals. step can enter a called method, so using it on println may lead into library code. For this loop investigation, use next. Custom method calls will be studied next.",
         "At a pause, print total + minutesPerDay evaluates that expression. It does not assign the result to total. Avoid assignments or calls that change state during this investigation: they change the experiment and can hide the original fault.",
         "cont resumes execution; it can pass through many statements before another stop. clear DailyTotalBug:7 removes that breakpoint, so cont can finish. exit ends the jdb session. A debugger pause is different from a program waiting for input, and neither by itself proves an infinite loop."
@@ -416,6 +456,16 @@
           "Correct. Evaluating this expression only reports its result.",
           "The expression does not perform a reset."
         ]
+      },
+      "keyIdea": "Looking does not change anything. Inspect the values first, then decide how far to let the program run.",
+      "mistake": "Changing variable values in the debugger to \"make it work\". That hides the bug instead of finding it.",
+      "yourTurn": {
+        "tasks": [
+          "You are paused and want to know the value of total without changing anything. Which command do you use in jdb, or which panel in IntelliJ?"
+        ],
+        "answer": [
+          "`locals` (or `print total`) in jdb, or the **Variables** panel in IntelliJ. Looking never changes the program."
+        ]
       }
     },
     {
@@ -445,6 +495,16 @@
           "Saving source does not compile it.",
           "A few tests support this explanation within the tested cases."
         ]
+      },
+      "keyIdea": "After a fix: save, compile again, rerun the original failing case and a few new cases.",
+      "mistake": "Fixing the code but running the old compiled version. Always recompile before retesting.",
+      "yourTurn": {
+        "tasks": [
+          "You removed `total = 0;` from inside the loop. List the three things you do before saying \"fixed\"."
+        ],
+        "answer": [
+          "1. **Save and recompile.** 2. Rerun the **original failing case** (3 days x 10: expect 30). 3. Run **new cases** too, such as 0 days and 1 day."
+        ]
       }
     },
     {
@@ -453,10 +513,10 @@
       "title": "Resolve missing variables and misleading pauses",
       "goal": "Distinguish setup problems from program faults.",
       "paragraphs": [
-        "If locals reports that local-variable information is unavailable, exit, recompile the saved file with javac -g, and restart jdb. A normal compilation may provide line information without every local variable name.",
-        "If list cannot find the source, put the matching .java file beside its .class for this walkthrough and launch from that folder. If a breakpoint will not bind, check the class name, executable statement, current line number and compiled version. Replacing or inserting lines can move the breakpoint target.",
+        "If locals says local variable information is not available, type exit, compile the saved file again with javac -g, and start jdb again. Without -g, javac keeps line numbers but may leave out the names of your variables, so the debugger cannot show them.",
+        "If list cannot find the source, make sure the .java file sits in the same folder as its .class file and start jdb from that folder. If a breakpoint is never hit, check four things: the class name, that the line holds a real statement (not a comment or blank line), the current line number, and that the .class file is from your latest successful compile. Adding or removing lines moves everything below, so the line you wanted may now have a different number.",
         "Editing the source while a debug session is paused does not make this workflow run the edited code. End the session, save, compile successfully, then start a new session. Do not assume a previous .class was replaced when compilation failed.",
-        "A variable can disappear when its scope ends. At the summary after the for loop, day is out of scope while total is still in main. This is expected. Use a breakpoint before the loop ends when you need to inspect day."
+        "A variable disappears once the program leaves the braces where it was declared. At the summary line after the for loop, day is gone, because it was declared in the loop header, but total still exists because it was declared in main. This is normal. If you need to see day, put the breakpoint inside the loop."
       ],
       "takeaway": "Check the file, compilation, running class and variable scope before blaming the debugger.",
       "question": {
@@ -471,6 +531,16 @@
           "The running process still uses its loaded code.",
           "Correct. This creates a fresh run from the saved source.",
           "Changing values does not repair the source fault."
+        ]
+      },
+      "keyIdea": "If the debugger shows strange or missing values, check the setup first: the saved file, compiled with -g, the right class, and a variable that exists on that line.",
+      "mistake": "Deciding the program is wrong when the debugger was simply showing an old compiled version.",
+      "yourTurn": {
+        "tasks": [
+          "jdb says local variable information is not available. What do you do?"
+        ],
+        "answer": [
+          "Exit, recompile with **`javac -g`**, and start jdb again."
         ]
       }
     },
@@ -520,8 +590,8 @@
       },
       "after": [
         "Supported configuration constants are weeks 0-3, sessionsPerWeek 0-4 and minutesPerSession 0-60. They are not keyboard input; edit, save and recompile for each run. Slashes in the table separate the three constants. There is no range-validation or parsing requirement in this task.",
-        "After your repair, restore the original 2 / 3 / 5 configuration. Run javac WeekTotals.java CheckWeekTotals.java, then java CheckWeekTotals. This supplied checker tests only the original configuration, in a separate process with a ten-second limit. It exits 0 on a match and 1 on a mismatch or timeout. A slow machine can also time out; inspect the message and run manually if necessary.",
-        "Test the other configurations yourself and keep the results. Recompile with -g before returning to the debugger, since the checker compilation above does not request local-variable information. The checker infrastructure is not assessed. Save your Java source and DebuggerRecord.md separately; browser progress backups contain neither."
+        "After your repair, put the three values back to 2 / 3 / 5. Run javac WeekTotals.java CheckWeekTotals.java, then java CheckWeekTotals. The checker tests only that original setting, and allows it ten seconds. It tells you whether your output matched. On a slow machine a correct program can still run out of time; read the message and run the program yourself if that happens.",
+        "Test the other settings yourself and write down the results. Compile with -g again before going back to the debugger, because the checker command above compiles without it. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it. Save your Java file and DebuggerRecord.md yourself; the browser progress backup does not include them."
       ],
       "hints": [
         "Compare weekMinutes and totalMinutes just before the first addition in week 2. Which one should be zero at that moment?",
@@ -530,7 +600,17 @@
       ],
       "reference": "solutions/WeekTotals.java",
       "pdfReferenceBreakBeforeCode": true,
-      "referenceNote": "The weekly subtotal is created and reset for each new week. The overall total is preserved across the outer loop. In the repaired second-week first-session pause, weekMinutes is 0 and totalMinutes is 15 before adding 5. Source line numbers have changed: set the breakpoint using the repaired file. Compile the same-named reference in its own folder."
+      "referenceNote": "The weekly subtotal is created and reset for each new week. The overall total is preserved across the outer loop. In the repaired second-week first-session pause, weekMinutes is 0 and totalMinutes is 15 before adding 5. Source line numbers have changed: set the breakpoint using the repaired file. Compile the same-named reference in its own folder.",
+      "keyIdea": "Use the debugger to find where a value first goes wrong, then fix it at the level it belongs to, such as resetting a weekly total once per week.",
+      "mistake": "Copying the fix from the earlier example. This program has a different cause; find it with your own observations.",
+      "yourTurn": {
+        "tasks": [
+          "Week totals: week 1 should show 15 and week 2 should show 15, but week 2 shows 30. Where should the week total be set to 0?"
+        ],
+        "answer": [
+          "Inside the **outer (week) loop**, before the inner session loop, so each week starts at 0. The grand total stays outside both loops."
+        ]
+      }
     },
     {
       "id": "debug-evidence",
@@ -557,6 +637,16 @@
           "There is no later week to inherit the subtotal.",
           "Correct. A later week makes the carried value visible."
         ]
+      },
+      "keyIdea": "A good explanation predicts what will happen with new values. If the prediction comes true, the explanation is probably right.",
+      "mistake": "Checking only the final total. A correct final total can hide a wrong weekly subtotal.",
+      "yourTurn": {
+        "tasks": [
+          "Your explanation: \"the week total was never reset\". Predict week 3's total with 3 weeks before and after the fix."
+        ],
+        "answer": [
+          "Before the fix: week 3 shows **45** (it keeps adding). After the fix: **15**. If the run matches both predictions, your explanation is supported."
+        ]
       }
     },
     {
@@ -569,7 +659,17 @@
         "Inspecting total + 4 at that pause would show the second value without changing total. Revisit after 1, 7 and 30 calendar days. Change the loop bound to 0, then change the contribution from 4 to 3. Also repeat a real debugger investigation on a fresh small loop."
       ],
       "takeaway": "Inspection supplies evidence; an assignment changes stored state.",
-      "code": "int total = 0;\nfor (int day = 1; day <= 2; day = day + 1) {\n    total = total + 4;\n}\nSystem.out.println(total);\nSystem.out.println(total + 4);"
+      "code": "int total = 0;\nfor (int day = 1; day <= 2; day = day + 1) {\n    total = total + 4;\n}\nSystem.out.println(total);\nSystem.out.println(total + 4);",
+      "keyIdea": "Inspecting a value is just looking. Only an assignment changes what is stored.",
+      "mistake": "Thinking that evaluating an expression in the debugger changes the variable.",
+      "yourTurn": {
+        "tasks": [
+          "Paused on `System.out.println(total);` after the loop. total shows 12. You evaluate `total + 5` in the debugger. What does total hold now?"
+        ],
+        "answer": [
+          "Still **12**. Evaluating an expression only looks; it does not assign anything."
+        ]
+      }
     }
   ],
   "review": {

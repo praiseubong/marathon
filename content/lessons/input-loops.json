@@ -36,7 +36,7 @@
       "goal": "Separate three different input contracts.",
       "paragraphs": [
         "A counted loop processes a requested number of records, such as exactly three days. A stop-value loop processes records until a special input says to finish. A retry loop asks again while the current answer is unacceptable. These rules answer different questions.",
-        "A sentinel is a special value reserved as a stopping signal. For a page log whose data values are 0 through 100, we can reserve -1 to mean finish. Zero remains valid data; it means a recorded session with no pages. The sentinel must not also be an ordinary data value.",
+        "A sentinel is a special value that means \"stop\", not \"here is more data\". In a page log where real values are 0 to 100, we can use -1 to mean \"finished\". Zero is still real data: a day with no pages read. The sentinel must be a value that can never be real data.",
         "In this lesson, -1 stops a log but an invalid daily target causes a retry. Do not guess a behaviour from the number being negative; follow the requirement for that program."
       ],
       "takeaway": "Write the stopping rule in words before choosing a condition.",
@@ -73,6 +73,16 @@
           "Correct. Zero is a valid data value, so it counts as an entry.",
           "The text 0 is a complete numeric answer."
         ]
+      },
+      "keyIdea": "Three different rules: \"do it exactly N times\", \"keep going until a stop value appears\", and \"ask again until the answer is acceptable\". Say which one you need before writing code.",
+      "mistake": "Using a counted loop when the number of inputs is not known in advance. Ask: who decides when to stop, the program or the user?",
+      "yourTurn": {
+        "tasks": [
+          "Which kind of loop fits each task: counted, stop value, or retry? (a) read exactly 5 test marks (b) read prices until the user types 0 (c) ask for a PIN until it has 4 digits"
+        ],
+        "answer": [
+          "(a) **Counted**: you know it is 5. (b) **Stop value**: the user decides when to finish. (c) **Retry**: repeat while the answer is not acceptable."
+        ]
       }
     },
     {
@@ -83,7 +93,7 @@
       "paragraphs": [
         "PagesUntilStop starts entries and totalPages at 0, prompts, then reads the first pages value before while. The condition can now decide whether to process it. If it is -1, the body is skipped and the program prints the empty-log summary.",
         "For a data value, the body adds pages, increases entries, prompts again and reassigns pages from a fresh line. Execution returns to the condition using this new value. The next read replaces pages; it does not reset entries or totalPages.",
-        "This first example assumes every non-sentinel value is a whole number from 0 through 100. Use at most 100 data entries and end with -1, keeping the int total within 10000. The code does not enforce the entry cap or validate other values yet."
+        "This first example assumes every value except -1 is a whole number from 0 to 100, that there are at most 100 entries, and that the user finishes with -1. The program does not check those things yet; the next steps add checking."
       ],
       "takeaway": "Read once before the first test, then refresh the tested value after processing.",
       "source": "examples/PagesUntilStop.java",
@@ -105,6 +115,16 @@
           "Each later test needs a fresh value after the current record is processed.",
           "The condition excludes -1 before the addition is reached."
         ]
+      },
+      "keyIdea": "Read the first value before the loop so the test has something to check. Read the next value at the end of the body.",
+      "mistake": "Forgetting the read at the end of the body. The tested value never changes, so the loop repeats forever with the first answer.",
+      "yourTurn": {
+        "tasks": [
+          "Put these in the right order for a stop-value loop: read the next value / test value != -1 / read the first value / process the value."
+        ],
+        "answer": [
+          "Read the first value. Test it. If it is not -1: process it, then read the next value, and test again."
+        ]
       }
     },
     {
@@ -115,7 +135,7 @@
       "paragraphs": [
         "For 4, 0, 7, -1, the condition sees four values. Three tests are true and the final test is false. The total becomes 4, stays 4 after the zero entry, then becomes 11. The accepted entry count reaches 3.",
         "The stop input is a real line that gets read, but it is not a data entry. Reading a line and accepting a record are separate events. With -1 first, one line is read and zero entries are processed.",
-        "Typing does not change the stored pages value until you submit the line. Waiting for input can be normal. After a read returns, a later condition test decides whether to process the new value."
+        "While you are still typing, pages has not changed. It changes only when you press Enter and the read finishes. Waiting for you to type is normal. After the read, the next check of the condition decides whether to use the new value."
       ],
       "takeaway": "Count consumed input lines separately from accepted records.",
       "lab": "sentinel-trace",
@@ -133,6 +153,16 @@
           "The program must also read the -1 before it can stop.",
           "Correct. The sentinel is read but never counted or added."
         ]
+      },
+      "keyIdea": "Count separately: lines read (including the stop value) and records accepted (not including it).",
+      "mistake": "Counting the stop value -1 as a record, or adding it to the total. It is a signal, not data.",
+      "yourTurn": {
+        "tasks": [
+          "Inputs 5, 8, -1. Trace the lines read, the accepted count and the total."
+        ],
+        "answer": [
+          "Read 5: accept, count **1**, total **5**. Read 8: accept, count **2**, total **13**. Read -1: stop. **3** lines read, **2** records accepted, total **13**."
+        ]
       }
     },
     {
@@ -141,10 +171,10 @@
       "title": "Make every continuing path reach another read",
       "goal": "Explain what progress means without a counter limit.",
       "paragraphs": [
-        "A fixed-count loop can move towards a known end by increasing a counter. A sentinel loop relies on later input. Its code must offer another read, and the user must eventually supply the stop value. Repeatedly entering data can legitimately keep it running; the code cannot guarantee that the user will choose to stop.",
+        "A counted loop always reaches its end, because the counter keeps increasing. A stop-value loop depends on the user: the code must read again on every visit, and the user must eventually type the stop value. A user who keeps typing data keeps the loop running, and that is fine.",
         "If you remove the bottom read from PagesUntilStop, pages keeps its first value. A first data value makes the same record get added again and again. A first -1 still appears to work, so testing only immediate stopping misses this fault. Trace it on paper; do not run an unchanged runaway loop.",
         "If invalid values are rejected, both acceptance and rejection must lead to the next read. Otherwise the program may keep checking the same rejected value. Put the refresh after the whole if/else when both paths need it. Do not test a boolean computed once before the loop and expect it to update itself.",
-        "If an accidental run does not stop, use Ctrl+C in the terminal or the IDE Stop button, then repair and recompile. If it is waiting at a prompt, enter the required next line. The supplied checker ends stalled cases, including excessive repeated output."
+        "If a run never stops, press Ctrl+C in the terminal or the Stop button in IntelliJ, then fix the code and compile again. If it is just waiting at a prompt, type the next line it asks for. The supplied checker stops stuck test cases for you, including ones that print the same thing over and over."
       ],
       "takeaway": "Progress here means reaching a fresh read whose result can change the condition.",
       "question": {
@@ -160,6 +190,16 @@
           "Correct. Retesting an unchanged rejected value cannot accept a new answer.",
           "A retry needs a new input, not only another comparison."
         ]
+      },
+      "keyIdea": "Every path through the body must reach a new read. Otherwise the loop can never see the stop value.",
+      "mistake": "Using continue to skip a rejected value before the read at the bottom. The same bad value is tested again and again.",
+      "yourTurn": {
+        "tasks": [
+          "Why can this never stop? `int v = read();` then `while (v != -1) { total = total + v; }`"
+        ],
+        "answer": [
+          "v is never read again inside the loop, so if the first value is not -1 the test stays true forever. Add `v = read();` at the end of the body."
+        ]
       }
     },
     {
@@ -170,7 +210,7 @@
       "paragraphs": [
         "ChooseTarget accepts one daily target from 0 through 20 inclusive. It reads once, then repeats while target is outside that range. Every rejected value prints Check target and is followed by another prompt and read. A first valid value skips the retry body.",
         "The retry condition is target < 0 || target > 20. A value is invalid if it is below the lower bound OR above the upper bound. Using AND between these two comparisons would never reject a number, because one number cannot be below 0 and above 20 at the same time.",
-        "Here -1 is an invalid target that triggers another request. This program has no sentinel. All supplied lines must be whole-number text within int range, and the user must eventually enter a valid target. A loop around range checks does not make words parse as numbers."
+        "In this program -1 is simply a wrong target, so the program asks again. There is no stop value here. Every line typed must be a whole number, and the user must eventually type a valid target. Checking a range inside a loop does not make words like \"ten\" turn into numbers."
       ],
       "takeaway": "Retry while the current value is invalid; continue after a valid value arrives.",
       "source": "examples/ChooseTarget.java",
@@ -192,6 +232,16 @@
           "Correct. Either outside boundary makes the current target invalid.",
           "That is the acceptance condition; repeating while it is true reverses the rule."
         ]
+      },
+      "keyIdea": "A retry loop says \"while the answer is not acceptable, say why and ask again\". After the loop you know the value is valid.",
+      "mistake": "Writing the condition the wrong way round: while (target >= 0 && target <= 20) repeats while the answer is valid, the opposite of what you want.",
+      "yourTurn": {
+        "tasks": [
+          "Valid targets are 0 to 20. The user types 25, then -3, then 12. How many times is \"Check target\" printed, and which value is kept?"
+        ],
+        "answer": [
+          "\"Check target\" appears **2** times (for 25 and -3). The value kept is **12**."
+        ]
       }
     },
     {
@@ -201,7 +251,7 @@
       "goal": "Connect the new syntax to the same target task.",
       "paragraphs": [
         "ChooseTargetDo performs the same target task. do executes the body first and tests the trailing while condition afterwards. The body prompts and reads once even when the first answer is valid. A true trailing condition repeats the whole body; false continues after the loop.",
-        "Declare target before do because the trailing condition and final print need it. The body assigns it before either of those reads. A declaration only inside the braces would leave the trailing condition outside its scope.",
+        "Create target before the do line, because the while test at the bottom and the final print both need it. If you created it inside the braces, it would no longer exist at the while test, which is outside those braces.",
         "The semicolon after } while (...); is required for do/while. It is different from the erroneous extra semicolon before a while or for body. The inner if prints Check target only for a rejected value; the trailing condition decides whether to ask again."
       ],
       "takeaway": "do/while executes its body before its first condition test.",
@@ -224,6 +274,16 @@
           "Correct. It prompts and reads once, then its false condition ends the loop.",
           "This target task has no sentinel."
         ]
+      },
+      "keyIdea": "do { ... } while (...); always runs its body at least once, then tests. It fits \"ask, then check\".",
+      "mistake": "Forgetting the semicolon after the closing while (...) of a do/while. Java reports a compiler error.",
+      "yourTurn": {
+        "tasks": [
+          "With a do/while, the user types a valid 12 straight away. How many times does the body run? With a plain while loop and the same first read before it?"
+        ],
+        "answer": [
+          "do/while: the body runs **once** (ask, read 12, test: valid, stop). Plain while with the read before it: the retry body runs **0** times."
+        ]
       }
     },
     {
@@ -234,7 +294,7 @@
       "paragraphs": [
         "The independent practice log reserves -1 to finish and accepts minutes from 0 through 120. Another integer is rejected, then the program asks for another line. Rejection does not add minutes or increase the accepted count. A zero is accepted and does increase that count.",
         "Use the outer while condition to exclude -1 before the body. Inside, the range decision distinguishes accepted data from a rejected value. After either decision path, prompt and read again. When the condition becomes false, print the summary once.",
-        "This differs from Unit 11's fixed-count task, where every record used a requested slot even when skipped. This task has no requested record count. Its count measures only accepted entries; attempts and accepted entries are not interchangeable."
+        "This is different from Unit 11, where the user said how many records there would be and even a skipped record used up one of them. Here nobody says how many in advance. The count only measures accepted entries: rejected attempts are not counted."
       ],
       "takeaway": "Stopping, rejecting and accepting are three different outcomes.",
       "table": {
@@ -274,6 +334,16 @@
           "Correct. Zero and 15 are both accepted data.",
           "Zero is a valid entry and must count even though it adds nothing."
         ]
+      },
+      "keyIdea": "Check in this order: is it the stop signal? If not, is it valid? Only then add it. Then read the next value on every path.",
+      "mistake": "Checking validity before the stop signal. -1 then gets rejected as \"invalid\" instead of ending the loop.",
+      "yourTurn": {
+        "tasks": [
+          "Minutes 0 to 120 are accepted and -1 finishes. Inputs: 30, 150, 0, -1. Give the accepted count and the total."
+        ],
+        "answer": [
+          "30 accepted. 150 rejected (not counted). 0 accepted: zero is real data. -1 stops. Count **2**, total **30**."
+        ]
       }
     },
     {
@@ -285,7 +355,7 @@
         "Complete practice/PracticeLog.java. Start the accepted entry count and total minutes at 0. Print Minutes (-1 to finish): before every read, including the first. Read and parse a trimmed int from a complete line.",
         "If the latest value is -1, stop reading and print the summary. Do not print Check minutes for the sentinel, add it, count it or request one more line. Use a while loop whose condition excludes the sentinel before processing.",
         "Inside the body, accept values 0 through 120 inclusive. Add an accepted value to total minutes and increase accepted entries by 1. For any other int, print Check minutes and change neither count nor total. Both paths must reach the next prompt and read.",
-        "After the loop, print Accepted entries:, the count, Total minutes:, the total, and Log finished, each on its own line. An immediate -1 gives count 0 and total 0 after one prompt. The exercise contract permits at most 100 accepted entries (so the total is at most 12000) and eventually supplies -1. You need not enforce that entry cap or handle malformed text or early end of input."
+        "After the loop, print Accepted entries:, the count, Total minutes:, the total, and Log finished, each on its own line. If -1 is typed first, the count and total are both 0, after one prompt. In this task there will be at most 100 accepted entries and the user always finishes with -1, so you do not need to check for that, or for words instead of numbers."
       ],
       "takeaway": "Exclude the stop signal, preserve earlier work, and refresh input on both paths.",
       "table": {
@@ -324,8 +394,8 @@
       "pdfBreakBeforeAfter": "Run and check your practice log",
       "after": [
         "In practice run javac PracticeLog.java CheckPracticeLog.java. After successful compilation, run java PracticeLog with your own lines. Slashes in the table separate lines; do not type them. Predict every prompt, rejection and summary before running.",
-        "After your attempt run java CheckPracticeLog. It supplies twelve cases automatically, each in a separate process with a ten-second limit. It stops stalled runs. A timeout may indicate a missing read, a wrong condition or excessive output; a very slow machine can also require a manual run.",
-        "A full match exits 0; a mismatch or timeout exits 1. The checker compares behaviour, so you must also explain your while condition, read placement and count. Its process APIs are supplied infrastructure, not assessed beginner material. Attempt before revealing the reference."
+        "After your attempt, run java CheckPracticeLog. It types twelve test cases for you, so do not type anything. If a case takes more than ten seconds, the checker stops it: usually that means a missing read, a wrong condition, or a print inside a loop that never ends. On a very slow computer a case can also time out; then try it by hand.",
+        "The checker only compares output, so you must also be able to explain your while condition, where you read input, and how you count. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it. Try the task yourself before you open the reference."
       ],
       "hints": [
         "Declare both accumulated results and read the first minutes value before while. Test minutes != -1.",
@@ -334,7 +404,17 @@
       ],
       "reference": "solutions/PracticeLog.java",
       "referenceNote": "The first read makes the first test possible. The shared bottom read refreshes input after acceptance or rejection. Only valid data updates results, and the sentinel never enters the body. Compile the same-named reference in its own folder; the checker in practice checks that folder's compiled PracticeLog.",
-      "pdfReferenceBreakBeforeCode": true
+      "pdfReferenceBreakBeforeCode": true,
+      "keyIdea": "Write down the three outcomes (stop, reject, accept) and what happens to the count and total in each, before coding.",
+      "mistake": "Rejected values increasing the entry count. Only accepted values should change the count and the total.",
+      "yourTurn": {
+        "tasks": [
+          "Write the three outcomes for each typed number and what changes in each: count, total, next step."
+        ],
+        "answer": [
+          "**-1:** stop; nothing changes. **Valid (0 to 120):** count + 1, total + minutes, then read again. **Invalid:** print the reject message, count and total unchanged, then read again."
+        ]
+      }
     },
     {
       "id": "until-test",
@@ -345,7 +425,7 @@
         "Test -1 first, zero then -1, one positive entry then -1, several distinct entries, repeated equal entries, both minute endpoints and their outside neighbours. Try rejected values before, between and after accepted values. All-rejected input followed by -1 must still finish with count 0 and total 0.",
         "Keep a case with data after the sentinel in a supplied input stream. The program must stop at the sentinel without another read or prompt. Keep a case with a rejected value followed by valid data; that exposes a refresh placed only inside the accepted branch.",
         "Fresh requirement: reserve -9 as the stop value, keeping valid minutes 0-120. Update both the prompt to Minutes (-9 to finish): and the loop condition. Now -1 is rejected data. Input -1, 0, 15, -9 gives one Check minutes message, count 2 and total 15. Input -9 first gives zero entries. Input 120, -9 gives one entry and total 120.",
-        "Use manual runs with changed expectations for the new rule. The original checker supplies -1 as the stop value and checks the old prompt, so restore the original rule before using it. Range validation still happens after parsing; words or input ending before a stop signal can fail with exceptions."
+        "For the new rule, run the program yourself and compare with your new expected results. The original checker still uses -1 and the old prompt, so change the rule back before you use it again. Remember that the range check happens after parsing: typing a word, or input that ends before the stop value, can still crash the program."
       ],
       "takeaway": "A stopping-rule change affects the condition, prompt, accepted policy and tests.",
       "question": {
@@ -361,6 +441,16 @@
           "Correct. -1 is outside the data range but is no longer the sentinel.",
           "Valid data is still 0 through 120."
         ]
+      },
+      "keyIdea": "Test the stop value first, rejected values in between, zero as real data, and both edges of the valid range.",
+      "mistake": "Testing only typical values. \"-1 straight away\" and \"all rejected, then -1\" are the cases that break most loops.",
+      "yourTurn": {
+        "tasks": [
+          "List four inputs that break weak stop-value loops, and what the correct result is for each."
+        ],
+        "answer": [
+          "**-1 first:** count 0, total 0. **0 then -1:** count 1, total 0. **All rejected then -1:** count 0. **Edges 0 and 120 accepted, -2 and 121 rejected.**"
+        ]
       }
     },
     {
@@ -373,7 +463,17 @@
         "Revisit after 1, 7 and 30 calendar days. Change the initial value to 0, then to 1. Explain why the body still runs once for each, even when a comparable while loop starting at 0 would skip its body. Also try a fresh input-log task to assess retained input reasoning."
       ],
       "takeaway": "For do/while, execute the body once before deciding whether to repeat.",
-      "code": "int value = 5;\nint attempts = 0;\ndo {\n    value = value - 2;\n    attempts = attempts + 1;\n} while (value > 0);\nSystem.out.println(value);\nSystem.out.println(attempts);"
+      "code": "int value = 5;\nint attempts = 0;\ndo {\n    value = value - 2;\n    attempts = attempts + 1;\n} while (value > 0);\nSystem.out.println(value);\nSystem.out.println(attempts);",
+      "keyIdea": "do/while runs the body first and asks afterwards. Count the body visits and the tests separately.",
+      "mistake": "Thinking do/while skips the body when the condition starts false. It always runs the body once first.",
+      "yourTurn": {
+        "tasks": [
+          "Trace: `int value = 5, attempts = 0;` then `do { value = value - 2; attempts++; } while (value > 0);` then print value and attempts."
+        ],
+        "answer": [
+          "Body: value 3, attempts 1 (3 > 0, repeat). value 1, attempts 2 (1 > 0, repeat). value -1, attempts 3 (-1 > 0 is false, stop). Prints **-1** and **3**."
+        ]
+      }
     }
   ],
   "review": {

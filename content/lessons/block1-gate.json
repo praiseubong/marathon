@@ -57,7 +57,9 @@
         "Keep your first attempt exactly as it is, even if parts are wrong. After you compare it with the reference you will repair one gap at a time, then take a fresh version of the test (part B). Take breaks whenever you need them; there is no timer."
       ],
       "takeaway": "The test shows what you can do on your own today. Help is fine while preparing; during the attempt, write down any help you use.",
-      "practiceDownload": true
+      "practiceDownload": true,
+      "keyIdea": "This test shows what you can do on your own today. An honest result is the most useful result, because it tells you exactly what to practise.",
+      "mistake": "Cramming the answers the night before. The tasks are new, so only real understanding helps."
     },
     {
       "id": "gate-runtime",
@@ -68,8 +70,8 @@
         "This step refreshes Unit 01, How Java runs. If anything here feels new rather than familiar, return to Unit 01 and redo its independent task before continuing.",
         "The editor saves .java source. javac checks/compiles it into .class bytecode. java launches a JVM, which loads that bytecode and executes the entry method. A matching JVM/runtime is available for each supported operating system; the same compatible bytecode can run there. Native libraries, file paths and Java version requirements can still limit portability.",
         "A JVM is the execution engine. A runtime environment (the JRE concept) includes the JVM and runtime libraries needed to run Java. A JDK includes development tools such as javac and jdb plus a runtime. A standalone JRE package is not required for this course: install JDK 21 and verify both java and javac.",
-        "In public static void main(String[] args): public allows access; static permits calling without creating an object; void returns no value; main is the recognised entry name; parentheses contain the parameter; String is the text type; [] means an array; args names that parameter. Arrays are supplied entry infrastructure here and taught for use in Block 2. Class braces group the class; method braces group its statements.",
-        "PATH lists folders searched for commands. JAVA_HOME points to a chosen JDK root, not its bin folder, and is used by some tools; setting it alone does not change which java PATH selects. Read the values, do not overwrite unrelated installations. Use the distribution setup guide to correct a mismatch, reopen the terminal and recheck. On macOS/Linux use which java / which javac, printenv JAVA_HOME and echo \"$PATH\"."
+        "In public static void main(String[] args): public lets the java command reach it; static means it runs without creating an object; void means it returns nothing; main is the name java looks for; the parentheses hold its parameter; String is the text type; [] means an array (a list of values, taught in Block 2); args is the parameter's name. The class braces group the class; the method braces group its statements.",
+        "PATH is the list of folders the terminal searches when you type a command. JAVA_HOME names the JDK folder you chose (the main folder, not its bin folder); some tools use it, but setting it does not change which java the PATH finds. Read these values but do not overwrite other installations. If they point to the wrong Java, follow your JDK setup guide, reopen the terminal and check again. On macOS or Linux use which java, which javac, printenv JAVA_HOME and echo \"$PATH\"."
       ],
       "takeaway": "Show the actual source/compiler/runtime path before explaining a failed run.",
       "commands": "java -version\njavac -version\nwhere.exe java\nwhere.exe javac\n$env:JAVA_HOME\n$env:PATH",
@@ -89,7 +91,9 @@
           "Correct. Resolve the actual command and verify its version.",
           "An editor window does not establish the runner."
         ]
-      }
+      },
+      "keyIdea": "Be ready to show the real path: your .java file, the javac that compiled it, the .class it produced and the java that ran it.",
+      "mistake": "Explaining from memory without checking your actual computer. Run the commands and read the real output."
     },
     {
       "id": "gate-ide",
@@ -100,13 +104,15 @@
         "This step refreshes Unit 02, IntelliJ, compiler errors and the debugger. Use a new practice folder so the observed work is fresh.",
         "Use IntelliJ IDEA from https://www.jetbrains.com/idea/ with Java support. Install/open it using its current instructions; create a new Java project in a NEW practice folder. Select JDK 21, use the IDE build system for this plain Java exercise and omit sample code if offered. Check Project Structure: project SDK 21 and language level 21. Labels vary by IDE version.",
         "Under the source root (normally src, marked as Sources) create a Java class named ToolGreeting and preserve its matching filename. Type a complete main and a greeting statement. Compile/run from the gutter beside the intended main, then inspect Run/Edit Configurations: the main class is ToolGreeting, the module is this project and the runtime uses JDK 21. A different target can run old or unrelated code.",
-        "Compare the IDE output with the command-line build of that saved source. Introduce one missing semicolon. In the Build/error panel open the first source diagnostic; identify filename, line and description, fix that cause and rebuild before chasing cascade errors. Common shortcuts include Alt+Enter for a context action and Shift+F10 to run on Windows; use the IDE Keymap/help to confirm your platform settings.",
-        "Set a breakpoint on the println line, launch Debug, observe the paused source location, locals and call stack; step over and then resume. Use the visible actions rather than relying on an unverified shortcut. Keep source/run identity and actual observation in your record. Unit 15 supplies a real command-line jdb route. A screenshot or button click without explaining what ran is insufficient evidence."
+        "Check that the IDE output matches what you get from javac and java on the same saved file. Then delete one semicolon. In the Build panel, open the first error; note the file name, line and message, fix that one cause and rebuild before looking at later errors, which are often knock-on effects of the first. Useful Windows shortcuts are Alt+Enter for suggested fixes and Shift+F10 to run; check the IDE's Keymap for your computer.",
+        "Set a breakpoint on the println line and start Debug. Look at where it paused, the variables and the call stack (the chain of method calls), then step over one line and resume. Click the buttons you can see rather than trusting a shortcut you have not checked. Write down which file ran and what you saw. Unit 15 shows the same thing with jdb on the command line. A screenshot alone is not enough; you must be able to explain what ran."
       ],
       "takeaway": "An IDE coordinates tools; inspect its source, JDK and run target.",
       "after": [
-        "Save a fresh ToolGreeting.java containing public class ToolGreeting and public static void main(String[] args), then a println of your own message. The teacher supplies an unseen changed message for the later unsupported explanation. IDE installation/interaction must be actually observed; course software QA cannot supply that learner evidence."
-      ]
+        "Save a new ToolGreeting.java containing public class ToolGreeting and public static void main(String[] args), with a println of your own message. Your teacher will later give you a different message to change it to, and ask you to explain the change without help. Someone should actually watch you use the IDE; the course's automatic tests cannot check that for you."
+      ],
+      "keyIdea": "The IDE uses the same JDK and the same compiler. Check the project JDK and which class the Run button will start.",
+      "mistake": "Assuming the IDE ran the class you are looking at. Check the run configuration."
     },
     {
       "id": "gate-gcd",
@@ -116,7 +122,7 @@
       "paragraphs": [
         "For positive numbers, replacing the larger by its difference with the smaller preserves their common divisors. Repeat until they are equal; that value is the GCD. The larger positive value decreases, so the bounded process progresses. Handle zero first: subtracting zero would never change the other value. This task defines gcd(0,0) as 0.",
         "Predict 18/12: 18/12 -> 6/12 -> 6/6, giving 6. The complete source below also runs 0/12, 7/5 and 0/0. Its supported inputs are nonnegative 0-100, so signed/negative conventions are outside this exercise.",
-        "Compare with Unit 21 GcdSteps: modulo removes several repeated subtractions at once. For 98/7, subtraction needs thirteen loop body visits to reach 7/7; modulo has one body visit to reach 7/0. Explain why the terminating condition and zero guards differ. Run fresh 35/14 and 0/9 after predicting; full reference/object theory and formal complexity remain later."
+        "Compare this with GcdSteps from Unit 21: one % does the work of many subtractions at once. For 98 and 7, subtraction needs thirteen loop passes to reach 7/7, while % needs one pass to reach 7/0. Explain why the two versions stop on different conditions and need different zero checks. Predict, then run 35/14 and 0/9."
       ],
       "takeaway": "An algorithm needs both a preserved fact and a reason it progresses.",
       "source": "examples/GcdSubtract.java",
@@ -133,6 +139,16 @@
           "Correct. The positive second value never decreases.",
           "This source uses subtraction, not modulo."
         ]
+      },
+      "keyIdea": "Two questions for any algorithm: what stays true at every step, and why does it eventually stop?",
+      "mistake": "Forgetting the zero cases. Handle them first, before the loop.",
+      "yourTurn": {
+        "tasks": [
+          "Trace subtraction GCD for (12, 18): always subtract the smaller number from the larger, until the two are equal."
+        ],
+        "answer": [
+          "(12, 18), then (12, 6), then (6, 6). They are equal, so the GCD is **6**."
+        ]
       }
     },
     {
@@ -142,7 +158,7 @@
       "goal": "Build a complete console program from the English brief.",
       "paragraphs": [
         "In gate/attempt/SessionAudit.java write the ENTIRE class, imports and main. Read Organiser: then Records: as exact prompts, each on its own line. Preserve the name exactly. Parse trimmed whole-number count text; records must be 0-5 inclusive. Invalid count prints Check records then Report finished and stops without any Minutes: prompt or report.",
-        "For each required record print Minutes: and read trimmed integer text. Accept 0-90 inclusive. An invalid value prints Check minutes, prompts Minutes: again and reads a fresh value. Rejected attempts count toward neither record count, total, positive count nor peak. Inputs contain parseable int text and eventually enough accepted values; malformed text/EOF handling is not assessed.",
+        "For each record, print Minutes: and read the line as a trimmed whole number. Accept 0 to 90, including both ends. If the value is outside that range, print Check minutes, print Minutes: again and read a new value. A rejected value must not change the record count, the total, the positive count or the peak. You may assume every line is a whole number and that enough valid values eventually arrive; you do not need to handle words or missing input.",
         "After accepted records print Session report:, the name, Total minutes: plus total, Positive entries: plus number above zero, Average: plus total/records to exactly two decimals with a dot, Peak: plus largest accepted value, and Report finished once. For zero records total/count/peak are 0 and average is 0.00. Use Locale.ROOT formatting; avoid division before the zero decision.",
         "Use a counted loop for required records and a retry loop for an unknown number of attempts. Supply a boolean validValue(int) helper and call it from the retry condition. Choose safe primitive types from the bounds, plan state/pseudocode, test valid/zero/boundary/retry cases before the checker. The teacher inspects loop/helper use, not only output."
       ],
@@ -169,8 +185,10 @@
         ]
       },
       "after": [
-        "Slashes in the table separate lines, not characters to print. Copy supplied GateChecks.java from gate/ into your attempt folder. Each case runs separately with a ten-second limit and capped output. Use final constants for bounds and meaningful names; do not initialise total again inside a record loop."
-      ]
+        "In the table, slashes separate input lines; do not print them. Copy the supplied GateChecks.java from gate/ into your attempt folder. It runs each case separately, with a ten-second limit and a cap on how much output it accepts. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it. Use final constants for the limits, choose meaningful names, and do not reset total inside the record loop."
+      ],
+      "keyIdea": "Plan first: prompts, valid ranges, each output line. Then build in small pieces and test each one.",
+      "mistake": "Comparing with the reference before your own attempt is saved. Save your first attempt first; it is the evidence."
     },
     {
       "id": "gate-trace",
@@ -179,13 +197,15 @@
       "goal": "Predict exact output and all reached loop actions before execution.",
       "paragraphs": [
         "Read all twenty lines below with references closed. Record row, seat, total and next action at each body visit, including the continue and labelled exit. Predict every printed line BEFORE compiling/running. Explain whether execution reaches the inner update after continue and after labelled break.",
-        "Count outer condition tests/updates, inner condition tests/updates, inner body entries, continue actions and output statements. Count only reached tests: an early labelled exit can prevent a final false test. Record the scope after exit. A correct output guess without the state/action trace is insufficient.",
-        "After preserving your prediction run the named file. Compare with your trace, identify the FIRST divergence and explain it. Use support if needed, then obtain fresh independent tracing evidence on Form B. Hand tracing is a mandatory readiness dimension before Block 2."
+        "Count how many times each of these happens: the outer condition is checked, the outer counter is updated, the inner condition is checked, the inner counter is updated, the inner body starts, continue runs, and a print runs. Count only checks that really happen: a labelled break can end the loops before the final false check. Note which variables still exist after the loops end. Guessing the output correctly is not enough; you need the step-by-step trace.",
+        "Keep your written prediction, then run the file. Compare the real output with your trace and find the FIRST place they differ; explain why. Get help if you need it, then show that you can trace on your own using Form B. You must be able to trace code by hand before starting Block 2."
       ],
       "takeaway": "Trace the executed path, including actions skipped by a jump.",
       "source": "gate/attempt/GateTraceA.java",
       "sourceNumbered": true,
-      "commands": "javac GateTraceA.java\njava GateTraceA"
+      "commands": "javac GateTraceA.java\njava GateTraceA",
+      "keyIdea": "Trace every visit in a table: row, seat, total and what happens next. Watch what continue skips and where the labelled break jumps to.",
+      "mistake": "Running the program first and then copying its output into your trace."
     },
     {
       "id": "gate-repair",
@@ -193,14 +213,16 @@
       "title": "A: Repair four deliberate defects",
       "goal": "Fix three compile faults and then one logic fault, explaining each.",
       "paragraphs": [
-        "Copy faults/GateRepairA.java into a NEW repair folder. Preserve the original. Compile only that named file. It contains three deliberate SOURCE compile defects and one logic defect; a compiler may emit several cascading diagnostics for one source defect.",
+        "Copy faults/GateRepairA.java into a NEW repair folder and keep the original. Compile only that file. It has three deliberate mistakes that stop it compiling, and one mistake that makes it give the wrong answer. One compile mistake can cause several error messages, so always start with the first.",
         "For each compile defect record the first relevant diagnostic: file, line and description. Make one focused correction and recompile. Explain the cause and what changed. Do not use the reference or change the task count to hide a fault.",
         "The intended program sums integers 1 through count inclusive and prints the sum once when ready. For count 3 the required result is 6; for 0 it is 0; for 4 it is 10. Once the three compile defects are fixed, predict the remaining faulty result, find a failing case, repair the logic and retest all three counts.",
-        "Show a real jdb or IDE paused observation at the accumulator update on two iterations; explain the before/after value and source identity. Use Unit 15 commands or the IDE preparation. Save diagnostics, source versions, the failing case and regression results in the gate record."
+        "Pause the program with jdb or the IDE debugger at the line that adds to the total, on two different loop passes. Explain the value before and after, and confirm you are running the file you just fixed. Use the Unit 15 commands or the IDE steps from earlier. In the gate record, save the error messages, each version of the source, the input that failed, and the results of re-running all tests after your fix."
       ],
       "takeaway": "Compiler success does not prove the loop computes the intended result.",
       "source": "gate/faults/GateRepairA.java",
-      "commands": "javac GateRepairA.java\n# Continue to java only after successful compilation.\njava GateRepairA"
+      "commands": "javac GateRepairA.java\n# Continue to java only after successful compilation.\njava GateRepairA",
+      "keyIdea": "Fix compile errors one at a time, from the first message. Then test the logic: compiling is not the same as being correct.",
+      "mistake": "Stopping as soon as it compiles. The logic error is still there; test with values whose answer you know."
     },
     {
       "id": "gate-signals",
@@ -208,16 +230,18 @@
       "title": "A: Solve and justify a fresh rule",
       "goal": "Combine overlap reasoning with primitive/loop choices.",
       "paragraphs": [
-        "Implement GateSignals.label(int value) for inputs 1-60. Multiples of 3 return Tri; multiples of 5 return Five; multiples of both return TriFive; other inputs return their decimal text. Return only: print nothing, including blank lines. The method wrapper/checker arrays are supplied infrastructure, as in Unit 21.",
-        "Plan the branch order before writing. The teacher observes an unsupported attempt and records time against the ten-minute diagnostic target. Test 1, 3, 5, 15 and 60, then a fresh value selected by the teacher. A checker result without explaining overlap does not establish ownership.",
+        "Write GateSignals.label(int value) for inputs 1-60. Multiples of 3 return Tri; multiples of 5 return Five; multiples of both return TriFive; any other number returns itself as text. The method must only return a value: no printing at all, not even blank lines. As in Unit 21, the surrounding code and the checker are supplied; you do not need to understand them.",
+        "Plan the order of your if branches before writing. Your teacher watches you work without help and notes whether you finish in about ten minutes; that is a guide, not a pass mark. Test 1, 3, 5, 15 and 60, then a new number your teacher chooses. Passing the checker is not enough; you must also explain why the \"both\" case has to come first.",
         "Explain why int is safe for SessionAudit total under 5 records of at most 90, and what changes if both bounds become enormous. Defend for for required records and while for retries; name a condition that would favour do/while. Explain casts before division, zero handling, a string comparison using equals and one short-circuit guard.",
-        "The teacher draws a mixed six-form reasoning set from the bank: at least one tool/runtime, type/conversion, choice/loop, I/O, algorithm/work-count and Git item. Each answer must name the deciding property and a changed input/constraint; a topic name alone is not reasoning."
+        "Your teacher picks six reasoning questions from the question bank, covering: tools and how Java runs, types and conversions, choices and loops, input and output, algorithms and counting work, and Git. A good answer names the exact reason (for example, \"int is safe because the total is at most 450\") and says what would change if an input or limit changed. Just naming the topic is not an answer."
       ],
       "takeaway": "A choice is justified by the property and constraints that decide it.",
       "commands": "javac GateSignals.java RetrySignals.java CheckGateSignals.java GateChecks.java\njava GateChecks signals",
       "after": [
-        "For the supplied signal harness copy both wrappers into a separate signals folder; implement only the selected attempt. CheckGateSignals calls only the selected route. GateChecks supplies the process timeout and output cap. Do not assess checker arrays, processes or exception syntax as student-written skills."
-      ]
+        "Copy both supplied files into a separate signals folder and fill in only the method you are attempting. CheckGateSignals calls only that method, and GateChecks stops it if it runs too long or prints too much. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it."
+      ],
+      "keyIdea": "Check the combined case first, and return text without printing anything.",
+      "mistake": "Printing inside the method instead of returning. The checker expects a returned value."
     },
     {
       "id": "gate-sharing",
@@ -231,7 +255,9 @@
         "Explain in your own words the difference between git fetch and git pull, and what you do if a push is refused. Never use force-push. A history with a commit for each exercise matters more than the exact number of commits; do not make empty commits just to raise the count."
       ],
       "takeaway": "Your history should tell the story of your work: many small, clear commits, each one a tested step.",
-      "commands": "git status --short --branch\ngit remote -v\ngit branch -vv\ngit --no-pager log --oneline -8\ngit --no-pager diff\ngit --no-pager diff --cached\ngit ls-remote origin refs/heads/main"
+      "commands": "git status --short --branch\ngit remote -v\ngit branch -vv\ngit --no-pager log --oneline -8\ngit --no-pager diff\ngit --no-pager diff --cached\ngit ls-remote origin refs/heads/main",
+      "keyIdea": "Your history should tell a story: many small commits, each a tested step with a clear message.",
+      "mistake": "One giant commit at the end called \"all work\". It shows nothing about how you built it."
     },
     {
       "id": "gate-compare",
@@ -281,7 +307,9 @@
           "note": "Fresh divisors/rules require the same overlap reasoning."
         }
       ],
-      "pdfOmitReferences": true
+      "pdfOmitReferences": true,
+      "keyIdea": "Compare skill by skill: writing, tracing, debugging, explaining, sharing. One strong skill cannot hide a missing one.",
+      "mistake": "Looking only at whether the final output matched."
     },
     {
       "id": "gate-recover",
@@ -289,12 +317,14 @@
       "title": "Recover one gap at a time",
       "goal": "Protect correction time and assess a fresh result.",
       "paragraphs": [
-        "Locating a file or explaining JDK/JVM: repeat the runtime/IDE bridge with a new greeting and inspect actual paths/target. Accumulator or integer-division faults: trace three small accepted records, a rejection and a zero count in Units 11/13/16/20 before rewriting.",
-        "Nested trace failure: use Unit 14/21 to enumerate reached tests, updates and exits on a smaller fresh loop. Compiler cascades: introduce and repair one syntax/type/name fault, capturing the first diagnostic each time. Logic faults: reproduce the smallest failing case before modifying the algorithm.",
-        "Primitive/loop justification: change one bound or stopping rule and ask what property makes the previous choice fail. Sharing failure: inspect the root, selected contents, remote path and refs using Units 18/22. Rehearse preservation in a separate repository before the observed hosted retry.",
-        "After focused supported practice, close references and assess a NEW equivalent problem. Keep both attempts and assistance. Do not make a learner repeat an entire block for one remediable gap; do not waive the required dimension either."
+        "If you struggled to find files or explain the JDK and JVM: redo the runtime and IDE refresh steps with a new greeting, and check which file and folder actually ran. If your totals or divisions were wrong: trace three small valid records, one rejected value and a zero count, using Units 11, 13, 16 and 20, before rewriting anything.",
+        "If your nested-loop trace went wrong: use Units 14 and 21 to list every check, update and exit on a smaller new loop. If one mistake caused many compile errors: make one deliberate mistake at a time (a missing symbol, a wrong type, a misspelt name), fix it, and note the first error message each time. If the answer was wrong: find the smallest input that gives a wrong answer before changing the code.",
+        "If you could not justify your type or loop choices: change one limit or stopping rule and ask exactly why your earlier choice would now fail. If sharing went wrong: check the repository folder, what was staged, the remote address and the commit IDs, using Units 18 and 22. Practise the fix in a separate practice repository before retrying with GitHub.",
+        "After practising with help, close all references and try a NEW problem of the same kind. Keep both attempts and note any help. You do not need to repeat the whole block for one weak skill, but you also cannot skip a skill that is required."
       ],
-      "takeaway": "Recovery targets the cause, and fresh observation tests the repair."
+      "takeaway": "Recovery targets the cause, and fresh observation tests the repair.",
+      "keyIdea": "Fix the cause, not the symptom: go back to the unit that teaches the missing skill, practise it, then try a fresh task.",
+      "mistake": "Redoing the same task until the answer is memorised. Use a new task to check the skill."
     },
     {
       "id": "gate-retry-write",
@@ -305,7 +335,7 @@
         "Use retry/ParcelAudit.java and write its complete class/main from this brief. Prompt Sender: and Records:, preserve the name, trim/parse numeric text, accept 0-5 records. Invalid count prints Check records then Report finished and stops without Weight: or a report.",
         "For each required record prompt Weight: until a value 0-80 inclusive is read; rejected attempts print Check weight then prompt/read again and change no total/count/peak. All input text is parseable int text and eventually supplies enough accepted records.",
         "Print Parcel report:, name, Total weight: plus sum, Light parcels: plus accepted values BELOW 40 (including 0), Average: with dot/two decimals, Peak: plus maximum, and Report finished. For zero records use zeros and 0.00. Provide/use boolean validValue(int), counted record and retry loops, meaningful names and fixed bounds.",
-        "This form has the same validation/retry/accumulator/average/peak/source ownership demand as A; it changes the matching decision and values so a memorised output is insufficient. The teacher can additionally change threshold 40 to 30 after the retry prediction. Preserve the new unsupported attempt before comparison."
+        "Form B tests the same skills as Form A (checking input, retrying, totals, average, peak, and writing it all yourself), but the rule and values are different, so remembering Form A's output will not help. Your teacher may also change the threshold from 40 to 30 after you predict the retry behaviour. Save your new attempt, done without help, before comparing it with anything."
       ],
       "takeaway": "Equivalent retry preserves skill demand while changing the evidence.",
       "commands": "javac ParcelAudit.java GateChecks.java\njava ParcelAudit\njava GateChecks parcels",
@@ -324,7 +354,9 @@
             "Parcel report: / Mina / Total weight: 39 / Light parcels: 1 / Average: 39.00 / Peak: 39 / Report finished"
           ]
         ]
-      }
+      },
+      "keyIdea": "The retry uses new numbers and rules but the same skills. Plan it from scratch.",
+      "mistake": "Copying your first attempt and changing the names."
     },
     {
       "id": "gate-retry-trace",
@@ -332,13 +364,15 @@
       "title": "B: Fresh nested trace",
       "goal": "Reassess exact tracing with changed jumps and updates.",
       "paragraphs": [
-        "Before execution write row/seat/total/next action for every reached body entry in GateTraceB. Predict every output line and reached test/update count. Explain the changed continue condition, accumulator operand and labelled threshold rather than assuming Form A output.",
-        "Keep the prediction and first divergence. A supported trace can guide recovery but cannot become independent by copying the teacher key. Ask for a fresh third parameter change if Form B has already been seen."
+        "Before running GateTraceB, write down row, seat, total and the next action every time the inner body starts. Predict every output line and how many checks and updates happen. Look closely at what changed from Form A: the continue condition, what is added to the total, and the break threshold. Do not assume the output is the same as Form A.",
+        "Keep your prediction and note the first place it differs from the real output. A trace done with help can show you what to fix, but copying the teacher's answer does not show you can do it alone. If you have already seen Form B, ask your teacher to change a third number and trace that instead."
       ],
       "takeaway": "Transfer the tracing method, not the previous answer.",
       "source": "gate/retry/GateTraceB.java",
       "sourceNumbered": true,
-      "commands": "javac GateTraceB.java\njava GateTraceB"
+      "commands": "javac GateTraceB.java\njava GateTraceB",
+      "keyIdea": "Trace the new program from scratch. Small changes to continue and break change the whole path.",
+      "mistake": "Assuming the answer follows the same pattern as Form A."
     },
     {
       "id": "gate-retry-repair",
@@ -348,11 +382,13 @@
       "paragraphs": [
         "Copy GateRepairB into a new folder and preserve it. Repair three deliberate compile SOURCE defects one at a time with diagnostics/explanations. Then fix its separate logic defect. It must sum 2*item for item 1 through rounds inclusive: rounds 3 needs 12, 0 needs 0 and 4 needs 20. Do not change rounds to hide the boundary error.",
         "Implement RetrySignals.label for inputs 1-72: multiples of 4 return Four, multiples of 6 return Six, overlap FourSix, otherwise decimal text. Return-only; no printed output. Observe fresh planning, tests and deciding properties.",
-        "Repeat type/loop and tool/sharing evidence with changed constraints if those dimensions needed recovery. Already-established dimensions remain documented; recheck any integration affected by the correction. The assessor records which fresh tasks actually demonstrate independence."
+        "If your type and loop explanations, or your tools and Git work, needed fixing, do them again with a changed limit or task. Skills you already showed stay recorded; but if a fix changed something they depend on, check them again. Your teacher notes which new tasks you completed on your own."
       ],
       "takeaway": "A fresh retry tests whether the corrected idea transfers.",
       "source": "gate/faults/GateRepairB.java",
-      "commands": "javac GateRepairB.java\n# Run after compilation succeeds.\njava GateRepairB\n# In your separate signals folder:\njava GateChecks retry-signals"
+      "commands": "javac GateRepairB.java\n# Run after compilation succeeds.\njava GateRepairB\n# In your separate signals folder:\njava GateChecks retry-signals",
+      "keyIdea": "Same method as before: first compile error, recompile, repeat; then test the logic with known answers.",
+      "mistake": "Remembering the fixes from Form A. The defects are different."
     },
     {
       "id": "gate-bank",
@@ -360,13 +396,15 @@
       "title": "Use the six-form reasoning bank",
       "goal": "Sample breadth and require a deciding property.",
       "paragraphs": [
-        "The bank contains 126 items: twenty-one topic groups across the blueprint forms Why this, not that; Break the choice; Consequence; Trade-off defence; Transfer; Diagnose the design. Each names a taught prerequisite and provides a fresh variation plus assessor guidance.",
-        "During practice filter by a topic/form, answer in your record before opening the key, then solve the variation with the key closed. Opening keys records support. During the observed gate the teacher chooses an unseen mixed set and records the actual answer, deciding property, assumptions and changed case.",
-        "Use all required topic groups over study/review; one six-question gate sample cannot establish every topic. The coverage map distinguishes the bank, practical gate and carried-forward exercise evidence. Item counts describe authored materials, not mastery or measured fifteen-hour question workload."
+        "The question bank has 126 questions: twenty-one topics, each asked in six ways. The six ways are: Why this, not that; Break the choice; Consequence; Trade-off defence; Transfer; Diagnose the design. Each question says which earlier lesson it relies on and gives a changed version to try, plus notes for the teacher.",
+        "When practising, filter by topic or question type. Write your answer in your record before opening the answer key, then try the changed version with the key closed. Opening a key counts as getting help. In the real gate, your teacher picks a mixed set you have not seen, and writes down your answer, the reason you gave, what you assumed, and how you handled the changed case.",
+        "Over your study and reviews, work through every topic group; the six questions in the gate cannot cover them all. The coverage map shows which skills are checked by the bank, which by the practical test, and which by earlier exercises. The number of questions only shows how much material exists; it does not mean answering them all takes fifteen hours, or that you have mastered them."
       ],
       "takeaway": "An answer names what decides the choice, not just the chosen syntax.",
       "lab": "reasoning-bank",
-      "labPaper": "Choose one item from each of the six forms. Write the deciding property, assumption, changed case and answer. Compare only after the first answer; revisit a fresh variation after closing the key."
+      "labPaper": "Choose one item from each of the six forms. Write the deciding property, assumption, changed case and answer. Compare only after the first answer; revisit a fresh variation after closing the key.",
+      "keyIdea": "A good answer names what decides the choice (\"because the count is unknown in advance\"), not just which syntax to use.",
+      "mistake": "Answering \"use a for loop\" without saying why."
     },
     {
       "id": "gate-delayed",
@@ -379,7 +417,9 @@
         "After 30 days: pick the skill you rated weakest and practise it on new problems, then do a mixed set of reasoning questions from the bank.",
         "Each time, write the date and anything that went wrong in your record. Getting something wrong after a week is normal and useful: it tells you exactly what to practise."
       ],
-      "takeaway": "Learning that lasts is the goal. A skill you can only do on the day you learned it is not finished yet."
+      "takeaway": "Learning that lasts is the goal. A skill you can only do on the day you learned it is not finished yet.",
+      "keyIdea": "Come back after 1, 7 and 30 days with no notes. What you can still do then is what you really know.",
+      "mistake": "Skipping the later checks because you passed on the day."
     },
     {
       "id": "gate-review",
@@ -391,7 +431,9 @@
         "Mark this unit complete when you have attempted the test, compared it honestly and written down your next practice. Attempts where you used help still count as study; just keep them labelled.",
         "You are ready for Block 2 when every skill is at least Independent, especially hand tracing, and you have done a fresh version of the test (part B). If one skill is still weak, practise that skill, not the whole block again."
       ],
-      "takeaway": "Being ready means you can do it alone, on something new, more than once."
+      "takeaway": "Being ready means you can do it alone, on something new, more than once.",
+      "keyIdea": "Ready for Block 2 means: on your own, on something new, more than once.",
+      "mistake": "Counting \"the checker passed with help\" as ready."
     }
   ]
 }

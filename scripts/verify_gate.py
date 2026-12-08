@@ -23,6 +23,7 @@ def expected(route,name,count,values):
 
 def verify_gate(source,run_folder,javac,java,qa,check):
     root=Path(__file__).resolve().parents[1]
+    root_had_git=(root/'.git').exists()  # the course folder may itself be a repository (it is pushed to GitHub)
     checker=source('gate/GateChecks.java');signals_checker=source('gate/CheckGateSignals.java')
     signalA=source('gate/solutions/GateSignals.java');signalB=source('gate/solutions/RetrySignals.java')
     starters=[source('gate/attempt/GateSignals.java'),source('gate/retry/RetrySignals.java')]
@@ -107,5 +108,5 @@ def verify_gate(source,run_folder,javac,java,qa,check):
             if p.is_file():check(z.read(p.relative_to(root/'java').as_posix())==p.read_bytes(),'Gate Java archive is current: '+p.name)
     with zipfile.ZipFile(root/'site/downloads/java-marathon-offline.zip') as z:
         for name in ['assets/gate-lab.js','downloads/block-1-independent-gate.pdf','downloads/block-1-assessor-guide.pdf','downloads/block-1-reasoning-bank.md']:check(z.read(name)==(root/'site'/name).read_bytes(),'Gate offline asset is current: '+name)
-    check(not (root/'.git').exists(),'Gate verification does not initialise the shared course repository.')
+    check((root/'.git').exists()==root_had_git,'Gate verification does not initialise the shared course repository.')
 

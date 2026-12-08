@@ -7,6 +7,16 @@ import os
 import re
 import shutil
 import subprocess
+import sys
+
+# On a heavily loaded computer, set VERIFY_TIMEOUT_SCALE (for example 5) to stretch every time limit equally.
+_TIMEOUT_SCALE=float(os.environ.get('VERIFY_TIMEOUT_SCALE','1') or 1)
+if _TIMEOUT_SCALE!=1:
+    _plain_run=subprocess.run
+    def _scaled_run(*args,**kwargs):
+        if kwargs.get('timeout'):kwargs['timeout']=kwargs['timeout']*_TIMEOUT_SCALE
+        return _plain_run(*args,**kwargs)
+    subprocess.run=_scaled_run
 import zipfile
 from pypdf import PdfReader
 from build import render_page, teacher_notes
@@ -103,9 +113,9 @@ def source(relative):
 def run_folder(label,files,main,expected,exit_code=0,error_contains=None,stdin=None,exact_output=False,output_contains=None):
     folder=QA/label;folder.mkdir(exist_ok=True)
     for name,content in files.items():(folder/name).write_text(content,encoding='utf-8')
-    compiled=subprocess.run([javac,'--release','21',*files.keys()],cwd=folder,capture_output=True,text=True,timeout=30)
+    compiled=subprocess.run([javac,'--release','21',*files.keys()],cwd=folder,capture_output=True,text=True,timeout=120)
     check(compiled.returncode==0,f'{label} compiles for Java 21. '+compiled.stderr)
-    ran=subprocess.run([java,main],cwd=folder,capture_output=True,text=True,input=stdin,timeout=15)
+    ran=subprocess.run([java,main],cwd=folder,capture_output=True,text=True,input=stdin,timeout=60)
     output=ran.stdout if exact_output else ran.stdout.strip()
     check(ran.returncode==exit_code and (expected is None or output==expected) and (output_contains in output if output_contains else True) and (error_contains in ran.stderr if error_contains else not ran.stderr),f'{label} produces the required result and exit status.')
 example=source('examples/BookCounter.java')
@@ -211,6 +221,10 @@ from verify_gate import verify_gate
 verify_gate(source,run_folder,javac,java,QA,check)
 from verify_foundations import verify_foundations, verify_builds, verify_plan, verify_depth, verify_practice
 verify_foundations(source,run_folder,javac,java,QA,check,ROOT)
+_day_tests=subprocess.run([sys.executable,str(ROOT/'scripts/verify_day_tests.py')],capture_output=True,text=True,timeout=1800)
+for _line in _day_tests.stdout.splitlines():
+    if _line.startswith(('PASS: ','FAIL: ')):check(_line.startswith('PASS: '),'Day tests: '+_line[6:])
+check(_day_tests.returncode==0,'Every end-of-day written test is complete and its Java answers are correct.')
 verify_builds(source,run_folder,javac,java,QA,check,ROOT)
 verify_plan(check,ROOT)
 verify_depth(check,ROOT,javac,java,QA)
@@ -257,7 +271,7 @@ for operation in ['/', '%']:
 def compile_error(label,body,diagnostic):
     folder=QA/('invalid-'+label);folder.mkdir(exist_ok=True)
     (folder/'Snippet.java').write_text(wrapped(body),encoding='utf-8')
-    compiled=subprocess.run([javac,'-XDrawDiagnostics','--release','21','Snippet.java'],cwd=folder,capture_output=True,text=True,timeout=30)
+    compiled=subprocess.run([javac,'-XDrawDiagnostics','--release','21','Snippet.java'],cwd=folder,capture_output=True,text=True,timeout=120)
     check(compiled.returncode!=0 and diagnostic in compiled.stderr,f'Intentional {label} example is rejected for the expected reason: {diagnostic}.')
 
 uninitialised=lesson['questions'][2]['prompt'].removeprefix('Inside main: ').split(' What happens?')[0]

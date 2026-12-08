@@ -1,6 +1,6 @@
 # Verification
 
-Passed 6903 Java/content/download checks across 189 standalone Java sources. Browser results are recorded separately.
+Passed 7147 Java/content/download checks across 189 standalone Java sources. Browser results are recorded separately.
 
 openjdk version "21.0.12.1" 2026-08-18 LTS
 OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
@@ -835,6 +835,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #setup/thinking-sequence
 - PASS: Navigation target exists: #setup/thinking-selection
 - PASS: Lesson anchor exists: #setup/thinking-selection
+- PASS: Navigation target exists: #plan/day-2
+- PASS: Lesson anchor exists: #plan/day-2
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-repetition
 - PASS: Lesson anchor exists: #setup/thinking-repetition
@@ -844,6 +846,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #runtime/runtime-tools
 - PASS: Navigation target exists: #runtime/runtime-install
 - PASS: Lesson anchor exists: #runtime/runtime-install
+- PASS: Navigation target exists: #plan/day-3
+- PASS: Lesson anchor exists: #plan/day-3
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #runtime/runtime-compile
 - PASS: Lesson anchor exists: #runtime/runtime-compile
@@ -853,6 +857,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #runtime/runtime-main
 - PASS: Navigation target exists: #runtime/runtime-main
 - PASS: Lesson anchor exists: #runtime/runtime-main
+- PASS: Navigation target exists: #plan/day-4
+- PASS: Lesson anchor exists: #plan/day-4
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #runtime/runtime-errors
 - PASS: Lesson anchor exists: #runtime/runtime-errors
@@ -862,6 +868,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #runtime/runtime-build
 - PASS: Navigation target exists: #git/git-setup
 - PASS: Lesson anchor exists: #git/git-setup
+- PASS: Navigation target exists: #plan/day-5
+- PASS: Lesson anchor exists: #plan/day-5
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #runtime/runtime-review
 - PASS: Lesson anchor exists: #runtime/runtime-review
@@ -873,6 +881,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #ide/ide-structure
 - PASS: Navigation target exists: #ide/ide-run
 - PASS: Lesson anchor exists: #ide/ide-run
+- PASS: Navigation target exists: #plan/day-6
+- PASS: Lesson anchor exists: #plan/day-6
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #runtime/runtime-why
 - PASS: Lesson anchor exists: #runtime/runtime-why
@@ -888,9 +898,13 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #runtime/runtime-main
 - PASS: Navigation target exists: #runtime/runtime-review
 - PASS: Lesson anchor exists: #runtime/runtime-review
+- PASS: Navigation target exists: #plan/day-7
+- PASS: Lesson anchor exists: #plan/day-7
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-repetition
 - PASS: Lesson anchor exists: #setup/thinking-repetition
+- PASS: Navigation target exists: #plan/day-8
+- PASS: Lesson anchor exists: #plan/day-8
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #ide/ide-errors
 - PASS: Lesson anchor exists: #ide/ide-errors
@@ -900,6 +914,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #ide/ide-shortcuts
 - PASS: Navigation target exists: #ide/ide-debug
 - PASS: Lesson anchor exists: #ide/ide-debug
+- PASS: Navigation target exists: #plan/day-9
+- PASS: Lesson anchor exists: #plan/day-9
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #ide/ide-build
 - PASS: Lesson anchor exists: #ide/ide-build
@@ -907,6 +923,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #ide/ide-review
 - PASS: Navigation target exists: #ide/ide-build
 - PASS: Lesson anchor exists: #ide/ide-build
+- PASS: Navigation target exists: #plan/day-10
+- PASS: Lesson anchor exists: #plan/day-10
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #lesson/why
 - PASS: Lesson anchor exists: #lesson/why
@@ -920,6 +938,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-11
+- PASS: Lesson anchor exists: #plan/day-11
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #lesson/increase
 - PASS: Lesson anchor exists: #lesson/increase
@@ -929,6 +949,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d003
 - PASS: Navigation target exists: #drills/d004
 - PASS: Lesson anchor exists: #drills/d004
+- PASS: Navigation target exists: #plan/day-12
+- PASS: Lesson anchor exists: #plan/day-12
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #lesson/first-build
 - PASS: Lesson anchor exists: #lesson/first-build
@@ -942,6 +964,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d005
 - PASS: Navigation target exists: #drills/d006
 - PASS: Lesson anchor exists: #drills/d006
+- PASS: Navigation target exists: #plan/day-13
+- PASS: Lesson anchor exists: #plan/day-13
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #ide/ide-errors
 - PASS: Lesson anchor exists: #ide/ide-errors
@@ -967,6 +991,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d009
 - PASS: Navigation target exists: #drills/d010
 - PASS: Lesson anchor exists: #drills/d010
+- PASS: Navigation target exists: #plan/day-14
+- PASS: Lesson anchor exists: #plan/day-14
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -982,6 +1008,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d164
 - PASS: Navigation target exists: #drills/d165
 - PASS: Lesson anchor exists: #drills/d165
+- PASS: Navigation target exists: #plan/day-15
+- PASS: Lesson anchor exists: #plan/day-15
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #lesson/guided
 - PASS: Lesson anchor exists: #lesson/guided
@@ -991,6 +1019,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d166
 - PASS: Navigation target exists: #drills/d167
 - PASS: Lesson anchor exists: #drills/d167
+- PASS: Navigation target exists: #plan/day-16
+- PASS: Lesson anchor exists: #plan/day-16
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #lesson/debug
 - PASS: Lesson anchor exists: #lesson/debug
@@ -1006,6 +1036,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d012
 - PASS: Navigation target exists: #drills/d013
 - PASS: Lesson anchor exists: #drills/d013
+- PASS: Navigation target exists: #plan/day-17
+- PASS: Lesson anchor exists: #plan/day-17
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #arithmetic/arithmetic-remainder
 - PASS: Lesson anchor exists: #arithmetic/arithmetic-remainder
@@ -1017,6 +1049,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d014
 - PASS: Navigation target exists: #drills/d015
 - PASS: Lesson anchor exists: #drills/d015
+- PASS: Navigation target exists: #plan/day-18
+- PASS: Lesson anchor exists: #plan/day-18
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #arithmetic/arithmetic-build
 - PASS: Lesson anchor exists: #arithmetic/arithmetic-build
@@ -1028,6 +1062,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d016
 - PASS: Navigation target exists: #drills/d017
 - PASS: Lesson anchor exists: #drills/d017
+- PASS: Navigation target exists: #plan/day-19
+- PASS: Lesson anchor exists: #plan/day-19
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #types/types-values
 - PASS: Lesson anchor exists: #types/types-values
@@ -1039,6 +1075,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d036
 - PASS: Navigation target exists: #drills/d037
 - PASS: Lesson anchor exists: #drills/d037
+- PASS: Navigation target exists: #plan/day-20
+- PASS: Lesson anchor exists: #plan/day-20
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #lesson/guided
 - PASS: Lesson anchor exists: #lesson/guided
@@ -1064,6 +1102,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d020
 - PASS: Navigation target exists: #drills/d021
 - PASS: Lesson anchor exists: #drills/d021
+- PASS: Navigation target exists: #plan/day-21
+- PASS: Lesson anchor exists: #plan/day-21
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -1079,6 +1119,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d024
 - PASS: Navigation target exists: #drills/d025
 - PASS: Lesson anchor exists: #drills/d025
+- PASS: Navigation target exists: #plan/day-22
+- PASS: Lesson anchor exists: #plan/day-22
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #types/types-division
 - PASS: Lesson anchor exists: #types/types-division
@@ -1092,6 +1134,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d038
 - PASS: Navigation target exists: #drills/d039
 - PASS: Lesson anchor exists: #drills/d039
+- PASS: Navigation target exists: #plan/day-23
+- PASS: Lesson anchor exists: #plan/day-23
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #types/types-run
 - PASS: Lesson anchor exists: #types/types-run
@@ -1103,6 +1147,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d040
 - PASS: Navigation target exists: #drills/d041
 - PASS: Lesson anchor exists: #drills/d041
+- PASS: Navigation target exists: #plan/day-24
+- PASS: Lesson anchor exists: #plan/day-24
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #types/types-review
 - PASS: Lesson anchor exists: #types/types-review
@@ -1114,6 +1160,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d042
 - PASS: Navigation target exists: #drills/d043
 - PASS: Lesson anchor exists: #drills/d043
+- PASS: Navigation target exists: #plan/day-25
+- PASS: Lesson anchor exists: #plan/day-25
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #input/input-lines
 - PASS: Lesson anchor exists: #input/input-lines
@@ -1125,6 +1173,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d026
 - PASS: Navigation target exists: #drills/d027
 - PASS: Lesson anchor exists: #drills/d027
+- PASS: Navigation target exists: #plan/day-26
+- PASS: Lesson anchor exists: #plan/day-26
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #input/input-run
 - PASS: Lesson anchor exists: #input/input-run
@@ -1134,6 +1184,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d028
 - PASS: Navigation target exists: #drills/d029
 - PASS: Lesson anchor exists: #drills/d029
+- PASS: Navigation target exists: #plan/day-27
+- PASS: Lesson anchor exists: #plan/day-27
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #types/types-division
 - PASS: Lesson anchor exists: #types/types-division
@@ -1161,6 +1213,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d030
 - PASS: Navigation target exists: #drills/d031
 - PASS: Lesson anchor exists: #drills/d031
+- PASS: Navigation target exists: #plan/day-28
+- PASS: Lesson anchor exists: #plan/day-28
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -1176,6 +1230,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d194
 - PASS: Navigation target exists: #drills/d195
 - PASS: Lesson anchor exists: #drills/d195
+- PASS: Navigation target exists: #plan/day-29
+- PASS: Lesson anchor exists: #plan/day-29
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #input/input-build
 - PASS: Lesson anchor exists: #input/input-build
@@ -1187,6 +1243,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d032
 - PASS: Navigation target exists: #drills/d033
 - PASS: Lesson anchor exists: #drills/d033
+- PASS: Navigation target exists: #plan/day-30
+- PASS: Lesson anchor exists: #plan/day-30
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #booleans/booleans-purpose
 - PASS: Lesson anchor exists: #booleans/booleans-purpose
@@ -1200,6 +1258,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d050
 - PASS: Navigation target exists: #drills/d051
 - PASS: Lesson anchor exists: #drills/d051
+- PASS: Navigation target exists: #plan/day-31
+- PASS: Lesson anchor exists: #plan/day-31
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #booleans/booleans-or-not
 - PASS: Lesson anchor exists: #booleans/booleans-or-not
@@ -1213,6 +1273,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d052
 - PASS: Navigation target exists: #drills/d053
 - PASS: Lesson anchor exists: #drills/d053
+- PASS: Navigation target exists: #plan/day-32
+- PASS: Lesson anchor exists: #plan/day-32
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #booleans/booleans-run
 - PASS: Lesson anchor exists: #booleans/booleans-run
@@ -1224,6 +1286,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d054
 - PASS: Navigation target exists: #drills/d055
 - PASS: Lesson anchor exists: #drills/d055
+- PASS: Navigation target exists: #plan/day-33
+- PASS: Lesson anchor exists: #plan/day-33
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #booleans/booleans-review
 - PASS: Lesson anchor exists: #booleans/booleans-review
@@ -1237,6 +1301,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d056
 - PASS: Navigation target exists: #drills/d057
 - PASS: Lesson anchor exists: #drills/d057
+- PASS: Navigation target exists: #plan/day-34
+- PASS: Lesson anchor exists: #plan/day-34
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #input/input-build
 - PASS: Lesson anchor exists: #input/input-build
@@ -1266,6 +1332,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d034
 - PASS: Navigation target exists: #drills/d035
 - PASS: Lesson anchor exists: #drills/d035
+- PASS: Navigation target exists: #plan/day-35
+- PASS: Lesson anchor exists: #plan/day-35
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -1281,6 +1349,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d065
 - PASS: Navigation target exists: #drills/d066
 - PASS: Lesson anchor exists: #drills/d066
+- PASS: Navigation target exists: #plan/day-36
+- PASS: Lesson anchor exists: #plan/day-36
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #decisions/decisions-values
 - PASS: Lesson anchor exists: #decisions/decisions-values
@@ -1294,6 +1364,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d067
 - PASS: Navigation target exists: #drills/d068
 - PASS: Lesson anchor exists: #drills/d068
+- PASS: Navigation target exists: #plan/day-37
+- PASS: Lesson anchor exists: #plan/day-37
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #decisions/decisions-debug
 - PASS: Lesson anchor exists: #decisions/decisions-debug
@@ -1303,6 +1375,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d069
 - PASS: Navigation target exists: #drills/d070
 - PASS: Lesson anchor exists: #drills/d070
+- PASS: Navigation target exists: #plan/day-38
+- PASS: Lesson anchor exists: #plan/day-38
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #decisions/decisions-build
 - PASS: Lesson anchor exists: #decisions/decisions-build
@@ -1314,6 +1388,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d071
 - PASS: Navigation target exists: #drills/d072
 - PASS: Lesson anchor exists: #drills/d072
+- PASS: Navigation target exists: #plan/day-39
+- PASS: Lesson anchor exists: #plan/day-39
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #boundaries/boundaries-purpose
 - PASS: Lesson anchor exists: #boundaries/boundaries-purpose
@@ -1329,6 +1405,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d168
 - PASS: Navigation target exists: #drills/d169
 - PASS: Lesson anchor exists: #drills/d169
+- PASS: Navigation target exists: #plan/day-40
+- PASS: Lesson anchor exists: #plan/day-40
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #boundaries/boundaries-regression
 - PASS: Lesson anchor exists: #boundaries/boundaries-regression
@@ -1340,6 +1418,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d170
 - PASS: Navigation target exists: #drills/d171
 - PASS: Lesson anchor exists: #drills/d171
+- PASS: Navigation target exists: #plan/day-41
+- PASS: Lesson anchor exists: #plan/day-41
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #decisions/decisions-values
 - PASS: Lesson anchor exists: #decisions/decisions-values
@@ -1367,6 +1447,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d172
 - PASS: Navigation target exists: #drills/d173
 - PASS: Lesson anchor exists: #drills/d173
+- PASS: Navigation target exists: #plan/day-42
+- PASS: Lesson anchor exists: #plan/day-42
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #builds/build-converter
 - PASS: Lesson anchor exists: #builds/build-converter
@@ -1384,6 +1466,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d218
 - PASS: Navigation target exists: #drills/d219
 - PASS: Lesson anchor exists: #drills/d219
+- PASS: Navigation target exists: #plan/day-43
+- PASS: Lesson anchor exists: #plan/day-43
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #boundaries/boundaries-build
 - PASS: Lesson anchor exists: #boundaries/boundaries-build
@@ -1395,6 +1479,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d174
 - PASS: Navigation target exists: #drills/d175
 - PASS: Lesson anchor exists: #drills/d175
+- PASS: Navigation target exists: #plan/day-44
+- PASS: Lesson anchor exists: #plan/day-44
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #boundaries/boundaries-review
 - PASS: Lesson anchor exists: #boundaries/boundaries-review
@@ -1410,6 +1496,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d176
 - PASS: Navigation target exists: #drills/d177
 - PASS: Lesson anchor exists: #drills/d177
+- PASS: Navigation target exists: #plan/day-45
+- PASS: Lesson anchor exists: #plan/day-45
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #checkpoint/checkpoint-debug
 - PASS: Lesson anchor exists: #checkpoint/checkpoint-debug
@@ -1421,6 +1509,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d178
 - PASS: Navigation target exists: #drills/d179
 - PASS: Lesson anchor exists: #drills/d179
+- PASS: Navigation target exists: #plan/day-46
+- PASS: Lesson anchor exists: #plan/day-46
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #checkpoint/checkpoint-change
 - PASS: Lesson anchor exists: #checkpoint/checkpoint-change
@@ -1436,6 +1526,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d073
 - PASS: Navigation target exists: #drills/d074
 - PASS: Lesson anchor exists: #drills/d074
+- PASS: Navigation target exists: #plan/day-47
+- PASS: Lesson anchor exists: #plan/day-47
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #loops/loops-trace
 - PASS: Lesson anchor exists: #loops/loops-trace
@@ -1449,6 +1541,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d075
 - PASS: Navigation target exists: #drills/d076
 - PASS: Lesson anchor exists: #drills/d076
+- PASS: Navigation target exists: #plan/day-48
+- PASS: Lesson anchor exists: #plan/day-48
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #boundaries/boundaries-build
 - PASS: Lesson anchor exists: #boundaries/boundaries-build
@@ -1478,6 +1572,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d180
 - PASS: Navigation target exists: #drills/d181
 - PASS: Lesson anchor exists: #drills/d181
+- PASS: Navigation target exists: #plan/day-49
+- PASS: Lesson anchor exists: #plan/day-49
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #builds/build-grades
 - PASS: Lesson anchor exists: #builds/build-grades
@@ -1495,6 +1591,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d082
 - PASS: Navigation target exists: #drills/d220
 - PASS: Lesson anchor exists: #drills/d220
+- PASS: Navigation target exists: #plan/day-50
+- PASS: Lesson anchor exists: #plan/day-50
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #loops/loops-input
 - PASS: Lesson anchor exists: #loops/loops-input
@@ -1504,6 +1602,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d221
 - PASS: Navigation target exists: #drills/d222
 - PASS: Lesson anchor exists: #drills/d222
+- PASS: Navigation target exists: #plan/day-51
+- PASS: Lesson anchor exists: #plan/day-51
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #loops/loops-build
 - PASS: Lesson anchor exists: #loops/loops-build
@@ -1515,6 +1615,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d223
 - PASS: Navigation target exists: #drills/d224
 - PASS: Lesson anchor exists: #drills/d224
+- PASS: Navigation target exists: #plan/day-52
+- PASS: Lesson anchor exists: #plan/day-52
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #loops/loops-review
 - PASS: Lesson anchor exists: #loops/loops-review
@@ -1528,6 +1630,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d083
 - PASS: Navigation target exists: #drills/d084
 - PASS: Lesson anchor exists: #drills/d084
+- PASS: Navigation target exists: #plan/day-53
+- PASS: Lesson anchor exists: #plan/day-53
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #for-loops/for-bounds
 - PASS: Lesson anchor exists: #for-loops/for-bounds
@@ -1543,6 +1647,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d085
 - PASS: Navigation target exists: #drills/d086
 - PASS: Lesson anchor exists: #drills/d086
+- PASS: Navigation target exists: #plan/day-54
+- PASS: Lesson anchor exists: #plan/day-54
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #for-loops/for-build
 - PASS: Lesson anchor exists: #for-loops/for-build
@@ -1554,6 +1660,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d087
 - PASS: Navigation target exists: #drills/d088
 - PASS: Lesson anchor exists: #drills/d088
+- PASS: Navigation target exists: #plan/day-55
+- PASS: Lesson anchor exists: #plan/day-55
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #loops/loops-input
 - PASS: Lesson anchor exists: #loops/loops-input
@@ -1583,6 +1691,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d182
 - PASS: Navigation target exists: #drills/d183
 - PASS: Lesson anchor exists: #drills/d183
+- PASS: Navigation target exists: #plan/day-56
+- PASS: Lesson anchor exists: #plan/day-56
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -1598,6 +1708,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d151
 - PASS: Navigation target exists: #drills/d152
 - PASS: Lesson anchor exists: #drills/d152
+- PASS: Navigation target exists: #plan/day-57
+- PASS: Lesson anchor exists: #plan/day-57
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #for-loops/for-review
 - PASS: Lesson anchor exists: #for-loops/for-review
@@ -1613,6 +1725,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d097
 - PASS: Navigation target exists: #drills/d098
 - PASS: Lesson anchor exists: #drills/d098
+- PASS: Navigation target exists: #plan/day-58
+- PASS: Lesson anchor exists: #plan/day-58
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #input-loops/until-retry
 - PASS: Lesson anchor exists: #input-loops/until-retry
@@ -1626,6 +1740,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d100
 - PASS: Navigation target exists: #drills/d101
 - PASS: Lesson anchor exists: #drills/d101
+- PASS: Navigation target exists: #plan/day-59
+- PASS: Lesson anchor exists: #plan/day-59
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #input-loops/until-build
 - PASS: Lesson anchor exists: #input-loops/until-build
@@ -1639,6 +1755,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d102
 - PASS: Navigation target exists: #drills/d103
 - PASS: Lesson anchor exists: #drills/d103
+- PASS: Navigation target exists: #plan/day-60
+- PASS: Lesson anchor exists: #plan/day-60
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #nested-loops/nested-purpose
 - PASS: Lesson anchor exists: #nested-loops/nested-purpose
@@ -1654,6 +1772,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d048
 - PASS: Navigation target exists: #drills/d049
 - PASS: Lesson anchor exists: #drills/d049
+- PASS: Navigation target exists: #plan/day-61
+- PASS: Lesson anchor exists: #plan/day-61
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #nested-loops/nested-continue
 - PASS: Lesson anchor exists: #nested-loops/nested-continue
@@ -1665,6 +1785,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d106
 - PASS: Navigation target exists: #drills/d107
 - PASS: Lesson anchor exists: #drills/d107
+- PASS: Navigation target exists: #plan/day-62
+- PASS: Lesson anchor exists: #plan/day-62
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #for-loops/for-review
 - PASS: Lesson anchor exists: #for-loops/for-review
@@ -1692,6 +1814,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d184
 - PASS: Navigation target exists: #drills/d185
 - PASS: Lesson anchor exists: #drills/d185
+- PASS: Navigation target exists: #plan/day-63
+- PASS: Lesson anchor exists: #plan/day-63
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #builds/build-guessing
 - PASS: Lesson anchor exists: #builds/build-guessing
@@ -1709,6 +1833,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d156
 - PASS: Navigation target exists: #drills/d157
 - PASS: Lesson anchor exists: #drills/d157
+- PASS: Navigation target exists: #plan/day-64
+- PASS: Lesson anchor exists: #plan/day-64
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #nested-loops/nested-build
 - PASS: Lesson anchor exists: #nested-loops/nested-build
@@ -1720,6 +1846,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d112
 - PASS: Navigation target exists: #drills/d113
 - PASS: Lesson anchor exists: #drills/d113
+- PASS: Navigation target exists: #plan/day-65
+- PASS: Lesson anchor exists: #plan/day-65
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #nested-loops/nested-review
 - PASS: Lesson anchor exists: #nested-loops/nested-review
@@ -1735,6 +1863,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d114
 - PASS: Navigation target exists: #drills/d115
 - PASS: Lesson anchor exists: #drills/d115
+- PASS: Navigation target exists: #plan/day-66
+- PASS: Lesson anchor exists: #plan/day-66
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #debugger/debug-actions
 - PASS: Lesson anchor exists: #debugger/debug-actions
@@ -1748,6 +1878,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d116
 - PASS: Navigation target exists: #drills/d160
 - PASS: Lesson anchor exists: #drills/d160
+- PASS: Navigation target exists: #plan/day-67
+- PASS: Lesson anchor exists: #plan/day-67
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #debugger/debug-build
 - PASS: Lesson anchor exists: #debugger/debug-build
@@ -1759,6 +1891,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d186
 - PASS: Navigation target exists: #drills/d187
 - PASS: Lesson anchor exists: #drills/d187
+- PASS: Navigation target exists: #plan/day-68
+- PASS: Lesson anchor exists: #plan/day-68
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #debugger/debug-review
 - PASS: Lesson anchor exists: #debugger/debug-review
@@ -1772,6 +1906,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d188
 - PASS: Navigation target exists: #drills/d189
 - PASS: Lesson anchor exists: #drills/d189
+- PASS: Navigation target exists: #plan/day-69
+- PASS: Lesson anchor exists: #plan/day-69
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #nested-loops/nested-build
 - PASS: Lesson anchor exists: #nested-loops/nested-build
@@ -1801,6 +1937,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d196
 - PASS: Navigation target exists: #drills/d197
 - PASS: Lesson anchor exists: #drills/d197
+- PASS: Navigation target exists: #plan/day-70
+- PASS: Lesson anchor exists: #plan/day-70
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #builds/build-table
 - PASS: Lesson anchor exists: #builds/build-table
@@ -1818,6 +1956,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d229
 - PASS: Navigation target exists: #drills/d230
 - PASS: Lesson anchor exists: #drills/d230
+- PASS: Navigation target exists: #plan/day-71
+- PASS: Lesson anchor exists: #plan/day-71
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #methods/methods-trace
 - PASS: Lesson anchor exists: #methods/methods-trace
@@ -1831,6 +1971,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d198
 - PASS: Navigation target exists: #drills/d199
 - PASS: Lesson anchor exists: #drills/d199
+- PASS: Navigation target exists: #plan/day-72
+- PASS: Lesson anchor exists: #plan/day-72
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #methods/methods-worked
 - PASS: Lesson anchor exists: #methods/methods-worked
@@ -1842,6 +1984,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d200
 - PASS: Navigation target exists: #drills/d201
 - PASS: Lesson anchor exists: #drills/d201
+- PASS: Navigation target exists: #plan/day-73
+- PASS: Lesson anchor exists: #plan/day-73
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #methods/methods-change
 - PASS: Lesson anchor exists: #methods/methods-change
@@ -1857,6 +2001,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d202
 - PASS: Navigation target exists: #drills/d203
 - PASS: Lesson anchor exists: #drills/d203
+- PASS: Navigation target exists: #plan/day-74
+- PASS: Lesson anchor exists: #plan/day-74
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #console-integration/console-helpers
 - PASS: Lesson anchor exists: #console-integration/console-helpers
@@ -1872,6 +2018,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d204
 - PASS: Navigation target exists: #drills/d205
 - PASS: Lesson anchor exists: #drills/d205
+- PASS: Navigation target exists: #plan/day-75
+- PASS: Lesson anchor exists: #plan/day-75
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #console-integration/console-build
 - PASS: Lesson anchor exists: #console-integration/console-build
@@ -1881,6 +2029,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d206
 - PASS: Navigation target exists: #drills/d207
 - PASS: Lesson anchor exists: #drills/d207
+- PASS: Navigation target exists: #plan/day-76
+- PASS: Lesson anchor exists: #plan/day-76
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #methods/methods-trace
 - PASS: Lesson anchor exists: #methods/methods-trace
@@ -1902,6 +2052,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d208
 - PASS: Navigation target exists: #drills/d209
 - PASS: Lesson anchor exists: #drills/d209
+- PASS: Navigation target exists: #plan/day-77
+- PASS: Lesson anchor exists: #plan/day-77
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -1917,6 +2069,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d235
 - PASS: Navigation target exists: #drills/d236
 - PASS: Lesson anchor exists: #drills/d236
+- PASS: Navigation target exists: #plan/day-78
+- PASS: Lesson anchor exists: #plan/day-78
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #console-integration/console-debug
 - PASS: Lesson anchor exists: #console-integration/console-debug
@@ -1930,6 +2084,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d225
 - PASS: Navigation target exists: #drills/d226
 - PASS: Lesson anchor exists: #drills/d226
+- PASS: Navigation target exists: #plan/day-79
+- PASS: Lesson anchor exists: #plan/day-79
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git/git-init
 - PASS: Lesson anchor exists: #git/git-init
@@ -1945,6 +2101,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d227
 - PASS: Navigation target exists: #drills/d237
 - PASS: Lesson anchor exists: #drills/d237
+- PASS: Navigation target exists: #plan/day-80
+- PASS: Lesson anchor exists: #plan/day-80
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git/git-model
 - PASS: Lesson anchor exists: #git/git-model
@@ -1956,6 +2114,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d238
 - PASS: Navigation target exists: #drills/d239
 - PASS: Lesson anchor exists: #drills/d239
+- PASS: Navigation target exists: #plan/day-81
+- PASS: Lesson anchor exists: #plan/day-81
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git/git-recovery
 - PASS: Lesson anchor exists: #git/git-recovery
@@ -1965,6 +2125,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d240
 - PASS: Navigation target exists: #drills/d241
 - PASS: Lesson anchor exists: #drills/d241
+- PASS: Navigation target exists: #plan/day-82
+- PASS: Lesson anchor exists: #plan/day-82
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #choices/choices-names
 - PASS: Lesson anchor exists: #choices/choices-names
@@ -1976,6 +2138,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d117
 - PASS: Navigation target exists: #drills/d118
 - PASS: Lesson anchor exists: #drills/d118
+- PASS: Navigation target exists: #plan/day-83
+- PASS: Lesson anchor exists: #plan/day-83
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #console-integration/console-debug
 - PASS: Lesson anchor exists: #console-integration/console-debug
@@ -2003,6 +2167,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d242
 - PASS: Navigation target exists: #drills/d243
 - PASS: Lesson anchor exists: #drills/d243
+- PASS: Navigation target exists: #plan/day-84
+- PASS: Lesson anchor exists: #plan/day-84
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -2018,6 +2184,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d124
 - PASS: Navigation target exists: #drills/d125
 - PASS: Lesson anchor exists: #drills/d125
+- PASS: Navigation target exists: #plan/day-85
+- PASS: Lesson anchor exists: #plan/day-85
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #choices/choices-ternary
 - PASS: Lesson anchor exists: #choices/choices-ternary
@@ -2029,6 +2197,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d126
 - PASS: Navigation target exists: #drills/d127
 - PASS: Lesson anchor exists: #drills/d127
+- PASS: Navigation target exists: #plan/day-86
+- PASS: Lesson anchor exists: #plan/day-86
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #choices/choices-values
 - PASS: Lesson anchor exists: #choices/choices-values
@@ -2040,6 +2210,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d128
 - PASS: Navigation target exists: #drills/d129
 - PASS: Lesson anchor exists: #drills/d129
+- PASS: Navigation target exists: #plan/day-87
+- PASS: Lesson anchor exists: #plan/day-87
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #choices/choices-build
 - PASS: Lesson anchor exists: #choices/choices-build
@@ -2051,6 +2223,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d261
 - PASS: Navigation target exists: #drills/d262
 - PASS: Lesson anchor exists: #drills/d262
+- PASS: Navigation target exists: #plan/day-88
+- PASS: Lesson anchor exists: #plan/day-88
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #primitive-output/primitive-types
 - PASS: Lesson anchor exists: #primitive-output/primitive-types
@@ -2062,6 +2236,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d132
 - PASS: Navigation target exists: #drills/d133
 - PASS: Lesson anchor exists: #drills/d133
+- PASS: Navigation target exists: #plan/day-89
+- PASS: Lesson anchor exists: #plan/day-89
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #primitive-output/primitive-precision
 - PASS: Lesson anchor exists: #primitive-output/primitive-precision
@@ -2075,6 +2251,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d134
 - PASS: Navigation target exists: #drills/d135
 - PASS: Lesson anchor exists: #drills/d135
+- PASS: Navigation target exists: #plan/day-90
+- PASS: Lesson anchor exists: #plan/day-90
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #choices/choices-ternary
 - PASS: Lesson anchor exists: #choices/choices-ternary
@@ -2102,6 +2280,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d244
 - PASS: Navigation target exists: #drills/d245
 - PASS: Lesson anchor exists: #drills/d245
+- PASS: Navigation target exists: #plan/day-91
+- PASS: Lesson anchor exists: #plan/day-91
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -2117,6 +2297,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d266
 - PASS: Navigation target exists: #drills/d267
 - PASS: Lesson anchor exists: #drills/d267
+- PASS: Navigation target exists: #plan/day-92
+- PASS: Lesson anchor exists: #plan/day-92
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #primitive-output/primitive-escapes
 - PASS: Lesson anchor exists: #primitive-output/primitive-escapes
@@ -2126,6 +2308,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d271
 - PASS: Navigation target exists: #drills/d272
 - PASS: Lesson anchor exists: #drills/d272
+- PASS: Navigation target exists: #plan/day-93
+- PASS: Lesson anchor exists: #plan/day-93
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #primitive-output/primitive-bits
 - PASS: Lesson anchor exists: #primitive-output/primitive-bits
@@ -2135,6 +2319,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d273
 - PASS: Navigation target exists: #drills/d274
 - PASS: Lesson anchor exists: #drills/d274
+- PASS: Navigation target exists: #plan/day-94
+- PASS: Lesson anchor exists: #plan/day-94
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #primitive-output/primitive-build
 - PASS: Lesson anchor exists: #primitive-output/primitive-build
@@ -2144,6 +2330,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d275
 - PASS: Navigation target exists: #drills/d276
 - PASS: Lesson anchor exists: #drills/d276
+- PASS: Navigation target exists: #plan/day-95
+- PASS: Lesson anchor exists: #plan/day-95
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #primitive-output/primitive-review
 - PASS: Lesson anchor exists: #primitive-output/primitive-review
@@ -2155,6 +2343,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d141
 - PASS: Navigation target exists: #drills/d142
 - PASS: Lesson anchor exists: #drills/d142
+- PASS: Navigation target exists: #plan/day-96
+- PASS: Lesson anchor exists: #plan/day-96
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #algorithm-practice/algorithm-compare
 - PASS: Lesson anchor exists: #algorithm-practice/algorithm-compare
@@ -2164,6 +2354,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d143
 - PASS: Navigation target exists: #drills/d144
 - PASS: Lesson anchor exists: #drills/d144
+- PASS: Navigation target exists: #plan/day-97
+- PASS: Lesson anchor exists: #plan/day-97
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #primitive-output/primitive-escapes
 - PASS: Lesson anchor exists: #primitive-output/primitive-escapes
@@ -2191,6 +2383,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d246
 - PASS: Navigation target exists: #drills/d247
 - PASS: Lesson anchor exists: #drills/d247
+- PASS: Navigation target exists: #plan/day-98
+- PASS: Lesson anchor exists: #plan/day-98
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -2206,6 +2400,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d278
 - PASS: Navigation target exists: #drills/d279
 - PASS: Lesson anchor exists: #drills/d279
+- PASS: Navigation target exists: #plan/day-99
+- PASS: Lesson anchor exists: #plan/day-99
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #algorithm-practice/algorithm-digits
 - PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
@@ -2217,6 +2413,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d280
 - PASS: Navigation target exists: #drills/d281
 - PASS: Lesson anchor exists: #drills/d281
+- PASS: Navigation target exists: #plan/day-100
+- PASS: Lesson anchor exists: #plan/day-100
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #algorithm-practice/algorithm-prime
 - PASS: Lesson anchor exists: #algorithm-practice/algorithm-prime
@@ -2226,6 +2424,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d282
 - PASS: Navigation target exists: #drills/d283
 - PASS: Lesson anchor exists: #drills/d283
+- PASS: Navigation target exists: #plan/day-101
+- PASS: Lesson anchor exists: #plan/day-101
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #algorithm-practice/algorithm-pattern
 - PASS: Lesson anchor exists: #algorithm-practice/algorithm-pattern
@@ -2235,6 +2435,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d284
 - PASS: Navigation target exists: #drills/d285
 - PASS: Lesson anchor exists: #drills/d285
+- PASS: Navigation target exists: #plan/day-102
+- PASS: Lesson anchor exists: #plan/day-102
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #algorithm-practice/algorithm-sequential
 - PASS: Lesson anchor exists: #algorithm-practice/algorithm-sequential
@@ -2244,6 +2446,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d286
 - PASS: Navigation target exists: #drills/d287
 - PASS: Lesson anchor exists: #drills/d287
+- PASS: Navigation target exists: #plan/day-103
+- PASS: Lesson anchor exists: #plan/day-103
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #algorithm-practice/algorithm-build
 - PASS: Lesson anchor exists: #algorithm-practice/algorithm-build
@@ -2255,6 +2459,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d288
 - PASS: Navigation target exists: #drills/d289
 - PASS: Lesson anchor exists: #drills/d289
+- PASS: Navigation target exists: #plan/day-104
+- PASS: Lesson anchor exists: #plan/day-104
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #algorithm-practice/algorithm-digits
 - PASS: Lesson anchor exists: #algorithm-practice/algorithm-digits
@@ -2282,6 +2488,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d248
 - PASS: Navigation target exists: #drills/d249
 - PASS: Lesson anchor exists: #drills/d249
+- PASS: Navigation target exists: #plan/day-105
+- PASS: Lesson anchor exists: #plan/day-105
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -2297,6 +2505,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d257
 - PASS: Navigation target exists: #drills/d258
 - PASS: Lesson anchor exists: #drills/d258
+- PASS: Navigation target exists: #plan/day-106
+- PASS: Lesson anchor exists: #plan/day-106
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git-sharing/sharing-purpose
 - PASS: Lesson anchor exists: #git-sharing/sharing-purpose
@@ -2312,6 +2522,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d259
 - PASS: Navigation target exists: #drills/d260
 - PASS: Lesson anchor exists: #drills/d260
+- PASS: Navigation target exists: #plan/day-107
+- PASS: Lesson anchor exists: #plan/day-107
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git-sharing/sharing-clone
 - PASS: Lesson anchor exists: #git-sharing/sharing-clone
@@ -2325,6 +2537,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d268
 - PASS: Navigation target exists: #drills/d269
 - PASS: Lesson anchor exists: #drills/d269
+- PASS: Navigation target exists: #plan/day-108
+- PASS: Lesson anchor exists: #plan/day-108
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git-sharing/sharing-recover
 - PASS: Lesson anchor exists: #git-sharing/sharing-recover
@@ -2334,6 +2548,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d270
 - PASS: Navigation target exists: #drills/d001
 - PASS: Lesson anchor exists: #drills/d001
+- PASS: Navigation target exists: #plan/day-109
+- PASS: Lesson anchor exists: #plan/day-109
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git-sharing/sharing-build
 - PASS: Lesson anchor exists: #git-sharing/sharing-build
@@ -2345,6 +2561,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-110
+- PASS: Lesson anchor exists: #plan/day-110
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-prepare
 - PASS: Lesson anchor exists: #block1-gate/gate-prepare
@@ -2360,6 +2578,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-111
+- PASS: Lesson anchor exists: #plan/day-111
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #git-sharing/sharing-purpose
 - PASS: Lesson anchor exists: #git-sharing/sharing-purpose
@@ -2379,6 +2599,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-112
+- PASS: Lesson anchor exists: #plan/day-112
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -2394,6 +2616,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d005
 - PASS: Navigation target exists: #drills/d006
 - PASS: Lesson anchor exists: #drills/d006
+- PASS: Navigation target exists: #plan/day-113
+- PASS: Lesson anchor exists: #plan/day-113
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-write
 - PASS: Lesson anchor exists: #block1-gate/gate-write
@@ -2407,6 +2631,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-114
+- PASS: Lesson anchor exists: #plan/day-114
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-signals
 - PASS: Lesson anchor exists: #block1-gate/gate-signals
@@ -2416,6 +2642,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-115
+- PASS: Lesson anchor exists: #plan/day-115
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-compare
 - PASS: Lesson anchor exists: #block1-gate/gate-compare
@@ -2425,6 +2653,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-116
+- PASS: Lesson anchor exists: #plan/day-116
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-retry-write
 - PASS: Lesson anchor exists: #block1-gate/gate-retry-write
@@ -2436,6 +2666,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-117
+- PASS: Lesson anchor exists: #plan/day-117
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-bank
 - PASS: Lesson anchor exists: #block1-gate/gate-bank
@@ -2447,6 +2679,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-118
+- PASS: Lesson anchor exists: #plan/day-118
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-write
 - PASS: Lesson anchor exists: #block1-gate/gate-write
@@ -2466,6 +2700,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d001
 - PASS: Navigation target exists: #drills/d002
 - PASS: Lesson anchor exists: #drills/d002
+- PASS: Navigation target exists: #plan/day-119
+- PASS: Lesson anchor exists: #plan/day-119
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #setup/thinking-sequence
 - PASS: Lesson anchor exists: #setup/thinking-sequence
@@ -2481,6 +2717,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d005
 - PASS: Navigation target exists: #drills/d006
 - PASS: Lesson anchor exists: #drills/d006
+- PASS: Navigation target exists: #plan/day-120
+- PASS: Lesson anchor exists: #plan/day-120
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #block1-gate/gate-review
 - PASS: Lesson anchor exists: #block1-gate/gate-review
@@ -2504,6 +2742,7 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #drills/d007
 - PASS: Navigation target exists: #drills/d008
 - PASS: Lesson anchor exists: #drills/d008
+- PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #plan
 - PASS: Navigation target exists: #drills/drills-u03
@@ -6146,6 +6385,11 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: No drill before Unit 14 joins text with +, which Unit 14 first explains.
 - PASS: No drill before Unit 20 uses char literals, which Unit 20 first teaches.
 - PASS: No two drills show the same code.
+- PASS: Day tests: Every plan day has a written test of at least three questions (missing: []).
+- PASS: Day tests: Tests exist only for days in the plan.
+- PASS: Day tests: Every question has a prompt, a marking mode and plain accepted answers ([]).
+- PASS: Day tests: All 195 "what does it print" answers match real Java 21 output. 
+- PASS: Every end-of-day written test is complete and its Java answers are correct.
 - PASS: build-UnitConverter-reference compiles for Java 21. 
 - PASS: build-UnitConverter-reference produces the required result and exit status.
 - PASS: build-UnitConverter-starter compiles for Java 21. 
@@ -6190,7 +6434,7 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: No plan day gives a drill before its unit has started.
 - PASS: Course navigation has a player for all 120 days: a briefing, one stage per task or drill, and a finish check.
 - PASS: Every day shows its tasks and drills in the planned order.
-- PASS: Every day ends with its own self-check before the next day unlocks.
+- PASS: Every day ends with its own written test before the next day unlocks.
 - PASS: The saved plan matches a fresh run of the plan generator.
 - PASS: Every Block 1 unit has a Go deeper section.
 - PASS: runtime: Under the hood has at least two paragraphs.
@@ -6950,14 +7194,14 @@ Now explain your code and try the remix. Output alone does not prove understandi
 - PASS: Published debugging PDF matches its output file.
 - PASS: Published checkpoint PDF matches its output file.
 
-PDF pages: variables 16, arithmetic 11, types 15, input 19, comparisons 20, decisions 20, debugging 20, checkpoint 17, while 20, for 20, input loops 22, nested loops 20, debugger 19, methods 19, console 21. Browser and visual checks are recorded separately in tmp/qa/browser-results.json and TESTING.md.
+PDF pages: variables 24, arithmetic 18, types 24, input 27, comparisons 30, decisions 30, debugging 30, checkpoint 20, while 30, for 30, input loops 32, nested loops 30, debugger 29, methods 29, console 30. Browser and visual checks are recorded separately in tmp/qa/browser-results.json and TESTING.md.
 
-Unit 18 Git PDF pages: 16. Unit 19 updates and choices PDF pages: 18.
+Unit 18 Git PDF pages: 26. Unit 19 updates and choices PDF pages: 28.
 
-Unit 20 primitive/output PDF pages: 22.
+Unit 20 primitive/output PDF pages: 34.
 
-Unit 21 algorithm PDF pages: 29.
+Unit 21 algorithm PDF pages: 43.
 
-Unit 22 remote sharing PDF pages: 16.
+Unit 22 remote sharing PDF pages: 28.
 
-Unit 23 learner gate PDF pages: 19; assessor guide pages: 33.
+Unit 23 learner gate PDF pages: 20; assessor guide pages: 33.

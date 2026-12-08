@@ -10,11 +10,13 @@ from pypdf import PdfReader
 
 def verify_sharing(source, run_folder, javac, java, qa, check):
     root=Path(__file__).resolve().parents[1]
+    root_had_git=(root/'.git').exists()  # the course folder may itself be a repository (it is pushed to GitHub)
     baseline=source('remote-sharing/ShareWelcome.java')
     run_folder('sharing-baseline',{'ShareWelcome.java':baseline},'ShareWelcome','Ready to share')
     git=shutil.which('git');assert git
     env={**os.environ,'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull,'GIT_TERMINAL_PROMPT':'0','GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'commit.gpgsign','GIT_CONFIG_VALUE_0':'false'}
     lab=Path(tempfile.mkdtemp(prefix='remote-sharing-',dir=qa))
+    env['GIT_CEILING_DIRECTORIES']=str(lab)  # the course folder is itself a repository; practice must not see it
     author=lab/'author';author.mkdir();remote=lab/'remote.git';receiver=lab/'receiver'
     for f in (root/'java/remote-sharing').iterdir():shutil.copyfile(f,author/f.name)
     def cmd(where,*args,ok=True):
@@ -143,7 +145,7 @@ def verify_sharing(source, run_folder, javac, java, qa, check):
         for name in files:check(z.read('remote-sharing/'+name)==(root/'java/remote-sharing'/name).read_bytes(),'Sharing Java pack contains current '+name+'.')
     with zipfile.ZipFile(root/'site/downloads/java-marathon-offline.zip') as z:
         for name in ['assets/remote-lab.js','downloads/'+data['pdf']]:check(z.read(name)==(root/'site'/name).read_bytes(),'Offline sharing asset is current: '+name+'.')
-    check(not (root/'.git').exists(),'Remote verification leaves the shared course outside a Git repository.')
+    check((root/'.git').exists()==root_had_git,'Remote verification leaves the shared course outside a Git repository.')
 
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1];qa=root/'tmp/qa';qa.mkdir(exist_ok=True)

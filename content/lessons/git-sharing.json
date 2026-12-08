@@ -50,7 +50,7 @@
       "goal": "Separate local history from shared history.",
       "paragraphs": [
         "Unit 18 saved selected snapshots locally. A remote is another repository reached by a path or URL. GitHub hosts repositories and account access; Git makes the commits. A remote name such as origin is a local nickname for that destination.",
-        "The working file, staging area, local main, locally cached origin/main and actual server main are different things. A push sends commits, not unsaved edits or uncommitted files. Fetch updates your knowledge of the remote; it does not replace your working source.",
+        "Keep five places apart in your head: your working file, the staging area, your local main branch, origin/main (your computer's last-known copy of the server's main) and the real main on the server. A push sends commits only; unsaved edits and uncommitted files stay behind. Fetch updates what your computer knows about the server; it does not change your working files.",
         "You can read this course without any account. Practise first on your own computer, then do the real thing with your own GitHub account (or another Git host your teacher approves). Practising locally is useful, but it cannot show that your account, sign-in and online sharing actually work."
       ],
       "takeaway": "Know which repository and which version an action affects.",
@@ -95,6 +95,16 @@
           "Correct. Test, stage and commit first.",
           "A status report does not create a commit."
         ]
+      },
+      "keyIdea": "Your commits live on your computer. A remote is another copy of the repository somewhere else. origin is just the nickname for it.",
+      "mistake": "Thinking a commit is automatically on GitHub. Nothing leaves your computer until you push.",
+      "yourTurn": {
+        "tasks": [
+          "You commit 3 times and do not push. How many of those commits are on GitHub?"
+        ],
+        "answer": [
+          "**None.** Commits stay on your computer until you push."
+        ]
       }
     },
     {
@@ -113,7 +123,17 @@
       "practiceDownload": true,
       "after": [
         "Replace identity placeholders before running. The first root check is an expected failure; later failures require attention. git ls-files must list exactly these four authored files. Compiled ShareWelcome.class is ignored. Do not run git init in the shared course folder."
-      ]
+      ],
+      "keyIdea": "Only share a version you have tested and committed locally. Check the folder and what is staged first.",
+      "mistake": "Pushing untested work or files that should be ignored, such as .class files.",
+      "yourTurn": {
+        "tasks": [
+          "List three checks before your first push."
+        ],
+        "answer": [
+          "1. The program **compiles and runs**. 2. `git status` is **clean** (everything committed). 3. No .class files or secrets are **tracked**."
+        ]
+      }
     },
     {
       "id": "sharing-rehearse",
@@ -121,9 +141,9 @@
       "title": "Make a real remote without networking",
       "goal": "Use a bare repository and inspect the first push.",
       "paragraphs": [
-        "This local path route runs real Git on your computer. Starting in author with its baseline commit, move to the RepoSharingLab parent and create a NEW bare remote.git. Bare means history storage without a normal editable working tree; do not compile or edit inside it. The explicit main initial branch also makes future clones select main.",
-        "Return to author. Add origin once, inspect its path, then push main with -u. The upstream pairs local main with origin/main for later status/pull use. origin is conventional, not magic. The path ../remote.git here is relative to author; quotes handle spaces. Later clones have their own origin configuration.",
-        "Inspect git ls-remote to read the actual remote branch ID and compare it with local HEAD. Hashes vary between runs; equality and the saved source matter. No server login occurs on this route. Keep its record distinct from hosted evidence."
+        "This practice route runs real Git, but the \"server\" is just another folder on your computer. Start in author, with its first commit made. Go up to the RepoSharingLab folder and create a NEW bare repository called remote.git. A bare repository stores only history; it has no normal files to edit, so never compile or edit inside it. Setting its first branch to main means later clones will also start on main.",
+        "Go back to author. Add origin once, check the path it points to, then push main with -u. The -u links your local main to origin/main, so later status and pull commands know which server branch to compare with. origin is just the usual name, not a special word. The path ../remote.git means \"go up one folder, then into remote.git\"; the quotes protect folder names with spaces. A clone made later sets up its own origin.",
+        "Run git ls-remote to see the commit ID the remote main really points to, and compare it with your local HEAD. The IDs are different on every computer; what matters is that the two match and the source is right. This route needs no sign-in. Keep its notes separate from your notes for GitHub."
       ],
       "takeaway": "A real local-path push is rehearsal for a hosted push.",
       "commands": "cd ..\ngit init --bare -b main remote.git\ncd author\ngit remote add origin \"../remote.git\"\ngit remote -v\ngit push -u origin main\ngit branch -vv\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/main",
@@ -140,6 +160,16 @@
           "Correct. It has Git history but no normal working tree.",
           "Local Git cannot create an online account."
         ]
+      },
+      "keyIdea": "A \"bare\" repository on your own computer works just like a server. Practising with it is safe and needs no internet.",
+      "mistake": "Editing files inside the bare remote folder. It only stores history; work in your normal folder.",
+      "yourTurn": {
+        "tasks": [
+          "Why practise with a bare repository on your own computer first?"
+        ],
+        "answer": [
+          "It behaves like a real server but needs no internet or account, so mistakes are harmless and you can inspect everything."
+        ]
       }
     },
     {
@@ -150,8 +180,8 @@
       "paragraphs": [
         "For the hosted route use a NEW separate author folder and repeat the tested baseline from step 2. Sign in to your own GitHub account; create and verify an account if needed using the site prompts. Check the owner, name java-sharing-practice and visibility. Private is suitable; ensure the teacher can view it through approved access or your observed screen.",
         "Create an EMPTY repository: leave README, .gitignore and licence initialisation unchecked because the local baseline already contains files and history. Copy the HTTPS clone URL from that repository page. Replace YOUR_ACCOUNT in the command before using it. Verify git remote -v matches the intended owner/repository before push.",
-        "Git for Windows normally supplies Git Credential Manager. Follow its trusted browser login/authorisation when Git asks. A GitHub account password is not a Git HTTPS password. If the manager is absent, use the current GitHub credential guide and teacher support. Never paste credentials into source, records, URLs or command screenshots. Local commit identity and permission to write remotely are separate.",
-        "After the push, inspect main and ShareWelcome.java on the repository page. Compare its full commit ID with local HEAD and ls-remote. A successful command alone is weaker evidence than the expected files, branch and commit on the intended host. Account setup and internet delays are recorded separately from active practice."
+        "Git for Windows normally includes Git Credential Manager, which handles signing in. When Git asks, a browser window opens for you to sign in to GitHub and approve access. Your GitHub password does not work as a Git password. If the manager is missing, follow GitHub's current guide (linked below) and ask your teacher. Never paste passwords or tokens into source files, notes, URLs or screenshots. The name and email on your commits are separate from permission to push.",
+        "After the push, open the repository page and look at main and ShareWelcome.java. Compare the full commit ID shown there with your local HEAD and with ls-remote. A command that says it succeeded is good; seeing the right files, branch and commit on GitHub is better proof. Time spent creating an account or waiting for the internet does not count as practice time."
       ],
       "takeaway": "Inspect the destination and the shared commit, not just a success message.",
       "commands": "git remote add origin \"https://github.com/YOUR_ACCOUNT/java-sharing-practice.git\"\ngit remote -v\ngit push -u origin main\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/main",
@@ -170,6 +200,16 @@
           "Correct. The nickname alone does not identify a safe destination.",
           "Keep credentials out of tracked files and evidence.",
           "origin can point anywhere; inspect its URL."
+        ]
+      },
+      "keyIdea": "Before pushing, check three things on the website: it is your account, the repository name is right, and the visibility (public or private) is what you want.",
+      "mistake": "Pasting a password or token into your code or notes. Let Git's sign-in window handle it.",
+      "yourTurn": {
+        "tasks": [
+          "Name three things to check on the GitHub page before pushing."
+        ],
+        "answer": [
+          "The **owner** (your account), the **repository name**, and the **visibility** (public or private)."
         ]
       }
     },
@@ -198,6 +238,16 @@
           "Correct. Rebuild and compare actual output.",
           "Keep generated class files ignored."
         ]
+      },
+      "keyIdea": "Cloning into a fresh folder and running the program there proves your shared version really works for someone else.",
+      "mistake": "Testing only in your original folder, where untracked or ignored files can hide a missing file.",
+      "yourTurn": {
+        "tasks": [
+          "You clone your repository into a new folder. What do you run there to prove it works?"
+        ],
+        "answer": [
+          "`javac` on the source file, then `java` on the class. If it runs and prints the expected output, the shared version is complete."
+        ]
       }
     },
     {
@@ -214,7 +264,17 @@
       "commands": "javac ShareWelcome.java\njava ShareWelcome\ngit --no-pager diff\ngit add ShareWelcome.java RemoteSharingRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Explain commit sharing in output\"\ngit push origin main\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/main",
       "after": [
         "Expected output, in order: Ready to share / Shared changes are commits. Recompile successfully after every source edit; an older .class can otherwise mislead you."
-      ]
+      ],
+      "keyIdea": "Share one tested change at a time: edit, test, commit, push.",
+      "mistake": "Pushing several unrelated changes in one commit. It becomes hard to explain or undo one of them.",
+      "yourTurn": {
+        "tasks": [
+          "Put in order: push, commit, edit, compile and run, add."
+        ],
+        "answer": [
+          "**Edit**, **compile and run**, **add**, **commit**, **push**."
+        ]
+      }
     },
     {
       "id": "sharing-receive",
@@ -222,9 +282,9 @@
       "title": "Inspect the update before integrating it",
       "goal": "Separate cached history from working source.",
       "paragraphs": [
-        "In receiver first inspect status. A clean working tree means no pending tracked edits; it does not prove you know the newest server state. origin/main is cached knowledge from a previous fetch, pull or clone. Read ls-remote for the server ID, then fetch origin.",
-        "After fetch, origin/main points to the downloaded commit while local main and the working source remain at the baseline. The two-dot log main..origin/main lists commits reachable from origin/main but not main. The reverse order shows local-only commits. The diff shows what a change from main to origin/main would contain.",
-        "On a clean receiver with no local-only commits, pull --ff-only origin main advances main along the same history. It also fetches again; that second fetch is fine. Recompile and run both lines, then compare HEAD with the actual remote main. If the fast-forward is refused, preserve work and diagnose rather than forcing an update."
+        "In receiver, start with status. A clean status means you have no unsaved tracked changes; it does not mean you have the latest commits from the server. origin/main only remembers what the server had at your last fetch, pull or clone. Run ls-remote to see what the server has now, then fetch origin.",
+        "After fetch, origin/main points to the new commit, but your local main and your files are still at the old version. git log main..origin/main lists the commits that origin/main has and main does not: what you are about to receive. Swapping the order (origin/main..main) lists commits that only you have. The diff shows the changes that pulling would bring in.",
+        "If receiver is clean and has no commits of its own, pull --ff-only origin main moves main forward to the new commit. (ff means fast-forward: simply moving forward along the same history.) It fetches again first; that is fine. Recompile, run, check both lines, and compare HEAD with the remote main. If Git refuses the fast-forward, keep your work and find out why; never force it."
       ],
       "takeaway": "Fetch changes knowledge; a permitted pull changes the checked-out version.",
       "commands": "git status --short --branch\ngit rev-parse HEAD\ngit rev-parse origin/main\ngit ls-remote origin refs/heads/main\ngit fetch origin\ngit --no-pager log --oneline main..origin/main\ngit --no-pager log --oneline origin/main..main\ngit --no-pager diff main..origin/main\ngit pull --ff-only origin main\njavac ShareWelcome.java\njava ShareWelcome\ngit rev-parse HEAD",
@@ -241,6 +301,16 @@
           "origin/main advances; working main does not.",
           "Fetch preserves the working source."
         ]
+      },
+      "keyIdea": "git fetch downloads news about changes without changing your files. git pull actually updates your files.",
+      "mistake": "Assuming origin/main is up to date. It only shows what you knew at your last fetch.",
+      "yourTurn": {
+        "tasks": [
+          "What is the difference between `git fetch` and `git pull`?"
+        ],
+        "answer": [
+          "**fetch** downloads news of new commits but leaves your files alone. **pull** fetches and then updates your files."
+        ]
       }
     },
     {
@@ -250,8 +320,8 @@
       "goal": "Model push, fetch and a fast-forward independently.",
       "paragraphs": [
         "The model begins with baseline A in author, server and receiver. An author commit B advances author only. Push advances the server and author knowledge; receiver main and its cached origin/main still say A. Receiver fetch learns B without changing receiver main. Receiver pull advances its main to B.",
-        "Reset, let receiver make its own commit R from A, then let author make B and push. Receiver fetch reveals two children of A. ff-only pull must refuse this divergence; a receiver push must also refuse replacing B with R. Both versions remain for inspection.",
-        "The model assumes one branch, clean committed work and a reachable remote. It omits files/staging, authentication, merge content, races and outages. It executes no Git and creates no repository. Compare predictions with the real rehearsal; equal letters represent the same commit, not equal output text."
+        "Reset. This time let receiver make its own commit R on top of A, then let author make B and push. When receiver fetches, it sees that A now has two different next commits: B on the server and R locally. This is called divergence. pull --ff-only must refuse, and a push from receiver must also refuse, because it would throw away B. Both commits are kept so you can inspect them.",
+        "The model keeps things simple: one branch, all work committed, and the server always reachable. It leaves out files, staging, sign-in, merge details and network problems. It does not run Git or create any repository. Compare its answers with your real practice; the same letter means the same commit."
       ],
       "takeaway": "Remote-tracking references can be stale, and divergence needs inspection.",
       "lab": "remote-trace",
@@ -269,6 +339,16 @@
           "Correct. Cached knowledge changes; working main remains A.",
           "Fetch reads the server; it does not rewind it."
         ]
+      },
+      "keyIdea": "Each copy has its own idea of where main is. Track three things: the author's main, the server's main and the receiver's main.",
+      "mistake": "Thinking a push updates other people's computers. They only see it after they fetch or pull.",
+      "yourTurn": {
+        "tasks": [
+          "Author commits B and pushes. Receiver has not fetched. What do the server main, receiver main and receiver origin/main show?"
+        ],
+        "answer": [
+          "Server main: **B**. Receiver main: **A**. Receiver origin/main: **A** (it only updates when the receiver fetches)."
+        ]
       }
     },
     {
@@ -279,8 +359,8 @@
       "paragraphs": [
         "Wrong or missing origin: inspect git remote -v and the repository page. Use remote add only when absent; use remote set-url when the named destination exists but is wrong. Recheck ls-remote before push. Authentication or repository-not-found errors require checking owner/path, account access and the credential manager; repeating commit does not grant permission.",
         "No main ref to push can mean no first commit or a differently named branch. Inspect log and branch --show-current; finish the tested baseline on the intended branch. A nonempty new hosted repository may already have a README commit unrelated to your local root. Do not force over it: use a truly empty new repository, or clone the existing repository into a fresh folder and copy only approved authored files into its history.",
-        "Non-fast-forward push: someone else (including your second clone) advanced server main. Fetch and inspect both directional logs. If your clean local branch has no local-only commits, pull --ff-only and test before retrying. If both logs contain commits, histories diverged and ff-only must refuse. Clean status alone does not solve this.",
-        "Pending working/staged changes: inspect both diffs, preserve a folder backup including .git, and finish a tested meaningful local commit when appropriate before integration. Do not discard them to make an error disappear. No force-push, hard reset or history deletion is needed for this practice."
+        "Push refused as non-fast-forward: someone else (perhaps your own second copy) pushed to main first. Fetch, then run both logs (main..origin/main and origin/main..main). If only the server has new commits, pull --ff-only, test, and push again. If both sides have new commits, the histories have split, and --ff-only will refuse; see step 10. A clean status does not fix this.",
+        "Uncommitted changes in the way: look at both diffs, back up the whole folder including .git, and if the changes are tested and meaningful, commit them before pulling. Never throw changes away just to make an error go away. This practice never needs force-push, hard reset or deleting history."
       ],
       "takeaway": "Read the error, root, refs and diffs before choosing a recovery.",
       "commands": "git status --short --branch\ngit remote -v\ngit branch --show-current\ngit --no-pager log --oneline -5\ngit fetch origin\ngit --no-pager log --oneline --graph --all -10\ngit --no-pager log --oneline main..origin/main\ngit --no-pager log --oneline origin/main..main",
@@ -296,6 +376,16 @@
           "Force could overwrite the other branch.",
           "Correct. Divergence requires integration with both histories retained.",
           "ff-only refuses diverged branches."
+        ]
+      },
+      "keyIdea": "When a push fails, read the message first. It usually says exactly what is wrong: the address, the sign-in, or that the remote has changes you do not have.",
+      "mistake": "Using push --force to \"make it work\". It can delete other people's work on the server.",
+      "yourTurn": {
+        "tasks": [
+          "A push is rejected because the remote has commits you do not have. What should you do, and what should you not do?"
+        ],
+        "answer": [
+          "Fetch, look at the new commits, integrate them (for example with pull), test, then push. Do **not** use `push --force`: it can delete the other commits."
         ]
       }
     },
@@ -328,6 +418,16 @@
           "Correct. Inspect and integrate with support or stop.",
           "ff-only does not erase either history."
         ]
+      },
+      "keyIdea": "When two copies both changed, Git combines them. If the same lines changed, it asks you to choose: that is a conflict, not a disaster.",
+      "mistake": "Deleting one side of a conflict without reading it. Keep the changes you meant to keep, then test before committing.",
+      "yourTurn": {
+        "tasks": [
+          "A conflict shows `<<<<<<<`, `=======` and `>>>>>>>` around two versions of a line. What do you do?"
+        ],
+        "answer": [
+          "Decide which text to keep (or combine both), delete the three marker lines, save, compile and test, then add and commit."
+        ]
       }
     },
     {
@@ -348,7 +448,17 @@
         "Configure receiver identity, commit the README evidence and push; bring it back into a clean author. Compare real hashes and tests."
       ],
       "referenceCommands": "git status --short --branch\ngit remote -v\ngit rev-parse HEAD\ngit push -u origin main\n# In a NEW receiver cloned from the verified URL:\njavac ShareWelcome.java\njava ShareWelcome\n# After the tested author change has been committed/pushed:\ngit fetch origin\ngit --no-pager diff main..origin/main\ngit pull --ff-only origin main\njavac ShareWelcome.java\njava ShareWelcome\n# After editing README and configuring receiver identity:\ngit add README.md\ngit --no-pager diff --cached\ngit commit -m \"Record receiver build evidence\"\ngit push origin main\n# In clean author:\ngit fetch origin\ngit pull --ff-only origin main\njavac ShareWelcome.java\njava ShareWelcome",
-      "referenceText": "This sequence lists the round-trip checkpoints. Prepare the new folders, baseline, verified remote, receiver identity and tested source change using earlier steps. Comments mark which clone is active. Run each command only after its prerequisites and the previous command succeed. Actual commit IDs, paths and timestamps depend on your run; the required equality, source and output do not."
+      "referenceText": "This sequence lists the round-trip checkpoints. Prepare the new folders, baseline, verified remote, receiver identity and tested source change using earlier steps. Comments mark which clone is active. Run each command only after its prerequisites and the previous command succeed. Actual commit IDs, paths and timestamps depend on your run; the required equality, source and output do not.",
+      "keyIdea": "A full round trip: push from one copy, clone or pull into another, change, push back, and check that both copies agree.",
+      "mistake": "Stopping after the first push. Receiving and testing a change is half of sharing.",
+      "yourTurn": {
+        "tasks": [
+          "Write the round trip as a list of steps across the two folders."
+        ],
+        "answer": [
+          "Author: commit and push the baseline. Receiver: clone and run. Author: change, test, commit, push. Receiver: fetch, pull, run again, and check the new output."
+        ]
+      }
     },
     {
       "id": "sharing-review",
@@ -360,7 +470,17 @@
         "At +1 day explain save/add/commit/push/fetch/pull using real refs. At +7 days share an unseen greeting and receive it in another working copy. At +30 days repeat a round trip in fresh folders and recover a teacher-selected failure. Record help, predictions, source tests and repository evidence.",
         "The checklist here only records what you tick yourself. Real sharing is shown by your actual GitHub repository and your own explanations, so keep both ready. Next comes the Block 1 test in Unit 23."
       ],
-      "takeaway": "A received change and a clear explanation are stronger than a completion tick."
+      "takeaway": "A received change and a clear explanation are stronger than a completion tick.",
+      "keyIdea": "A commit that was never pushed cannot be fetched by anyone. Fetching only shows what reached the server.",
+      "mistake": "Expecting a fetch to show the author's unpushed commit.",
+      "yourTurn": {
+        "tasks": [
+          "Author commits C but does not push. Receiver fetches. What does the receiver's origin/main show?"
+        ],
+        "answer": [
+          "The **previous** commit, not C. Fetch can only download what reached the server."
+        ]
+      }
     }
   ],
   "pdfCompact": true,

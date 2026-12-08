@@ -1,0 +1,4113 @@
+{
+  "version": 1,
+  "days": {
+    "1": [
+      {
+        "prompt": "Trace this plan with total 20, done 6, and then another 5. Careful: this plan is slightly different from the one in the lesson. Write the two numbers it reports, in order.",
+        "match": "lines",
+        "accept": [
+          "14\n14"
+        ],
+        "code": "READ total, done\nSET left TO total minus done\nREPORT left\nREAD another\nSET done TO done plus another\nREPORT left",
+        "model": "14, then 14 again. The plan never recalculates left after done changes, so the second REPORT shows the old result."
+      },
+      {
+        "prompt": "In the same trace, what value is in the box done at the very end?",
+        "match": "text",
+        "accept": [
+          "11"
+        ],
+        "model": "11. SET done TO done plus another makes it 6 + 5."
+      },
+      {
+        "prompt": "Follow this plan for 10 pages and a note that is NOT complete. Write the message it reports.",
+        "match": "text",
+        "accept": [
+          "Continue"
+        ],
+        "code": "IF pages is at least 10 AND note is complete\n    REPORT Ready\nELSE\n    REPORT Continue",
+        "model": "Continue. \"10 is at least 10\" is true, \"note is complete\" is false, and true AND false is false, so the ELSE path runs."
+      },
+      {
+        "prompt": "Work it out one part at a time: what is NOT (true AND false)? Write true or false.",
+        "match": "text",
+        "accept": [
+          "true"
+        ],
+        "model": "true. First true AND false is false, then NOT false is true."
+      }
+    ],
+    "2": [
+      {
+        "prompt": "The user types 3, 0, 6, END, 8. Trace the plan. Write the final count, then the final total.",
+        "match": "lines",
+        "accept": [
+          "3\n9",
+          "re:^count\\W*(is|=|:)?\\W*3\\W+(and\\W+)?total\\W*(is|=|:)?\\W*9$"
+        ],
+        "code": "SET count TO 0; SET total TO 0\nREAD value\nWHILE value is not END\n    SET count TO count plus 1\n    SET total TO total plus value\n    READ a fresh value\nREPORT count, total",
+        "model": "count 3, total 9. 0 is real data, so it is counted. END stops the plan, so 8 is never read."
+      },
+      {
+        "prompt": "Which tool checks your Java source code and translates it into bytecode? One word.",
+        "match": "text",
+        "accept": [
+          "javac",
+          "the javac compiler",
+          "javac compiler"
+        ],
+        "model": "javac, the Java compiler."
+      },
+      {
+        "prompt": "Which one do programmers install so that they have javac: the JVM, the JRE or the JDK?",
+        "match": "text",
+        "accept": [
+          "JDK",
+          "the JDK"
+        ],
+        "model": "The JDK. It contains the runtime and the developer tools, including javac."
+      },
+      {
+        "prompt": "When you type javac, your terminal searches a list of folders, in order. What is that list called?",
+        "match": "text",
+        "accept": [
+          "PATH",
+          "the PATH",
+          "PATH variable",
+          "the PATH variable"
+        ],
+        "model": "PATH. The first folder in PATH that contains javac wins. JAVA_HOME is a separate setting for other tools."
+      }
+    ],
+    "3": [
+      {
+        "prompt": "Your file is called Score.java. Write the command that compiles it.",
+        "match": "text",
+        "accept": [
+          "javac Score.java"
+        ],
+        "model": "javac Score.java (javac takes the file name, including .java).",
+        "case": true
+      },
+      {
+        "prompt": "Write the command that then runs the compiled program.",
+        "match": "text",
+        "accept": [
+          "java Score"
+        ],
+        "model": "java Score (java takes the class name, with no .class on the end).",
+        "case": true
+      },
+      {
+        "prompt": "You compile Score.java on Windows and copy only Score.class to a Mac that has JDK 21. Does it run there? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "yes",
+          "re:^yes\\b"
+        ],
+        "model": "Yes. Every JVM understands the same bytecode, so the .class file runs unchanged."
+      },
+      {
+        "prompt": "Write, from memory, the first line of the main method, up to and including the opening brace.",
+        "match": "code",
+        "accept": [
+          "public static void main(String[] args) {",
+          "public static void main(String args[]) {",
+          "public static void main(String[] args)",
+          "public static void main(String args[])"
+        ],
+        "model": "public static void main(String[] args) {",
+        "case": true
+      }
+    ],
+    "4": [
+      {
+        "prompt": "javac reports three errors: on line 4, line 7 and line 9. Which line do you fix first? Write the line number.",
+        "match": "text",
+        "accept": [
+          "4",
+          "line 4"
+        ],
+        "model": "Line 4, the first error. Then save, compile again and read the new list."
+      },
+      {
+        "prompt": "This program has exactly one mistake. Write the corrected version of the line that is wrong.",
+        "match": "code",
+        "accept": [
+          "System.out.println(\"Hi\");"
+        ],
+        "code": "public class Hi {\n    public static void main(String[] args) {\n        System.out.println(\"Hi\")\n    }\n}",
+        "model": "System.out.println(\"Hi\");  The statement was missing its semicolon.",
+        "case": true
+      },
+      {
+        "prompt": "From memory, write a complete program in a file called Echo.java that prints Ready on one line and Go on the next line.",
+        "match": "code",
+        "accept": [
+          "public class Echo { public static void main(String[] args) { System.out.println(\"Ready\"); System.out.println(\"Go\"); } }",
+          "public class Echo { public static void main(String args[]) { System.out.println(\"Ready\"); System.out.println(\"Go\"); } }"
+        ],
+        "model": "public class Echo {\n    public static void main(String[] args) {\n        System.out.println(\"Ready\");\n        System.out.println(\"Go\");\n    }\n}",
+        "case": true,
+        "rows": 7
+      }
+    ],
+    "5": [
+      {
+        "prompt": "When you press Run in IntelliJ, it does three things you did by hand in Unit 01. Write them in order.",
+        "match": "text",
+        "accept": [
+          "save, compile, run",
+          "re:save.*compil.*run"
+        ],
+        "model": "It saves the file, compiles it with javac, and runs it with the JVM."
+      },
+      {
+        "prompt": "In an IntelliJ project, which folder must your .java files go in?",
+        "match": "text",
+        "accept": [
+          "src",
+          "the src folder",
+          "src folder"
+        ],
+        "model": "src. IntelliJ only compiles files inside a sources folder such as src."
+      },
+      {
+        "prompt": "Which folder holds the bytecode that IntelliJ builds?",
+        "match": "text",
+        "accept": [
+          "out",
+          "the out folder",
+          "out folder"
+        ],
+        "model": "out. You write in src; IntelliJ writes the .class files into out."
+      },
+      {
+        "prompt": "Which JDK version must your project use in this course? Write the number.",
+        "match": "text",
+        "accept": [
+          "21",
+          "JDK 21"
+        ],
+        "model": "21, the same JDK you used in the terminal."
+      }
+    ],
+    "6": [
+      {
+        "prompt": "Put these in order using their letters. A: javac checks and translates. B: the JVM runs the bytecode. C: you write Hello.java. D: Hello.class is created.",
+        "match": "text",
+        "accept": [
+          "C A D B",
+          "re:^c\\W*a\\W*d\\W*b$"
+        ],
+        "model": "C, A, D, B."
+      },
+      {
+        "prompt": "JAVA_HOME points to JDK 21, but javac -version prints 17. Which setting decides which javac your terminal runs?",
+        "match": "text",
+        "accept": [
+          "PATH",
+          "the PATH"
+        ],
+        "model": "PATH. A folder with JDK 17 comes first in it."
+      },
+      {
+        "prompt": "This line has three mistakes. Write it correctly.",
+        "match": "code",
+        "accept": [
+          "public static void main(String[] args) {",
+          "public static void main(String args[]) {"
+        ],
+        "code": "Public static void Main(string[] args) {",
+        "model": "public static void main(String[] args) {  (lowercase public and main, capital S in String).",
+        "case": true
+      },
+      {
+        "prompt": "You change the message in Tour.java, save it, and run java Tour without compiling. Do you see the old message or the new one?",
+        "match": "text",
+        "accept": [
+          "old",
+          "the old one",
+          "the old message",
+          "re:^(the )?old\\b"
+        ],
+        "model": "The old message. java runs the existing Tour.class, which was built from the old source."
+      }
+    ],
+    "7": [
+      {
+        "prompt": "The user types 5, 2, 0, END. Trace the plan. Write the final count, then the final total.",
+        "match": "lines",
+        "accept": [
+          "3\n7",
+          "re:^count\\W*(is|=|:)?\\W*3\\W+(and\\W+)?total\\W*(is|=|:)?\\W*7$"
+        ],
+        "code": "SET count TO 0; SET total TO 0\nREAD value\nWHILE value is not END\n    SET count TO count plus 1\n    SET total TO total plus value\n    READ a fresh value\nREPORT count, total",
+        "model": "count 3, total 7."
+      },
+      {
+        "prompt": "In that same run, how many times is the condition \"value is not END\" checked?",
+        "match": "text",
+        "accept": [
+          "4",
+          "four",
+          "4 times",
+          "four times"
+        ],
+        "model": "4 times. It is true three times, and the fourth check (with END) is false and stops the plan."
+      },
+      {
+        "prompt": "Now the user types END as the very first input. How many times does the body run?",
+        "match": "text",
+        "accept": [
+          "0",
+          "zero",
+          "none",
+          "0 times",
+          "zero times",
+          "never"
+        ],
+        "model": "0 times. The first check is already false, so the plan reports count 0 and total 0."
+      }
+    ],
+    "8": [
+      {
+        "prompt": "The debugger is paused on this highlighted line, and the Variables panel shows score = 4. What does it show for score after one Step Over?",
+        "match": "text",
+        "accept": [
+          "12"
+        ],
+        "code": "score = score * 3;   // highlighted",
+        "model": "12. When paused, the highlighted line has not run yet; Step Over runs it, so 4 * 3 = 12."
+      },
+      {
+        "prompt": "In the same situation, before you press Step Over, what value does the Variables panel show for score?",
+        "match": "text",
+        "accept": [
+          "4"
+        ],
+        "model": "4. The highlighted line has not run yet."
+      },
+      {
+        "prompt": "You delete one { and IntelliJ shows five red marks. Do you fix the first mark or the last mark?",
+        "match": "text",
+        "accept": [
+          "first",
+          "the first",
+          "the first one",
+          "the first mark"
+        ],
+        "model": "The first. It is where the brace is really missing; the others usually disappear after you rebuild."
+      },
+      {
+        "prompt": "Which debugger action runs exactly one line and then pauses again? Two words.",
+        "match": "text",
+        "accept": [
+          "Step Over"
+        ],
+        "model": "Step Over."
+      }
+    ],
+    "9": [
+      {
+        "prompt": "You misspell println as printn and build. What does the error description say? (Three words.)",
+        "match": "text",
+        "accept": [
+          "cannot find symbol"
+        ],
+        "model": "cannot find symbol, pointing at printn."
+      },
+      {
+        "prompt": "You put a breakpoint on line 3 and start the debugger. When it pauses on line 3, what value does points show?",
+        "match": "text",
+        "accept": [
+          "5"
+        ],
+        "code": "int points = 2;\npoints = points + 3;\npoints = points * 2;\nSystem.out.println(points);",
+        "model": "5. Lines 1 and 2 have run (2 + 3); line 3 has not."
+      },
+      {
+        "prompt": "What does that program print?",
+        "match": "lines",
+        "accept": [
+          "10"
+        ],
+        "code": "int points = 2;\npoints = points + 3;\npoints = points * 2;\nSystem.out.println(points);",
+        "model": "10.",
+        "run": true
+      }
+    ],
+    "10": [
+      {
+        "prompt": "Write one Java statement that creates a whole-number variable called coins, starting at 50.",
+        "match": "code",
+        "accept": [
+          "int coins = 50;"
+        ],
+        "model": "int coins = 50;",
+        "case": true
+      },
+      {
+        "prompt": "What exactly does this print?",
+        "match": "lines",
+        "accept": [
+          "3\nlives"
+        ],
+        "code": "int lives = 3;\nSystem.out.println(lives);\nSystem.out.println(\"lives\");",
+        "model": "3, then the word lives. Without quotes Java shows the value in the box; with quotes it shows the text itself.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "4"
+        ],
+        "code": "int score = 2;\nscore = 9;\nscore = 4;\nSystem.out.println(score);",
+        "model": "4. Each assignment replaces the old value; only the latest one is kept.",
+        "run": true
+      },
+      {
+        "prompt": "Which one of these is a valid Java variable name: 2players, players2, players two?",
+        "match": "text",
+        "accept": [
+          "players2"
+        ],
+        "model": "players2. A name cannot start with a digit and cannot contain a space."
+      }
+    ],
+    "11": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5"
+        ],
+        "code": "int score = 7;\nscore = score + 2;\nscore = score + 2;\nscore = 3;\nscore = score + 2;\nSystem.out.println(score);",
+        "model": "5. The values are 7, 9, 11, then 3 (score = 3 throws 11 away), then 5.",
+        "run": true
+      },
+      {
+        "prompt": "Write one line that adds 10 to the current value of points.",
+        "match": "code",
+        "accept": [
+          "points = points + 10;",
+          "points += 10;",
+          "points = 10 + points;"
+        ],
+        "model": "points = points + 10;  Java reads the old value, adds 10, then stores the answer back.",
+        "case": true
+      },
+      {
+        "prompt": "points holds 8. What does it hold after points = points + 1; runs?",
+        "match": "text",
+        "accept": [
+          "9"
+        ],
+        "model": "9."
+      }
+    ],
+    "12": [
+      {
+        "prompt": "What does this print? Write each number on its own line.",
+        "match": "lines",
+        "accept": [
+          "80\n60\n40"
+        ],
+        "code": "int coins = 80;\nSystem.out.println(coins);\ncoins = coins - 20;\nSystem.out.println(coins);\ncoins = coins - 20;\nSystem.out.println(coins);",
+        "model": "80, 60, 40.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "38\n48"
+        ],
+        "code": "int total = 50;\nint used = 12;\nint left = total - used;\ntotal = 60;\nSystem.out.println(left);\nleft = total - used;\nSystem.out.println(left);",
+        "model": "38, then 48. left keeps its old value until the line left = total - used; calculates it again.",
+        "run": true
+      },
+      {
+        "prompt": "A box holds 24 eggs and 9 are broken. Write three declarations: totalEggs, brokenEggs, and goodEggs calculated from the other two using their names.",
+        "match": "code",
+        "accept": [
+          "int totalEggs = 24; int brokenEggs = 9; int goodEggs = totalEggs - brokenEggs;"
+        ],
+        "model": "int totalEggs = 24;\nint brokenEggs = 9;\nint goodEggs = totalEggs - brokenEggs;",
+        "case": true,
+        "rows": 4
+      }
+    ],
+    "13": [
+      {
+        "prompt": "The debugger is paused on the highlighted line and shows lives = 3. What does it show for lives after one Step Over?",
+        "match": "text",
+        "accept": [
+          "2"
+        ],
+        "code": "lives = lives - 1;   // highlighted",
+        "model": "2. The highlighted line had not run yet; Step Over runs it."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5"
+        ],
+        "code": "int a = 5;\nint b = a;\na = 9;\nSystem.out.println(b);",
+        "model": "5. b got a copy of the value 5. Changing a later does not change b.",
+        "run": true
+      },
+      {
+        "prompt": "A program has int lives = 3; and two lines later int lives = 5;. Does it compile? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "no",
+          "re:^no\\b"
+        ],
+        "model": "No. lives already exists. Write lives = 5; without int."
+      }
+    ],
+    "14": [
+      {
+        "prompt": "Trace this carefully. What does it print?",
+        "match": "lines",
+        "accept": [
+          "10\n4"
+        ],
+        "code": "int a = 4;\nint b = 6;\na = a + b;\nb = a - b;\nSystem.out.println(a);\nSystem.out.println(b);",
+        "model": "10, then 4. After a = a + b, a is 10; then b = 10 - 6 = 4.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "750"
+        ],
+        "code": "int steps = 0;\nsteps = steps + 300;\nsteps = steps + 450;\nSystem.out.println(steps);",
+        "model": "750.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "12"
+        ],
+        "code": "int x = 3;\nx = x + x;\nx = x + x;\nSystem.out.println(x);",
+        "model": "12. x becomes 6, then 12.",
+        "run": true
+      }
+    ],
+    "15": [
+      {
+        "prompt": "What does this print? Write each number on its own line.",
+        "match": "lines",
+        "accept": [
+          "18\n18\n13"
+        ],
+        "code": "int totalPages = 30;\nint pagesRead = 12;\nint pagesLeft = totalPages - pagesRead;\nSystem.out.println(pagesLeft);\npagesRead = pagesRead + 5;\nSystem.out.println(pagesLeft);\npagesLeft = totalPages - pagesRead;\nSystem.out.println(pagesLeft);",
+        "model": "18, 18, 13. The middle line still shows the old result, because nothing recalculated pagesLeft yet.",
+        "run": true
+      },
+      {
+        "prompt": "Write the line that calculates pagesLeft again, using the variable names (not numbers).",
+        "match": "code",
+        "accept": [
+          "pagesLeft = totalPages - pagesRead;"
+        ],
+        "model": "pagesLeft = totalPages - pagesRead;",
+        "case": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "0"
+        ],
+        "code": "int total = 9;\nint done = 4;\nint left = total - done;\ndone = 9;\nleft = total - done;\nSystem.out.println(left);",
+        "model": "0.",
+        "run": true
+      }
+    ],
+    "16": [
+      {
+        "prompt": "javac refuses these two lines. Write the key words of the error message it reports.",
+        "match": "text",
+        "accept": [
+          "variable count might not have been initialized",
+          "re:not (have )?been initiali[sz]ed",
+          "re:not initiali[sz]ed",
+          "re:uninitiali[sz]ed"
+        ],
+        "code": "int count;\nSystem.out.println(count);",
+        "model": "variable count might not have been initialized. Give it a value first, for example int count = 0;"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "19\n35"
+        ],
+        "code": "System.out.println(4 + 3 * 5);\nSystem.out.println((4 + 3) * 5);",
+        "model": "19 (multiply first), then 35 (the parentheses go first).",
+        "run": true
+      },
+      {
+        "prompt": "Both values are int. What does this print?",
+        "match": "lines",
+        "accept": [
+          "5\n0"
+        ],
+        "code": "System.out.println(29 / 5);\nSystem.out.println(9 / 10);",
+        "model": "5, then 0. Integer division counts only complete groups.",
+        "run": true
+      }
+    ],
+    "17": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "4\n0\n4"
+        ],
+        "code": "System.out.println(29 % 5);\nSystem.out.println(18 % 6);\nSystem.out.println(4 % 9);",
+        "model": "4, 0, 4. When no full group fits (4 % 9), everything is left over.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6\n1"
+        ],
+        "code": "int pencils = 37;\nint perBag = 6;\nSystem.out.println(pencils / perBag);\nSystem.out.println(pencils % perBag);",
+        "model": "6 full bags, 1 pencil left over. Check: 6 x 6 + 1 = 37.",
+        "run": true
+      },
+      {
+        "prompt": "With int players = 26; and int teamSize = 4;, write the expression for the number of players left without a team.",
+        "match": "code",
+        "accept": [
+          "players % teamSize",
+          "re:^(int[A-Za-z]+=)?players%teamSize$"
+        ],
+        "model": "players % teamSize  (it gives 2).",
+        "case": true
+      }
+    ],
+    "18": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5\n5"
+        ],
+        "code": "int beads = 45;\nint perBracelet = 8;\nSystem.out.println(beads / perBracelet);\nSystem.out.println(beads % perBracelet);",
+        "model": "5 bracelets and 5 beads left. Check: 5 x 8 + 5 = 45.",
+        "run": true
+      },
+      {
+        "prompt": "A program should print how many full boxes of 6 can be filled from 40 eggs. It prints 4. Which operator did it use by mistake?",
+        "match": "text",
+        "accept": [
+          "%",
+          "the % operator",
+          "remainder",
+          "the remainder operator",
+          "re:^%"
+        ],
+        "model": "% (remainder). It answered \"how many left over?\" instead of \"how many full boxes?\"."
+      },
+      {
+        "prompt": "With int eggs = 40;, write the correct line that stores the number of full boxes of 6.",
+        "match": "code",
+        "accept": [
+          "int fullBoxes = eggs / 6;",
+          "re:^(int)?[A-Za-z]+=eggs/6$"
+        ],
+        "model": "int fullBoxes = eggs / 6;  (it stores 6).",
+        "case": true
+      }
+    ],
+    "19": [
+      {
+        "prompt": "Which type would you use for an average speed such as 12.5: int or double?",
+        "match": "text",
+        "accept": [
+          "double"
+        ],
+        "model": "double, because the value can have a fraction."
+      },
+      {
+        "prompt": "Write a declaration for a text value named city that holds Abuja.",
+        "match": "code",
+        "accept": [
+          "String city = \"Abuja\";"
+        ],
+        "model": "String city = \"Abuja\";",
+        "case": true
+      },
+      {
+        "prompt": "Why do these two lines fail to compile? Write the key words of the error.",
+        "match": "text",
+        "accept": [
+          "cannot find symbol"
+        ],
+        "code": "int totalPoints = 5;\nSystem.out.println(totalpoints);",
+        "model": "cannot find symbol. totalpoints with a small p is a different, unknown name."
+      },
+      {
+        "prompt": "Write this line correctly.",
+        "match": "code",
+        "accept": [
+          "boolean open = true;"
+        ],
+        "code": "boolean open = \"true\";",
+        "model": "boolean open = true;  \"true\" in quotes is text, not a boolean.",
+        "case": true
+      }
+    ],
+    "20": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "25"
+        ],
+        "code": "int pages = 40;\nint read = 15;\nint left = pages - read;\nread = read + 5;\nSystem.out.println(left);",
+        "model": "25. left is not recalculated after read changes.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "15\n5\n1"
+        ],
+        "code": "System.out.println(7 + 2 * 4);\nSystem.out.println(31 / 6);\nSystem.out.println(31 % 6);",
+        "model": "15, 5, 1.",
+        "run": true
+      },
+      {
+        "prompt": "Write this line correctly.",
+        "match": "code",
+        "accept": [
+          "String name = \"Ada\";"
+        ],
+        "code": "string name = \"Ada\";",
+        "model": "String name = \"Ada\";  String needs a capital S.",
+        "case": true
+      },
+      {
+        "prompt": "Which type stores a yes-or-no fact?",
+        "match": "text",
+        "accept": [
+          "boolean"
+        ],
+        "model": "boolean."
+      }
+    ],
+    "21": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "17"
+        ],
+        "code": "int a = 17;\nint b = 5;\nSystem.out.println(a / b * b + a % b);",
+        "model": "17. 17 / 5 is 3, times 5 is 15, plus 17 % 5 (2) is 17.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3"
+        ],
+        "code": "int x = 6;\nx = x * 2;\nx = x - 5;\nx = x % 4;\nSystem.out.println(x);",
+        "model": "3. x becomes 12, then 7, then 3.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6\n10"
+        ],
+        "code": "int coins = 100;\nint price = 15;\nSystem.out.println(coins / price);\nSystem.out.println(coins % price);",
+        "model": "6 items, 10 coins left. Check: 6 x 15 + 10 = 100.",
+        "run": true
+      }
+    ],
+    "22": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5.0"
+        ],
+        "code": "int pages = 11;\nint days = 2;\ndouble avg = pages / days;\nSystem.out.println(avg);",
+        "model": "5.0. 11 / 2 is worked out with two ints first (5); only then is it turned into 5.0.",
+        "run": true
+      },
+      {
+        "prompt": "Rewrite the line double avg = pages / days; so that it stores 5.5.",
+        "match": "code",
+        "accept": [
+          "double avg = (double) pages / days;",
+          "double avg = pages / (double) days;",
+          "double avg = (double) pages / (double) days;",
+          "double avg = pages * 1.0 / days;",
+          "double avg = 1.0 * pages / days;"
+        ],
+        "model": "double avg = (double) pages / days;",
+        "case": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "8"
+        ],
+        "code": "System.out.println((int) 8.9);",
+        "model": "8. A cast to int cuts off the fraction; it does not round.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "-2147483648"
+        ],
+        "code": "int big = 2147483647;\nbig = big + 1;\nSystem.out.println(big);",
+        "model": "-2147483648. It wraps round to the smallest int, with no error message.",
+        "run": true
+      }
+    ],
+    "23": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3.5"
+        ],
+        "code": "int points = 7;\nint sessions = 2;\ndouble average = (double) points / sessions;\nSystem.out.println(average);",
+        "model": "3.5.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "2.5\n2.0"
+        ],
+        "code": "System.out.println((double) 10 / 4);\nSystem.out.println((double) (10 / 4));",
+        "model": "2.5, then 2.0. In the second line 10 / 4 is already 2 before the cast.",
+        "run": true
+      },
+      {
+        "prompt": "Write a declaration named logComplete for the fact that the log is NOT complete.",
+        "match": "code",
+        "accept": [
+          "boolean logComplete = false;"
+        ],
+        "model": "boolean logComplete = false;",
+        "case": true
+      }
+    ],
+    "24": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3.5\n3.0\n3.5"
+        ],
+        "code": "double a = (double) 7 / 2;\ndouble b = (double) (7 / 2);\ndouble c = 7 / 2.0;\nSystem.out.println(a);\nSystem.out.println(b);\nSystem.out.println(c);",
+        "model": "3.5, 3.0, 3.5. Only b divides two ints before converting.",
+        "run": true
+      },
+      {
+        "prompt": "Write the line, inside main, that creates one Scanner named input connected to the keyboard.",
+        "match": "code",
+        "accept": [
+          "Scanner input = new Scanner(System.in);"
+        ],
+        "model": "Scanner input = new Scanner(System.in);",
+        "case": true
+      },
+      {
+        "prompt": "Write the import line that goes at the very top of the file so you can use Scanner.",
+        "match": "code",
+        "accept": [
+          "import java.util.Scanner;"
+        ],
+        "model": "import java.util.Scanner;",
+        "case": true
+      },
+      {
+        "prompt": "A program asks four questions. How many Scanner objects should it create?",
+        "match": "text",
+        "accept": [
+          "1",
+          "one"
+        ],
+        "model": "One, reused for every question."
+      }
+    ],
+    "25": [
+      {
+        "prompt": "The user types 4 and presses Enter, then types 8 and presses Enter. What does this print?",
+        "match": "lines",
+        "accept": [
+          "48\n12"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nString first = input.nextLine();\nString second = input.nextLine();\nSystem.out.println(first + second);\nSystem.out.println(Integer.parseInt(first) + Integer.parseInt(second));",
+        "model": "48 (two pieces of text joined), then 12 (two numbers added).",
+        "run": true,
+        "stdin": "4\n8\n"
+      },
+      {
+        "prompt": "What kind of value does nextLine() give you: int or String?",
+        "match": "text",
+        "accept": [
+          "String",
+          "a String",
+          "text"
+        ],
+        "model": "String, even when the person typed digits."
+      },
+      {
+        "prompt": "Write the expression that turns the text stored in pagesText into an int.",
+        "match": "code",
+        "accept": [
+          "Integer.parseInt(pagesText)",
+          "Integer.parseInt(pagesText.trim())",
+          "re:^(int[A-Za-z]+=)?Integer\\.parseInt\\(pagesText(\\.trim\\(\\))?\\)$"
+        ],
+        "model": "Integer.parseInt(pagesText)",
+        "case": true
+      }
+    ],
+    "26": [
+      {
+        "prompt": "The user typed ten (as a word) for the number of pages. Which stage failed: waiting, parsing or validation?",
+        "match": "text",
+        "accept": [
+          "parsing"
+        ],
+        "model": "Parsing. \"ten\" is not digits, so Integer.parseInt fails."
+      },
+      {
+        "prompt": "The user typed -3 for the number of sessions. Which stage failed: waiting, parsing or validation?",
+        "match": "text",
+        "accept": [
+          "validation"
+        ],
+        "model": "Validation. -3 is a number, but not an allowed session count."
+      },
+      {
+        "prompt": "Which exception does Integer.parseInt(\"ten\") cause? One word.",
+        "match": "text",
+        "accept": [
+          "NumberFormatException"
+        ],
+        "model": "NumberFormatException."
+      },
+      {
+        "prompt": "The user types Bo, then 9, then 4 (pressing Enter after each). What does this print?",
+        "match": "lines",
+        "accept": [
+          "Bo: 2.25"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nString name = input.nextLine();\nint pages = Integer.parseInt(input.nextLine());\nint sessions = Integer.parseInt(input.nextLine());\ndouble average = (double) pages / sessions;\nSystem.out.println(name + \": \" + average);",
+        "model": "Bo: 2.25",
+        "run": true,
+        "stdin": "Bo\n9\n4\n"
+      }
+    ],
+    "27": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "2.0"
+        ],
+        "code": "int a = 9;\nint b = 4;\ndouble r = a / b;\nSystem.out.println(r);",
+        "model": "2.0. 9 / 4 is integer division (2) before it is stored in the double.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3"
+        ],
+        "code": "System.out.println((int) 3.99);",
+        "model": "3. The cast cuts off the fraction.",
+        "run": true
+      },
+      {
+        "prompt": "The user types 12, then 5. What does this print?",
+        "match": "lines",
+        "accept": [
+          "2\n2"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint first = Integer.parseInt(input.nextLine());\nint second = Integer.parseInt(input.nextLine());\nSystem.out.println(first / second);\nSystem.out.println(first % second);",
+        "model": "2, then 2. 12 / 5 is 2 full groups, and 12 % 5 leaves 2.",
+        "run": true,
+        "stdin": "12\n5\n"
+      },
+      {
+        "prompt": "In double avg = 9 / 2;, what type are the two values 9 and 2?",
+        "match": "text",
+        "accept": [
+          "int"
+        ],
+        "model": "int. So the division is integer division and the fraction is lost."
+      }
+    ],
+    "28": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "2.5"
+        ],
+        "code": "double total = 10;\nint n = 4;\nSystem.out.println(total / n);",
+        "model": "2.5. total is a double, so the division keeps the fraction.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "10"
+        ],
+        "code": "int x = (int) 9.7 + 1;\nSystem.out.println(x);",
+        "model": "10. (int) 9.7 is 9, plus 1.",
+        "run": true
+      },
+      {
+        "prompt": "The user types 23, then 4. What does this print?",
+        "match": "lines",
+        "accept": [
+          "5\n3"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint items = Integer.parseInt(input.nextLine());\nint perBox = Integer.parseInt(input.nextLine());\nSystem.out.println(items / perBox);\nSystem.out.println(items % perBox);",
+        "model": "5 full boxes and 3 left over.",
+        "run": true,
+        "stdin": "23\n4\n"
+      }
+    ],
+    "29": [
+      {
+        "prompt": "The user types Mangoes, then 26, then 6. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Mangoes\n4\n2"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nString fruit = input.nextLine();\nint count = Integer.parseInt(input.nextLine());\nint perBasket = Integer.parseInt(input.nextLine());\nSystem.out.println(fruit);\nSystem.out.println(count / perBasket);\nSystem.out.println(count % perBasket);",
+        "model": "Mangoes, 4, 2.",
+        "run": true,
+        "stdin": "Mangoes\n26\n6\n"
+      },
+      {
+        "prompt": "The user types 11, then 3. What does this print?",
+        "match": "lines",
+        "accept": [
+          "3\n2"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint first = Integer.parseInt(input.nextLine());\nint second = Integer.parseInt(input.nextLine());\nSystem.out.println(first / second);\nSystem.out.println(first % second);",
+        "model": "3, then 2.",
+        "run": true,
+        "stdin": "11\n3\n"
+      },
+      {
+        "prompt": "With 18 fruit and 6 per basket, how many fruit are left over?",
+        "match": "text",
+        "accept": [
+          "0",
+          "zero",
+          "none"
+        ],
+        "model": "0. 18 divides exactly by 6."
+      }
+    ],
+    "30": [
+      {
+        "prompt": "What does this print? Write true or false for each line.",
+        "match": "lines",
+        "accept": [
+          "false\ntrue\ntrue"
+        ],
+        "code": "int tickets = 5;\nSystem.out.println(tickets > 5);\nSystem.out.println(tickets >= 5);\nSystem.out.println(tickets != 0);",
+        "model": "false (5 is not more than 5), true, true.",
+        "run": true
+      },
+      {
+        "prompt": "Rule: \"at least 16 years old\". Write the comparison for the int variable age.",
+        "match": "code",
+        "accept": [
+          "age >= 16",
+          "16 <= age"
+        ],
+        "model": "age >= 16",
+        "case": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "true"
+        ],
+        "code": "int pages = 12;\nboolean done = pages >= 10;\npages = 3;\nSystem.out.println(done);",
+        "model": "true. done was worked out when pages was 12; it is not updated when pages changes.",
+        "run": true
+      },
+      {
+        "prompt": "A ride accepts heights from 100 to 140 cm, including both. Write the condition for the int variable height.",
+        "match": "code",
+        "accept": [
+          "height >= 100 && height <= 140",
+          "height <= 140 && height >= 100",
+          "100 <= height && height <= 140"
+        ],
+        "model": "height >= 100 && height <= 140",
+        "case": true
+      }
+    ],
+    "31": [
+      {
+        "prompt": "Free entry is for children under 3 OR adults over 70. Write the condition for the int variable age.",
+        "match": "code",
+        "accept": [
+          "age < 3 || age > 70",
+          "age > 70 || age < 3",
+          "age <= 2 || age >= 71",
+          "3 > age || age > 70"
+        ],
+        "model": "age < 3 || age > 70",
+        "case": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "false\ntrue"
+        ],
+        "code": "boolean raining = true;\nSystem.out.println(!raining);\nSystem.out.println(!raining || raining);",
+        "model": "false, then true (false OR true is true).",
+        "run": true
+      },
+      {
+        "prompt": "sessions is 0. Which line is safe, a or b? Write the letter.",
+        "match": "text",
+        "accept": [
+          "a",
+          "line a",
+          "(a)"
+        ],
+        "code": "(a)  sessions > 0 && pages / sessions >= 5\n(b)  pages / sessions >= 5 && sessions > 0",
+        "model": "a. sessions > 0 is false, so Java skips the division. In b the division by zero runs first and crashes."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "false\ntrue"
+        ],
+        "code": "String answer = \"Yes\";\nSystem.out.println(answer.equals(\"yes\"));\nSystem.out.println(answer.equalsIgnoreCase(\"yes\"));",
+        "model": "false (capital Y differs), then true.",
+        "run": true
+      }
+    ],
+    "32": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "true\nfalse\nfalse"
+        ],
+        "code": "int pages = 12;\nint sessions = 0;\nboolean pagesValid = pages >= 0;\nboolean sessionsValid = sessions > 0;\nboolean targetMet = sessionsValid && pages / sessions >= 5;\nSystem.out.println(pagesValid);\nSystem.out.println(sessionsValid);\nSystem.out.println(targetMet);",
+        "model": "true, false, false. && skips the division because sessionsValid is false, so nothing crashes.",
+        "run": true
+      },
+      {
+        "prompt": "Parcels may weigh 1 to 2000 g and go only to \"local\". What does this print?",
+        "match": "lines",
+        "accept": [
+          "true\nfalse\nfalse"
+        ],
+        "code": "int weight = 2000;\nString destination = \"local\";\nSystem.out.println(weight >= 1 && weight <= 2000 && destination.equals(\"local\"));\nweight = 2001;\nSystem.out.println(weight >= 1 && weight <= 2000 && destination.equals(\"local\"));\nweight = 500;\ndestination = \"Local\";\nSystem.out.println(weight >= 1 && weight <= 2000 && destination.equals(\"local\"));",
+        "model": "true, false (too heavy), false (capital L does not match exactly).",
+        "run": true
+      },
+      {
+        "prompt": "Write the condition that is true when the String city contains exactly Lagos.",
+        "match": "code",
+        "accept": [
+          "city.equals(\"Lagos\")",
+          "\"Lagos\".equals(city)"
+        ],
+        "model": "city.equals(\"Lagos\")  Use equals for text, not ==.",
+        "case": true
+      }
+    ],
+    "33": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "false\ntrue"
+        ],
+        "code": "int seats = 5;\nboolean full = seats == 0;\nseats = 0;\nSystem.out.println(full);\nSystem.out.println(seats == 0);",
+        "model": "false (stored when seats was 5), then true (worked out now).",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Done"
+        ],
+        "code": "int temp = 18;\nif (temp > 25) {\n    System.out.println(\"Hot\");\n}\nSystem.out.println(\"Done\");",
+        "model": "Only Done. The condition is false, so the block is skipped; the last line is after the brace and always runs.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Try again\nChecked"
+        ],
+        "code": "int mark = 49;\nif (mark >= 50) {\n    System.out.println(\"Pass\");\n} else {\n    System.out.println(\"Try again\");\n}\nSystem.out.println(\"Checked\");",
+        "model": "Try again, then Checked.",
+        "run": true
+      }
+    ],
+    "34": [
+      {
+        "prompt": "The user types 7, then 2. What does this print?",
+        "match": "lines",
+        "accept": [
+          "3\ntrue"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint a = Integer.parseInt(input.nextLine());\nint b = Integer.parseInt(input.nextLine());\nSystem.out.println(a / b);\nSystem.out.println(a % b == 1);",
+        "model": "3, then true (7 % 2 is 1).",
+        "run": true,
+        "stdin": "7\n2\n"
+      },
+      {
+        "prompt": "Which method compares the letters of two Strings? Write just its name.",
+        "match": "text",
+        "accept": [
+          "equals",
+          "equals()",
+          ".equals"
+        ],
+        "model": "equals."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Hot\nDone"
+        ],
+        "code": "int temp = 31;\nif (temp > 25) {\n    System.out.println(\"Hot\");\n}\nSystem.out.println(\"Done\");",
+        "model": "Hot, then Done.",
+        "run": true
+      },
+      {
+        "prompt": "Which of these does NOT compile: boolean same = pages == 10; or boolean same = pages = 10;? Write a or b (a is the first).",
+        "match": "text",
+        "accept": [
+          "b"
+        ],
+        "model": "b. A single = stores 10, which is an int, not true or false."
+      }
+    ],
+    "35": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "true\nfalse"
+        ],
+        "code": "int age = 70;\nboolean free = age < 5 || age > 65;\nSystem.out.println(free);\nSystem.out.println(!free);",
+        "model": "true, then false.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "B"
+        ],
+        "code": "int mark = 69;\nif (mark >= 70) {\n    System.out.println(\"A\");\n} else if (mark >= 50) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}",
+        "model": "B. 69 is not at least 70, but it is at least 50.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Small\nEnd"
+        ],
+        "code": "int n = 8;\nif (n % 2 == 0 && n > 10) {\n    System.out.println(\"Big even\");\n} else {\n    System.out.println(\"Small\");\n}\nSystem.out.println(\"End\");",
+        "model": "Small, then End. 8 is even, but not more than 10, so the && is false.",
+        "run": true
+      }
+    ],
+    "36": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "A"
+        ],
+        "code": "int mark = 70;\nif (mark >= 70) {\n    System.out.println(\"A\");\n} else if (mark >= 50) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}",
+        "model": "A. 70 is at least 70; the first true branch wins.",
+        "run": true
+      },
+      {
+        "prompt": "Two separate if statements. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Target\nStretch"
+        ],
+        "code": "int pages = 25;\nif (pages >= 10) {\n    System.out.println(\"Target\");\n}\nif (pages >= 20) {\n    System.out.println(\"Stretch\");\n}",
+        "model": "Target, then Stretch. Separate ifs are separate questions.",
+        "run": true
+      },
+      {
+        "prompt": "Now the same two checks joined with else if. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Target"
+        ],
+        "code": "int pages = 25;\nif (pages >= 10) {\n    System.out.println(\"Target\");\n} else if (pages >= 20) {\n    System.out.println(\"Stretch\");\n}",
+        "model": "Only Target. The first true branch wins and the rest of the chain is skipped.",
+        "run": true
+      },
+      {
+        "prompt": "A variable msg is given a value inside an if/else and printed after it. Where must String msg; be written: before the if, or inside each block?",
+        "match": "text",
+        "accept": [
+          "before the if",
+          "before",
+          "re:^before"
+        ],
+        "model": "Before the if, so that it still exists after the closing brace."
+      }
+    ],
+    "37": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Target met"
+        ],
+        "code": "int pages = 3;\nif (pages >= 10); {\n    System.out.println(\"Target met\");\n}",
+        "model": "Target met, even for 3. The semicolon after the condition ends the if, so the block in braces always runs.",
+        "run": true
+      },
+      {
+        "prompt": "What is the one-character fix for that program?",
+        "match": "text",
+        "accept": [
+          "remove the semicolon",
+          "delete the semicolon",
+          "re:(remove|delete|take out|drop).*(;|semicolon|semi-colon)",
+          ";"
+        ],
+        "model": "Delete the semicolon straight after if (pages >= 10)."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Count cannot be negative\nCheck finished"
+        ],
+        "code": "int pages = -1;\nif (pages < 0) {\n    System.out.println(\"Count cannot be negative\");\n} else if (pages >= 20) {\n    System.out.println(\"Stretch target met\");\n} else if (pages >= 10) {\n    System.out.println(\"Target met\");\n} else {\n    System.out.println(\"Keep reading\");\n}\nSystem.out.println(\"Check finished\");",
+        "model": "Count cannot be negative, then Check finished.",
+        "run": true
+      }
+    ],
+    "38": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Booked\n0"
+        ],
+        "code": "int seats = 1;\nif (seats > 0) {\n    seats = seats - 1;\n    System.out.println(\"Booked\");\n} else {\n    System.out.println(\"Full\");\n}\nSystem.out.println(seats);",
+        "model": "Booked, then 0. The if is checked once; changing seats inside the block does not switch to else.",
+        "run": true
+      },
+      {
+        "prompt": "Rule: an invalid weight wins over an invalid destination. A 3000 g parcel to \"mars\" has both problems. Which one does the message talk about: weight or destination?",
+        "match": "text",
+        "accept": [
+          "weight",
+          "the weight"
+        ],
+        "model": "The weight, because that rule has priority."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Check the weight"
+        ],
+        "code": "int weight = 3000;\nString destination = \"mars\";\nif (weight < 1 || weight > 2000) {\n    System.out.println(\"Check the weight\");\n} else if (!destination.equals(\"local\")) {\n    System.out.println(\"Destination unavailable\");\n} else {\n    System.out.println(\"Can send\");\n}",
+        "model": "Check the weight.",
+        "run": true
+      }
+    ],
+    "39": [
+      {
+        "prompt": "Requirement: \"free delivery for orders of 50 or more\". Write the expected result for an order of 50: free or not free?",
+        "match": "text",
+        "accept": [
+          "free",
+          "yes",
+          "free delivery"
+        ],
+        "model": "Free. \"50 or more\" includes 50."
+      },
+      {
+        "prompt": "The rule says \"at least 10\", but the code says pages > 10. Which single test value shows the bug?",
+        "match": "text",
+        "accept": [
+          "10"
+        ],
+        "model": "10. 10 > 10 is false, but the rule says 10 should pass."
+      },
+      {
+        "prompt": "Write the fixed condition.",
+        "match": "code",
+        "accept": [
+          "pages >= 10",
+          "10 <= pages"
+        ],
+        "model": "pages >= 10",
+        "case": true
+      },
+      {
+        "prompt": "You want to test the destination rule. Which input reaches it: 5000 g to \"mars\" or 500 g to \"mars\"? Write the weight.",
+        "match": "text",
+        "accept": [
+          "500",
+          "500 g",
+          "500g"
+        ],
+        "model": "500 g. The weight is valid, so the program reaches the destination check."
+      }
+    ],
+    "40": [
+      {
+        "prompt": "You changed > to >= but the output is still wrong. Name the first thing to check: did you ____ the file? One word.",
+        "match": "text",
+        "accept": [
+          "save",
+          "saved",
+          "save it"
+        ],
+        "model": "Save. Then check that it compiled without errors and that you ran the right class."
+      },
+      {
+        "prompt": "After fixing the 10-page bug, you rerun 10. Which two neighbouring values must you also rerun? Write them.",
+        "match": "text",
+        "accept": [
+          "9 11",
+          "9 and 11",
+          "re:^9\\W+(and\\W+)?11$",
+          "re:^11\\W+(and\\W+)?9$"
+        ],
+        "model": "9 and 11 (plus every other path that already worked)."
+      },
+      {
+        "prompt": "javac reported an error, but java still printed output. Is that output from your new code or from an older .class file? Write new or old.",
+        "match": "text",
+        "accept": [
+          "old",
+          "older",
+          "an older one",
+          "re:^(the |an )?old"
+        ],
+        "model": "Old. A failed compilation produces no new .class file."
+      }
+    ],
+    "41": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "B\nC"
+        ],
+        "code": "int mark = 50;\nif (mark >= 70) {\n    System.out.println(\"A\");\n} else if (mark >= 50) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}\nmark = 10;\nif (mark >= 70) {\n    System.out.println(\"A\");\n} else if (mark >= 50) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}",
+        "model": "B, then C.",
+        "run": true
+      },
+      {
+        "prompt": "The chain checks mark >= 50 first and mark >= 70 second. What does it print for 85: A or B?",
+        "match": "text",
+        "accept": [
+          "B"
+        ],
+        "model": "B. 85 matches mark >= 50 first, so the A branch can never run."
+      },
+      {
+        "prompt": "The code accepts requested > 1 && requested < 4, but the rule is 1 to 4 inclusive. Which two test values reveal the bugs?",
+        "match": "text",
+        "accept": [
+          "1 4",
+          "1 and 4",
+          "re:^1\\W+(and\\W+)?4$",
+          "re:^4\\W+(and\\W+)?1$"
+        ],
+        "model": "1 and 4. Both are wrongly rejected. 2 passes either way."
+      }
+    ],
+    "42": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Teen"
+        ],
+        "code": "int age = 13;\nif (age < 0) {\n    System.out.println(\"Invalid\");\n} else if (age <= 12) {\n    System.out.println(\"Child\");\n} else if (age <= 17) {\n    System.out.println(\"Teen\");\n} else {\n    System.out.println(\"Adult\");\n}",
+        "model": "Teen.",
+        "run": true
+      },
+      {
+        "prompt": "For those age groups (under 0 invalid, 0-12 child, 13-17 teen, 18+ adult), list the six edge values.",
+        "match": "text",
+        "accept": [
+          "-1 0 12 13 17 18",
+          "re:^-1\\W+0\\W+12\\W+13\\W+17\\W+(and\\W+)?18$"
+        ],
+        "model": "-1, 0, 12, 13, 17, 18."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Even\nBig"
+        ],
+        "code": "int n = 14;\nif (n % 2 == 0) {\n    System.out.println(\"Even\");\n}\nif (n > 10) {\n    System.out.println(\"Big\");\n}",
+        "model": "Even, then Big.",
+        "run": true
+      }
+    ],
+    "43": [
+      {
+        "prompt": "Rule: request 1 to 4 seats, and no more than are available. 3 seats are available. Is a request for 4 booked or rejected?",
+        "match": "text",
+        "accept": [
+          "rejected",
+          "reject"
+        ],
+        "model": "Rejected. 4 is in the 1-4 range, but more than the 3 available."
+      },
+      {
+        "prompt": "Same rule, 3 seats available. Is a request for 3 booked or rejected?",
+        "match": "text",
+        "accept": [
+          "booked",
+          "book",
+          "accepted"
+        ],
+        "model": "Booked, leaving 0. Exactly the available number is enough."
+      },
+      {
+        "prompt": "Write the condition for a valid request, using requested and available.",
+        "match": "code",
+        "accept": [
+          "requested >= 1 && requested <= 4 && requested <= available",
+          "re:^(requested>=1&&requested<=4&&requested<=available|requested>=1&&requested<=available&&requested<=4|requested<=available&&requested>=1&&requested<=4|requested>0&&requested<=4&&requested<=available)$"
+        ],
+        "model": "requested >= 1 && requested <= 4 && requested <= available",
+        "case": true
+      }
+    ],
+    "44": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3"
+        ],
+        "code": "int items = 10;\nint perKit = 3;\nint kits = items / perKit;\nitems = 20;\nSystem.out.println(kits);",
+        "model": "3. kits was calculated when items was 10.",
+        "run": true
+      },
+      {
+        "prompt": "Test value 2 passes for the range 1 to 4. Does that prove the edges are correct? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "no",
+          "re:^no\\b"
+        ],
+        "model": "No. A middle value passes with both right and wrong edge code."
+      },
+      {
+        "prompt": "The rule is 1 to 4 seats inclusive. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Rejected"
+        ],
+        "code": "int requested = 4;\nif (requested > 1 && requested < 4) {\n    System.out.println(\"Booked\");\n} else {\n    System.out.println(\"Rejected\");\n}",
+        "model": "Rejected, which is wrong: 4 is allowed. The condition needs <= 4 (and >= 1).",
+        "run": true
+      }
+    ],
+    "45": [
+      {
+        "prompt": "Rule: 0 to 4 is \"Keep practising\", 5 or more is \"Ready for review\". What should 5 print?",
+        "match": "text",
+        "accept": [
+          "Ready for review"
+        ],
+        "model": "Ready for review."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Keep practising"
+        ],
+        "code": "int sessions = 5;\nif (sessions > 5) {\n    System.out.println(\"Ready for review\");\n} else {\n    System.out.println(\"Keep practising\");\n}",
+        "model": "Keep practising, which is wrong for the rule: 5 should be ready. The condition should be sessions >= 5.",
+        "run": true
+      },
+      {
+        "prompt": "Write the corrected condition for that program.",
+        "match": "code",
+        "accept": [
+          "sessions >= 5",
+          "5 <= sessions"
+        ],
+        "model": "sessions >= 5",
+        "case": true
+      }
+    ],
+    "46": [
+      {
+        "prompt": "What does this print? Write each number on its own line.",
+        "match": "lines",
+        "accept": [
+          "2\n4\n6"
+        ],
+        "code": "int n = 2;\nwhile (n <= 6) {\n    System.out.println(n);\n    n = n + 2;\n}",
+        "model": "2, 4, 6. The next value, 8, fails the test.",
+        "run": true
+      },
+      {
+        "prompt": "Write a while loop that prints 1, 2, 3, each on its own line. Include the setup line before it.",
+        "match": "code",
+        "accept": [
+          "int n = 1; while (n <= 3) { System.out.println(n); n = n + 1; }",
+          "re:^int([a-z][A-Za-z0-9]*)=1;while\\(\\1<=3\\)\\{System\\.out\\.println\\(\\1\\);\\1(=\\1\\+1|\\+\\+|\\+=1);\\}$",
+          "re:^int([a-z][A-Za-z0-9]*)=1;while\\(\\1<4\\)\\{System\\.out\\.println\\(\\1\\);\\1(=\\1\\+1|\\+\\+|\\+=1);\\}$"
+        ],
+        "model": "int n = 1;\nwhile (n <= 3) {\n    System.out.println(n);\n    n = n + 1;\n}",
+        "case": true,
+        "rows": 6
+      },
+      {
+        "prompt": "In a while loop, where does Java go straight after the last line of the body: back to the setup, or back to the test?",
+        "match": "text",
+        "accept": [
+          "the test",
+          "test",
+          "back to the test",
+          "re:test"
+        ],
+        "model": "Back to the test. The setup runs only once."
+      }
+    ],
+    "47": [
+      {
+        "prompt": "For this loop, how many times is the test n <= 4 checked?",
+        "match": "text",
+        "accept": [
+          "5",
+          "five",
+          "5 times"
+        ],
+        "code": "int n = 1;\nwhile (n <= 4) {\n    n = n + 1;\n}",
+        "model": "5 times (n = 1, 2, 3, 4, 5). The fifth check is false and ends the loop; the body runs 4 times."
+      },
+      {
+        "prompt": "Why does this loop never stop? Write the missing line.",
+        "match": "code",
+        "accept": [
+          "n = n + 1;",
+          "n++;",
+          "n += 1;"
+        ],
+        "code": "int n = 1;\nwhile (n <= 3) {\n    System.out.println(n);\n}",
+        "model": "n = n + 1; inside the body. Without it n stays 1 and the test is always true.",
+        "case": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "20"
+        ],
+        "code": "int n = 2;\nint total = 0;\nwhile (n <= 8) {\n    total = total + n;\n    n = n + 2;\n}\nSystem.out.println(total);",
+        "model": "20 (2 + 4 + 6 + 8).",
+        "run": true
+      }
+    ],
+    "48": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Finished"
+        ],
+        "code": "int round = 5;\nwhile (round <= 3) {\n    System.out.println(round);\n    round = round + 1;\n}\nSystem.out.println(\"Finished\");",
+        "model": "Only Finished. The first test is already false, so the body runs 0 times.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "0\n3"
+        ],
+        "code": "int left = 3;\nint done = 0;\nwhile (left > 0) {\n    left = left - 1;\n    done = done + 1;\n}\nSystem.out.println(left);\nSystem.out.println(done);",
+        "model": "0 and 3.",
+        "run": true
+      },
+      {
+        "prompt": "The rule is \"free delivery for orders over 30\". Which value should you test to check the edge: 29, 30 or 31? Pick the one exactly on the edge.",
+        "match": "text",
+        "accept": [
+          "30"
+        ],
+        "model": "30. \"Over 30\" means 30 itself is not free."
+      }
+    ],
+    "49": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "15"
+        ],
+        "code": "int n = 1;\nint total = 0;\nwhile (n <= 5) {\n    total = total + n;\n    n = n + 1;\n}\nSystem.out.println(total);",
+        "model": "15.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3\n2\n1\nGo"
+        ],
+        "code": "int count = 3;\nwhile (count > 0) {\n    System.out.println(count);\n    count = count - 1;\n}\nSystem.out.println(\"Go\");",
+        "model": "3, 2, 1, Go.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "B"
+        ],
+        "code": "int total = 0;\nint n = 1;\nwhile (n <= 4) {\n    total = total + 10;\n    n = n + 1;\n}\nif (total >= 50) {\n    System.out.println(\"A\");\n} else {\n    System.out.println(\"B\");\n}",
+        "model": "B. The loop adds 10 four times, so total is 40.",
+        "run": true
+      }
+    ],
+    "50": [
+      {
+        "prompt": "The user asks for 3 days and types 4, 6, then 5. What does this print?",
+        "match": "lines",
+        "accept": [
+          "15"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint day = 1;\nint total = 0;\nwhile (day <= 3) {\n    int pages = Integer.parseInt(input.nextLine());\n    total = total + pages;\n    day = day + 1;\n}\nSystem.out.println(total);",
+        "model": "15. The read is inside the body, so each day gets a new value.",
+        "run": true,
+        "stdin": "4\n6\n5\n"
+      },
+      {
+        "prompt": "Only values 0 to 100 count. The user types 30, -5, 50. What does this print?",
+        "match": "lines",
+        "accept": [
+          "80\n3"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint record = 1;\nint total = 0;\nwhile (record <= 3) {\n    int value = Integer.parseInt(input.nextLine());\n    if (value >= 0 && value <= 100) {\n        total = total + value;\n    }\n    record = record + 1;\n}\nSystem.out.println(total);\nSystem.out.println(record - 1);",
+        "model": "80, then 3. -5 is skipped, but its record is still used up.",
+        "run": true,
+        "stdin": "30\n-5\n50\n"
+      },
+      {
+        "prompt": "In that program, why is record = record + 1; written after the if and not inside it?",
+        "match": "text",
+        "accept": [
+          "so every record advances",
+          "re:(every|each|all|skip|reject|invalid|always)"
+        ],
+        "model": "So every record advances, including one that is skipped. Inside the if, a skipped value would never move the loop on."
+      }
+    ],
+    "51": [
+      {
+        "prompt": "Minutes from 0 to 120 are valid. 3 sessions: the user types 20, 200, 15. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Skipped invalid minutes\n35"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint total = 0;\nint session = 1;\nwhile (session <= 3) {\n    int minutes = Integer.parseInt(input.nextLine());\n    if (minutes >= 0 && minutes <= 120) {\n        total = total + minutes;\n    } else {\n        System.out.println(\"Skipped invalid minutes\");\n    }\n    session = session + 1;\n}\nSystem.out.println(total);",
+        "model": "Skipped invalid minutes, then 35.",
+        "run": true,
+        "stdin": "20\n200\n15\n"
+      },
+      {
+        "prompt": "Your total program prints 10 for the inputs 10, 10, 10. Why is that a weak test? Write a better set of three inputs.",
+        "match": "text",
+        "accept": [
+          "10, 20, 30",
+          "re:^(\\d+)\\W+(?!\\1\\b)(\\d+)\\W+(?!\\1\\b)(?!\\2\\b)\\d+$"
+        ],
+        "model": "All three values are the same, so a program that keeps only the last value or resets the total also prints 10. Use different values such as 10, 20, 30 (expected 60). Any three different values are accepted here."
+      },
+      {
+        "prompt": "What does this print? (The bug is on purpose.)",
+        "match": "lines",
+        "accept": [
+          "30"
+        ],
+        "code": "int n = 1;\nint total = 0;\nwhile (n <= 3) {\n    total = 0;\n    total = total + n * 10;\n    n = n + 1;\n}\nSystem.out.println(total);",
+        "model": "30, not 60. total is reset to 0 inside the loop on every visit.",
+        "run": true
+      }
+    ],
+    "52": [
+      {
+        "prompt": "Rewrite this while loop as a for loop.",
+        "match": "code",
+        "accept": [
+          "for (int n = 1; n <= 4; n = n + 1) { System.out.println(n); }",
+          "re:^for\\(int([a-z][A-Za-z0-9]*)=1;\\1<=4;\\1(=\\1\\+1|\\+\\+|\\+=1)\\)\\{System\\.out\\.println\\(\\1\\);\\}$",
+          "re:^for\\(int([a-z][A-Za-z0-9]*)=1;\\1<5;\\1(=\\1\\+1|\\+\\+|\\+=1)\\)\\{System\\.out\\.println\\(\\1\\);\\}$"
+        ],
+        "code": "int n = 1;\nwhile (n <= 4) {\n    System.out.println(n);\n    n = n + 1;\n}",
+        "model": "for (int n = 1; n <= 4; n = n + 1) {\n    System.out.println(n);\n}",
+        "case": true,
+        "rows": 4
+      },
+      {
+        "prompt": "In for (int i = 0; i < 3; i++), which part runs only once?",
+        "match": "text",
+        "accept": [
+          "int i = 0",
+          "int i=0",
+          "the setup",
+          "setup"
+        ],
+        "model": "int i = 0, the setup. The test runs before every visit and i++ after every visit."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "0\n1\n2"
+        ],
+        "code": "for (int i = 0; i < 3; i++) {\n    System.out.println(i);\n}",
+        "model": "0, 1, 2.",
+        "run": true
+      },
+      {
+        "prompt": "For that same loop, how many times is the test i < 3 checked?",
+        "match": "text",
+        "accept": [
+          "4",
+          "four",
+          "4 times"
+        ],
+        "model": "4 times: i = 0, 1, 2 and 3. The last check is false."
+      }
+    ],
+    "53": [
+      {
+        "prompt": "How many times does this loop run?",
+        "match": "text",
+        "accept": [
+          "6",
+          "six",
+          "6 times"
+        ],
+        "code": "for (int i = 0; i <= 5; i++) { ... }",
+        "model": "6 times (0 to 5). If you wanted 5, that is an off-by-one mistake."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "10\n7\n4\n1"
+        ],
+        "code": "for (int i = 10; i > 0; i = i - 3) {\n    System.out.println(i);\n}",
+        "model": "10, 7, 4, 1. The next value, -2, fails the test.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "12"
+        ],
+        "code": "int total = 0;\nfor (int day = 1; day <= 3; day++) {\n    total = total + 4;\n}\nSystem.out.println(total);",
+        "model": "12. total is created before the loop, so it keeps growing and still exists afterwards.",
+        "run": true
+      },
+      {
+        "prompt": "The user asks for 2 days and types 7, then 9. What does this print?",
+        "match": "lines",
+        "accept": [
+          "16"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint total = 0;\nfor (int day = 1; day <= 2; day++) {\n    total = total + Integer.parseInt(input.nextLine());\n}\nSystem.out.println(total);",
+        "model": "16.",
+        "run": true,
+        "stdin": "7\n9\n"
+      }
+    ],
+    "54": [
+      {
+        "prompt": "Savings plan: 3 weeks, 20 a week. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Week 1: 20\nWeek 2: 40\nWeek 3: 60"
+        ],
+        "code": "int saved = 0;\nfor (int week = 1; week <= 3; week++) {\n    saved = saved + 20;\n    System.out.println(\"Week \" + week + \": \" + saved);\n}",
+        "model": "Week 1: 20, Week 2: 40, Week 3: 60. Add first, then print.",
+        "run": true
+      },
+      {
+        "prompt": "Now the two lines inside the loop are swapped. What does it print?",
+        "match": "lines",
+        "accept": [
+          "Week 1: 0\nWeek 2: 20\nWeek 3: 40"
+        ],
+        "code": "int saved = 0;\nfor (int week = 1; week <= 3; week++) {\n    System.out.println(\"Week \" + week + \": \" + saved);\n    saved = saved + 20;\n}",
+        "model": "Week 1: 0, Week 2: 20, Week 3: 40. Printing before adding shows last week's balance.",
+        "run": true
+      },
+      {
+        "prompt": "A three-week plan prints only weeks 1 and 3. What extra line is most likely inside the body?",
+        "match": "code",
+        "accept": [
+          "week++;",
+          "week = week + 1;",
+          "week += 1;"
+        ],
+        "model": "A second update, such as week++; inside the body. The counter then moves on twice per visit.",
+        "case": true
+      }
+    ],
+    "55": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "4\n16"
+        ],
+        "code": "int visits = 0;\nint total = 0;\nfor (int n = 1; n <= 7; n = n + 2) {\n    visits++;\n    total = total + n;\n}\nSystem.out.println(visits);\nSystem.out.println(total);",
+        "model": "4 and 16. n takes 1, 3, 5, 7; then 9 fails the test.",
+        "run": true
+      },
+      {
+        "prompt": "How many times does this loop run?",
+        "match": "text",
+        "accept": [
+          "4",
+          "four",
+          "4 times"
+        ],
+        "code": "for (int i = 1; i < 5; i++) { ... }",
+        "model": "4 times (1 to 4)."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "0\n5\n10"
+        ],
+        "code": "for (int i = 0; i <= 10; i = i + 5) {\n    System.out.println(i);\n}",
+        "model": "0, 5, 10.",
+        "run": true
+      }
+    ],
+    "56": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5\n4\n3\n2\n1"
+        ],
+        "code": "for (int i = 5; i >= 1; i--) {\n    System.out.println(i);\n}",
+        "model": "5, 4, 3, 2, 1.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "24"
+        ],
+        "code": "int product = 1;\nfor (int i = 1; i <= 4; i++) {\n    product = product * i;\n}\nSystem.out.println(product);",
+        "model": "24 (1 x 2 x 3 x 4).",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3"
+        ],
+        "code": "int count = 0;\nfor (int n = 1; n <= 10; n++) {\n    if (n % 4 == 0 || n == 1) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+        "model": "3: the values 1, 4 and 8.",
+        "run": true
+      }
+    ],
+    "57": [
+      {
+        "prompt": "Which kind of loop fits \"read prices until the user types 0\": counted, stop value, or retry?",
+        "match": "text",
+        "accept": [
+          "stop value",
+          "stop-value",
+          "a stop value",
+          "sentinel"
+        ],
+        "model": "Stop value: the user decides when to finish."
+      },
+      {
+        "prompt": "The user types 5, 8, -1. What does this print? (count first, then total)",
+        "match": "lines",
+        "accept": [
+          "2\n13"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint count = 0;\nint total = 0;\nint value = Integer.parseInt(input.nextLine());\nwhile (value != -1) {\n    count = count + 1;\n    total = total + value;\n    value = Integer.parseInt(input.nextLine());\n}\nSystem.out.println(count);\nSystem.out.println(total);",
+        "model": "2 and 13. -1 is read and tested, but never counted or added.",
+        "run": true,
+        "stdin": "5\n8\n-1\n"
+      },
+      {
+        "prompt": "Same program. The user types -1 first. What does it print?",
+        "match": "lines",
+        "accept": [
+          "0\n0"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint count = 0;\nint total = 0;\nint value = Integer.parseInt(input.nextLine());\nwhile (value != -1) {\n    count = count + 1;\n    total = total + value;\n    value = Integer.parseInt(input.nextLine());\n}\nSystem.out.println(count);\nSystem.out.println(total);",
+        "model": "0 and 0. The body never runs.",
+        "run": true,
+        "stdin": "-1\n"
+      },
+      {
+        "prompt": "In that program, why is the first value read BEFORE the while line?",
+        "match": "text",
+        "accept": [
+          "so the condition has a value to check",
+          "re:(test|check|condition|compare|inspect|value)"
+        ],
+        "model": "So the condition has a value to check the first time it runs."
+      }
+    ],
+    "58": [
+      {
+        "prompt": "Valid targets are 0 to 20. Write the condition that keeps a retry loop going while target is NOT valid.",
+        "match": "code",
+        "accept": [
+          "target < 0 || target > 20",
+          "target > 20 || target < 0",
+          "!(target >= 0 && target <= 20)"
+        ],
+        "model": "target < 0 || target > 20",
+        "case": true
+      },
+      {
+        "prompt": "Minutes 0 to 120 are accepted and -1 finishes. The user types 30, 150, 0, -1. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Check minutes\n2\n30"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint count = 0;\nint total = 0;\nint minutes = Integer.parseInt(input.nextLine());\nwhile (minutes != -1) {\n    if (minutes >= 0 && minutes <= 120) {\n        count = count + 1;\n        total = total + minutes;\n    } else {\n        System.out.println(\"Check minutes\");\n    }\n    minutes = Integer.parseInt(input.nextLine());\n}\nSystem.out.println(count);\nSystem.out.println(total);",
+        "model": "Check minutes (for 150), then count 2 and total 30. Zero is real data and is counted.",
+        "run": true,
+        "stdin": "30\n150\n0\n-1\n"
+      },
+      {
+        "prompt": "A do/while loop asks for a target, and the user types a valid 12 straight away. How many times does the body run?",
+        "match": "text",
+        "accept": [
+          "1",
+          "once",
+          "one",
+          "1 time"
+        ],
+        "model": "Once. do/while always runs its body before the first test."
+      }
+    ],
+    "59": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "-1\n3"
+        ],
+        "code": "int value = 5;\nint attempts = 0;\ndo {\n    value = value - 2;\n    attempts++;\n} while (value > 0);\nSystem.out.println(value);\nSystem.out.println(attempts);",
+        "model": "-1 and 3.",
+        "run": true
+      },
+      {
+        "prompt": "Same range program (0 to 120 accepted, -1 finishes). The user types 121, -2, 120, -1. What does it print?",
+        "match": "lines",
+        "accept": [
+          "Check minutes\nCheck minutes\n1\n120"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint count = 0;\nint total = 0;\nint minutes = Integer.parseInt(input.nextLine());\nwhile (minutes != -1) {\n    if (minutes >= 0 && minutes <= 120) {\n        count = count + 1;\n        total = total + minutes;\n    } else {\n        System.out.println(\"Check minutes\");\n    }\n    minutes = Integer.parseInt(input.nextLine());\n}\nSystem.out.println(count);\nSystem.out.println(total);",
+        "model": "Check minutes twice, then count 1 and total 120. The edge 120 is accepted.",
+        "run": true,
+        "stdin": "121\n-2\n120\n-1\n"
+      },
+      {
+        "prompt": "After a rejected value, what must the loop do before it tests again?",
+        "match": "text",
+        "accept": [
+          "read a new value",
+          "re:(read|ask|input|nextline|new value|next value)"
+        ],
+        "model": "Read a new value. Otherwise it tests the same rejected value forever."
+      }
+    ],
+    "60": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1-1\n1-2\n1-3\n2-1\n2-2\n2-3"
+        ],
+        "code": "for (int row = 1; row <= 2; row++) {\n    for (int seat = 1; seat <= 3; seat++) {\n        System.out.println(row + \"-\" + seat);\n    }\n}",
+        "model": "1-1, 1-2, 1-3, 2-1, 2-2, 2-3. The inner loop finishes all of row 1 before row 2 starts.",
+        "run": true
+      },
+      {
+        "prompt": "4 rows of 5 seats. How many labels does the nested loop print?",
+        "match": "text",
+        "accept": [
+          "20"
+        ],
+        "model": "20 (4 x 5)."
+      },
+      {
+        "prompt": "For 4 rows of 5 seats, how many times does the inner setup int seat = 1 run?",
+        "match": "text",
+        "accept": [
+          "4",
+          "four",
+          "4 times"
+        ],
+        "model": "4 times, once for each row."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3\n3\n6"
+        ],
+        "code": "int total = 0;\nfor (int row = 1; row <= 2; row++) {\n    int inRow = 0;\n    for (int seat = 1; seat <= 3; seat++) {\n        inRow++;\n        total++;\n    }\n    System.out.println(inRow);\n}\nSystem.out.println(total);",
+        "model": "3, 3, 6. inRow is reset for each row; total is set once before both loops.",
+        "run": true
+      }
+    ],
+    "61": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1\n2\n4"
+        ],
+        "code": "for (int seat = 1; seat <= 4; seat++) {\n    if (seat == 3) {\n        continue;\n    }\n    System.out.println(seat);\n}",
+        "model": "1, 2, 4. continue skips the print for seat 3; the loop then carries on with seat 4.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1\n2\n3\nSearch finished"
+        ],
+        "code": "for (int seat = 1; seat <= 5; seat++) {\n    System.out.println(seat);\n    if (seat == 3) {\n        break;\n    }\n}\nSystem.out.println(\"Search finished\");",
+        "model": "1, 2, 3, Search finished. break leaves the loop; the line after the loop still runs.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1\nRow done\n1\nRow done"
+        ],
+        "code": "for (int row = 1; row <= 2; row++) {\n    for (int seat = 1; seat <= 3; seat++) {\n        if (seat == 2) {\n            break;\n        }\n        System.out.println(seat);\n    }\n    System.out.println(\"Row done\");\n}",
+        "model": "1, Row done, 1, Row done. break only ends the inner loop.",
+        "run": true
+      }
+    ],
+    "62": [
+      {
+        "prompt": "How many times does this loop run?",
+        "match": "text",
+        "accept": [
+          "5",
+          "five",
+          "5 times"
+        ],
+        "code": "for (int i = 0; i < 5; i++) { ... }",
+        "model": "5 times (0 to 4)."
+      },
+      {
+        "prompt": "The user types 9, 0, 4, -1. What does this print? (count, then total)",
+        "match": "lines",
+        "accept": [
+          "3\n13"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint count = 0;\nint total = 0;\nint value = Integer.parseInt(input.nextLine());\nwhile (value != -1) {\n    count++;\n    total = total + value;\n    value = Integer.parseInt(input.nextLine());\n}\nSystem.out.println(count);\nSystem.out.println(total);",
+        "model": "3 and 13. 0 is real data and is counted.",
+        "run": true,
+        "stdin": "9\n0\n4\n-1\n"
+      },
+      {
+        "prompt": "Valid targets are 0 to 20. The user types 25, -3, 12. How many times is \"Check target\" printed?",
+        "match": "text",
+        "accept": [
+          "2",
+          "two",
+          "twice",
+          "2 times"
+        ],
+        "model": "2 times (for 25 and -3). The value kept is 12."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "-2\n3"
+        ],
+        "code": "int value = 10;\nint attempts = 0;\ndo {\n    value = value - 4;\n    attempts++;\n} while (value > 0);\nSystem.out.println(value);\nSystem.out.println(attempts);",
+        "model": "-2 and 3. value goes 6, 2, -2; the test -2 > 0 is false after the third visit.",
+        "run": true
+      }
+    ],
+    "63": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "*\n**\n***"
+        ],
+        "code": "for (int row = 1; row <= 3; row++) {\n    String line = \"\";\n    for (int i = 1; i <= row; i++) {\n        line = line + \"*\";\n    }\n    System.out.println(line);\n}",
+        "model": "*, **, ***. Row n gets n stars, because the inner loop runs row times.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6"
+        ],
+        "code": "int count = 0;\nfor (int a = 1; a <= 3; a++) {\n    for (int b = 1; b <= 3; b++) {\n        if (a != b) {\n            count++;\n        }\n    }\n}\nSystem.out.println(count);",
+        "model": "6. 9 pairs in total, minus the 3 where a equals b.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5"
+        ],
+        "code": "int n = 0;\nint sum = 0;\nwhile (sum < 12) {\n    n++;\n    sum = sum + n;\n}\nSystem.out.println(n);",
+        "model": "5. sum goes 1, 3, 6, 10, 15; 15 is the first sum that is not less than 12.",
+        "run": true
+      }
+    ],
+    "64": [
+      {
+        "prompt": "3 rows of 3 seats; seat 1 is unavailable and is skipped with continue. How many seats are assigned in total?",
+        "match": "text",
+        "accept": [
+          "6"
+        ],
+        "model": "6: seats 2 and 3 in each of the 3 rows."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Row 1\nRow 2"
+        ],
+        "code": "int seats = 0;\nfor (int row = 1; row <= 2; row++) {\n    System.out.println(\"Row \" + row);\n    for (int seat = 1; seat <= seats; seat++) {\n        System.out.println(\"Seat \" + seat);\n    }\n}",
+        "model": "Row 1, Row 2. With 0 seats the inner loop runs 0 times, but each row is still visited.",
+        "run": true
+      },
+      {
+        "prompt": "Why test 2 rows with a maximum of 2 seats per row? What does that check?",
+        "match": "text",
+        "accept": [
+          "whether the row count starts fresh for row 2",
+          "re:(reset|fresh|start|again|each row|second row|row 2|every row)"
+        ],
+        "model": "It checks whether the per-row count starts fresh for row 2."
+      }
+    ],
+    "65": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "2"
+        ],
+        "code": "int visits = 0;\nfor (int seat = 1; seat <= 3; seat++) {\n    if (seat == 2) {\n        continue;\n    }\n    visits++;\n}\nSystem.out.println(visits);",
+        "model": "2. The body was entered 3 times, but continue skipped visits++ for seat 2.",
+        "run": true
+      },
+      {
+        "prompt": "The debugger is paused on total = total + 10; and shows total = 20. What will total show after one Step Over?",
+        "match": "text",
+        "accept": [
+          "30"
+        ],
+        "model": "30. The paused line has not run yet."
+      },
+      {
+        "prompt": "Which option do you add to javac so the debugger can show your variable names?",
+        "match": "text",
+        "accept": [
+          "-g",
+          "javac -g"
+        ],
+        "model": "-g, as in javac -g Name.java",
+        "case": true
+      },
+      {
+        "prompt": "Requirement: add 6 minutes for each of 5 days. Write the expected total before running anything.",
+        "match": "text",
+        "accept": [
+          "30"
+        ],
+        "model": "30 (5 x 6)."
+      }
+    ],
+    "66": [
+      {
+        "prompt": "Paused with total = 10, you evaluate total + 10 in the debugger. What does total hold now?",
+        "match": "text",
+        "accept": [
+          "10"
+        ],
+        "model": "Still 10. Evaluating an expression only looks; it does not assign anything."
+      },
+      {
+        "prompt": "What does this buggy program print?",
+        "match": "lines",
+        "accept": [
+          "10"
+        ],
+        "code": "int total = 0;\nfor (int day = 1; day <= 3; day++) {\n    total = 0;\n    total = total + 10;\n}\nSystem.out.println(total);",
+        "model": "10, not 30. total = 0; inside the loop resets it every day.",
+        "run": true
+      },
+      {
+        "prompt": "jdb says local variable information is not available. What do you recompile with?",
+        "match": "text",
+        "accept": [
+          "javac -g",
+          "-g"
+        ],
+        "model": "javac -g, then start jdb again.",
+        "case": true
+      }
+    ],
+    "67": [
+      {
+        "prompt": "Week totals should both be 15, but week 2 shows 30. Where should the week total be set to 0: before both loops, or inside the outer (week) loop?",
+        "match": "text",
+        "accept": [
+          "inside the outer loop",
+          "re:(inside|in).*(outer|week)"
+        ],
+        "model": "Inside the outer (week) loop, before the inner session loop."
+      },
+      {
+        "prompt": "What does this print? (3 sessions of 5 minutes per week, 2 weeks)",
+        "match": "lines",
+        "accept": [
+          "15\n15"
+        ],
+        "code": "for (int week = 1; week <= 2; week++) {\n    int weekTotal = 0;\n    for (int s = 1; s <= 3; s++) {\n        weekTotal = weekTotal + 5;\n    }\n    System.out.println(weekTotal);\n}",
+        "model": "15, 15. weekTotal starts at 0 for each week.",
+        "run": true
+      },
+      {
+        "prompt": "Before the fix, the week total was never reset. With 3 weeks of 15 minutes, what would week 3 have shown?",
+        "match": "text",
+        "accept": [
+          "45"
+        ],
+        "model": "45 (it keeps adding)."
+      }
+    ],
+    "68": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "-----\nHello\n-----"
+        ],
+        "code": "static void printLine() {\n    System.out.println(\"-----\");\n}\n\npublic static void main(String[] args) {\n    printLine();\n    System.out.println(\"Hello\");\n    printLine();\n}",
+        "model": "-----, Hello, -----. The method runs each time it is called.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static void printLine() {\n        System.out.println(\"-----\");\n    }\n    public static void main(String[] args) {\n        printLine();\n        System.out.println(\"Hello\");\n        printLine();\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Ready"
+        ],
+        "code": "static void printWelcome() {\n    System.out.println(\"Welcome\");\n}\n\npublic static void main(String[] args) {\n    System.out.println(\"Ready\");\n}",
+        "model": "Only Ready. printWelcome is declared but never called.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static void printWelcome() {\n        System.out.println(\"Welcome\");\n    }\n    public static void main(String[] args) {\n        System.out.println(\"Ready\");\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Pages: 9"
+        ],
+        "code": "static void printPages(int pages) {\n    System.out.println(\"Pages: \" + pages);\n}\n\npublic static void main(String[] args) {\n    int today = 7;\n    printPages(today + 2);\n}",
+        "model": "Pages: 9. The argument today + 2 is worked out first.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static void printPages(int pages) {\n        System.out.println(\"Pages: \" + pages);\n    }\n    public static void main(String[] args) {\n        int today = 7;\n        printPages(today + 2);\n    }\n}\n"
+      }
+    ],
+    "69": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5"
+        ],
+        "code": "static void addBonus(int points) {\n    points = points + 2;\n}\n\npublic static void main(String[] args) {\n    int points = 5;\n    addBonus(points);\n    System.out.println(points);\n}",
+        "model": "5. addBonus changes its own copy; main's points is untouched.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static void addBonus(int points) {\n        points = points + 2;\n    }\n    public static void main(String[] args) {\n        int points = 5;\n        addBonus(points);\n        System.out.println(points);\n    }\n}\n"
+      },
+      {
+        "prompt": "The debugger is paused inside a loop that runs 5 times. You want the pause at the start of the fourth visit. How many times do you press Continue?",
+        "match": "text",
+        "accept": [
+          "3",
+          "three",
+          "3 times"
+        ],
+        "model": "3 times from the first pause."
+      },
+      {
+        "prompt": "What does this print? It counts the odd seats in each row.",
+        "match": "lines",
+        "accept": [
+          "1\n2"
+        ],
+        "code": "for (int row = 1; row <= 2; row++) {\n    int count = 0;\n    for (int s = 1; s <= row * 2; s++) {\n        if (s % 2 == 0) {\n            continue;\n        }\n        count++;\n    }\n    System.out.println(count);\n}",
+        "model": "1, then 2. Row 1 has seats 1-2 (one odd), row 2 has seats 1-4 (two odd).",
+        "run": true
+      }
+    ],
+    "70": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "12"
+        ],
+        "code": "static int doubled(int n) {\n    return n * 2;\n}\n\npublic static void main(String[] args) {\n    System.out.println(doubled(6));\n}",
+        "model": "12.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int doubled(int n) {\n        return n * 2;\n    }\n    public static void main(String[] args) {\n        System.out.println(doubled(6));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Hi Ada\nHi Ben"
+        ],
+        "code": "static void greet(String name) {\n    System.out.println(\"Hi \" + name);\n}\n\npublic static void main(String[] args) {\n    for (int i = 1; i <= 2; i++) {\n        if (i == 1) {\n            greet(\"Ada\");\n        } else {\n            greet(\"Ben\");\n        }\n    }\n}",
+        "model": "Hi Ada, Hi Ben.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static void greet(String name) {\n        System.out.println(\"Hi \" + name);\n    }\n    public static void main(String[] args) {\n        for (int i = 1; i <= 2; i++) {\n            if (i == 1) {\n                greet(\"Ada\");\n            } else {\n                greet(\"Ben\");\n            }\n        }\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "4"
+        ],
+        "code": "int found = 0;\nfor (int n = 1; n <= 20; n++) {\n    if (n % 5 == 0) {\n        found++;\n    }\n}\nSystem.out.println(found);",
+        "model": "4 (5, 10, 15, 20).",
+        "run": true
+      }
+    ],
+    "71": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1\n11"
+        ],
+        "code": "static int addTen(int n) {\n    n = n + 10;\n    return n;\n}\n\npublic static void main(String[] args) {\n    int number = 1;\n    int result = addTen(number);\n    System.out.println(number);\n    System.out.println(result);\n}",
+        "model": "1 and 11. number is unchanged; result holds the returned value.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int addTen(int n) {\n        n = n + 10;\n        return n;\n    }\n    public static void main(String[] args) {\n        int number = 1;\n        int result = addTen(number);\n        System.out.println(number);\n        System.out.println(result);\n    }\n}\n"
+      },
+      {
+        "prompt": "For static void order(String item, int qty), which call compiles? (a) order(\"pen\", 3) (b) order(3, \"pen\") (c) order(\"pen\")",
+        "match": "text",
+        "accept": [
+          "a",
+          "(a)"
+        ],
+        "model": "a. Arguments are matched by position and type."
+      },
+      {
+        "prompt": "Write a method named tripled that takes an int n and returns three times n.",
+        "match": "code",
+        "accept": [
+          "static int tripled(int n) { return n * 3; }",
+          "static int tripled(int n) { return 3 * n; }",
+          "public static int tripled(int n) { return n * 3; }",
+          "public static int tripled(int n) { return 3 * n; }"
+        ],
+        "model": "static int tripled(int n) {\n    return n * 3;\n}",
+        "case": true,
+        "rows": 4
+      }
+    ],
+    "72": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "24"
+        ],
+        "code": "static int totalPages(int days, int pagesPerDay) {\n    int total = 0;\n    for (int d = 1; d <= days; d++) {\n        total = total + pagesPerDay;\n    }\n    return total;\n}\n\npublic static void main(String[] args) {\n    System.out.println(totalPages(4, 6));\n}",
+        "model": "24.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int totalPages(int days, int pagesPerDay) {\n        int total = 0;\n        for (int d = 1; d <= days; d++) {\n            total = total + pagesPerDay;\n        }\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(totalPages(4, 6));\n    }\n}\n"
+      },
+      {
+        "prompt": "totalCost(seats, price) should multiply. Which test exposes a wrong rule that adds instead: 2 seats at 2, or 3 seats at 12?",
+        "match": "text",
+        "accept": [
+          "3 seats at 12",
+          "3 at 12",
+          "re:^3\\b.*12"
+        ],
+        "model": "3 seats at 12: correct 36, wrong 15. With 2 at 2 both rules give 4."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Ben: 8"
+        ],
+        "code": "static int totalPages(int days, int perDay) {\n    return days * perDay;\n}\n\nstatic void printReading(String name, int pages) {\n    System.out.println(name + \": \" + pages);\n}\n\npublic static void main(String[] args) {\n    printReading(\"Ben\", totalPages(2, 4));\n}",
+        "model": "Ben: 8. totalPages finishes first, then its result is passed to printReading.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int totalPages(int days, int perDay) {\n        return days * perDay;\n    }\n\n    static void printReading(String name, int pages) {\n        System.out.println(name + \": \" + pages);\n    }\n    public static void main(String[] args) {\n        printReading(\"Ben\", totalPages(2, 4));\n    }\n}\n"
+      }
+    ],
+    "73": [
+      {
+        "prompt": "The rule changes: 10 off when buying 5 or more seats. What does this print?",
+        "match": "lines",
+        "accept": [
+          "10\n16"
+        ],
+        "code": "static int totalCost(int seats, int price) {\n    int cost = seats * price;\n    if (seats >= 5) {\n        cost = cost - 10;\n    }\n    return cost;\n}\n\npublic static void main(String[] args) {\n    System.out.println(totalCost(5, 4));\n    System.out.println(totalCost(4, 4));\n}",
+        "model": "10 (20 minus 10), then 16 (no discount).",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int totalCost(int seats, int price) {\n        int cost = seats * price;\n        if (seats >= 5) {\n            cost = cost - 10;\n        }\n        return cost;\n    }\n    public static void main(String[] args) {\n        System.out.println(totalCost(5, 4));\n        System.out.println(totalCost(4, 4));\n    }\n}\n"
+      },
+      {
+        "prompt": "A menu offers 1 = add, 2 = summary, 0 = finish. The user types 7. Should the program stop, or print a correction and show the menu again?",
+        "match": "text",
+        "accept": [
+          "print a correction and show the menu again",
+          "re:(correct|again|menu|message|repeat|ask)"
+        ],
+        "model": "Print a correction such as \"Choose 0, 1 or 2\" and show the menu again."
+      },
+      {
+        "prompt": "Where must the whole-session total be created: before the menu loop, or inside it?",
+        "match": "text",
+        "accept": [
+          "before the menu loop",
+          "before",
+          "re:^before"
+        ],
+        "model": "Before the loop, in main, so it lasts the whole session."
+      }
+    ],
+    "74": [
+      {
+        "prompt": "Valid pages are 0 to 50. The user types 1, 40, 1, 25, 2, 0. What does this print?",
+        "match": "lines",
+        "accept": [
+          "2 entries, 65 pages\nFinal: 2 entries, 65 pages"
+        ],
+        "code": "static boolean isValidPages(int pages) {\n    return pages >= 0 && pages <= 50;\n}\n\npublic static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n    int entries = 0;\n    int totalPages = 0;\n    int choice = Integer.parseInt(input.nextLine());\n    while (choice != 0) {\n        if (choice == 1) {\n            int pages = Integer.parseInt(input.nextLine());\n            if (isValidPages(pages)) {\n                entries++;\n                totalPages += pages;\n            } else {\n                System.out.println(\"Check pages\");\n            }\n        } else if (choice == 2) {\n            System.out.println(entries + \" entries, \" + totalPages + \" pages\");\n        } else {\n            System.out.println(\"Choose 0, 1 or 2\");\n        }\n        choice = Integer.parseInt(input.nextLine());\n    }\n    System.out.println(\"Final: \" + entries + \" entries, \" + totalPages + \" pages\");\n}",
+        "model": "2 entries, 65 pages at choice 2, and the same final summary.",
+        "run": true,
+        "stdin": "1\n40\n1\n25\n2\n0\n",
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static boolean isValidPages(int pages) {\n        return pages >= 0 && pages <= 50;\n    }\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int entries = 0;\n        int totalPages = 0;\n        int choice = Integer.parseInt(input.nextLine());\n        while (choice != 0) {\n            if (choice == 1) {\n                int pages = Integer.parseInt(input.nextLine());\n                if (isValidPages(pages)) {\n                    entries++;\n                    totalPages += pages;\n                } else {\n                    System.out.println(\"Check pages\");\n                }\n            } else if (choice == 2) {\n                System.out.println(entries + \" entries, \" + totalPages + \" pages\");\n            } else {\n                System.out.println(\"Choose 0, 1 or 2\");\n            }\n            choice = Integer.parseInt(input.nextLine());\n        }\n        System.out.println(\"Final: \" + entries + \" entries, \" + totalPages + \" pages\");\n    }\n}\n"
+      },
+      {
+        "prompt": "Same program. The user types 1, 7, 2, 1, 51, 0. What does it print?",
+        "match": "lines",
+        "accept": [
+          "1 entries, 7 pages\nCheck pages\nFinal: 1 entries, 7 pages"
+        ],
+        "code": "static boolean isValidPages(int pages) {\n    return pages >= 0 && pages <= 50;\n}\n\npublic static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n    int entries = 0;\n    int totalPages = 0;\n    int choice = Integer.parseInt(input.nextLine());\n    while (choice != 0) {\n        if (choice == 1) {\n            int pages = Integer.parseInt(input.nextLine());\n            if (isValidPages(pages)) {\n                entries++;\n                totalPages += pages;\n            } else {\n                System.out.println(\"Check pages\");\n            }\n        } else if (choice == 2) {\n            System.out.println(entries + \" entries, \" + totalPages + \" pages\");\n        } else {\n            System.out.println(\"Choose 0, 1 or 2\");\n        }\n        choice = Integer.parseInt(input.nextLine());\n    }\n    System.out.println(\"Final: \" + entries + \" entries, \" + totalPages + \" pages\");\n}",
+        "model": "1 entries, 7 pages; Check pages (51 is rejected); Final: 1 entries, 7 pages. The 2 after \"Pages\" would have meant 2 pages, but here it is a menu choice.",
+        "run": true,
+        "stdin": "1\n7\n2\n1\n51\n0\n",
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static boolean isValidPages(int pages) {\n        return pages >= 0 && pages <= 50;\n    }\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int entries = 0;\n        int totalPages = 0;\n        int choice = Integer.parseInt(input.nextLine());\n        while (choice != 0) {\n            if (choice == 1) {\n                int pages = Integer.parseInt(input.nextLine());\n                if (isValidPages(pages)) {\n                    entries++;\n                    totalPages += pages;\n                } else {\n                    System.out.println(\"Check pages\");\n                }\n            } else if (choice == 2) {\n                System.out.println(entries + \" entries, \" + totalPages + \" pages\");\n            } else {\n                System.out.println(\"Choose 0, 1 or 2\");\n            }\n            choice = Integer.parseInt(input.nextLine());\n        }\n        System.out.println(\"Final: \" + entries + \" entries, \" + totalPages + \" pages\");\n    }\n}\n"
+      },
+      {
+        "prompt": "Which job belongs in a helper method: reading the choice, or checking that pages are 0 to 50?",
+        "match": "text",
+        "accept": [
+          "checking that pages are 0 to 50",
+          "re:(check|valid|range|pages)"
+        ],
+        "model": "Checking the range (a helper such as isValidPages). Reading input and updating totals stay in main."
+      }
+    ],
+    "75": [
+      {
+        "prompt": "WorkshopSales earns 7 credits per item. The user types 1, 2, 1, 3, 0. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Final credits: 35"
+        ],
+        "code": "static int saleCredits(int quantity) {\n    return quantity * 7;\n}\n\npublic static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n    int credits = 0;\n    int choice = Integer.parseInt(input.nextLine());\n    while (choice != 0) {\n        if (choice == 1) {\n            int quantity = Integer.parseInt(input.nextLine());\n            credits = credits + saleCredits(quantity);\n        } else if (choice == 2) {\n            System.out.println(\"Credits: \" + credits);\n        } else {\n            System.out.println(\"Choose 0, 1 or 2\");\n        }\n        choice = Integer.parseInt(input.nextLine());\n    }\n    System.out.println(\"Final credits: \" + credits);\n}",
+        "model": "Final credits: 35 (14 + 21).",
+        "run": true,
+        "stdin": "1\n2\n1\n3\n0\n",
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int saleCredits(int quantity) {\n        return quantity * 7;\n    }\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int credits = 0;\n        int choice = Integer.parseInt(input.nextLine());\n        while (choice != 0) {\n            if (choice == 1) {\n                int quantity = Integer.parseInt(input.nextLine());\n                credits = credits + saleCredits(quantity);\n            } else if (choice == 2) {\n                System.out.println(\"Credits: \" + credits);\n            } else {\n                System.out.println(\"Choose 0, 1 or 2\");\n            }\n            choice = Integer.parseInt(input.nextLine());\n        }\n        System.out.println(\"Final credits: \" + credits);\n    }\n}\n"
+      },
+      {
+        "prompt": "Same program. The user types 2, 1, 4, 2, 9, 0. What does it print?",
+        "match": "lines",
+        "accept": [
+          "Credits: 0\nCredits: 28\nChoose 0, 1 or 2\nFinal credits: 28"
+        ],
+        "code": "static int saleCredits(int quantity) {\n    return quantity * 7;\n}\n\npublic static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n    int credits = 0;\n    int choice = Integer.parseInt(input.nextLine());\n    while (choice != 0) {\n        if (choice == 1) {\n            int quantity = Integer.parseInt(input.nextLine());\n            credits = credits + saleCredits(quantity);\n        } else if (choice == 2) {\n            System.out.println(\"Credits: \" + credits);\n        } else {\n            System.out.println(\"Choose 0, 1 or 2\");\n        }\n        choice = Integer.parseInt(input.nextLine());\n    }\n    System.out.println(\"Final credits: \" + credits);\n}",
+        "model": "Credits: 0, Credits: 28, Choose 0, 1 or 2, Final credits: 28.",
+        "run": true,
+        "stdin": "2\n1\n4\n2\n9\n0\n",
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int saleCredits(int quantity) {\n        return quantity * 7;\n    }\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int credits = 0;\n        int choice = Integer.parseInt(input.nextLine());\n        while (choice != 0) {\n            if (choice == 1) {\n                int quantity = Integer.parseInt(input.nextLine());\n                credits = credits + saleCredits(quantity);\n            } else if (choice == 2) {\n                System.out.println(\"Credits: \" + credits);\n            } else {\n                System.out.println(\"Choose 0, 1 or 2\");\n            }\n            choice = Integer.parseInt(input.nextLine());\n        }\n        System.out.println(\"Final credits: \" + credits);\n    }\n}\n"
+      },
+      {
+        "prompt": "Why is the line that reads the next choice at the end of the loop body, and not inside one branch?",
+        "match": "text",
+        "accept": [
+          "so every path reads the next choice",
+          "re:(every|each|all|always|forever|repeat|same choice)"
+        ],
+        "model": "So every path reaches a fresh read. Otherwise one choice would repeat forever."
+      }
+    ],
+    "76": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "14\n42"
+        ],
+        "code": "static int saleCredits(int quantity) {\n    return quantity * 7;\n}\n\npublic static void main(String[] args) {\n    int credits = 0;\n    credits = credits + saleCredits(2);\n    System.out.println(credits);\n    credits = credits + saleCredits(4);\n    System.out.println(credits);\n}",
+        "model": "14, then 42. The first contribution stays in the total.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int saleCredits(int quantity) {\n        return quantity * 7;\n    }\n    public static void main(String[] args) {\n        int credits = 0;\n        credits = credits + saleCredits(2);\n        System.out.println(credits);\n        credits = credits + saleCredits(4);\n        System.out.println(credits);\n    }\n}\n"
+      },
+      {
+        "prompt": "This version has a bug. What does it print?",
+        "match": "lines",
+        "accept": [
+          "28"
+        ],
+        "code": "static int saleCredits(int quantity) {\n    return quantity * 7;\n}\n\npublic static void main(String[] args) {\n    int credits = 0;\n    credits = saleCredits(2);\n    credits = saleCredits(4);\n    System.out.println(credits);\n}",
+        "model": "28, not 42. credits = saleCredits(...) replaces the total instead of adding to it.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int saleCredits(int quantity) {\n        return quantity * 7;\n    }\n    public static void main(String[] args) {\n        int credits = 0;\n        credits = saleCredits(2);\n        credits = saleCredits(4);\n        System.out.println(credits);\n    }\n}\n"
+      },
+      {
+        "prompt": "Write the fixed line for adding one sale to credits.",
+        "match": "code",
+        "accept": [
+          "credits = credits + saleCredits(quantity);",
+          "credits += saleCredits(quantity);"
+        ],
+        "model": "credits = credits + saleCredits(quantity);",
+        "case": true
+      }
+    ],
+    "77": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6\n11"
+        ],
+        "code": "static int addUp(int n) {\n    int total = 0;\n    for (int i = 1; i <= n; i++) {\n        total = total + i;\n    }\n    return total;\n}\n\npublic static void main(String[] args) {\n    System.out.println(addUp(3));\n    System.out.println(addUp(3) + addUp(2) + 2);\n}",
+        "model": "6, then 11 (6 + 3 + 2).",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int addUp(int n) {\n        int total = 0;\n        for (int i = 1; i <= n; i++) {\n            total = total + i;\n        }\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(addUp(3));\n        System.out.println(addUp(3) + addUp(2) + 2);\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "true\nfalse"
+        ],
+        "code": "static boolean isEven(int n) {\n    return n % 2 == 0;\n}\n\npublic static void main(String[] args) {\n    System.out.println(isEven(10));\n    System.out.println(isEven(7));\n}",
+        "model": "true, then false.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static boolean isEven(int n) {\n        return n % 2 == 0;\n    }\n    public static void main(String[] args) {\n        System.out.println(isEven(10));\n        System.out.println(isEven(7));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3"
+        ],
+        "code": "static int countBig(int a, int b, int c) {\n    int count = 0;\n    if (a > 10) {\n        count++;\n    }\n    if (b > 10) {\n        count++;\n    }\n    if (c > 10) {\n        count++;\n    }\n    return count;\n}\n\npublic static void main(String[] args) {\n    System.out.println(countBig(11, 20, 30));\n}",
+        "model": "3.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int countBig(int a, int b, int c) {\n        int count = 0;\n        if (a > 10) {\n            count++;\n        }\n        if (b > 10) {\n            count++;\n        }\n        if (c > 10) {\n            count++;\n        }\n        return count;\n    }\n    public static void main(String[] args) {\n        System.out.println(countBig(11, 20, 30));\n    }\n}\n"
+      }
+    ],
+    "78": [
+      {
+        "prompt": "You save a file 10 times and commit once. How many versions can Git bring back?",
+        "match": "text",
+        "accept": [
+          "1",
+          "one"
+        ],
+        "model": "One: the committed one."
+      },
+      {
+        "prompt": "Which command shows the folder your terminal is in? Check it before every git init.",
+        "match": "text",
+        "accept": [
+          "pwd"
+        ],
+        "model": "pwd"
+      },
+      {
+        "prompt": "Which test exposes the bug credits = saleCredits(quantity);: one sale, or two non-zero sales?",
+        "match": "text",
+        "accept": [
+          "two non-zero sales",
+          "two",
+          "re:^two"
+        ],
+        "model": "Two non-zero sales. With one sale the old total was 0, so the bug hides."
+      }
+    ],
+    "79": [
+      {
+        "prompt": "Write the command that turns the current folder into a Git repository.",
+        "match": "text",
+        "accept": [
+          "git init"
+        ],
+        "model": "git init"
+      },
+      {
+        "prompt": "Straight after git init, git status lists your two .java files. Are they tracked or untracked?",
+        "match": "text",
+        "accept": [
+          "untracked"
+        ],
+        "model": "Untracked. init does not add anything."
+      },
+      {
+        "prompt": "Write the command that selects Hello.java for the next commit.",
+        "match": "text",
+        "accept": [
+          "git add Hello.java"
+        ],
+        "model": "git add Hello.java",
+        "case": true
+      },
+      {
+        "prompt": "Which command lists your commits, one line each?",
+        "match": "text",
+        "accept": [
+          "git log --oneline"
+        ],
+        "model": "git log --oneline"
+      }
+    ],
+    "80": [
+      {
+        "prompt": "You save version A, run git add, save version B, then commit. Which version does the commit contain: A or B?",
+        "match": "text",
+        "accept": [
+          "A"
+        ],
+        "model": "A. git add took a copy at that moment."
+      },
+      {
+        "prompt": "After that commit, what does git status say about the file: unmodified or modified?",
+        "match": "text",
+        "accept": [
+          "modified"
+        ],
+        "model": "Modified, because B is saved but not added."
+      },
+      {
+        "prompt": "Write a commit command with the message Change greeting to Hello.",
+        "match": "text",
+        "accept": [
+          "git commit -m \"Change greeting to Hello\"",
+          "git commit -m 'Change greeting to Hello'"
+        ],
+        "model": "git commit -m \"Change greeting to Hello\""
+      }
+    ],
+    "81": [
+      {
+        "prompt": "Your commit is missing a change, and git diff shows that change. Was it saved but not added, or added but not committed?",
+        "match": "text",
+        "accept": [
+          "saved but not added",
+          "re:not added"
+        ],
+        "model": "Saved but not added. Run git add, then commit again."
+      },
+      {
+        "prompt": "Committed file says A. Save B, add, save C, commit without adding again. What is in the new commit?",
+        "match": "text",
+        "accept": [
+          "B"
+        ],
+        "model": "B. The working file shows C."
+      },
+      {
+        "prompt": "Which command shows exactly what the latest commit changed?",
+        "match": "text",
+        "accept": [
+          "git show HEAD",
+          "git show"
+        ],
+        "model": "git show HEAD"
+      }
+    ],
+    "82": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1"
+        ],
+        "code": "int total = 10;\ntotal += 5;\ntotal -= 3;\ntotal *= 2;\ntotal /= 5;\ntotal %= 3;\nSystem.out.println(total);",
+        "model": "1. The values are 15, 12, 24, 4 (integer division), 1.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5\n6\n7\n7"
+        ],
+        "code": "int count = 5;\nSystem.out.println(count++);\nSystem.out.println(count);\nSystem.out.println(++count);\nSystem.out.println(count);",
+        "model": "5, 6, 7, 7. count++ gives the old value; ++count gives the new one.",
+        "run": true
+      },
+      {
+        "prompt": "Rewrite t with a meaningful name. It holds the total credits.",
+        "match": "text",
+        "accept": [
+          "totalCredits",
+          "int totalCredits = 0;"
+        ],
+        "code": "int t = 0;",
+        "model": "totalCredits, for example int totalCredits = 0;"
+      }
+    ],
+    "83": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "7"
+        ],
+        "code": "int a = 3;\na += 4;\nSystem.out.println(a++);",
+        "model": "7. a++ prints the old value (7) and then makes a 8.",
+        "run": true
+      },
+      {
+        "prompt": "Save A, git add, save B, git add, commit. Which version is in the commit?",
+        "match": "text",
+        "accept": [
+          "B"
+        ],
+        "model": "B. The second add replaced the selection."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Final credits: 21"
+        ],
+        "code": "static int saleCredits(int quantity) {\n    return quantity * 7;\n}\n\npublic static void main(String[] args) {\n    Scanner input = new Scanner(System.in);\n    int credits = 0;\n    int choice = Integer.parseInt(input.nextLine());\n    while (choice != 0) {\n        if (choice == 1) {\n            int quantity = Integer.parseInt(input.nextLine());\n            credits = credits + saleCredits(quantity);\n        } else if (choice == 2) {\n            System.out.println(\"Credits: \" + credits);\n        } else {\n            System.out.println(\"Choose 0, 1 or 2\");\n        }\n        choice = Integer.parseInt(input.nextLine());\n    }\n    System.out.println(\"Final credits: \" + credits);\n}",
+        "model": "Final credits: 21.",
+        "run": true,
+        "stdin": "1\n3\n0\n",
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int saleCredits(int quantity) {\n        return quantity * 7;\n    }\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        int credits = 0;\n        int choice = Integer.parseInt(input.nextLine());\n        while (choice != 0) {\n            if (choice == 1) {\n                int quantity = Integer.parseInt(input.nextLine());\n                credits = credits + saleCredits(quantity);\n            } else if (choice == 2) {\n                System.out.println(\"Credits: \" + credits);\n            } else {\n                System.out.println(\"Choose 0, 1 or 2\");\n            }\n            choice = Integer.parseInt(input.nextLine());\n        }\n        System.out.println(\"Final credits: \" + credits);\n    }\n}\n"
+      }
+    ],
+    "84": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3\n5"
+        ],
+        "code": "int count = 3;\nint before = count++;\nint after = ++count;\nSystem.out.println(before);\nSystem.out.println(after);",
+        "model": "3 and 5.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "30"
+        ],
+        "code": "int total = 0;\nfor (int i = 1; i <= 4; i++) {\n    total += i * 3;\n}\nSystem.out.println(total);",
+        "model": "30 (3 + 6 + 9 + 12).",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "8"
+        ],
+        "code": "int x = 20;\nx /= 3;\nx += 2;\nSystem.out.println(x);",
+        "model": "8. 20 / 3 is 6 (integer division), plus 2.",
+        "run": true
+      }
+    ],
+    "85": [
+      {
+        "prompt": "Write a ternary that stores \"Free\" in price when age < 5, otherwise \"Paid\".",
+        "match": "code",
+        "accept": [
+          "String price = age < 5 ? \"Free\" : \"Paid\";",
+          "String price = (age < 5) ? \"Free\" : \"Paid\";"
+        ],
+        "model": "String price = age < 5 ? \"Free\" : \"Paid\";",
+        "case": true
+      },
+      {
+        "prompt": "Classic switch with no break statements. What does this print?",
+        "match": "lines",
+        "accept": [
+          "B\nC"
+        ],
+        "code": "int choice = 2;\nswitch (choice) {\n    case 1:\n        System.out.println(\"A\");\n    case 2:\n        System.out.println(\"B\");\n    case 3:\n        System.out.println(\"C\");\n}",
+        "model": "B, then C. Execution enters at case 2 and falls through.",
+        "run": true
+      },
+      {
+        "prompt": "Arrow switch. What does this print?",
+        "match": "lines",
+        "accept": [
+          "B"
+        ],
+        "code": "int choice = 2;\nswitch (choice) {\n    case 1 -> System.out.println(\"A\");\n    case 2 -> System.out.println(\"B\");\n    case 3 -> System.out.println(\"C\");\n}",
+        "model": "Only B. Arrow cases never fall through.",
+        "run": true
+      }
+    ],
+    "86": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "4\n0"
+        ],
+        "code": "int choice = 2;\nint price = switch (choice) {\n    case 1 -> 5;\n    case 2 -> 4;\n    default -> 0;\n};\nSystem.out.println(price);\nchoice = 9;\nprice = switch (choice) {\n    case 1 -> 5;\n    case 2 -> 4;\n    default -> 0;\n};\nSystem.out.println(price);",
+        "model": "4, then 0 (default).",
+        "run": true
+      },
+      {
+        "prompt": "In a block arm of a switch expression, which keyword gives back the value?",
+        "match": "text",
+        "accept": [
+          "yield"
+        ],
+        "model": "yield."
+      },
+      {
+        "prompt": "Write a switch expression that stores 5 for choice 1, 4 for choice 2 and 0 otherwise, in int price.",
+        "match": "code",
+        "accept": [
+          "int price = switch (choice) { case 1 -> 5; case 2 -> 4; default -> 0; };"
+        ],
+        "model": "int price = switch (choice) {\n    case 1 -> 5;\n    case 2 -> 4;\n    default -> 0;\n};",
+        "case": true,
+        "rows": 6
+      }
+    ],
+    "87": [
+      {
+        "prompt": "ticketPrice gives 6 for standard (1) and 4 for student (2). What does this print?",
+        "match": "lines",
+        "accept": [
+          "10"
+        ],
+        "code": "static int ticketPrice(int type) {\n    return switch (type) {\n        case 1 -> 6;\n        case 2 -> 4;\n        default -> 0;\n    };\n}\n\npublic static void main(String[] args) {\n    int credits = 0;\n    credits += ticketPrice(1);\n    credits += ticketPrice(2);\n    System.out.println(credits);\n}",
+        "model": "10 (6 + 4).",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int ticketPrice(int type) {\n        return switch (type) {\n            case 1 -> 6;\n            case 2 -> 4;\n            default -> 0;\n        };\n    }\n    public static void main(String[] args) {\n        int credits = 0;\n        credits += ticketPrice(1);\n        credits += ticketPrice(2);\n        System.out.println(credits);\n    }\n}\n"
+      },
+      {
+        "prompt": "The standard price changes from 6 to 7; the student price stays 4. One standard and one student ticket: how many credits?",
+        "match": "text",
+        "accept": [
+          "11"
+        ],
+        "model": "11."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Even"
+        ],
+        "code": "int n = 12;\nString kind = n % 2 == 0 ? \"Even\" : \"Odd\";\nSystem.out.println(kind);",
+        "model": "Even.",
+        "run": true
+      }
+    ],
+    "88": [
+      {
+        "prompt": "Which type fits the number of people on Earth (about 8 billion): int or long?",
+        "match": "text",
+        "accept": [
+          "long"
+        ],
+        "model": "long. The largest int is about 2.1 billion."
+      },
+      {
+        "prompt": "Which of these compiles: (a) long big = 5000000000; or (b) long big = 5_000_000_000L;? Write a or b.",
+        "match": "text",
+        "accept": [
+          "b",
+          "(b)"
+        ],
+        "model": "b. Without L the number is an int literal, and it is too big for an int."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1000001"
+        ],
+        "code": "int big = 1_000_000;\nSystem.out.println(big + 1);",
+        "model": "1000001. The underscores only make the literal easier to read; the value is one million.",
+        "run": true
+      }
+    ],
+    "89": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "false"
+        ],
+        "code": "System.out.println(0.1 + 0.2 == 0.3);",
+        "model": "false. 0.1 + 0.2 is stored as 0.30000000000000004.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "66\nB\nA1"
+        ],
+        "code": "System.out.println('A' + 1);\nSystem.out.println((char) ('A' + 1));\nSystem.out.println(\"A\" + 1);",
+        "model": "66 (char arithmetic gives an int), B (cast back to char), A1 (text joined with a number).",
+        "run": true
+      },
+      {
+        "prompt": "What is the length of the empty String \"\"?",
+        "match": "text",
+        "accept": [
+          "0",
+          "zero"
+        ],
+        "model": "0."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1410065408\n10000000000"
+        ],
+        "code": "int a = 100000;\nint b = 100000;\nlong r1 = a * b;\nlong r2 = (long) a * b;\nSystem.out.println(r1);\nSystem.out.println(r2);",
+        "model": "1410065408, then 10000000000. a * b overflows as an int before it is stored; the cast makes it a long multiplication.",
+        "run": true
+      }
+    ],
+    "90": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Paid\nFree"
+        ],
+        "code": "int age = 5;\nSystem.out.println(age < 5 ? \"Free\" : \"Paid\");\nage = 4;\nSystem.out.println(age < 5 ? \"Free\" : \"Paid\");",
+        "model": "Paid, then Free.",
+        "run": true
+      },
+      {
+        "prompt": "Classic switch. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Two\nThree"
+        ],
+        "code": "int n = 2;\nswitch (n) {\n    case 1:\n        System.out.println(\"One\");\n        break;\n    case 2:\n        System.out.println(\"Two\");\n    case 3:\n        System.out.println(\"Three\");\n        break;\n    default:\n        System.out.println(\"Other\");\n}",
+        "model": "Two, Three. There is no break after case 2, so it falls into case 3 and stops at that break.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "12\n13"
+        ],
+        "code": "int total = 10;\ntotal += 2;\nSystem.out.println(total++);\nSystem.out.println(total);",
+        "model": "12, then 13.",
+        "run": true
+      }
+    ],
+    "91": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Medium"
+        ],
+        "code": "int size = 2;\nString label = switch (size) {\n    case 1 -> \"Small\";\n    case 2 -> \"Medium\";\n    default -> \"Large\";\n};\nSystem.out.println(label);",
+        "model": "Medium.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "9"
+        ],
+        "code": "int x = 4;\nx *= 3;\nx -= 3;\nSystem.out.println(x);",
+        "model": "9.",
+        "run": true
+      },
+      {
+        "prompt": "Which type stores a single letter grade such as A?",
+        "match": "text",
+        "accept": [
+          "char"
+        ],
+        "model": "char, for example char grade = 'A';"
+      }
+    ],
+    "92": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "A\nB!"
+        ],
+        "code": "System.out.println(\"A\\nB!\");",
+        "model": "A, then B! on the next line. \\n is a new line.",
+        "run": true
+      },
+      {
+        "prompt": "Write a String literal that prints She said \"Hi\" (with the quote marks).",
+        "match": "code",
+        "accept": [
+          "\"She said \\\"Hi\\\"\""
+        ],
+        "model": "\"She said \\\"Hi\\\"\"  Each \\\" gives one quote mark.",
+        "case": true
+      },
+      {
+        "prompt": "Input lines are 5, then Tobi. The code does int n = input.nextInt(); then String name = input.nextLine();. What is in name: Tobi, or an empty String?",
+        "match": "text",
+        "accept": [
+          "an empty String",
+          "empty",
+          "empty string",
+          "\"\"",
+          "nothing"
+        ],
+        "model": "An empty String. nextInt leaves the rest of the \"5\" line, and nextLine reads that."
+      },
+      {
+        "prompt": "What does this print? (The user types 5, then Tobi.)",
+        "match": "lines",
+        "accept": [
+          "5:"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint n = input.nextInt();\nString name = input.nextLine();\nSystem.out.println(n + \":\" + name);",
+        "model": "5: (name is empty).",
+        "run": true,
+        "stdin": "5\nTobi\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Ada scored 42 points (87.3%)"
+        ],
+        "code": "System.out.printf(\"%s scored %d points (%.1f%%)%n\", \"Ada\", 42, 87.25);",
+        "model": "Ada scored 42 points (87.3%). %.1f rounds to one decimal place and %% prints one %.",
+        "run": true
+      }
+    ],
+    "93": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "2\n7\n5"
+        ],
+        "code": "System.out.println(6 & 3);\nSystem.out.println(6 | 3);\nSystem.out.println(6 ^ 3);",
+        "model": "2, 7, 5. 110 & 011 = 010, 110 | 011 = 111, 110 ^ 011 = 101.",
+        "run": true
+      },
+      {
+        "prompt": "flags is 5 (binary 101). Is (flags & 2) != 0 true or false?",
+        "match": "text",
+        "accept": [
+          "false"
+        ],
+        "model": "false. Bit 2 (010) is not set in 101."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6000000000"
+        ],
+        "code": "int lots = 3000;\nint unitsPerLot = 2000000;\nlong units = (long) lots * unitsPerLot;\nSystem.out.println(units);",
+        "model": "6000000000. Converting one side to long before multiplying keeps the full value.",
+        "run": true
+      }
+    ],
+    "94": [
+      {
+        "prompt": "3000 lots of 2,000,000 units is 6,000,000,000. Does that fit in an int? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "no",
+          "re:^no\\b"
+        ],
+        "model": "No. The largest int is about 2.1 billion."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1705032704"
+        ],
+        "code": "int lots = 3000;\nint unitsPerLot = 2000000;\nlong units = lots * unitsPerLot;\nSystem.out.println(units);",
+        "model": "1705032704, a wrong answer that does not even look wrong. The multiplication overflows as an int before it reaches the long.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Total: 12.50"
+        ],
+        "code": "double price = 12.5;\nSystem.out.printf(\"Total: %.2f%n\", price);",
+        "model": "Total: 12.50",
+        "run": true
+      }
+    ],
+    "95": [
+      {
+        "prompt": "With the new limit of 3000 lots, which three lot values should you test?",
+        "match": "text",
+        "accept": [
+          "2999 3000 3001",
+          "re:^2999\\W+3000\\W+(and\\W+)?3001$"
+        ],
+        "model": "2999 and 3000 (accepted) and 3001 (rejected). Also check 3000 x 2,000,000 prints 6000000000."
+      },
+      {
+        "prompt": "countEven(limit) counts the even numbers from 1 to limit. What should countEven(7) return?",
+        "match": "text",
+        "accept": [
+          "3"
+        ],
+        "model": "3 (2, 4, 6)."
+      },
+      {
+        "prompt": "Records 300, 700, 500, 100. A record is \"high\" if it is at least 500. Write the total, then the high count.",
+        "match": "lines",
+        "accept": [
+          "1600\n2",
+          "re:^total\\W*1600\\W+(high\\W*(count)?\\W*)?2$"
+        ],
+        "model": "Total 1600, high count 2 (700 and 500)."
+      }
+    ],
+    "96": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "-3"
+        ],
+        "code": "int a = -8, b = -3, c = -12;\nint largest = a;\nif (b > largest) {\n    largest = b;\n}\nif (c > largest) {\n    largest = c;\n}\nSystem.out.println(largest);",
+        "model": "-3. Starting largest at 0 would wrongly give 0.",
+        "run": true
+      },
+      {
+        "prompt": "Swap a and b using a spare variable. Write the three lines.",
+        "match": "code",
+        "accept": [
+          "int spare = a; a = b; b = spare;",
+          "re:^int([a-z][A-Za-z0-9]*)=a;a=b;b=\\1;?$",
+          "re:^int([a-z][A-Za-z0-9]*)=b;b=a;a=\\1;?$"
+        ],
+        "model": "int spare = a;\na = b;\nb = spare;",
+        "case": true
+      },
+      {
+        "prompt": "FizzBuzz rules (multiple of 3 is Fizz, of 5 is Buzz, of both is FizzBuzz). What is printed for 9, 10, 30 and 7?",
+        "match": "lines",
+        "accept": [
+          "Fizz\nBuzz\nFizzBuzz\n7"
+        ],
+        "model": "Fizz, Buzz, FizzBuzz, 7."
+      }
+    ],
+    "97": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "0.30000000000000004"
+        ],
+        "code": "System.out.println(0.1 + 0.2);",
+        "model": "0.30000000000000004.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "C:\\temp"
+        ],
+        "code": "System.out.println(\"C:\\\\temp\");",
+        "model": "C:\\temp. \\\\ prints one backslash.",
+        "case": true,
+        "run": true
+      },
+      {
+        "prompt": "Find the largest of 4, 11, 7, 11, 2 by hand. Then write it.",
+        "match": "text",
+        "accept": [
+          "11"
+        ],
+        "model": "11."
+      }
+    ],
+    "98": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1\n2\nFizz\n4\nBuzz"
+        ],
+        "code": "for (int n = 1; n <= 5; n++) {\n    if (n % 15 == 0) {\n        System.out.println(\"FizzBuzz\");\n    } else if (n % 3 == 0) {\n        System.out.println(\"Fizz\");\n    } else if (n % 5 == 0) {\n        System.out.println(\"Buzz\");\n    } else {\n        System.out.println(n);\n    }\n}",
+        "model": "1, 2, Fizz, 4, Buzz.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3"
+        ],
+        "code": "System.out.println(7 & 11);",
+        "model": "3. 0111 & 1011 = 0011.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5000000000"
+        ],
+        "code": "long big = 5_000_000_000L;\nSystem.out.println(big);",
+        "model": "5000000000.",
+        "run": true
+      }
+    ],
+    "99": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "12\n0"
+        ],
+        "code": "static int digitSum(int n) {\n    int sum = 0;\n    while (n > 0) {\n        sum = sum + n % 10;\n        n = n / 10;\n    }\n    return sum;\n}\n\npublic static void main(String[] args) {\n    System.out.println(digitSum(507));\n    System.out.println(digitSum(0));\n}",
+        "model": "12 (7 + 0 + 5), then 0.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int digitSum(int n) {\n        int sum = 0;\n        while (n > 0) {\n            sum = sum + n % 10;\n            n = n / 10;\n        }\n        return sum;\n    }\n    public static void main(String[] args) {\n        System.out.println(digitSum(507));\n        System.out.println(digitSum(0));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "120"
+        ],
+        "code": "int product = 1;\nfor (int i = 2; i <= 5; i++) {\n    product = product * i;\n}\nSystem.out.println(product);",
+        "model": "120. A product starts at 1, not 0.",
+        "run": true
+      },
+      {
+        "prompt": "What should digitCount(0) return?",
+        "match": "text",
+        "accept": [
+          "1",
+          "one"
+        ],
+        "model": "1. 0 is written with one digit."
+      }
+    ],
+    "100": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "false\ntrue\nfalse"
+        ],
+        "code": "static boolean isPrime(int value) {\n    if (value < 2) {\n        return false;\n    }\n    for (int d = 2; d * d <= value; d++) {\n        if (value % d == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\npublic static void main(String[] args) {\n    System.out.println(isPrime(21));\n    System.out.println(isPrime(23));\n    System.out.println(isPrime(1));\n}",
+        "model": "false (21 = 3 x 7), true, false (1 is not prime).",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static boolean isPrime(int value) {\n        if (value < 2) {\n            return false;\n        }\n        for (int d = 2; d * d <= value; d++) {\n            if (value % d == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        System.out.println(isPrime(21));\n        System.out.println(isPrime(23));\n        System.out.println(isPrime(1));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6\n4"
+        ],
+        "code": "static int gcd(int a, int b) {\n    while (b != 0) {\n        int remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    return a;\n}\n\npublic static void main(String[] args) {\n    System.out.println(gcd(48, 18));\n    System.out.println(gcd(20, 12));\n}",
+        "model": "6, then 4.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int gcd(int a, int b) {\n        while (b != 0) {\n            int remainder = a % b;\n            a = b;\n            b = remainder;\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        System.out.println(gcd(48, 18));\n        System.out.println(gcd(20, 12));\n    }\n}\n"
+      },
+      {
+        "prompt": "Trace Euclid's algorithm for (48, 18): write the pairs it moves through until the second number is 0. Then write the GCD. (Just the GCD is enough.)",
+        "match": "text",
+        "accept": [
+          "6"
+        ],
+        "model": "(48, 18), (18, 12), (12, 6), (6, 0). The GCD is 6."
+      }
+    ],
+    "101": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "*\n**\n***\n****"
+        ],
+        "code": "for (int row = 1; row <= 4; row++) {\n    for (int i = 1; i <= row; i++) {\n        System.out.print(\"*\");\n    }\n    System.out.println();\n}",
+        "model": "*, **, ***, ****.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "2 4"
+        ],
+        "code": "search:\nfor (int row = 1; row <= 4; row++) {\n    for (int seat = 1; seat <= 4; seat++) {\n        if (row * seat == 8) {\n            System.out.println(row + \" \" + seat);\n            break search;\n        }\n    }\n}",
+        "model": "2 4. The labelled break stops both loops, so 4 2 is never reached.",
+        "run": true
+      },
+      {
+        "prompt": "How many stars does a 4-row stair pattern print in total?",
+        "match": "text",
+        "accept": [
+          "10"
+        ],
+        "model": "10 (1 + 2 + 3 + 4)."
+      }
+    ],
+    "102": [
+      {
+        "prompt": "Loop A runs 3 times and loop B runs 5 times, one after the other. How many condition tests is that in total?",
+        "match": "text",
+        "accept": [
+          "10"
+        ],
+        "model": "10: 4 for A and 6 for B, each with one final false test."
+      },
+      {
+        "prompt": "A nested loop with n = 8 in both bounds. How many inner body visits?",
+        "match": "text",
+        "accept": [
+          "64"
+        ],
+        "model": "64 (8 x 8)."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "16\n10"
+        ],
+        "code": "int visits = 0;\nfor (int a = 1; a <= 4; a++) {\n    for (int b = 1; b <= 4; b++) {\n        visits++;\n    }\n}\nSystem.out.println(visits);\nint tests = 0;\nint i = 0;\nwhile (true) {\n    tests++;\n    if (!(i < 9)) {\n        break;\n    }\n    i++;\n}\nSystem.out.println(tests);",
+        "model": "16, then 10 (9 true tests and one false).",
+        "run": true
+      }
+    ],
+    "103": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "7\n9"
+        ],
+        "code": "static int digitSum(int n) {\n    int sum = 0;\n    while (n > 0) {\n        sum = sum + n % 10;\n        n = n / 10;\n    }\n    return sum;\n}\n\npublic static void main(String[] args) {\n    System.out.println(digitSum(7));\n    System.out.println(digitSum(1008));\n}",
+        "model": "7, then 9.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int digitSum(int n) {\n        int sum = 0;\n        while (n > 0) {\n            sum = sum + n % 10;\n            n = n / 10;\n        }\n        return sum;\n    }\n    public static void main(String[] args) {\n        System.out.println(digitSum(7));\n        System.out.println(digitSum(1008));\n    }\n}\n"
+      },
+      {
+        "prompt": "Why does 13! need a long? 12! is 479,001,600. What is 13!?",
+        "match": "text",
+        "accept": [
+          "6227020800",
+          "6,227,020,800"
+        ],
+        "model": "6,227,020,800, which is more than the largest int."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6227020800"
+        ],
+        "code": "long product = 1;\nfor (int i = 2; i <= 13; i++) {\n    product = product * i;\n}\nSystem.out.println(product);",
+        "model": "6227020800.",
+        "run": true
+      }
+    ],
+    "104": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "true\nfalse"
+        ],
+        "code": "static boolean isPrime(int value) {\n    if (value < 2) {\n        return false;\n    }\n    for (int d = 2; d * d <= value; d++) {\n        if (value % d == 0) {\n            return false;\n        }\n    }\n    return true;\n}\n\npublic static void main(String[] args) {\n    System.out.println(isPrime(29));\n    System.out.println(isPrime(49));\n}",
+        "model": "true, then false (49 = 7 x 7).",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static boolean isPrime(int value) {\n        if (value < 2) {\n            return false;\n        }\n        for (int d = 2; d * d <= value; d++) {\n            if (value % d == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        System.out.println(isPrime(29));\n        System.out.println(isPrime(49));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1"
+        ],
+        "code": "static int gcd(int a, int b) {\n    while (b != 0) {\n        int remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    return a;\n}\n\npublic static void main(String[] args) {\n    System.out.println(gcd(17, 5));\n}",
+        "model": "1. 17 and 5 share no factor except 1.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int gcd(int a, int b) {\n        while (b != 0) {\n            int remainder = a % b;\n            a = b;\n            b = remainder;\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        System.out.println(gcd(17, 5));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "10"
+        ],
+        "code": "static int digitSum(int n) {\n    int sum = 0;\n    while (n > 0) {\n        sum = sum + n % 10;\n        n = n / 10;\n    }\n    return sum;\n}\n\npublic static void main(String[] args) {\n    System.out.println(digitSum(1234));\n}",
+        "model": "10.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int digitSum(int n) {\n        int sum = 0;\n        while (n > 0) {\n            sum = sum + n % 10;\n            n = n / 10;\n        }\n        return sum;\n    }\n    public static void main(String[] args) {\n        System.out.println(digitSum(1234));\n    }\n}\n"
+      }
+    ],
+    "105": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3\n6\n9"
+        ],
+        "code": "for (int n = 1; n <= 10; n++) {\n    if (n % 3 != 0) {\n        continue;\n    }\n    System.out.println(n);\n}",
+        "model": "3, 6, 9.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "4"
+        ],
+        "code": "int n = 1234;\nint count = 0;\ndo {\n    count++;\n    n = n / 10;\n} while (n > 0);\nSystem.out.println(count);",
+        "model": "4 digits.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "12"
+        ],
+        "code": "static int gcd(int a, int b) {\n    while (b != 0) {\n        int remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    return a;\n}\n\npublic static void main(String[] args) {\n    System.out.println(gcd(36, 24));\n}",
+        "model": "12.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int gcd(int a, int b) {\n        while (b != 0) {\n            int remainder = a % b;\n            a = b;\n            b = remainder;\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        System.out.println(gcd(36, 24));\n    }\n}\n"
+      }
+    ],
+    "106": [
+      {
+        "prompt": "You commit 3 times and do not push. How many of those commits are on GitHub?",
+        "match": "text",
+        "accept": [
+          "0",
+          "none",
+          "zero"
+        ],
+        "model": "None. Commits stay on your computer until you push."
+      },
+      {
+        "prompt": "You edit and save a Java file, then push without committing. Does the saved edit arrive on the remote? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "no",
+          "re:^no\\b"
+        ],
+        "model": "No. push sends commits, not saved files."
+      },
+      {
+        "prompt": "What is the usual nickname for the remote copy of your repository?",
+        "match": "text",
+        "accept": [
+          "origin"
+        ],
+        "model": "origin."
+      },
+      {
+        "prompt": "remote.git is a bare repository: it stores history but has no normal working files. Should you edit or compile Java files inside it? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "no",
+          "re:^(no|nope|never)$"
+        ],
+        "model": "No. A bare repository only stores history; you edit and compile in author or receiver."
+      }
+    ],
+    "107": [
+      {
+        "prompt": "Put these in order: push, commit, edit, compile and run, add. Write them separated by commas.",
+        "match": "text",
+        "accept": [
+          "edit, compile and run, add, commit, push",
+          "re:^edit\\W+compile( and run)?\\W+add\\W+commit\\W+push$"
+        ],
+        "model": "edit, compile and run, add, commit, push."
+      },
+      {
+        "prompt": "Which command downloads news of new commits but leaves your files alone: git fetch or git pull?",
+        "match": "text",
+        "accept": [
+          "git fetch",
+          "fetch"
+        ],
+        "model": "git fetch. git pull also updates your files."
+      },
+      {
+        "prompt": "Author commits B and pushes. The receiver has not fetched. What does the receiver's origin/main show: A or B?",
+        "match": "text",
+        "accept": [
+          "A"
+        ],
+        "model": "A. It only updates when the receiver fetches."
+      },
+      {
+        "prompt": "Name one of the three things to check on the GitHub page before your first push.",
+        "match": "text",
+        "accept": [
+          "the owner",
+          "re:(owner|account|name|visibility|public|private)"
+        ],
+        "model": "The owner (your account), the repository name, and the visibility (public or private)."
+      }
+    ],
+    "108": [
+      {
+        "prompt": "A push is rejected because the remote has commits you do not have. Which command must you NOT use? Write it.",
+        "match": "text",
+        "accept": [
+          "git push --force",
+          "push --force",
+          "--force",
+          "force push"
+        ],
+        "model": "git push --force. It can delete the other commits. Fetch, inspect, integrate, test, then push."
+      },
+      {
+        "prompt": "A conflict shows three marker lines. What does the first one start with?",
+        "match": "text",
+        "accept": [
+          "<<<<<<<",
+          "re:^<{3,}"
+        ],
+        "model": "<<<<<<< (then =======, then >>>>>>>)."
+      },
+      {
+        "prompt": "After choosing the text to keep in a conflict and deleting the markers, what two things do you do before committing? (One word for the first.)",
+        "match": "text",
+        "accept": [
+          "compile and test",
+          "re:(compil|test|run)"
+        ],
+        "model": "Save, compile and test, then add and commit."
+      }
+    ],
+    "109": [
+      {
+        "prompt": "Author commits C but does not push. The receiver fetches. Does the receiver's origin/main show C? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "no",
+          "re:^no\\b"
+        ],
+        "model": "No. Fetch can only download what reached the server."
+      },
+      {
+        "prompt": "Write the command that copies a remote repository into a new folder. (Just the git command word plus its subcommand.)",
+        "match": "text",
+        "accept": [
+          "git clone",
+          "re:^git clone\\b"
+        ],
+        "model": "git clone <address>"
+      },
+      {
+        "prompt": "You clone into a fresh folder. Which two commands do you run there to prove the program works? Write them for a class named ShareWelcome.",
+        "match": "lines",
+        "accept": [
+          "javac ShareWelcome.java java ShareWelcome",
+          "re:^javac sharewelcome\\.java\\W+(then\\W+|and\\W+)?java sharewelcome$"
+        ],
+        "model": "javac ShareWelcome.java, then java ShareWelcome"
+      }
+    ],
+    "110": [
+      {
+        "prompt": "Which tool turns ToolGreeting.java into ToolGreeting.class: java or javac?",
+        "match": "text",
+        "accept": [
+          "javac",
+          "re:^javac$"
+        ],
+        "model": "javac compiles the source into a .class file; java then runs it."
+      },
+      {
+        "prompt": "JAVA_HOME names JDK 21, but PATH finds an older java first. Which version runs when you type java: the one in JAVA_HOME, or the one PATH finds first?",
+        "match": "text",
+        "accept": [
+          "the one PATH finds first",
+          "PATH",
+          "re:path"
+        ],
+        "model": "The one PATH finds first. Check with java -version and where.exe java (or which java)."
+      },
+      {
+        "prompt": "You delete one semicolon and the IDE shows five errors. Which error do you fix first?",
+        "match": "text",
+        "accept": [
+          "the first one",
+          "re:(first|top)"
+        ],
+        "model": "The first one. Later errors are often knock-on effects of the first; fix it and rebuild."
+      }
+    ],
+    "111": [
+      {
+        "prompt": "Write the command that sends your committed work to the remote named origin.",
+        "match": "text",
+        "accept": [
+          "git push",
+          "git push origin",
+          "git push origin main",
+          "git push -u origin main"
+        ],
+        "model": "git push"
+      },
+      {
+        "prompt": "Which command fetches new commits AND updates your files?",
+        "match": "text",
+        "accept": [
+          "git pull"
+        ],
+        "model": "git pull. git fetch only downloads the news."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "7"
+        ],
+        "code": "int a = 7;\nint b = a;\nb = b + 3;\nSystem.out.println(a);",
+        "model": "7. b got a copy.",
+        "run": true
+      }
+    ],
+    "112": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "4"
+        ],
+        "code": "static int subGcd(int a, int b) {\n    while (a != b) {\n        if (a > b) {\n            a = a - b;\n        } else {\n            b = b - a;\n        }\n    }\n    return a;\n}\n\npublic static void main(String[] args) {\n    System.out.println(subGcd(8, 12));\n}",
+        "model": "4.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int subGcd(int a, int b) {\n        while (a != b) {\n            if (a > b) {\n                a = a - b;\n            } else {\n                b = b - a;\n            }\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        System.out.println(subGcd(8, 12));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3\n1"
+        ],
+        "code": "int n = 10;\nint q = n / 3;\nint r = n % 3;\nSystem.out.println(q);\nSystem.out.println(r);",
+        "model": "3 and 1.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "false\ntrue"
+        ],
+        "code": "String s = \"java\";\nSystem.out.println(s.equals(\"Java\"));\nSystem.out.println(s.equalsIgnoreCase(\"JAVA\"));",
+        "model": "false (capital J differs), then true.",
+        "run": true
+      }
+    ],
+    "113": [
+      {
+        "prompt": "Subtraction GCD. What does this print?",
+        "match": "lines",
+        "accept": [
+          "6\n5"
+        ],
+        "code": "static int subGcd(int a, int b) {\n    while (a != b) {\n        if (a > b) {\n            a = a - b;\n        } else {\n            b = b - a;\n        }\n    }\n    return a;\n}\n\npublic static void main(String[] args) {\n    System.out.println(subGcd(12, 18));\n    System.out.println(subGcd(25, 15));\n}",
+        "model": "6, then 5. (25, 15) becomes (10, 15), (10, 5), (5, 5).",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int subGcd(int a, int b) {\n        while (a != b) {\n            if (a > b) {\n                a = a - b;\n            } else {\n                b = b - a;\n            }\n        }\n        return a;\n    }\n    public static void main(String[] args) {\n        System.out.println(subGcd(12, 18));\n        System.out.println(subGcd(25, 15));\n    }\n}\n"
+      },
+      {
+        "prompt": "Why would subtraction GCD never stop if one number were 0? One short reason.",
+        "match": "text",
+        "accept": [
+          "subtracting zero makes no progress",
+          "re:(no progress|never change|does not change|doesn.t change|stays the same|same|zero)"
+        ],
+        "model": "Subtracting 0 changes nothing, so the loop never makes progress."
+      },
+      {
+        "prompt": "Trace carefully. What does this print?",
+        "match": "lines",
+        "accept": [
+          "12"
+        ],
+        "code": "int total = 0;\nouter:\nfor (int row = 1; row <= 3; row++) {\n    for (int seat = 1; seat <= 3; seat++) {\n        if (seat == 2) {\n            continue;\n        }\n        if (row == 3) {\n            break outer;\n        }\n        total = total + row * seat;\n    }\n}\nSystem.out.println(total);",
+        "model": "12. Row 1 adds 1 and 3 (seat 2 is skipped): 4. Row 2 adds 2 and 6: 8 more. Row 3 hits break outer at seat 1. Total 12.",
+        "run": true
+      },
+      {
+        "prompt": "javac reports two errors. What do you do after fixing the first one?",
+        "match": "text",
+        "accept": [
+          "compile again",
+          "re:(compil|rebuild|build)"
+        ],
+        "model": "Save and compile again, then read the new list."
+      },
+      {
+        "prompt": "What does this buggy loop print? It should add 1 to 5.",
+        "match": "lines",
+        "accept": [
+          "10"
+        ],
+        "code": "int total = 0;\nfor (int i = 1; i < 5; i++) {\n    total = total + i;\n}\nSystem.out.println(total);",
+        "model": "10, not 15. i < 5 stops at 4; it should be i <= 5.",
+        "run": true
+      }
+    ],
+    "114": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "Both\nFour\nSix\nNone"
+        ],
+        "code": "static String signal(int n) {\n    if (n % 4 == 0 && n % 6 == 0) {\n        return \"Both\";\n    } else if (n % 4 == 0) {\n        return \"Four\";\n    } else if (n % 6 == 0) {\n        return \"Six\";\n    }\n    return \"None\";\n}\n\npublic static void main(String[] args) {\n    System.out.println(signal(12));\n    System.out.println(signal(8));\n    System.out.println(signal(18));\n    System.out.println(signal(7));\n}",
+        "model": "Both (12 is a multiple of 4 and 6), Four, Six, None.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static String signal(int n) {\n        if (n % 4 == 0 && n % 6 == 0) {\n            return \"Both\";\n        } else if (n % 4 == 0) {\n            return \"Four\";\n        } else if (n % 6 == 0) {\n            return \"Six\";\n        }\n        return \"None\";\n    }\n    public static void main(String[] args) {\n        System.out.println(signal(12));\n        System.out.println(signal(8));\n        System.out.println(signal(18));\n        System.out.println(signal(7));\n    }\n}\n"
+      },
+      {
+        "prompt": "Why must the \"both\" check come first in signal?",
+        "match": "text",
+        "accept": [
+          "otherwise a multiple of both would return Four",
+          "re:(first|before|both|overlap|four|never)"
+        ],
+        "model": "Otherwise 12 would match the \"multiple of 4\" check first and return Four; the Both branch could never run."
+      },
+      {
+        "prompt": "Write the git command that lists your commits, one line each.",
+        "match": "text",
+        "accept": [
+          "git log --oneline"
+        ],
+        "model": "git log --oneline"
+      }
+    ],
+    "115": [
+      {
+        "prompt": "Your program gives the right output but you could not trace the nested loop. Is the tracing skill shown? Answer yes or no.",
+        "match": "text",
+        "accept": [
+          "no",
+          "re:^no\\b"
+        ],
+        "model": "No. Each skill is judged separately; correct output does not show tracing."
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "5\n15"
+        ],
+        "code": "int count = 0;\nint sum = 0;\nfor (int n = 1; n <= 9; n += 2) {\n    count++;\n    sum += n;\n}\nSystem.out.println(count);\nSystem.out.println(sum - 10);",
+        "model": "5 and 15 (sum is 25).",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "B"
+        ],
+        "code": "int mark = 64;\nString grade = mark >= 70 ? \"A\" : mark >= 50 ? \"B\" : \"C\";\nSystem.out.println(grade);",
+        "model": "B.",
+        "run": true
+      }
+    ],
+    "116": [
+      {
+        "prompt": "Trace carefully. What does this print?",
+        "match": "lines",
+        "accept": [
+          "12"
+        ],
+        "code": "int total = 0;\nfor (int row = 1; row <= 3; row++) {\n    for (int seat = 1; seat <= 3; seat++) {\n        if (seat == 1) {\n            continue;\n        }\n        if (seat == 3) {\n            break;\n        }\n        total = total + row + seat;\n    }\n}\nSystem.out.println(total);",
+        "model": "12. In every row seat 1 is skipped, seat 2 is added (row + 2) and seat 3 breaks the inner loop: 3 + 4 + 5.",
+        "run": true
+      },
+      {
+        "prompt": "Parcels may weigh 1 to 2000 g. The user types 0. Which stage rejects it: parsing or validation?",
+        "match": "text",
+        "accept": [
+          "validation"
+        ],
+        "model": "Validation. 0 is a number, but not allowed."
+      },
+      {
+        "prompt": "The user types 1500, then local. What does this print?",
+        "match": "lines",
+        "accept": [
+          "Can send"
+        ],
+        "code": "Scanner input = new Scanner(System.in);\nint weight = Integer.parseInt(input.nextLine().trim());\nString destination = input.nextLine();\nif (weight < 1 || weight > 2000) {\n    System.out.println(\"Check the weight\");\n} else if (!destination.equals(\"local\") && !destination.equals(\"nearby\")) {\n    System.out.println(\"Destination unavailable\");\n} else {\n    System.out.println(\"Can send\");\n}",
+        "model": "Can send.",
+        "run": true,
+        "stdin": "1500\nlocal\n"
+      }
+    ],
+    "117": [
+      {
+        "prompt": "A task reads numbers until the user types 0. Which loop fits: a counted for loop, or a while loop with a stop value?",
+        "match": "text",
+        "accept": [
+          "a while loop with a stop value",
+          "while",
+          "re:while|stop"
+        ],
+        "model": "A while loop with a stop value, because the count is unknown in advance."
+      },
+      {
+        "prompt": "A task prints a 5 x 5 grid. Which fits: one loop, or a loop inside a loop?",
+        "match": "text",
+        "accept": [
+          "a loop inside a loop",
+          "nested",
+          "re:(inside|nested)"
+        ],
+        "model": "A loop inside a loop: one for the rows, one for the positions in each row."
+      },
+      {
+        "prompt": "You must keep asking until the user types a number from 1 to 10, and you always ask at least once. Which loop fits best?",
+        "match": "text",
+        "accept": [
+          "do while",
+          "do/while",
+          "do-while",
+          "re:^do\\W*while"
+        ],
+        "model": "do/while: the body (ask) runs before the first test."
+      }
+    ],
+    "118": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "6"
+        ],
+        "code": "int count = 0;\nfor (int a = 1; a <= 3; a++) {\n    for (int b = a; b <= 3; b++) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+        "model": "6 (3 + 2 + 1).",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "None\nBoth"
+        ],
+        "code": "static String signal(int n) {\n    if (n % 4 == 0 && n % 6 == 0) {\n        return \"Both\";\n    } else if (n % 4 == 0) {\n        return \"Four\";\n    } else if (n % 6 == 0) {\n        return \"Six\";\n    }\n    return \"None\";\n}\n\npublic static void main(String[] args) {\n    System.out.println(signal(10));\n    System.out.println(signal(24));\n}",
+        "model": "None, then Both.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static String signal(int n) {\n        if (n % 4 == 0 && n % 6 == 0) {\n            return \"Both\";\n        } else if (n % 4 == 0) {\n            return \"Four\";\n        } else if (n % 6 == 0) {\n            return \"Six\";\n        }\n        return \"None\";\n    }\n    public static void main(String[] args) {\n        System.out.println(signal(10));\n        System.out.println(signal(24));\n    }\n}\n"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "2.5\n2"
+        ],
+        "code": "int a = 5;\nint b = 2;\nSystem.out.println((double) a / b);\nSystem.out.println(a / b);",
+        "model": "2.5, then 2.",
+        "run": true
+      }
+    ],
+    "119": [
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "1\n1\n2\n3\n5"
+        ],
+        "code": "int a = 1;\nint b = 1;\nfor (int i = 1; i <= 5; i++) {\n    System.out.println(a);\n    int next = a + b;\n    a = b;\n    b = next;\n}",
+        "model": "1, 1, 2, 3, 5. Each number is the sum of the two before it.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "321"
+        ],
+        "code": "int n = 123;\nint reversed = 0;\nwhile (n > 0) {\n    reversed = reversed * 10 + n % 10;\n    n = n / 10;\n}\nSystem.out.println(reversed);",
+        "model": "321.",
+        "run": true
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "3"
+        ],
+        "code": "int count = 0;\nfor (int n = 2; n <= 7; n++) {\n    boolean prime = true;\n    for (int d = 2; d * d <= n; d++) {\n        if (n % d == 0) {\n            prime = false;\n            break;\n        }\n    }\n    if (prime && n % 2 == 1) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+        "model": "3: the odd primes 3, 5 and 7.",
+        "run": true
+      }
+    ],
+    "120": [
+      {
+        "prompt": "Trace carefully. What does this print?",
+        "match": "lines",
+        "accept": [
+          "12"
+        ],
+        "code": "int total = 0;\nouter:\nfor (int row = 1; row <= 3; row++) {\n    for (int seat = 1; seat <= 3; seat++) {\n        if (seat == 2) {\n            continue;\n        }\n        if (row == 3) {\n            break outer;\n        }\n        total = total + row * seat;\n    }\n}\nSystem.out.println(total);",
+        "model": "12.",
+        "run": true
+      },
+      {
+        "prompt": "Write the two commands that compile and run a program in Final.java.",
+        "match": "lines",
+        "accept": [
+          "javac Final.java\njava Final",
+          "re:^javac final\\.java\\W+(then\\W+|and\\W+)?java final$"
+        ],
+        "model": "javac Final.java, then java Final"
+      },
+      {
+        "prompt": "What does this print?",
+        "match": "lines",
+        "accept": [
+          "15"
+        ],
+        "code": "static int sumTo(int n) {\n    int total = 0;\n    for (int i = 1; i <= n; i++) {\n        total += i;\n    }\n    return total;\n}\n\npublic static void main(String[] args) {\n    System.out.println(sumTo(5));\n}",
+        "model": "15.",
+        "run": true,
+        "java": "import java.util.Scanner;\npublic class DayTest {\n    static int sumTo(int n) {\n        int total = 0;\n        for (int i = 1; i <= n; i++) {\n            total += i;\n        }\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(sumTo(5));\n    }\n}\n"
+      }
+    ]
+  }
+}

@@ -80,7 +80,19 @@
           "The program never reaches running. The compiler catches this problem first."
         ]
       },
-      "takeaway": "Source code is for people. javac checks and translates it into bytecode. The JVM runs the bytecode."
+      "takeaway": "Source code is for people. javac checks and translates it into bytecode. The JVM runs the bytecode.",
+      "keyIdea": "Think of a recipe written in English and a cook who only reads pictures. javac is the translator who checks the recipe makes sense, then redraws it as pictures (bytecode). The JVM is the cook who follows the pictures. If the recipe has a mistake, the translator refuses to translate it, and nothing gets cooked.",
+      "mistake": "Thinking that a compiler error means your program \"partly ran\". It did not run at all. The compiler stopped before producing anything, so fix the error and compile again.",
+      "yourTurn": {
+        "tasks": [
+          "Put in order: the JVM runs the bytecode, you write Hello.java, javac checks and translates it, Hello.class is created.",
+          "You run javac on a file with a spelling mistake in println. Is a .class file created?"
+        ],
+        "answer": [
+          "Write **Hello.java**, then **javac** checks and translates it, then **Hello.class** is created, then the **JVM** runs it.",
+          "**No.** A compiler error stops the translation, so nothing new is produced."
+        ]
+      }
     },
     {
       "id": "runtime-tools",
@@ -135,7 +147,17 @@
           "A newer JDK still includes javac. Missing javac means the compiler tools are not installed or not found."
         ]
       },
-      "takeaway": "JVM runs bytecode. JRE = JVM + libraries. JDK = runtime + developer tools. Programmers install the JDK."
+      "takeaway": "JVM runs bytecode. JRE = JVM + libraries. JDK = runtime + developer tools. Programmers install the JDK.",
+      "keyIdea": "Three boxes, one inside the other: the JVM runs bytecode; the JRE is the JVM plus ready-made libraries; the JDK is all of that plus the tools for programmers, like javac. You install the biggest box, the JDK.",
+      "mistake": "Installing something that only runs Java (a runtime) and then wondering why the terminal says javac is \"not recognised\". A runtime has no compiler. You need a JDK.",
+      "yourTurn": {
+        "tasks": [
+          "Which of JVM, JRE and JDK do you need to (a) run a Java program (b) compile one?"
+        ],
+        "answer": [
+          "(a) A runtime (JVM plus libraries) is enough to run. (b) Compiling needs the **JDK**, which contains javac. Programmers install the JDK, which can do both."
+        ]
+      }
     },
     {
       "id": "runtime-install",
@@ -166,7 +188,17 @@
           "It prints the version of whichever javac the terminal found first in PATH."
         ]
       },
-      "takeaway": "PATH decides which java and javac the terminal runs. JAVA_HOME tells other tools where a JDK lives. Check both; do not guess."
+      "takeaway": "PATH decides which java and javac the terminal runs. JAVA_HOME tells other tools where a JDK lives. Check both; do not guess.",
+      "keyIdea": "PATH is the list of folders your terminal searches, in order, when you type a command. The first folder that contains javac wins. JAVA_HOME is a separate note for other tools such as IDEs, and the terminal does not use it to find javac.",
+      "mistake": "Changing settings and testing in a terminal that was already open. A terminal reads PATH only when it starts, so close every terminal and open a new one before you run java -version again.",
+      "yourTurn": {
+        "tasks": [
+          "`java -version` says 21 but `javac -version` says \"not recognised\". What is the likely cause, and what do you check first?"
+        ],
+        "answer": [
+          "Probably only a runtime is found, or the JDK's bin folder is not in PATH. Check with `where.exe javac` (Windows) or `which javac` (macOS/Linux), and open a **new** terminal after changing settings."
+        ]
+      }
     },
     {
       "id": "runtime-compile",
@@ -199,7 +231,19 @@
           "Nothing was compiled, so no compiler ran and no compiler error can appear."
         ]
       },
-      "takeaway": "Save, compile, run. javac reads Name.java and writes Name.class. java reads Name.class, but you type only the class name."
+      "takeaway": "Save, compile, run. javac reads Name.java and writes Name.class. java reads Name.class, but you type only the class name.",
+      "keyIdea": "After every edit, always do the same three things in order: save, compile, run. javac takes the file name (MachineTour.java). java takes the class name (MachineTour), with no .class on the end.",
+      "mistake": "Editing the .java file and running java straight away, without compiling. java runs the old .class file, so you see the old output and think your change \"did nothing\".",
+      "yourTurn": {
+        "tasks": [
+          "Your file is Greeting.java. Write the two commands to compile and run it.",
+          "Which of these fail? (a) `java Greeting.class` (b) `javac Greeting` (c) `java Greeting`"
+        ],
+        "answer": [
+          "`javac Greeting.java` then `java Greeting`.",
+          "**(a)** fails: java takes the class name, not the file name. **(b)** fails: javac needs the file name including .java. (c) is correct."
+        ]
+      }
     },
     {
       "id": "runtime-bytecode",
@@ -231,7 +275,17 @@
           "Recompiling works too, but it is not needed. The .class file is already portable."
         ]
       },
-      "takeaway": "Bytecode is real, simple instructions for the JVM. Each operating system has its own JVM, so one .class file runs on all of them."
+      "takeaway": "Bytecode is real, simple instructions for the JVM. Each operating system has its own JVM, so one .class file runs on all of them.",
+      "keyIdea": "Each operating system has its own JVM, but every JVM understands the same bytecode. That is why one .class file can run on Windows, macOS and Linux unchanged.",
+      "mistake": "Trying to memorise the javap instructions. You do not need them. The point is only to see that bytecode is real, simple instructions that the compiler produced from your source.",
+      "yourTurn": {
+        "tasks": [
+          "You compile Greeting.java on Windows. Can a friend run Greeting.class on Linux? What do they need?"
+        ],
+        "answer": [
+          "**Yes**, without recompiling. They need a JVM that is new enough (21 or later for this course)."
+        ]
+      }
     },
     {
       "id": "runtime-main",
@@ -314,7 +368,17 @@
           "static is about what the method belongs to, not about speed."
         ]
       },
-      "takeaway": "public class Name { public static void main(String[] args) { ... } } is the entry point the JVM looks for. Every word has a reason."
+      "takeaway": "public class Name { public static void main(String[] args) { ... } } is the entry point the JVM looks for. Every word has a reason.",
+      "keyIdea": "public class Name { public static void main(String[] args) { ... } } is the front door of every program. The JVM looks for exactly this door, spelled exactly this way, and starts there.",
+      "mistake": "Small spelling changes in the wrapper: Main instead of main, string instead of String, or a file name that does not match the class name. Java is case-sensitive, so these all count as different words.",
+      "yourTurn": {
+        "tasks": [
+          "Find the four mistakes: `Public class hello { public static void Main(string[] args) { System.out.println(\"Hi\") } }` (the file is Hello.java)."
+        ],
+        "answer": [
+          "1. `Public` must be `public`. 2. The class name must be `Hello` to match the file. 3. `Main` must be `main`, and `string` must be `String`. 4. The println line needs a `;` at the end."
+        ]
+      }
     },
     {
       "id": "runtime-errors",
@@ -369,7 +433,17 @@
           "Some of those lines may have nothing wrong with them. Changing them anyway adds new mistakes."
         ]
       },
-      "takeaway": "Location, description, pointer. Fix the first error, compile again, then read the new list."
+      "takeaway": "Location, description, pointer. Fix the first error, compile again, then read the new list.",
+      "keyIdea": "Read the first error only: the file and line, the description, and the ^ pointer. Fix that one thing, compile again, and then read the new list.",
+      "mistake": "Trying to fix every message at once. After one real mistake, the compiler often gets confused and reports several more that are not real. Fixing those \"extra\" errors usually adds new mistakes.",
+      "yourTurn": {
+        "tasks": [
+          "javac reports 4 errors. The first is on line 3: \"';' expected\". What do you do next?"
+        ],
+        "answer": [
+          "Fix **only** line 3 (add the semicolon), save, and compile again. The other 3 errors are often caused by the first one and disappear."
+        ]
+      }
     },
     {
       "id": "runtime-build",
@@ -395,7 +469,17 @@
       ],
       "reference": "solutions/DayOnePlan.java",
       "referenceNote": "If you opened this reference, close it, delete your file and write DayOnePlan again from an empty file tomorrow. Typing the wrapper from memory is the skill.",
-      "takeaway": "You can write a complete Java program from nothing and build it with the JDK's own tools. The IDE in the next unit will automate these same steps."
+      "takeaway": "You can write a complete Java program from nothing and build it with the JDK's own tools. The IDE in the next unit will automate these same steps.",
+      "keyIdea": "Writing a program from an empty file, from memory, is the real test. Reading a program and nodding along feels easier, but it does not build the skill.",
+      "mistake": "Copying the wrapper from an earlier file \"just to save time\". The checker cannot tell, but you lose the practice. If you get stuck and look, write that down in your record and try again from empty tomorrow.",
+      "yourTurn": {
+        "tasks": [
+          "Without looking, write a full program DayTwo.java that prints \"Ready\" and then \"Set\" on two lines."
+        ],
+        "answer": [
+          "`public class DayTwo { public static void main(String[] args) { System.out.println(\"Ready\"); System.out.println(\"Set\"); } }` Compile with `javac DayTwo.java`, run with `java DayTwo`."
+        ]
+      }
     },
     {
       "id": "runtime-review",

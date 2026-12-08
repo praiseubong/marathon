@@ -21,7 +21,8 @@
     }
    ],
    "doneWhen": [
-    "You can explain each step above in your own words, without looking."
+    "I can trace a plan step by step, and I can explain why a stored result keeps its old value until a step calculates it again.",
+    "I can decide which path an IF/ELSE plan takes by checking each condition separately, then combining them with AND, OR or NOT."
    ],
    "drills": [],
    "units": [
@@ -59,6 +60,7 @@
     }
    ],
    "doneWhen": [
+    "I can trace a repeating plan, including the final check that stops it, and explain why the stop signal is never counted.",
     "Source code is for people. javac checks and translates it into bytecode. The JVM runs the bytecode.",
     "JVM runs bytecode. JRE = JVM + libraries. JDK = runtime + developer tools. Programmers install the JDK.",
     "PATH decides which java and javac the terminal runs. JAVA_HOME tells other tools where a JDK lives. Check both; do not guess."
@@ -76,7 +78,7 @@
    "kind": "learn",
    "title": "Day 3: Unit 01: How Java runs",
    "focus": "Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors.",
-   "minutes": 65,
+   "minutes": 60,
    "tasks": [
     {
      "text": "Unit 01 · Compile and run by hand, and watch the files change",
@@ -117,7 +119,7 @@
    "kind": "learn",
    "title": "Day 4: Unit 01: How Java runs",
    "focus": "Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors.",
-   "minutes": 70,
+   "minutes": 65,
    "tasks": [
     {
      "text": "Unit 01 · Read a compiler error, and fix only the first one",
@@ -158,7 +160,7 @@
    "kind": "learn",
    "title": "Day 5: Unit 01: How Java runs and Unit 02: IntelliJ, compiler errors & the debugger",
    "focus": "Install the JDK, compile by hand, look inside bytecode, read every word of main and read compiler errors. Create an IntelliJ project, check run configurations, read errors in the IDE and step through a program.",
-   "minutes": 65,
+   "minutes": 60,
    "tasks": [
     {
      "text": "Unit 01 · Explain it without looking",
@@ -289,7 +291,7 @@
    "kind": "learn",
    "title": "Day 8: Unit 02: IntelliJ, compiler errors & the debugger",
    "focus": "Create an IntelliJ project, check run configurations, read errors in the IDE and step through a program.",
-   "minutes": 55,
+   "minutes": 50,
    "tasks": [
     {
      "text": "Unit 02 · Read compiler errors inside IntelliJ",
@@ -441,7 +443,7 @@
    "kind": "learn",
    "title": "Day 12: Unit 03: Variables & assignment",
    "focus": "Start with one quiz score. Learn why variables help and how to read, change and use them.",
-   "minutes": 70,
+   "minutes": 65,
    "tasks": [
     {
      "text": "Unit 03 · Put the idea into a real program",
@@ -582,7 +584,7 @@
    "kind": "learn",
    "title": "Day 15: Unit 03: Variables & assignment",
    "focus": "Start with one quiz score. Learn why variables help and how to read, change and use them.",
-   "minutes": 75,
+   "minutes": 70,
    "tasks": [
     {
      "text": "Unit 03 · Finish a small calculation",
@@ -1590,7 +1592,7 @@
    "kind": "learn",
    "title": "Day 39: Unit 09: Boundaries & debugging",
    "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.",
-   "minutes": 65,
+   "minutes": 70,
    "tasks": [
     {
      "text": "Unit 09 · Write the expected result before looking at the actual one",
@@ -2140,7 +2142,7 @@
    "kind": "learn",
    "title": "Day 51: Unit 11: Repetition with while",
    "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records.",
-   "minutes": 60,
+   "minutes": 75,
    "tasks": [
     {
      "text": "Unit 11 · Add valid minutes across a requested number of sessions",
@@ -2153,6 +2155,11 @@
      "build": false
     },
     {
+     "text": "Unit 11 · Explain a loop that counts down",
+     "route": "loops/loops-review",
+     "build": false
+    },
+    {
      "text": "Main mission: PracticeMinutes (write it in your own file and run it)",
      "route": "loops/loops-build",
      "build": true,
@@ -2161,7 +2168,8 @@
    ],
    "doneWhen": [
     "Separate the input count, current record, accepted contribution and running total.",
-    "Check the number of visits, the contributions and the exit path separately."
+    "Check the number of visits, the contributions and the exit path separately.",
+    "A stopping explanation connects the update with the condition."
    ],
    "drills": [
     "d223",
@@ -2176,15 +2184,10 @@
    "day": 52,
    "week": 8,
    "kind": "learn",
-   "title": "Day 52: Unit 11: Repetition with while and Unit 12: Counted loops with for",
-   "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records. Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+   "title": "Day 52: Unit 12: Counted loops with for",
+   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
    "minutes": 65,
    "tasks": [
-    {
-     "text": "Unit 11 · Explain a loop that counts down",
-     "route": "loops/loops-review",
-     "build": false
-    },
     {
      "text": "Unit 12 · Group the three parts of a counting loop",
      "route": "for-loops/for-purpose",
@@ -2199,20 +2202,30 @@
      "text": "Unit 12 · Watch setup once and the final false test",
      "route": "for-loops/for-trace",
      "build": false
+    },
+    {
+     "text": "Unit 12 · Match the starting value to the endpoint",
+     "route": "for-loops/for-bounds",
+     "build": false
+    },
+    {
+     "text": "Warm-up mission: Light the even beacons (write it in your own file and run it)",
+     "route": "for-loops/for-bounds",
+     "build": true,
+     "extra": true
     }
    ],
    "doneWhen": [
-    "A stopping explanation connects the update with the condition.",
     "A for header makes a counting rule easy to inspect.",
     "Written position is not execution order: the header update follows the body.",
-    "Include setup, each update, and the final false test in your trace."
+    "Include setup, each update, and the final false test in your trace.",
+    "A start value and comparison work as a pair."
    ],
    "drills": [
     "d083",
     "d084"
    ],
    "units": [
-    "11",
     "12"
    ],
    "next": 53
@@ -2223,13 +2236,8 @@
    "kind": "learn",
    "title": "Day 53: Unit 12: Counted loops with for",
    "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
-   "minutes": 70,
+   "minutes": 55,
    "tasks": [
-    {
-     "text": "Unit 12 · Match the starting value to the endpoint",
-     "route": "for-loops/for-bounds",
-     "build": false
-    },
     {
      "text": "Unit 12 · Give the counter and the accumulated result their own scope",
      "route": "for-loops/for-scope",
@@ -2244,16 +2252,9 @@
      "text": "Unit 12 · Preserve the reading log behaviour",
      "route": "for-loops/for-input",
      "build": false
-    },
-    {
-     "text": "Warm-up mission: Light the even beacons (write it in your own file and run it)",
-     "route": "for-loops/for-bounds",
-     "build": true,
-     "extra": true
     }
    ],
    "doneWhen": [
-    "A start value and comparison work as a pair.",
     "A header counter ends with the loop; a result needed afterwards belongs outside.",
     "Reason about the next stored value, not only the first printed value.",
     "A translation must preserve reads, updates, output and the zero-visit path."
@@ -2550,7 +2551,7 @@
    "kind": "learn",
    "title": "Day 60: Unit 14: Nested loops and loop control",
    "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan.",
-   "minutes": 60,
+   "minutes": 65,
    "tasks": [
     {
      "text": "Unit 14 · List seats one row at a time",
@@ -2600,7 +2601,7 @@
    "kind": "learn",
    "title": "Day 61: Unit 14: Nested loops and loop control",
    "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan.",
-   "minutes": 50,
+   "minutes": 55,
    "tasks": [
     {
      "text": "Unit 14 · Use continue to skip the rest of one body visit",
@@ -2741,7 +2742,7 @@
    "kind": "learn",
    "title": "Day 64: Unit 14: Nested loops and loop control",
    "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan.",
-   "minutes": 65,
+   "minutes": 70,
    "tasks": [
     {
      "text": "Unit 14 · Assign seats while respecting two rules",
@@ -2779,7 +2780,7 @@
    "kind": "learn",
    "title": "Day 65: Unit 14: Nested loops and loop control and Unit 15: Debugging loops with breakpoints",
    "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan. Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
-   "minutes": 65,
+   "minutes": 70,
    "tasks": [
     {
      "text": "Unit 14 · Trace skipped work on a fresh fragment",
@@ -2829,7 +2830,7 @@
    "kind": "learn",
    "title": "Day 66: Unit 15: Debugging loops with breakpoints",
    "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
-   "minutes": 40,
+   "minutes": 45,
    "tasks": [
     {
      "text": "Unit 15 · Inspect without changing the experiment",
@@ -2873,7 +2874,7 @@
    "kind": "learn",
    "title": "Day 67: Unit 15: Debugging loops with breakpoints",
    "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
-   "minutes": 70,
+   "minutes": 65,
    "tasks": [
     {
      "text": "Unit 15 · Repair a fresh program using debugger evidence",
@@ -3146,7 +3147,7 @@
    "kind": "learn",
    "title": "Day 73: Unit 16: Simple methods and parameters and Unit 17: Build a console program with methods",
    "focus": "Trace calls, pass values, return results and write a tested workshop booking using helpers. Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
-   "minutes": 55,
+   "minutes": 60,
    "tasks": [
     {
      "text": "Unit 16 · Use boundaries and a new cost rule",
@@ -3196,7 +3197,7 @@
    "kind": "learn",
    "title": "Day 74: Unit 17: Build a console program with methods",
    "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
-   "minutes": 65,
+   "minutes": 70,
    "tasks": [
     {
      "text": "Unit 17 · Keep input and state coordination visible in main",
@@ -3375,7 +3376,7 @@
    "kind": "learn",
    "title": "Day 78: Unit 17: Build a console program with methods and Unit 18: Save meaningful versions with Git",
    "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log. Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
-   "minutes": 70,
+   "minutes": 75,
    "tasks": [
     {
      "text": "Unit 17 · Find the first divergent value, then test a new rule",
@@ -3508,7 +3509,7 @@
    "kind": "learn",
    "title": "Day 81: Unit 18: Save meaningful versions with Git",
    "focus": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
-   "minutes": 40,
+   "minutes": 45,
    "tasks": [
     {
      "text": "Unit 18 · Find which part of the workflow is incomplete",
@@ -3714,7 +3715,7 @@
    "kind": "learn",
    "title": "Day 86: Unit 19: Readable updates and menu choices",
    "focus": "Trace shorthand, compare switch forms and write an independently tested ticket menu.",
-   "minutes": 45,
+   "minutes": 40,
    "tasks": [
     {
      "text": "Unit 19 · Produce one result on every normal path",
@@ -3790,7 +3791,7 @@
    "kind": "learn",
    "title": "Day 88: Unit 20: Primitive details and output reference",
    "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
-   "minutes": 75,
+   "minutes": 50,
    "tasks": [
     {
      "text": "Unit 20 · Choose a type from the values it must hold",
@@ -3801,17 +3802,11 @@
      "text": "Unit 20 · Make a literal's type and base visible",
      "route": "primitive-output/primitive-literals",
      "build": false
-    },
-    {
-     "text": "Unit 20 · A large destination cannot repair an earlier overflow",
-     "route": "primitive-output/primitive-wide",
-     "build": false
     }
    ],
    "doneWhen": [
     "Choose a type for the required range and meaning, then verify its operations.",
-    "The written literal has its own type and base before assignment.",
-    "Determine operand types before the operation; then consider the destination."
+    "The written literal has its own type and base before assignment."
    ],
    "drills": [
     "d132",
@@ -3828,8 +3823,13 @@
    "kind": "learn",
    "title": "Day 89: Unit 20: Primitive details and output reference",
    "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
-   "minutes": 70,
+   "minutes": 75,
    "tasks": [
+    {
+     "text": "Unit 20 · A large destination cannot repair an earlier overflow",
+     "route": "primitive-output/primitive-wide",
+     "build": false
+    },
     {
      "text": "Unit 20 · Separate a stored value from its displayed rounding",
      "route": "primitive-output/primitive-precision",
@@ -3839,23 +3839,12 @@
      "text": "Unit 20 · Distinguish one code unit, text and an absent reference",
      "route": "primitive-output/primitive-text",
      "build": false
-    },
-    {
-     "text": "Unit 20 · Match each format code to its argument",
-     "route": "primitive-output/primitive-format",
-     "build": false
-    },
-    {
-     "text": "Warm-up mission: Count the enormous shipment (write it in your own file and run it)",
-     "route": "primitive-output/primitive-format",
-     "build": true,
-     "extra": true
     }
    ],
    "doneWhen": [
+    "Determine operand types before the operation; then consider the destination.",
     "Floating-point range, precision and displayed rounding are different questions.",
-    "A char is one code unit; String text and null are different reference values.",
-    "Formatting describes presentation; the argument types still matter."
+    "A char is one code unit; String text and null are different reference values."
    ],
    "drills": [
     "d134",
@@ -3968,8 +3957,13 @@
    "kind": "learn",
    "title": "Day 92: Unit 20: Primitive details and output reference",
    "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags.",
-   "minutes": 55,
+   "minutes": 75,
    "tasks": [
+    {
+     "text": "Unit 20 · Match each format code to its argument",
+     "route": "primitive-output/primitive-format",
+     "build": false
+    },
     {
      "text": "Unit 20 · Write line breaks and quotation marks deliberately",
      "route": "primitive-output/primitive-escapes",
@@ -3979,9 +3973,16 @@
      "text": "Unit 20 · Explain what a read consumes and what remains",
      "route": "primitive-output/primitive-input",
      "build": false
+    },
+    {
+     "text": "Warm-up mission: Count the enormous shipment (write it in your own file and run it)",
+     "route": "primitive-output/primitive-format",
+     "build": true,
+     "extra": true
     }
    ],
    "doneWhen": [
+    "Formatting describes presentation; the argument types still matter.",
     "Source escapes and text-block layout determine the characters actually displayed.",
     "A token read and a line read consume different portions of the input."
    ],
@@ -4138,6 +4139,11 @@
    "minutes": 60,
    "tasks": [
     {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Match each format code to its argument",
+     "route": "primitive-output/primitive-format",
+     "build": false
+    },
+    {
      "text": "Recall: answer each \"Pause and check\" question again, without looking: Write line breaks and quotation marks deliberately",
      "route": "primitive-output/primitive-escapes",
      "build": false
@@ -4160,11 +4166,6 @@
     {
      "text": "Recall: answer each \"Pause and check\" question again, without looking: Write StockReport from a fresh requirement",
      "route": "primitive-output/primitive-build",
-     "build": false
-    },
-    {
-     "text": "Recall: answer each \"Pause and check\" question again, without looking: Check a new bound without losing the value model",
-     "route": "primitive-output/primitive-review",
      "build": false
     },
     {
@@ -4333,7 +4334,7 @@
    "kind": "learn",
    "title": "Day 102: Unit 21: Algorithm design and bounded practice",
    "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
-   "minutes": 65,
+   "minutes": 60,
    "tasks": [
     {
      "text": "Unit 21 · Count body visits and every condition test",
@@ -4365,7 +4366,7 @@
    "kind": "learn",
    "title": "Day 103: Unit 21: Algorithm design and bounded practice",
    "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
-   "minutes": 75,
+   "minutes": 70,
    "tasks": [
     {
      "text": "Unit 21 · Implement the contracts from your own pseudocode",
@@ -4497,7 +4498,7 @@
    "kind": "learn",
    "title": "Day 106: Unit 22: Share a repository with Git remotes",
    "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
-   "minutes": 70,
+   "minutes": 50,
    "tasks": [
     {
      "text": "Unit 22 · Send a version you can explain",
@@ -4515,11 +4516,6 @@
      "build": false
     },
     {
-     "text": "Unit 22 · Create and inspect a hosted destination",
-     "route": "git-sharing/sharing-host",
-     "build": false
-    },
-    {
      "text": "Warm-up mission: Deliver a local rehearsal (write it in your own file and run it)",
      "route": "git-sharing/sharing-rehearse",
      "build": true,
@@ -4529,8 +4525,7 @@
    "doneWhen": [
     "Know which repository and which version an action affects.",
     "A remote workflow starts from a tested local commit.",
-    "A real local-path push is rehearsal for a hosted push.",
-    "Inspect the destination and the shared commit, not just a success message."
+    "A real local-path push is rehearsal for a hosted push."
    ],
    "drills": [
     "d259",
@@ -4547,8 +4542,13 @@
    "kind": "learn",
    "title": "Day 107: Unit 22: Share a repository with Git remotes",
    "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
-   "minutes": 65,
+   "minutes": 70,
    "tasks": [
+    {
+     "text": "Unit 22 · Create and inspect a hosted destination",
+     "route": "git-sharing/sharing-host",
+     "build": false
+    },
     {
      "text": "Unit 22 · Prove another working copy can run it",
      "route": "git-sharing/sharing-clone",
@@ -4563,18 +4563,13 @@
      "text": "Unit 22 · Inspect the update before integrating it",
      "route": "git-sharing/sharing-receive",
      "build": false
-    },
-    {
-     "text": "Unit 22 · Predict a cached reference",
-     "route": "git-sharing/sharing-model",
-     "build": false
     }
    ],
    "doneWhen": [
+    "Inspect the destination and the shared commit, not just a success message.",
     "A fresh clone and successful build demonstrate a usable shared source version.",
     "A tested commit is the unit of sharing.",
-    "Fetch changes knowledge; a permitted pull changes the checked-out version.",
-    "Remote-tracking references can be stale, and divergence needs inspection."
+    "Fetch changes knowledge; a permitted pull changes the checked-out version."
    ],
    "drills": [
     "d268",
@@ -4591,8 +4586,13 @@
    "kind": "learn",
    "title": "Day 108: Unit 22: Share a repository with Git remotes",
    "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
-   "minutes": 45,
+   "minutes": 65,
    "tasks": [
+    {
+     "text": "Unit 22 · Predict a cached reference",
+     "route": "git-sharing/sharing-model",
+     "build": false
+    },
     {
      "text": "Unit 22 · Preserve work when sharing fails",
      "route": "git-sharing/sharing-recover",
@@ -4605,6 +4605,7 @@
     }
    ],
    "doneWhen": [
+    "Remote-tracking references can be stale, and divergence needs inspection.",
     "Read the error, root, refs and diffs before choosing a recovery.",
     "An integration must preserve intended work and pass fresh tests."
    ],
@@ -4623,7 +4624,7 @@
    "kind": "learn",
    "title": "Day 109: Unit 22: Share a repository with Git remotes",
    "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
-   "minutes": 50,
+   "minutes": 45,
    "tasks": [
     {
      "text": "Unit 22 · Complete a round trip with references closed",
@@ -4661,7 +4662,7 @@
    "kind": "learn",
    "title": "Day 110: Unit 23: Block 1 independent gate and recovery",
    "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
-   "minutes": 75,
+   "minutes": 55,
    "tasks": [
     {
      "text": "Unit 23 · Get ready for your Block 1 test",
@@ -4677,24 +4678,12 @@
      "text": "Unit 23 · Use the IDE deliberately",
      "route": "block1-gate/gate-ide",
      "build": false
-    },
-    {
-     "text": "Unit 23 · Bridge: subtraction GCD",
-     "route": "block1-gate/gate-gcd",
-     "build": false
-    },
-    {
-     "text": "Warm-up mission: Rehearse a real debugger trace (write it in your own file and run it)",
-     "route": "block1-gate/gate-gcd",
-     "build": true,
-     "extra": true
     }
    ],
    "doneWhen": [
     "The test shows what you can do on your own today. Help is fine while preparing; during the attempt, write down any help you use.",
     "Show the actual source/compiler/runtime path before explaining a failed run.",
-    "An IDE coordinates tools; inspect its source, JDK and run target.",
-    "An algorithm needs both a preserved fact and a reason it progresses."
+    "An IDE coordinates tools; inspect its source, JDK and run target."
    ],
    "drills": [
     "d001",
@@ -4803,8 +4792,13 @@
    "kind": "learn",
    "title": "Day 113: Unit 23: Block 1 independent gate and recovery",
    "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
-   "minutes": 70,
+   "minutes": 65,
    "tasks": [
+    {
+     "text": "Unit 23 · Bridge: subtraction GCD",
+     "route": "block1-gate/gate-gcd",
+     "build": false
+    },
     {
      "text": "Unit 23 · A: Write SessionAudit",
      "route": "block1-gate/gate-write",
@@ -4816,9 +4810,10 @@
      "build": false
     },
     {
-     "text": "Unit 23 · A: Repair four deliberate defects",
-     "route": "block1-gate/gate-repair",
-     "build": false
+     "text": "Warm-up mission: Rehearse a real debugger trace (write it in your own file and run it)",
+     "route": "block1-gate/gate-gcd",
+     "build": true,
+     "extra": true
     },
     {
      "text": "Main mission: Independent Block 1 gate (write it in your own file and run it)",
@@ -4828,9 +4823,9 @@
     }
    ],
    "doneWhen": [
+    "An algorithm needs both a preserved fact and a reason it progresses.",
     "Own the plan, complete source and tests before comparing.",
-    "Trace the executed path, including actions skipped by a jump.",
-    "Compiler success does not prove the loop computes the intended result."
+    "Trace the executed path, including actions skipped by a jump."
    ],
    "drills": [
     "d001",
@@ -4847,8 +4842,13 @@
    "kind": "learn",
    "title": "Day 114: Unit 23: Block 1 independent gate and recovery",
    "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
-   "minutes": 35,
+   "minutes": 65,
    "tasks": [
+    {
+     "text": "Unit 23 · A: Repair four deliberate defects",
+     "route": "block1-gate/gate-repair",
+     "build": false
+    },
     {
      "text": "Unit 23 · A: Solve and justify a fresh rule",
      "route": "block1-gate/gate-signals",
@@ -4861,6 +4861,7 @@
     }
    ],
    "doneWhen": [
+    "Compiler success does not prove the loop computes the intended result.",
     "A choice is justified by the property and constraints that decide it.",
     "Your history should tell the story of your work: many small, clear commits, each one a tested step."
    ],
@@ -4879,7 +4880,7 @@
    "kind": "learn",
    "title": "Day 115: Unit 23: Block 1 independent gate and recovery",
    "focus": "Demonstrate taught skills in fresh writing, traces, debugging, tool explanations and real sharing; retry after targeted recovery.",
-   "minutes": 60,
+   "minutes": 65,
    "tasks": [
     {
      "text": "Unit 23 · Compare your attempt honestly",
@@ -4990,6 +4991,11 @@
    "minutes": 60,
    "tasks": [
     {
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Bridge: subtraction GCD",
+     "route": "block1-gate/gate-gcd",
+     "build": false
+    },
+    {
      "text": "Recall: answer each \"Pause and check\" question again, without looking: A: Write SessionAudit",
      "route": "block1-gate/gate-write",
      "build": false
@@ -5012,11 +5018,6 @@
     {
      "text": "Recall: answer each \"Pause and check\" question again, without looking: Show your Git history and share one change",
      "route": "block1-gate/gate-sharing",
-     "build": false
-    },
-    {
-     "text": "Recall: answer each \"Pause and check\" question again, without looking: Compare your attempt honestly",
-     "route": "block1-gate/gate-compare",
      "build": false
     },
     {
@@ -5161,7 +5162,7 @@
   ],
   "11": [
    46,
-   52
+   51
   ],
   "12": [
    52,

@@ -12,7 +12,7 @@ export async function checkPilot({command,evaluate,click,go,check,screenshot,qa,
     await go('setup/'+id);
     await check(`!!document.querySelector('#${id}') && document.documentElement.scrollWidth===innerWidth`,'Thinking-first section fits a phone: '+id);
   }
-  await check(`document.querySelector('#thinking-sequence').textContent.includes('8 (old result)') && document.querySelector('#thinking-selection').querySelectorAll('tbody tr').length===4 && document.querySelector('#thinking-repetition').textContent.includes('final false test')`,'Preparation contains complete state, truth-table and loop-test reasoning.');
+  await check(`document.querySelector('#thinking-sequence').textContent.includes('8 (old result)') && document.querySelector('#thinking-selection').querySelectorAll('tbody tr').length===4 && document.querySelector('#thinking-repetition').textContent.includes('The last check is the one that says false')`,'Preparation contains complete state, truth-table and loop-test reasoning.');
   await click('#thinking-comparison summary');
   await check(`document.querySelector('#thinking-comparison').textContent.includes('outputs 13 then 9') && document.querySelector('#thinking-comparison').textContent.includes('99 is never read')`,'Closed comparison reveals accurate fresh-task keys after an attempt.');
   await check(`localStorage.getItem('java-marathon-progress-v1')===${JSON.stringify(before)} && window.COURSE_DATA.units.length===23`,'Reading preparation does not replace gate progress or invent a numbered unit.');

@@ -2,7 +2,35 @@
    Days unlock in order, tasks inside a day unlock in order, and lessons, drills and builds
    that belong to later days stay locked until the learner reaches them. */
 'use strict';
+/* Written-test marking. Answers are marked generously: spacing, line breaks, capital letters (unless a question needs them),
+   curly quotes and a final full stop do not matter. Program output may be written one line per line, or separated by commas or "then". */
+window.dayTestMatches = (() => {
+  const clean = s => String(s).replace(/[‘’′]/g, "'").replace(/[“”]/g, '"').replace(/ /g, ' ').replace(/\r/g, '');
+  function codeForm(s) {
+    let out = '', quote = null;
+    for (const ch of clean(s)) {
+      if (quote) { out += ch; if (ch === quote) quote = null; }
+      else if (ch === '"' || ch === "'") { quote = ch; out += ch; }
+      else if (!/\s/.test(ch)) out += ch;
+    }
+    return out.replace(/;+$/, '');
+  }
+  const textForm = (s, cs) => { const t = clean(s).trim().replace(/\s+/g, ' ').replace(/[.!;]+$/, '').trim(); return cs ? t : t.toLowerCase(); };
+  const lineForm = (s, cs) => clean(s).split('\n').map(l => textForm(l, cs)).filter(Boolean).join('\n');
+  const flatForm = (s, cs) => textForm(s, cs).split(/[\s,]+/).filter(w => w && w !== 'then' && w !== 'and').join(' ');
+  const forms = (s, match, cs) => match === 'code' ? [codeForm(s)] : match === 'lines' ? [lineForm(s, cs), flatForm(s, cs)] : [textForm(s, cs), flatForm(s, cs)];
+  return (answer, q) => {
+    if (!String(answer).trim()) return false;
+    const mine = forms(answer, q.match, q.case);
+    return q.accept.some(item => {
+      if (item.startsWith('re:')) return new RegExp(item.slice(3), q.case ? '' : 'i').test(q.match === 'code' ? mine[0] : textForm(answer, q.case));
+      const theirs = forms(item, q.match, q.case);
+      return mine.some((m, i) => m === theirs[i]);
+    });
+  };
+})();
 window.setupPlan = (plan, {getState, save}) => {
+  const RETAKE_KEY = 'java-marathon-retake';
   const OPEN_ALL_KEY = 'java-marathon-open-all';
   const byDay = new Map(plan.days.map(day => [day.day, day]));
   const routeDay = new Map(), viewDay = new Map();
@@ -94,6 +122,9 @@ window.setupPlan = (plan, {getState, save}) => {
     }
     const back = stage.querySelector('[data-plan-back]');
     if (back) back.disabled = k === 0;
+    const test = stage.querySelector('form[data-plan-test]');
+    if (test) { renderTest(n, stage, test); return; }
+    if (k === 0) showRetake(n, stage);
     const finish = stage.querySelector('[data-plan-finish]');
     if (finish) {
       const boxes = [...stage.querySelectorAll('[data-plan-donewhen]')];
@@ -106,11 +137,89 @@ window.setupPlan = (plan, {getState, save}) => {
     }
   }
 
+  function retake() { try { return JSON.parse(localStorage.getItem(RETAKE_KEY) || 'null'); } catch { return null; } }
+  function showRetake(n, stage) {
+    let note = stage.querySelector('[data-plan-retake-note]');
+    const last = retake();
+    if (!last || last.day !== n || done().has(n)) { note?.remove(); return; }
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'plan-retake-note';
+      note.dataset.planRetakeNote = '';
+      stage.querySelector('h2').after(note);
+    }
+    note.textContent = `Your last Day ${n} test: ${last.score} of ${last.total} correct. Read every task again carefully, then retake the test.`;
+  }
+  function renderTest(n, stage, form) {
+    const passed = done().has(n);
+    const failed = !passed && stage.dataset.planFailed === '1';
+    form.querySelectorAll('textarea').forEach(box => { box.disabled = passed || failed; });
+    form.querySelector('[data-plan-finish]').disabled = passed || failed;
+    form.querySelectorAll('[data-plan-q-model]').forEach(m => { m.hidden = !passed; });
+    stage.querySelector('[data-plan-onward]').hidden = !passed;
+    stage.querySelector('[data-plan-retry]').hidden = !failed;
+    const note = stage.querySelector('[data-plan-finish-note]');
+    if (passed && !note.textContent) {
+      note.className = 'feedback good';
+      note.textContent = `Day ${n} is finished. ${byDay.has(n + 1) ? `Day ${n + 1} is open.` : 'All 120 days are finished.'}`;
+    }
+    const back = form.querySelector('[data-plan-back]');
+    if (back) back.disabled = failed;
+  }
+  function markTest(n, form) {
+    const stage = form.closest('[data-plan-stage]');
+    const questions = plan.tests[String(n)];
+    let score = 0;
+    form.querySelectorAll('[data-plan-q]').forEach(box => {
+      const q = questions[Number(box.dataset.planQ)];
+      const ok = window.dayTestMatches(box.querySelector('textarea').value, q);
+      if (ok) score++;
+      const mark = box.querySelector('[data-plan-q-mark]');
+      mark.className = 'plan-q-mark ' + (ok ? 'good' : 'bad');
+      mark.textContent = ok ? 'Correct.' : 'Not right yet.';
+    });
+    const note = stage.querySelector('[data-plan-finish-note]');
+    if (score === questions.length) {
+      const set = done(); set.add(n);
+      getState().done = [...set].sort((a, b) => a - b);
+      getState().steps = [...steps()].filter(s => !s.startsWith(`${n}.`));
+      try { localStorage.removeItem(RETAKE_KEY); } catch {}
+      save();
+      note.className = 'feedback good';
+      note.textContent = `All ${score} answers are correct. Day ${n} is finished. ${byDay.has(n + 1) ? `Day ${n + 1} is open.` : 'All 120 days are finished.'} Compare your answers with the model answers below.`;
+    } else {
+      getState().steps = [...steps()].filter(s => !s.startsWith(`${n}.`));
+      try { localStorage.setItem(RETAKE_KEY, JSON.stringify({day: n, score, total: questions.length})); } catch {}
+      save();
+      stage.dataset.planFailed = '1';
+      note.className = 'feedback bad';
+      note.textContent = `You got ${score} of ${questions.length} right. Day ${n + 1 <= plan.days.length ? n + 1 : n} stays locked. The questions marked "Not right yet" show what to study. Go back to the start of Day ${n}, read every task again carefully, then take the test again.`;
+    }
+    render();
+  }
+  document.addEventListener('submit', event => {
+    const form = event.target.closest('form[data-plan-test]');
+    if (!form) return;
+    event.preventDefault();
+    markTest(Number(form.dataset.planTest), form);
+  }, true);
+  document.addEventListener('click', event => {
+    const restart = event.target.closest('[data-plan-restart]');
+    if (!restart) return;
+    const n = Number(restart.dataset.planRestart);
+    const stage = restart.closest('[data-plan-stage]');
+    delete stage.dataset.planFailed;
+    stage.querySelectorAll('textarea').forEach(box => { box.value = ''; });
+    stage.querySelectorAll('[data-plan-q-mark]').forEach(mark => { mark.textContent = ''; mark.className = 'plan-q-mark'; });
+    const note = stage.querySelector('[data-plan-finish-note]'); note.textContent = ''; note.className = 'feedback';
+    showStage(n, 0);
+  });
+
   document.addEventListener('click', event => {
     const next = event.target.closest('[data-plan-next]');
     const back = event.target.closest('[data-plan-back]');
     const finish = event.target.closest('[data-plan-finish]');
-    if (!(next || back || finish) || !showing) return;
+    if (!(next || back || finish) || !showing || finish?.closest('form[data-plan-test]')) return;
     const {n, k} = showing;
     if (back) { showStage(n, k - 1); return; }
     if (next) {

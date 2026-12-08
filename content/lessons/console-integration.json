@@ -83,6 +83,16 @@
           "Correct. Count entries separately from their page contribution.",
           "Only the menu choice 0 ends the application."
         ]
+      },
+      "keyIdea": "Before writing any Java, write down exactly what the user can type and what the program must print for each choice, including wrong choices.",
+      "mistake": "Starting to code from a vague idea. Questions like \"what happens if the user types 7?\" then get answered by accident.",
+      "yourTurn": {
+        "tasks": [
+          "For a menu with 1 = add, 2 = summary, 0 = finish: what should the program do if the user types 7?"
+        ],
+        "answer": [
+          "Print a correction message, such as \"Choose 0, 1 or 2\", and show the menu again. Decide this **before** coding."
+        ]
       }
     },
     {
@@ -92,7 +102,7 @@
       "goal": "Locate every read, branch and repeated step before writing Java.",
       "paragraphs": [
         "Pseudocode is a plain-language plan. It need not compile. Start the totals at zero, display the menu and read the first choice. While the choice is not zero, perform its action, display the menu and read a fresh choice. After the loop, display the final summary and finish.",
-        "Adding an entry has a second input: pages. That read occurs only when choice is 1. A summary or rejected menu choice must not consume a pages line. Finishing must not read anything else. Keep the input sequence synchronized with the selected action.",
+        "Adding an entry needs a second input: the number of pages. Read that line only when the choice is 1. Showing a summary or rejecting a menu choice must not read a pages line, and finishing must not read anything more. Each line the user types must be read by the action it was meant for; if the program reads one line too many or too few, every later answer goes to the wrong question.",
         "One common fault is putting the next-choice read only in the accepted-entry branch. A rejected entry, summary or invalid menu choice then repeats the old choice. Put the next menu and choice read after the whole choice decision, so every continuing branch reaches them."
       ],
       "table": {
@@ -141,6 +151,16 @@
           "A summary only displays existing state.",
           "Correct. Read data only for the action that needs it."
         ]
+      },
+      "keyIdea": "Plan in pseudocode first: read a choice; while it is not 0, do the action, then show the menu and read again. Every path must reach the next read.",
+      "mistake": "Forgetting to read a new choice at the end of the loop. The same choice repeats forever.",
+      "yourTurn": {
+        "tasks": [
+          "Write the pseudocode for the menu loop in 5 short lines."
+        ],
+        "answer": [
+          "1. total = 0, entries = 0. 2. Show the menu and read a choice. 3. While the choice is not 0: do the action. 4. Show the menu and read a new choice (still inside the loop). 5. After the loop, print the final summary."
+        ]
       }
     },
     {
@@ -150,7 +170,7 @@
       "goal": "Distinguish whole-application state from one entry's temporary value.",
       "paragraphs": [
         "main owns entries, totalPages and the current choice. Declare the totals before the while loop so they survive every visit. Declare pages inside the add-entry branch because it describes only the current entry.",
-        "A summary helper receives copies of the current ints and prints them. It does not reset main's totals. If you reset entries inside the loop, only the latest visit is counted. If you place pages outside every branch merely to make it visible, you can accidentally reuse stale data.",
+        "A summary helper receives copies of the current numbers and prints them. It does not reset the totals in main. If you set entries back to zero inside the loop, only the latest pass is counted. And if you declare pages outside every branch just so it can be seen everywhere, you may accidentally reuse an old value from an earlier entry.",
         "Guided state trace: the first assignment to totalPages below uses an accepted 7-page entry; the second accepted entry has 0 pages. Predict both printed values. Then repeat with two different nonzero amounts. Keep the entry count distinct from the sum."
       ],
       "code": "int entries = 0;\nint totalPages = 0;\nentries = entries + 1;\ntotalPages = totalPages + 7;\nentries = entries + 1;\ntotalPages = totalPages + 0;\nSystem.out.println(entries);\nSystem.out.println(totalPages);",
@@ -168,6 +188,16 @@
           "A summary should not erase entries.",
           "Rejection preserves previous state."
         ]
+      },
+      "keyIdea": "Values that must last the whole session, like totals, are created in main before the loop. Values for one entry only are created inside the branch that uses them.",
+      "mistake": "Creating totalPages inside the loop. It goes back to 0 on every menu visit.",
+      "yourTurn": {
+        "tasks": [
+          "Where is each variable created: entries, totalPages, and the pages typed for one entry?"
+        ],
+        "answer": [
+          "**entries** and **totalPages**: in main, before the loop, so they last all session. **pages**: inside the \"add entry\" branch, because it is only needed for that one entry."
+        ]
       }
     },
     {
@@ -177,7 +207,7 @@
       "goal": "Choose method responsibilities using concepts already taught.",
       "paragraphs": [
         "Use three helpers for ReadingClub: printMenu displays instructions; isValidPages returns the inclusive range condition; printSummary displays two received totals. main reads input, chooses an action and assigns new whole-log values.",
-        "Do not pass Scanner to a helper in this introductory build. main can keep the existing input setup and reads. Reference parameters and object responsibilities need their own later explanation. Similarly, avoid introducing class fields or arrays to store data that this running-total task does not require.",
+        "Do not pass the Scanner to a helper in this project. Keep the Scanner and all the reading in main. Passing objects such as a Scanner to methods works a little differently from passing numbers, and is explained later. For the same reason, do not add class fields or arrays; this task only needs running totals.",
         "Guided task: put the helpers below beside main in a fresh ClubHelpers class. In main, print isValidPages(0), isValidPages(50) and isValidPages(51), then call printSummary(2, 7). Expected lines are true, true, false, Entries: 2 and Total pages: 7. A valid return value must be used by the caller; printing true inside validation would not return it."
       ],
       "code": "static boolean isValidPages(int pages) {\n    return pages >= 0 && pages <= 50;\n}\n\nstatic void printSummary(int entries, int totalPages) {\n    System.out.println(\"Entries: \" + entries);\n    System.out.println(\"Total pages: \" + totalPages);\n}",
@@ -195,6 +225,16 @@
           "Correct. Its caller decides how to respond to the result.",
           "The summary displays received totals and returns void."
         ]
+      },
+      "keyIdea": "main is the coordinator: it reads, decides and keeps the totals. Helpers do one small named job each, such as printing the menu or checking a range.",
+      "mistake": "Hiding the reads or the total updates inside helpers. Keep the main flow visible in main, so you can follow it from top to bottom.",
+      "yourTurn": {
+        "tasks": [
+          "Which of these belong in a helper and which stay in main? (a) printing the menu (b) reading the choice (c) checking pages are 0 to 500 (d) adding to the total"
+        ],
+        "answer": [
+          "Helpers: **(a)** printMenu and **(c)** isValidPages. Stay in main: **(b)** reading the input and **(d)** updating the totals, so the main flow is easy to follow."
+        ]
       }
     },
     {
@@ -205,8 +245,8 @@
       "paragraphs": [
         "Start ReadingClub.java with the explained class/main wrapper and Scanner setup. Milestone 1: implement printMenu, read one choice and finish on 0. Milestone 2: add the while loop and choice-2 summary, leaving both totals at zero. Confirm two summary requests followed by 0 finish without reading pages.",
         "Milestone 3: add choice 1, its Pages: prompt and the numeric read. Call isValidPages before assigning either total. Milestone 4: update both totals for accepted data and print Entry saved; reject invalid data with Pages must be 0 to 50. Milestone 5: reject unsupported menu choices with Choose 0, 1 or 2, then refresh the choice on every continuing path.",
-        "Save and compile after each milestone. Record what you changed, the test input, expected output and actual output. If compilation fails, repair the first useful diagnostic before proceeding. If behavior fails, reduce it to the shortest input sequence that exposes the fault.",
-        "Delay opening the complete example until you have attempted these stages. Keep a copy of each working milestone in a clearly named folder. Version control will make that process easier in the next unit; saving a folder copy is not evidence of Git competency."
+        "Save and compile after each milestone. Write down what you changed, the input you tested, the output you expected and the output you got. If compilation fails, fix the first error message before anything else, because later messages are often caused by the first. If the program runs but behaves wrongly, find the shortest list of inputs that still shows the problem.",
+        "Do not open the complete example until you have tried these stages yourself. Keep a copy of each working milestone in a clearly named folder. The next unit teaches Git, which makes saving versions easier; copying folders is fine for now but is not the same as using Git."
       ],
       "table": {
         "headers": [
@@ -236,7 +276,17 @@
           ]
         ]
       },
-      "takeaway": "A small working milestone gives the next change a reliable starting point."
+      "takeaway": "A small working milestone gives the next change a reliable starting point.",
+      "keyIdea": "Build in small working steps: a menu that quits, then a loop, then one action at a time. Run and test after every step.",
+      "mistake": "Writing the whole program and running it at the end. When it fails, you have too many places to look.",
+      "yourTurn": {
+        "tasks": [
+          "What is the smallest first milestone you could run and test?"
+        ],
+        "answer": [
+          "Show the menu, read one choice, and finish when it is 0. Test it with 0. Then add the loop."
+        ]
+      }
     },
     {
       "id": "console-trace",
@@ -246,7 +296,7 @@
       "paragraphs": [
         "Start the model, submit a choice, then select Process action. Choosing 1 requests pages; submit the page value and process it. Choosing 2 prints the current summary. Choosing 0 prints the final summary and finishes. Inputs are restricted to small whole numbers for this teaching model.",
         "Compare choice 0 with pages 0. The first ends the menu loop. The second is valid entry data and increments the count. Rejecting a page value or showing a summary must leave both totals unchanged.",
-        "The model groups the Java work for one choice or entry into one Process action. It is not a source-line debugger or a Java runner. Its output follows ReadingClub. Use paper to trace the individual assignments, then run the actual Java file locally."
+        "In the model, one press of Process action does all the Java work for one choice or entry at once. It does not run Java or step through single lines; it only shows what ReadingClub would print. Use paper to follow each assignment, then run the real Java file on your computer."
       ],
       "lab": "menu-trace",
       "labPaper": "Trace input lines 1, 7, 2, 1, 0, 1, 51, 0. After the first entry: entries 1, totalPages 7. Summary preserves them. Accepting zero makes entries 2, totalPages 7. Rejecting 51 preserves those values. Choice 0 prints the final 2/7 summary and Log finished. Note which lines are choices and which are pages.",
@@ -264,6 +314,16 @@
           "Correct. Only the accepted 7-page entry changed state.",
           "Nothing reset the existing state."
         ]
+      },
+      "keyIdea": "The same typed number means different things depending on the prompt: 2 at the menu means \"summary\"; 2 after \"Pages:\" means two pages.",
+      "mistake": "Typing the answer to the wrong question while testing. Read each prompt before typing.",
+      "yourTurn": {
+        "tasks": [
+          "Inputs: 1, 40, 1, 25, 2, 0. What does the summary at \"2\" show, and what is the final summary?"
+        ],
+        "answer": [
+          "At 2: **2 entries, 65 pages.** Final summary: the same, **2 entries, 65 pages**."
+        ]
       }
     },
     {
@@ -274,11 +334,21 @@
       "paragraphs": [
         "After your milestone attempt, read the complete program. Point to the first choice read, the loop test, the pages read, both assignments for an accepted entry, the shared next-choice read and the final summary. Explain how each part implements one item of your plan.",
         "From examples, run javac ReadingClub.java, then java ReadingClub. Enter 1, 7, 2, 0 on separate lines. The entry is saved, the requested summary shows 1 entry and 7 pages, then the final summary shows the same values before Log finished. Each continuing visit prints the menu again.",
-        "The input contract is complete int text with an eventual menu choice 0 and at most 100 accepted entries. Page counts are validated after parsing. Words, missing lines or an out-of-range int may fail during parsing; this program does not yet recover from those failures or enforce the accepted-entry cap. Under this small-input contract, totalPages is at most 5000. Data is held for this run only; file persistence is later work."
+        "This program assumes three things about its input: every line is a whole number, the user eventually types 0 to finish, and there are at most 100 accepted entries. Page counts are checked after the line has been turned into a number. If someone types a word, a number too large for an int, or nothing at all, the program may crash; handling that comes later. The program also does not enforce the 100-entry limit itself. Within these limits, totalPages is never more than 5000. Everything is forgotten when the program ends; saving to a file comes later."
       ],
       "pdfBreakBeforeSource": "ReadingClub: complete program",
       "source": "examples/ReadingClub.java",
-      "takeaway": "Read the implementation against your plan and actual input/output evidence."
+      "takeaway": "Read the implementation against your plan and actual input/output evidence.",
+      "keyIdea": "Compare the complete program with your own plan, line by line. Each part of the plan should match one part of the code.",
+      "mistake": "Copying the reference instead of comparing. Find the one thing you did differently and understand why.",
+      "yourTurn": {
+        "tasks": [
+          "In the full program, find the line that reads the next choice. Why is it at the end of the loop body and not inside one case?"
+        ],
+        "answer": [
+          "Every action must reach a fresh read, or the same choice repeats forever. Placing it once at the end means every path gets it."
+        ]
+      }
     },
     {
       "id": "console-build",
@@ -325,8 +395,8 @@
         ]
       },
       "after": [
-        "Commas in the table separate input lines. The checker compares the complete prompts and outputs, not just final numbers. Compile javac WorkshopSales.java CheckWorkshopSales.java, run java WorkshopSales for manual tests and java CheckWorkshopSales for twelve supplied sequences. Each checker case runs in a separate process with a ten-second limit; stalled or excessive-output programs are stopped.",
-        "The input contract is complete int text, an eventual choice 0 and at most 100 accepted transactions. With quantities 0-5 and price 7, tickets are at most 500 and credits at most 3500. There is no requirement to enforce that cap or recover from malformed text or EOF. A numeric rejection happens only after parsing. The checker is supplied infrastructure; its arrays, process APIs and streams are not student-assessed concepts.",
+        "In the table, commas separate the input lines. The checker compares every prompt and every output line, not just the final numbers. Compile with javac WorkshopSales.java CheckWorkshopSales.java. Run java WorkshopSales to test by hand, and java CheckWorkshopSales to try twelve prepared input sequences. Each case gets ten seconds; a program that never finishes, or prints far too much, is stopped.",
+        "You may assume every input line is a whole number, the user eventually types 0, and there are at most 100 accepted sales. With quantities 0-5 and a price of 7, tickets never go above 500 and credits never go above 3500. You do not need to enforce the 100-sale limit, or handle words or missing input. A quantity is rejected only after it has been read as a number. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it.",
         "Save your Java file and ConsoleProjectRecord.md on your computer; the browser only remembers your progress ticks. Passing the output checks does not prove that main uses all four helpers, or that you understand them. Check those calls yourself, and explain what happens for a new input sequence before you call the task done."
       ],
       "practiceDownload": true,
@@ -338,7 +408,17 @@
       "reference": "solutions/WorkshopSales.java",
       "pdfReferenceBreakBeforeCode": true,
       "referenceNote": "main owns persistent state and calls all four helpers. Validation and calculation return values; display helpers print totals. Compile the reference separately, then close it before attempting the fresh fee rule.",
-      "takeaway": "Independent evidence includes a plan, working source, meaningful tests and an explanation."
+      "takeaway": "Independent evidence includes a plan, working source, meaningful tests and an explanation.",
+      "keyIdea": "A finished program comes with a plan, tests with expected outputs and a short explanation. The working code is only one part.",
+      "mistake": "Testing only the happy path of one sale and then finishing. Also test a wrong choice, several sales and finishing straight away.",
+      "yourTurn": {
+        "tasks": [
+          "WorkshopSales earns 7 credits per item sold. Inputs: 1, 2, 1, 3, 0 (two sales of 2 and 3 items, then finish). Write the expected final credits before running."
+        ],
+        "answer": [
+          "2 x 7 = 14, then 3 x 7 = 21, so the final credits are 14 + 21 = **35**. Write every expected line like this before you run."
+        ]
+      }
     },
     {
       "id": "console-debug",
@@ -347,7 +427,7 @@
       "goal": "Use evidence to repair and modify a complete application.",
       "paragraphs": [
         "Temporarily change credits = credits + saleCredits(quantity) to credits = saleCredits(quantity). One sale still looks correct. For input 1, 2, 1, 3, 0, correct final credits are 35; the faulty replacement gives 21. Keep the faulty copy separately and record this distinguishing test.",
-        "Use the supplied DebugWorkshopSales.java beside your own WorkshopSales.java. It supplies the five input lines above automatically, so you can use the jdb console exclusively for debugger commands. Its stream and array code is supplied scaffolding, not something you must write. Compile javac -g WorkshopSales.java DebugWorkshopSales.java, then launch jdb -classpath . DebugWorkshopSales. Set stop at WorkshopSales:N, replacing N with your credits assignment's current line, then run.",
+        "Put the supplied DebugWorkshopSales.java in the same folder as your WorkshopSales.java. It types the five input lines above for you, so in jdb you only type debugger commands. Like the checker, it uses tools you have not learned yet; you do not need to understand or copy it. Compile with javac -g WorkshopSales.java DebugWorkshopSales.java, then start jdb -classpath . DebugWorkshopSales. Type stop at WorkshopSales:N, where N is the line number of your credits assignment, then run.",
         "At the first assignment pause, locals should show quantity 2 and credits 0. Type cont to reach the second visit. Predict quantity 3, credits 14 before the assignment and 35 afterwards; inspect locals and next to expose the faulty 21. End the debugger, repair, compile and restart. The repaired second step should show 35. The launcher feeds the same reproducible input to both versions; normal java WorkshopSales remains interactive. An IDE debugger following the same observations is also acceptable.",
         "Fresh requirement: add a fee of 2 credits to every accepted transaction, including zero tickets. Change saleCredits only to implement quantity * 7 + 2. For quantities 0, 2 and 3, the contributions are 2, 16 and 23; total credits are 41 for those three accepted transactions. Transactions and tickets retain their original rules. Rejected quantities contribute no fee.",
         "Predict and test the changed rule with zero, several accepted quantities and rejected entries. The supplied checker still expects fee-free credits, so it rejects the new rule. Use manual new expectations, then restore the original rule to use that checker. Ask someone to give you an unseen input sequence or a fresh rate change and explain your edit with the reference closed."
@@ -366,6 +446,16 @@
           "Correct. The second contribution must preserve the first.",
           "No contribution is calculated."
         ]
+      },
+      "keyIdea": "Find the first value that differs from your expected trace. That is where the bug is.",
+      "mistake": "Replacing total = total + x with total = x. One sale still looks right; two sales reveal the bug. Always test more than one entry.",
+      "yourTurn": {
+        "tasks": [
+          "Why does `credits = saleCredits(quantity);` look right for one sale but fail for two?"
+        ],
+        "answer": [
+          "It **replaces** the total instead of adding to it. With one sale, the old total was 0, so it looks right. With two sales, the first sale is lost. Fix: `credits = credits + saleCredits(quantity);`"
+        ]
       }
     },
     {
@@ -376,10 +466,20 @@
       "paragraphs": [
         "Put the first four statements below inside main and the helper beside it in a fresh SalesReview class. Predict both outputs before running. Explain where each returned contribution is used and why the first one remains in the second total.",
         "Review after 1, 7 and 30 calendar days. Change only the first quantity to zero, then change the helper's rate from 7 to 4. Also build an unseen small menu task from a written requirement, or repeat the project with a new price and rejection sequence. Keep source, tests and explanations as separate evidence.",
-        "This unit supplies an integrated project within Block 1. Its checklist and checker are not the full Block 1 mastery gate. Required Git practice, the remaining specification reconciliation, a fresh gate/retry and beginner-pilot evidence remain ahead."
+        "This unit is a project that brings Block 1 skills together. Its checklist and checker are not the final Block 1 test. Still ahead are Git practice, a few remaining topics, and the final Block 1 gate, with a retry if needed."
       ],
       "code": "// Inside main:\nint credits = saleCredits(2);\nSystem.out.println(credits);\ncredits = credits + saleCredits(3);\nSystem.out.println(credits);\n\n// Beside main, inside the class:\nstatic int saleCredits(int quantity) {\n    return quantity * 7;\n}",
-      "takeaway": "Retained skill means predicting, changing and verifying fresh work after a delay."
+      "takeaway": "Retained skill means predicting, changing and verifying fresh work after a delay.",
+      "keyIdea": "Each returned value is added to the running total, and earlier additions stay in it.",
+      "mistake": "Forgetting that the total keeps its earlier contributions between menu visits.",
+      "yourTurn": {
+        "tasks": [
+          "saleCredits returns quantity x 7. Sales of 2 and then 4. What are the credits after each sale?"
+        ],
+        "answer": [
+          "After the first sale: **14**. After the second: 14 + 28 = **42**. The first contribution stays in the total."
+        ]
+      }
     }
   ],
   "review": {

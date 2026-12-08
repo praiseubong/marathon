@@ -56,6 +56,18 @@
           "Correct. Only the remaining println in main executes.",
           "main still has its final statement."
         ]
+      },
+      "keyIdea": "A method is a named job. Writing it (the declaration) teaches Java how to do the job; calling it, like printWelcome();, asks Java to do it now.",
+      "mistake": "Writing a method and wondering why nothing prints. A method only runs when something calls it.",
+      "yourTurn": {
+        "tasks": [
+          "Write a method `printLine` that prints \"-----\", and call it twice from main. How many lines of dashes appear?",
+          "What appears if you write the method but never call it?"
+        ],
+        "answer": [
+          "`static void printLine() { System.out.println(\"-----\"); }` and in main: `printLine();` twice. **Two** lines of dashes.",
+          "**Nothing.** A declaration only describes the job; a call does it."
+        ]
       }
     },
     {
@@ -66,7 +78,7 @@
       "paragraphs": [
         "A helper is declared inside the class, outside main and outside any other method. Java does not allow one method declaration inside another method. Close main's body before opening your helper. The class's final brace stays after both methods.",
         "A call such as printWelcome(); ends with a semicolon. The declaration static void printWelcome() opens a body with braces. The method may be written above or below main: Java finds declarations in the class regardless of their text position.",
-        "The supplied public static void main(String[] args) is also a method declaration. public makes this entry point accessible to the launcher; static lets it be called without creating an object; void means no result is returned; main is the launcher name; String[] args receives command-line text. Array contents and object design remain later material. Our helpers need no public modifier because all their calls are in this class."
+        "public static void main(String[] args) is also a method declaration. Word by word: public lets the java command reach it from outside; static means it can run without creating an object first; void means it gives back no result; main is the name java looks for when the program starts; String[] args holds any extra words typed after the program name. You will learn arrays and objects later. Your own helpers do not need public, because only this class calls them."
       ],
       "code": "public class SmallJob {\n    public static void main(String[] args) {\n        printDone();\n    }\n\n    static void printDone() {\n        System.out.println(\"Done\");\n    }\n}",
       "takeaway": "Declarations live in the class; calls live where that work is needed.",
@@ -82,6 +94,16 @@
           "A method cannot be declared inside a loop or another method.",
           "These beginner helpers are class members.",
           "Correct. Its body has its own braces."
+        ]
+      },
+      "keyIdea": "Methods sit side by side inside the class, never one inside another. Close main's brace before you start a new method.",
+      "mistake": "Writing a new method inside main. Java reports a confusing error such as \"illegal start of expression\". Check your braces first.",
+      "yourTurn": {
+        "tasks": [
+          "Put these in a valid order inside `public class Shop { ... }`: the main method, a method `printTotal`, and the class's closing brace."
+        ],
+        "answer": [
+          "Open the class, write main with its own braces, close main, write `printTotal` with its own braces, close it, then the class's final `}`. The two methods sit side by side, never one inside the other."
         ]
       }
     },
@@ -109,6 +131,16 @@
           "The full argument expression is evaluated.",
           "Correct. The addition produces 9 before entering the body.",
           "The call supplies a value, not the spelling of the variable."
+        ]
+      },
+      "keyIdea": "A parameter is the method's empty box (int pages). An argument is the value you put in it when calling (printPages(5)). Each call fills the box fresh.",
+      "mistake": "Mixing up the two words. Remember: the parameter is in the declaration, the argument is in the call.",
+      "yourTurn": {
+        "tasks": [
+          "For `static void printPages(int pages)` and the call `printPages(3 + 4);`, which is the parameter, which is the argument, and what value does pages start with?"
+        ],
+        "answer": [
+          "Parameter: `int pages`. Argument: `3 + 4`. It is worked out first, so pages starts at **7**."
         ]
       }
     },
@@ -139,6 +171,16 @@
           "Correct. main's local int was not assigned a new value.",
           "main's points remains in scope; the helper's parameter has ended."
         ]
+      },
+      "keyIdea": "A method gets a copy of the value. Changing its parameter does not change the caller's variable, even if both have the same name.",
+      "mistake": "Expecting main's points to change after addBonus(points). Only the copy inside addBonus changed. To change main's value, return the result and assign it.",
+      "yourTurn": {
+        "tasks": [
+          "Trace: in main `int points = 5; addBonus(points); System.out.println(points);` with `static void addBonus(int points) { points = points + 2; }`"
+        ],
+        "answer": [
+          "It prints **5**. addBonus got a copy of 5 and changed its own copy to 7. main's points was never touched."
+        ]
       }
     },
     {
@@ -148,7 +190,7 @@
       "goal": "Read two-parameter calls without guessing by name.",
       "paragraphs": [
         "Match arguments left to right. In printReading(\"Ada\", 15), the String starts reader and the int starts pages. A wrong argument count or incompatible type is a compiler error. If two parameters have the same type, swapping them can still compile but mean the wrong thing.",
-        "A helper cannot directly read a local variable declared inside main. Pass the needed value as an argument. Its parameters and body locals are available within their method's scope; a for counter still ends at the loop's closing brace.",
+        "A helper cannot see a variable declared inside main. Each method only sees its own variables: its parameters and the variables declared in its body. That region where a name can be used is called its scope. To give a helper a value from main, pass it as an argument. As before, a for counter disappears at the loop's closing brace.",
         "Guided task: put this helper in PageMessage, call it with \"Ada\" and today, then with \"Ben\" and today + 2. Predict both labelled outputs. Do not move today into a class field to bypass passing it: shared fields are not needed for this lesson."
       ],
       "code": "static void printReading(String reader, int pages) {\n    System.out.println(reader + \" pages: \" + pages);\n}",
@@ -165,6 +207,16 @@
           "Correct. Pass today as an argument.",
           "Each method's local names have their own scope.",
           "Text position does not extend a local variable's scope."
+        ]
+      },
+      "keyIdea": "Arguments are matched by position, left to right, not by name. printReading(\"Ada\", 15) puts \"Ada\" in the first parameter and 15 in the second.",
+      "mistake": "Swapping two arguments of the same type, such as (seats, price) and (price, seats). It compiles but calculates nonsense. Check the order against the declaration.",
+      "yourTurn": {
+        "tasks": [
+          "For `static void order(String item, int qty)`, which calls compile? (a) `order(\"pen\", 3)` (b) `order(3, \"pen\")` (c) `order(\"pen\")`"
+        ],
+        "answer": [
+          "Only **(a)**. (b) has the types in the wrong order, and (c) is missing an argument. Both are compiler errors."
         ]
       }
     },
@@ -194,6 +246,18 @@
           "Correct. The caller stores the result.",
           "A returned result changes a caller variable only through its assignment."
         ]
+      },
+      "keyIdea": "return hands a value back to the caller. println shows text on the screen. They are different jobs: a returned value is not shown until something prints it.",
+      "mistake": "Calling withBonus(4); on its own line and expecting to see 6. The result was returned and then thrown away. Store it or print it.",
+      "yourTurn": {
+        "tasks": [
+          "Write `static int doubled(int n)` that returns twice n. Then write one line in main that prints doubled(6).",
+          "What happens to the result of a line that is just `doubled(6);`?"
+        ],
+        "answer": [
+          "`static int doubled(int n) { return n * 2; }` and `System.out.println(doubled(6));` prints **12**.",
+          "The 12 is returned and then **thrown away**: nothing stores or prints it."
+        ]
       }
     },
     {
@@ -221,6 +285,16 @@
           "This beginner program follows one sequence of calls.",
           "Correct. Its returned 8 becomes the pages argument."
         ]
+      },
+      "keyIdea": "Split the work: one method calculates and returns, another displays. Each is small enough to test on its own.",
+      "mistake": "Printing inside a calculation method. Then you cannot reuse the result in a condition or another sum.",
+      "yourTurn": {
+        "tasks": [
+          "Using the idea of `totalPages(days, pagesPerDay)`: what does `totalPages(4, 6)` return?"
+        ],
+        "answer": [
+          "It adds 6 four times, starting from 0, and returns **24**."
+        ]
       }
     },
     {
@@ -232,7 +306,7 @@
         "Write WorkshopCost in the practice folder. Read exactly three complete lines: name, seats, price per seat. Print Name:, Seats: and Price per seat: immediately before their respective reads. Preserve the name exactly, including blank text and surrounding spaces. Parse numeric lines using Integer.parseInt(input.nextLine().trim()).",
         "Seats must be 0-6 inclusive. Price per seat must be 1-20 inclusive. After all three reads, reject invalid seats with Seats must be 0 to 6. Otherwise reject invalid price with Price must be 1 to 20. Seat validation has priority when both are invalid. For accepted input, cost is seats multiplied by price per seat. Zero seats is valid and costs zero.",
         "Implement and use all three supplied helper signatures: isValidSeats(int seats) returns boolean; totalCost(int seats, int pricePerSeat) returns int; printBooking(String name, int cost) returns void and prints Booking for: followed by a space and the exact name, then Cost: followed by a space and the number. main must call these helpers for their respective jobs. totalCost and isValidSeats print nothing.",
-        "After either rejection or successful booking, main prints Booking finished exactly once. There are no extra output lines or retries. Validated values keep cost at most 120. Input consists of three lines with int text for both numeric values; words, out-of-range int text and missing lines may fail during parsing as in earlier lessons. Handling those failures is later work."
+        "Whether the booking is rejected or accepted, main prints Booking finished exactly once at the end. Do not print anything else, and do not ask again. Because of the limits, the cost is never more than 120. You may assume both numbers are typed as whole numbers. If someone types a word, a huge number or nothing at all, the program may crash, as in earlier lessons; handling that properly comes later."
       ],
       "pdfBreakBeforeTable": "Booking cases and evidence",
       "table": {
@@ -265,7 +339,7 @@
       },
       "after": [
         "Table slashes separate input lines; semicolons separate output lines. Download the Java pack, attempt the starter and keep MethodsRecord.md. Compile javac WorkshopCost.java CheckWorkshopCost.java, then run java WorkshopCost manually and java CheckWorkshopCost for supplied checks.",
-        "The checker calls the int/boolean helpers directly on several arguments, then runs twelve console cases in separate processes with ten-second limits. It checks behavior for the original rule. It cannot prove that main calls your helpers or that you understand them; inspect the calls and explain a fresh variation. A timeout may need manual investigation on a slow machine. Checker arrays, process handling and streams are supplied infrastructure."
+        "The checker first calls your int and boolean helpers directly with several values, then runs twelve full console cases, each with a ten-second limit. It only checks the original rule. It cannot tell whether main really uses your helpers, or whether you understand them; check the calls yourself and be ready to explain a new variation. On a slow machine a case may run out of time, so run it yourself if that happens. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it."
       ],
       "practiceDownload": true,
       "hints": [
@@ -276,7 +350,17 @@
       "reference": "solutions/WorkshopCost.java",
       "pdfReferenceBreakBeforeCode": true,
       "referenceNote": "main coordinates reading, priority and continuation. The helpers receive the required values explicitly. isValidSeats and totalCost return results; printBooking displays them. Compile the same-named reference separately from your practice file. Close this reference and rebuild a changed booking rule before claiming independence.",
-      "takeaway": "A program needs both correct behavior and calls that use its intended helpers."
+      "takeaway": "A program needs both correct behavior and calls that use its intended helpers.",
+      "keyIdea": "Write and test one helper at a time. Call it from main with simple values before building the full program around it.",
+      "mistake": "Writing all the methods first and running once at the end. If something is wrong, you will not know which method caused it.",
+      "yourTurn": {
+        "tasks": [
+          "For WorkshopCost with 3 seats at price 12: what should `totalCost(3, 12)` return? Which test would catch `seats + price` by mistake?"
+        ],
+        "answer": [
+          "It should return **36**. 3 + 12 = 15, so this test catches the wrong rule. A test like 2 seats at 2 would not, because 2 + 2 and 2 x 2 are both 4."
+        ]
+      }
     },
     {
       "id": "methods-change",
@@ -303,6 +387,16 @@
           "Correct. Addition would give 7 instead of 10.",
           "Both expressions are valid Java."
         ]
+      },
+      "keyIdea": "Choose test values that can tell a right rule from a wrong one. 2 x 2 and 2 + 2 are both 4, so that test proves nothing.",
+      "mistake": "Testing a helper only with a lucky case. Use values like 2 and 5, where adding and multiplying give different answers.",
+      "yourTurn": {
+        "tasks": [
+          "The rule changes: 10 off when buying 5 or more seats. Predict `totalCost(5, 4)` and `totalCost(4, 4)`."
+        ],
+        "answer": [
+          "5 seats: 5 x 4 = 20, minus 10 = **10**. 4 seats: **16**, no discount. Also test **5** exactly, because it is the edge."
+        ]
       }
     },
     {
@@ -315,7 +409,17 @@
         "Review after 1, 7 and 30 calendar days. Change number to 0, then change the assignment to number = doubled(number); and print number and result from a version where result is declared first. Explain which caller assignment makes a value change. Also repeat an unseen method task and its boundary tests."
       ],
       "code": "// Inside main:\nint number = 3;\nint result = doubled(number);\nSystem.out.println(number);\nSystem.out.println(result);\n\n// Beside main, inside the class:\nstatic int doubled(int number) {\n    number = number * 2;\n    return number;\n}",
-      "takeaway": "A returned value reaches the caller; an assignment decides where it is stored."
+      "takeaway": "A returned value reaches the caller; an assignment decides where it is stored.",
+      "keyIdea": "A returned value only gets stored if you assign it. The caller's own variables stay as they were.",
+      "mistake": "Mixing up the parameter inside the helper with the variable in main, just because they have the same name.",
+      "yourTurn": {
+        "tasks": [
+          "Trace: `static int addTen(int n) { n = n + 10; return n; }` and in main `int number = 1; int result = addTen(number);` then print number and result."
+        ],
+        "answer": [
+          "Prints **1** and **11**. number is unchanged because addTen got a copy; result holds the returned value."
+        ]
+      }
     }
   ],
   "review": {

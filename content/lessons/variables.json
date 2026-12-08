@@ -27,7 +27,19 @@
         "We give the two inputs the names availableBooks and borrowedBooks, and store their difference in remainingBooks. Each name refers to its own current value.",
         "Remember the order you practised with score: read the values on the right, calculate, then store the result on the left. The next example shows why a previously stored result needs a new assignment if we want to recalculate it."
       ],
-      "callout": "Use the quiz-score steps again if declaration, printing or updating a single variable is still unclear. Several variables use the same actions; each just has a different name."
+      "callout": "Use the quiz-score steps again if declaration, printing or updating a single variable is still unclear. Several variables use the same actions; each just has a different name.",
+      "keyIdea": "Several variables work exactly like one: each name has its own box and its own value. A calculation reads the boxes on the right and stores the answer in the box on the left.",
+      "mistake": "Typing the answer, such as `int remainingBooks = 5;`, instead of the calculation `availableBooks - borrowedBooks`. The program then gives the wrong answer as soon as the starting numbers change.",
+      "yourTurn": {
+        "tasks": [
+          "A bus has 40 seats and 26 are taken. Write three declarations: total seats, taken seats, and free seats calculated from the other two.",
+          "What value does the free-seats variable hold?"
+        ],
+        "answer": [
+          "`int totalSeats = 40;` then `int takenSeats = 26;` then `int freeSeats = totalSeats - takenSeats;`",
+          "**14.** Java reads 40 and 26, calculates 40 - 26, and stores 14."
+        ]
+      }
     },
     {
       "id": "example",
@@ -36,7 +48,18 @@
         "Our library starts with 8 available books and 3 borrowed books. We calculate the remaining books. Then the available count changes to 10. Does the earlier result change automatically?",
         "Save the example as BookCounter.java. The class and main wrapper make this a runnable program. You only change the statements inside main in this lesson; writing your own methods comes later.",
         "The calculation stores the number 5 in remainingBooks. It does not store a live connection to availableBooks and borrowedBooks. Updating availableBooks later leaves remainingBooks unchanged. To get a new result, assign the calculation again."
-      ]
+      ],
+      "keyIdea": "A stored result is a number, not a live formula. When an input changes later, the result keeps its old value until you calculate it again.",
+      "mistake": "Expecting remainingBooks to update by itself when availableBooks changes, as a spreadsheet cell would. Java only changes a variable when a line assigns to it.",
+      "yourTurn": {
+        "tasks": [
+          "Trace: `int total = 20;` then `int used = 5;` then `int left = total - used;` then `total = 30;` then `System.out.println(left);` then `left = total - used;` then `System.out.println(left);`"
+        ],
+        "answer": [
+          "First print: **15**. left was calculated when total was 20; changing total to 30 does not change it.",
+          "Second print: **25**. The line `left = total - used;` calculates again with the new total."
+        ]
+      }
     },
     {
       "id": "guided",
@@ -48,7 +71,9 @@
         "Name the total first, then subtract the number already read.",
         "Use totalPages on the left of the subtraction and pagesRead on the right.",
         "The expression is totalPages - pagesRead. Now explain why a fixed value of 8 would be less useful."
-      ]
+      ],
+      "keyIdea": "Use the variable names in the calculation, not the answer. `totalPages - pagesRead` keeps working when the numbers change; a typed 8 does not.",
+      "mistake": "Writing the names the wrong way round: `pagesRead - totalPages` gives -8. Say the question in words first: \"the total, minus what I have read\"."
     },
     {
       "id": "independent",
@@ -70,7 +95,9 @@
         "17",
         "17",
         "15"
-      ]
+      ],
+      "keyIdea": "The middle line prints 17 again because nothing recalculated pagesLeft after pagesRead changed. Only the third calculation produces 15.",
+      "mistake": "Writing `int pagesLeft = ...` a second time when recalculating. The variable already exists, so leave out `int`: `pagesLeft = totalPages - pagesRead;`."
     },
     {
       "id": "debug",
@@ -79,7 +106,19 @@
         "A learner writes int score = 5; followed by score = score + 2; and says: 'That cannot be true: 5 is not equal to 7.' Explain the misunderstanding. An assignment is an action: evaluate the old score plus 2, then replace the stored value with 7.",
         "A different learner writes int pagesLeft; and immediately prints pagesLeft. A local variable must be assigned before Java lets you read it. Unlike some object fields, a local int does not automatically become 0.",
         "If a compiler reports cannot find symbol, compare the spelling and capitalisation of the name with its declaration. Java treats pagesLeft and pagesleft as different names. Start with the first reported error and recompile after fixing it."
-      ]
+      ],
+      "keyIdea": "Three common errors and their causes: \"is not equal\" thinking means = was read as maths; \"might not have been initialized\" means the variable has no value yet; \"cannot find symbol\" means a spelling or capital-letter difference.",
+      "mistake": "Fixing a \"cannot find symbol\" error by declaring a second, differently spelled variable. Find the original name and copy its exact spelling.",
+      "yourTurn": {
+        "tasks": [
+          "Name the error for each, and fix it: (a) `int count;` then `System.out.println(count);` (b) `int bookCount = 4;` then `System.out.println(bookcount);` (c) `int total = 3;` then `int total = 5;`"
+        ],
+        "answer": [
+          "(a) **\"variable count might not have been initialized\"**: give it a value first, such as `int count = 0;`.",
+          "(b) **\"cannot find symbol\"**: `bookcount` must be `bookCount`, with the capital C.",
+          "(c) **\"variable total is already defined\"**: remove the second `int`, so the line becomes `total = 5;`."
+        ]
+      }
     },
     {
       "id": "explain",
@@ -89,7 +128,9 @@
         "Explain the difference between int pagesLeft = 17; and pagesLeft = 15;. The first declares and initialises; the second updates an existing variable.",
         "Write one sentence explaining why changing pagesRead does not update pagesLeft automatically. Then write the statement that would update it.",
         "Do not call this skill mastered after one correct attempt. Revisit a fresh variation after a delay and explain it again without solution help."
-      ]
+      ],
+      "keyIdea": "If you can explain it aloud without looking, including when each value is calculated, you understand it. If you cannot, go back one step and try again tomorrow.",
+      "mistake": "Reading the explanation and thinking \"yes, I knew that\". Say or write it yourself first; recognising an answer is much easier than producing it."
     }
   ],
   "trace": [

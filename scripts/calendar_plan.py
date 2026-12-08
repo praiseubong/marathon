@@ -46,7 +46,8 @@ def collect_steps():
     # The thinking-first prelude comes before Unit 01.
     for section in pilot['sections'][1:4]:
         steps.append({'unit': '00', 'unitTitle': 'Thinking before Java', 'route': f'setup/{section["id"]}', 'title': section['title'],
-                      'goal': section['paragraphs'][0].split('. ')[0] + '.', 'takeaway': '', 'weight': step_weight(section) + 200, 'build': False})
+                      'goal': section.get('goal') or section['paragraphs'][0].split('. ')[0] + '.',
+                      'takeaway': section.get('takeaway', ''), 'weight': step_weight(section) + 200, 'build': False})
     files = {'lesson': None}
     for unit in course['units']:
         route = unit['route']

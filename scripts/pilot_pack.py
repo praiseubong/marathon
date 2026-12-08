@@ -21,9 +21,40 @@ def protocol_markdown(data,course):
         out += ['Observation fields:','']+['- '+f+': ____________________' for f in section['fields']]+['']
     return '\n'.join(out)
 
+def inline(text):
+    """Escape, then allow **bold** and `code`, the only markup lesson text uses."""
+    import re
+    text = escape(text)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    return re.sub(r'`(.+?)`', r'<code>\1</code>', text)
+
+def table_html(t):
+    return ('<div class="table-scroll"><table><thead><tr>'+''.join('<th>'+escape(h)+'</th>' for h in t['headers'])+'</tr></thead><tbody>'
+            +''.join('<tr>'+''.join('<td>'+escape(c)+'</td>' for c in r)+'</tr>' for r in t['rows'])+'</tbody></table></div>')
+
+def lesson_html(section):
+    """The plain-language learner lesson (see WRITING_STYLE.md), built from the section's lesson blocks."""
+    out=[]
+    for b in section['lesson']:
+        kind=b['type']
+        if kind=='h':out.append('<h4>'+inline(b['text'])+'</h4>')
+        elif kind=='p':out.append('<p>'+inline(b['text'])+'</p>')
+        elif kind in ('ul','ol'):out.append(f'<{kind}>'+''.join('<li>'+inline(i)+'</li>' for i in b['items'])+f'</{kind}>')
+        elif kind=='code':out.append('<pre><code>'+escape(section['code'])+'</code></pre>')
+        elif kind=='table':out.append(table_html(section['table']))
+        elif kind=='key':out.append('<p class="think-box think-key"><strong>Key idea:</strong> '+inline(b['text'])+'</p>')
+        elif kind=='mistake':out.append('<p class="think-box think-mistake"><strong>'+escape(b['title'])+':</strong> '+inline(b['text'])+'</p>')
+        elif kind=='answer':out.append('<details class="think-answer"><summary>'+escape(b['summary'])+'</summary><ul>'+''.join('<li>'+inline(i)+'</li>' for i in b['items'])+'</ul></details>')
+        elif kind=='check':out.append('<ul class="think-check">'+''.join('<li>'+inline(i)+'</li>' for i in b['items'])+'</ul>')
+        else:raise ValueError('Unknown lesson block: '+kind)
+    return out
+
 def readiness_html(data):
     out=['<div id="thinking-first" class="callout"><h2>Start with thinking before Java</h2><p>Before installing tools, plan and hand-trace these English tasks. No Java syntax is needed. Attempt the fresh work before comparing a key.</p></div>']
     for section in data['sections'][1:4]:
+        if section.get('lesson'):
+            out += [f'<section id="{section["id"]}" class="plain-card think-lesson"><h3>{escape(section["title"])}</h3>', *lesson_html(section), '</section>']
+            continue
         out += [f'<section id="{section["id"]}" class="plain-card"><h3>{escape(section["title"])}</h3>']
         out += ['<p>'+escape(p)+'</p>' for p in section['paragraphs']]
         out += ['<pre><code>'+escape(section['code'])+'</code></pre>']

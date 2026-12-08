@@ -39,7 +39,7 @@ SET left TO total minus done
 REPORT left
 ```
 
-| Reached action | total | done | left | Output |
+| Step just finished | total | done | left | Output |
 | --- | --- | --- | --- | --- |
 | Read initial inputs | 12 | 4 | not calculated |  |
 | Calculate left | 12 | 4 | 8 |  |
@@ -99,6 +99,18 @@ WHILE value is not END
     READ a fresh value
 REPORT count, total
 ```
+
+| Step just finished | value | Test: value is not END? | count | total |
+| --- | --- | --- | --- | --- |
+| Start | (none yet) |  | 0 | 0 |
+| Read | 4 | true, so do the body | 0 | 0 |
+| Body | 4 |  | 1 | 4 |
+| Read | 0 | true, so do the body | 1 | 4 |
+| Body | 0 |  | 2 | 4 |
+| Read | 7 | true, so do the body | 2 | 4 |
+| Body | 7 |  | 3 | 11 |
+| Read | END | false, so stop | 3 | 11 |
+| Report | END |  | 3 | 11 |
 
 Observation fields:
 
