@@ -1501,15 +1501,15 @@ What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
-## Unit 22: Deliver a local rehearsal
+## Unit 22: Practise sharing on your own computer
 
 Lesson: #git-sharing/sharing-rehearse
 
 Practise receiving somebody else's Java source before using a hosted remote.
 
-1. Follow the local remote rehearsal in this step, using the separate remote-sharing starter.
+1. Follow the practice on your own computer in this step, using the separate remote-sharing starter.
 2. Open the received source in IntelliJ on JDK 21 and run ShareWelcome. Save the received output and source commit ID.
-3. Explain which folder is the sender, which is the receiver, and what the remote stores. This rehearsal does not establish hosted sharing.
+3. Explain which folder is the sender, which is the receiver, and what the remote stores. This practice does not count as sharing on GitHub.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
@@ -1533,7 +1533,7 @@ What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
-## Unit 23: Rehearse a real debugger trace
+## Unit 23: Practise a real debugger trace
 
 Lesson: #block1-gate/gate-gcd
 

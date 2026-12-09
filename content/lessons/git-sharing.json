@@ -5,7 +5,7 @@
   "subtitle": "Inspect the destination, send tested commits and verify them in another working copy.",
   "pdf": "share-a-repository-with-git-remotes.pdf",
   "introduction": "Send your Git history to another copy and back. Start by practising with a \"server\" folder on your own computer, then do it for real with a GitHub repository and a second copy that receives your changes.",
-  "studyAdvice": "Use four study parts: steps 1-3 local rehearsal; 4-5 hosted setup/clone; 6-8 sharing and reference model; 9-12 recovery, independent work and retrieval. Allow about 4-7 active hours with breaks; account/connectivity delays vary. This estimate awaits beginner-pilot measurement. Reading and local rehearsal work offline after tools are installed; hosted sharing requires internet and authorised access.",
+  "studyAdvice": "Work in four parts: steps 1-3 practise on your own computer; 4-5 set up GitHub and clone; 6-8 share changes and see how it works; 9-12 fix problems, work alone and review. Allow about 4-7 hours of active work with breaks; account or internet problems can add time. This estimate has not yet been tested with beginners. Reading and the practice on your computer work offline once the tools are installed; GitHub needs internet and an account you are allowed to use.",
   "previous": {
     "route": "algorithm-practice",
     "label": "algorithm practice"
@@ -18,7 +18,7 @@
   "readiness": "In your Unit 18 repository inspect HEAD and an earlier snapshot; explain saved/staged/committed contents. If those differ unexpectedly, revisit Unit 18 before adding a remote.",
   "outcomes": [
     "Identify a remote name/URL, local branch, upstream and cached remote-tracking branch.",
-    "Rehearse a real baseline push, fresh clone and two-way update with independent builds.",
+    "Practise a real first push, a fresh clone and a two-way update, building the program in each copy.",
     "Set up an approved hosted account/repository, verify owner/access and inspect shared source/IDs.",
     "Use fetch and pull --ff-only correctly, and work out what is wrong when your copy is out of date, sign-in fails or two copies have different new commits.",
     "Preserve work during focused recovery and record observed independent sharing."
@@ -38,7 +38,7 @@
     "I set up a GitHub repository (with someone watching), checked the owner and access, compared commit IDs and source in both copies, and compiled a fresh clone. If I only practised on my computer, the GitHub part is still to do.",
     "I explained why origin/main can be out of date and the difference between fetch and pull, made a fresh change without the reference, and noted any help and fixes."
   ],
-  "completionNote": "Ticking complete is not proof of mastery. Only tick the GitHub item if you really did it on GitHub; if you only practised on your computer, leave it unticked.",
+  "completionNote": "Ticking complete does not prove you have mastered this. Only tick the GitHub item if you really did it on GitHub; if you only practised on your computer, leave it unticked.",
   "teacherNote": "Inspect actual roots, origins, branches/upstreams, tracked source, ignored class files and saved history in both clones. Observe account/repository owner/visibility and authorised hosted access without capturing credentials. Compare the actual server main ID/page source with local and receiving IDs; require builds of received source and a return README commit. Ask which ref changes after fetch and how clean status can be stale. Give an unseen message and observe the round trip with references closed. Review one refusal and preservation of both histories; explicit nonoverlapping merge/conflict abort is supported recovery, separate from the original milestones. Record assistance, targeted repair, delayed fresh work, active time and teacher demand. Local-path tests/model/checklists cannot establish hosted setup, independent ownership or retention. Full gate/retry and learner pilot/workload evidence still follow; Block 1 remains open.",
   "next": "Next: Unit 23, the Block 1 test, with a fresh retry and focused practice if needed.",
   "pdfBreakBeforeTeacher": true,
@@ -86,7 +86,7 @@
         "prompt": "You edit and save Java, then push without committing. Does the saved edit arrive?",
         "options": [
           "Yes, push copies the folder",
-          "No, push transfers commits",
+          "No, push sends commits",
           "Yes, if status is clean"
         ],
         "answer": 1,
@@ -145,7 +145,7 @@
         "Go back to author. Add origin once, check the path it points to, then push main with -u. The -u links your local main to origin/main, so later status and pull commands know which server branch to compare with. origin is just the usual name, not a special word. The path ../remote.git means \"go up one folder, then into remote.git\"; the quotes protect folder names with spaces. A clone made later sets up its own origin.",
         "Run git ls-remote to see the commit ID the remote main really points to, and compare it with your local HEAD. The IDs are different on every computer; what matters is that the two match and the source is right. This route needs no sign-in. Keep its notes separate from your notes for GitHub."
       ],
-      "takeaway": "A real local-path push is rehearsal for a hosted push.",
+      "takeaway": "Pushing to a folder on your own computer is practice for pushing to GitHub.",
       "commands": "cd ..\ngit init --bare -b main remote.git\ncd author\ngit remote add origin \"../remote.git\"\ngit remote -v\ngit push -u origin main\ngit branch -vv\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/main",
       "question": {
         "prompt": "What is remote.git in this rehearsal?",
@@ -395,7 +395,7 @@
       "title": "Observe a controlled recovery",
       "goal": "Keep both lines of history and understand a conflict.",
       "paragraphs": [
-        "After the original independent milestones, rehearse divergence separately with teacher support. From a common clean commit, author adds an Author note to README and commits locally without pushing. Receiver changes only its greeting, tests/commits/pushes. Author fetches. The two logs show local and remote work; its push and ff-only pull are refused without deleting either commit.",
+        "After you finish the main milestones on your own, practise divergence separately, with a teacher’s help. From a common clean commit, author adds an Author note to README and commits locally without pushing. Receiver changes only its greeting, tests/commits/pushes. Author fetches. The two logs show local and remote work; its push and ff-only pull are refused without deleting either commit.",
         "With a clean status and edits that do not touch the same lines, run git merge --no-edit origin/main (with your teacher's help the first time). This makes a merge commit whose two parents are both histories. Read the combined files, compile and test the greeting, update your record, commit and push. A fresh clone must now contain both changes. This merge is a recovery step; normally you still pull with --ff-only.",
         "If both clones edit the same source line differently, merging may stop with a conflict. status shows unmerged paths and the file may contain <<<<<<<, ======= and >>>>>>> markers. Do not compile that file as a valid solution or commit markers. Read both intended changes with the teacher and either resolve/test/stage/commit the named file, or stop this attempted merge with git merge --abort.",
         "For this abort demonstration, begin with a clean committed tree and keep a backup. Abort returns to the pre-merge local commit and preserves local/remote committed history; it is not a general undo for earlier unsaved edits. Inspect status, HEAD, both snapshots and recompile after abort. If uncertain, stop and ask for support with the actual error."
@@ -438,7 +438,7 @@
       "paragraphs": [
         "Use the four-file starter in fresh folders and your own approved hosted repository. Perform the baseline push, fresh receiver clone, author second-line commit/push and receiver fetch/ff-only pull/test. In receiver configure identity, add a Receiver check section to README recording the successful two-line output, inspect/stage/commit/push it. In clean author fetch/inspect/ff-only pull; verify the README and recompile.",
         "For each milestone, write down which folder and remote you meant to use, your prediction, the compile and run result, your local HEAD, the fetched origin/main and the actual main on GitHub. Explain whether they were equal or out of date at that moment. Commit your source and test notes. Do not try to put a commit's own hash inside that same commit (it is impossible); write the final hash in your separate record after committing.",
-        "Finish with a teacher-selected fresh message from author to receiver, reference closed. Explain why commit then push then receiver fetch/pull was needed. Demonstrate one focused recovery separately, preserving both versions. Keep pending hosted/account work explicit if you have only rehearsed offline."
+        "Finish with a teacher-selected fresh message from author to receiver, reference closed. Explain why commit then push then receiver fetch/pull was needed. Demonstrate one focused recovery separately, preserving both versions. If you only practised offline, note clearly that the GitHub part is still to do."
       ],
       "takeaway": "You have shown the skill when changes travelled both ways, were tested, and you can explain each step.",
       "practiceDownload": true,
@@ -464,10 +464,10 @@
       "id": "sharing-review",
       "shortTitle": "Remember and reuse",
       "title": "Explain sharing after a delay",
-      "goal": "Distinguish rehearsal, hosted work and retained skill.",
+      "goal": "Tell apart practising on your computer, working on GitHub, and still being able to do it later.",
       "paragraphs": [
         "Fresh trace: baseline A is in author, server and receiver. Author commits B but does not push. Receiver fetches. Enter server main and receiver origin/main letters, separated by a comma. Explain why downloading cannot reveal a commit that was never sent.",
-        "At +1 day explain save/add/commit/push/fetch/pull using real refs. At +7 days share an unseen greeting and receive it in another working copy. At +30 days repeat a round trip in fresh folders and recover a teacher-selected failure. Record help, predictions, source tests and repository evidence.",
+        "At +1 day explain save/add/commit/push/fetch/pull using real refs. At +7 days share an unseen greeting and receive it in another working copy. At +30 days repeat a round trip in fresh folders and recover a teacher-selected failure. Write down any help you had, your predictions, your test results and what the repository shows.",
         "The checklist here only records what you tick yourself. Real sharing is shown by your actual GitHub repository and your own explanations, so keep both ready. Next comes the Block 1 test in Unit 23."
       ],
       "takeaway": "A received change and a clear explanation are stronger than a completion tick.",

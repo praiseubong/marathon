@@ -441,7 +441,7 @@
       "goal": "Apply the same test-body-update reasoning to a different direction.",
       "paragraphs": [
         "Predict the two printed values. left decreases by 1 on each visit; done increases by 1. Explain why the condition eventually becomes false and why the program does not print each intermediate value.",
-        "Revisit after 1, 7 and 30 calendar days. Change the initial left value to 0 and then 1, predict before running, and explain the number of body visits and condition tests. Use a fresh repeated-input task to assess transfer beyond this short trace."
+        "Revisit after 1, 7 and 30 calendar days. Change the initial left value to 0 and then 1, predict before running, and explain the number of body visits and condition tests. Then try a new repeated-input task to check you can use the idea."
       ],
       "takeaway": "A stopping explanation connects the update with the condition.",
       "code": "int left = 3;\nint done = 0;\nwhile (left > 0) {\n    left = left - 1;\n    done = done + 1;\n}\nSystem.out.println(left);\nSystem.out.println(done);",

@@ -834,7 +834,7 @@ Focus: Read code you have not seen, write a practice planner, fix a bug and choo
 Tasks:
 
 1. Unit 10 · Change the planner limit and the review threshold
-2. Unit 10 · Schedule review without turning completion into certification
+2. Unit 10 · Plan your reviews: finishing is not the same as mastering
 3. Unit 11 · Replace repeated statements with a repeatable rule
 4. Unit 11 · Identify setup, test, body, update and continuation
 5. Warm-up mission: Design the bonus round (write it in your own file and run it)
@@ -844,7 +844,7 @@ Drills: d073 (predict), d074 (predict)
 Done when:
 
 - If you can handle a changed requirement, you really understand the reasoning.
-- Completion, independence and retention are different records.
+- Finishing, doing it alone and remembering it later are three different things.
 - A loop repeats one body by testing a condition again.
 - Read the braces: setup happens once, the body repeats, and continuation follows exit.
 
@@ -925,7 +925,7 @@ Done when:
 - Read inside the body to obtain a new value for each requested record.
 - Process each requested record once, even when its contribution is rejected.
 
-### [ ] Day 51: Unit 11: Repetition with while (learning day, about 75 minutes)
+### [ ] Day 51: Unit 11: Repetition with while (learning day, about 60 minutes)
 
 Focus: Trace repeated tests and updates, accumulate values and read a requested number of records.
 
@@ -933,8 +933,7 @@ Tasks:
 
 1. Unit 11 · Add valid minutes across a requested number of sessions
 2. Unit 11 · Use zero, one, many and skipped records to expose faults
-3. Unit 11 · Explain a loop that counts down
-4. Main mission: PracticeMinutes (write it in your own file and run it)
+3. Main mission: PracticeMinutes (write it in your own file and run it)
 
 Drills: d223 (predict), d224 (predict)
 
@@ -942,43 +941,44 @@ Done when:
 
 - Separate the input count, current record, accepted contribution and running total.
 - Check the number of visits, the contributions and the exit path separately.
-- A stopping explanation connects the update with the condition.
 
-### [ ] Day 52: Unit 12: Counted loops with for (learning day, about 65 minutes)
+### [ ] Day 52: Unit 11: Repetition with while and Unit 12: Counted loops with for (learning day, about 65 minutes)
 
-Focus: Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.
+Focus: Trace repeated tests and updates, accumulate values and read a requested number of records. Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.
 
 Tasks:
 
-1. Unit 12 · Group the three parts of a counting loop
-2. Unit 12 · Read setup; condition; update
-3. Unit 12 · Watch setup once and the final false test
-4. Unit 12 · Match the starting value to the endpoint
-5. Warm-up mission: Light the even beacons (write it in your own file and run it)
+1. Unit 11 · Explain a loop that counts down
+2. Unit 12 · Group the three parts of a counting loop
+3. Unit 12 · Read setup; condition; update
+4. Unit 12 · Watch setup once and the final false test
 
 Drills: d083 (count), d084 (count)
 
 Done when:
 
+- A stopping explanation connects the update with the condition.
 - A for header makes a counting rule easy to inspect.
 - Written position is not execution order: the header update follows the body.
 - Include setup, each update, and the final false test in your trace.
-- A start value and comparison work as a pair.
 
-### [ ] Day 53: Unit 12: Counted loops with for (learning day, about 55 minutes)
+### [ ] Day 53: Unit 12: Counted loops with for (learning day, about 70 minutes)
 
 Focus: Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.
 
 Tasks:
 
-1. Unit 12 · Give the counter and the accumulated result their own scope
-2. Unit 12 · Count down and move in steps
-3. Unit 12 · Preserve the reading log behaviour
+1. Unit 12 · Match the starting value to the endpoint
+2. Unit 12 · Give the counter and the accumulated result their own scope
+3. Unit 12 · Count down and move in steps
+4. Unit 12 · Preserve the reading log behaviour
+5. Warm-up mission: Light the even beacons (write it in your own file and run it)
 
 Drills: d085 (count), d086 (count)
 
 Done when:
 
+- A start value and comparison work as a pair.
 - A header counter ends with the loop; a result needed afterwards belongs outside.
 - Reason about the next stored value, not only the first printed value.
 - When you rewrite a loop as a for loop, keep the same reads, updates, output and the case where it runs zero times.
@@ -1456,7 +1456,7 @@ Focus: Build a menu program in small stages, keep running totals, use helper met
 
 Tasks:
 
-1. Unit 17 · Find the first divergent value, then test a new rule
+1. Unit 17 · Find the first wrong value, then test a new rule
 2. Unit 17 · Predict accumulation after a helper returns
 3. Unit 18 · Name a working point in your progress
 4. Unit 18 · Install Git and locate one small project
@@ -1548,7 +1548,7 @@ Focus: Bring back everything from days 78-82 without notes, and repair anything 
 
 Tasks:
 
-1. Recall: answer each "Pause and check" question again, without looking: Find the first divergent value, then test a new rule
+1. Recall: answer each "Pause and check" question again, without looking: Find the first wrong value, then test a new rule
 2. Recall: answer each "Pause and check" question again, without looking: Predict accumulation after a helper returns
 3. Recall: answer each "Pause and check" question again, without looking: Name a working point in your progress
 4. Recall: answer each "Pause and check" question again, without looking: Install Git and locate one small project
@@ -1617,7 +1617,7 @@ Done when:
 - A switch expression supplies a value; a block arm uses yield to supply it.
 - Selection changes one action; the shared next read keeps repetition moving.
 
-### [ ] Day 87: Unit 19: Readable updates and menu choices (learning day, about 70 minutes)
+### [ ] Day 87: Unit 19: Readable updates and menu choices (learning day, about 75 minutes)
 
 Focus: Trace shorthand, compare switch forms and write an independently tested ticket menu.
 
@@ -1758,7 +1758,7 @@ Done when:
 
 - Choose the types, derive expected output, then verify the complete report.
 
-### [ ] Day 95: Unit 20: Primitive details and output reference and Unit 21: Algorithm design and bounded practice (learning day, about 65 minutes)
+### [ ] Day 95: Unit 20: Primitive details and output reference and Unit 21: Algorithm design and bounded practice (learning day, about 70 minutes)
 
 Focus: Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags. Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.
 
@@ -1897,7 +1897,7 @@ Done when:
 - Sequential loops add their work; include their separate final false tests.
 - Repeated inner work multiplies fixed bounds; derive other shapes separately.
 
-### [ ] Day 103: Unit 21: Algorithm design and bounded practice (learning day, about 70 minutes)
+### [ ] Day 103: Unit 21: Algorithm design and bounded practice (learning day, about 75 minutes)
 
 Focus: Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.
 
@@ -1963,7 +1963,7 @@ Tasks:
 1. Unit 22 · Send a version you can explain
 2. Unit 22 · Prepare a tested local baseline
 3. Unit 22 · Make a real remote without networking
-4. Warm-up mission: Deliver a local rehearsal (write it in your own file and run it)
+4. Warm-up mission: Practise sharing on your own computer (write it in your own file and run it)
 
 Drills: d259 (predict), d260 (predict)
 
@@ -1971,7 +1971,7 @@ Done when:
 
 - Know which repository and which version an action affects.
 - A remote workflow starts from a tested local commit.
-- A real local-path push is rehearsal for a hosted push.
+- Pushing to a folder on your own computer is practice for pushing to GitHub.
 
 ### [ ] Day 107: Unit 22: Share a repository with Git remotes (learning day, about 70 minutes)
 
@@ -2095,7 +2095,7 @@ Tasks:
 1. Unit 23 · Bridge: subtraction GCD
 2. Unit 23 · A: Write SessionAudit
 3. Unit 23 · A: Hand-trace twenty lines
-4. Warm-up mission: Rehearse a real debugger trace (write it in your own file and run it)
+4. Warm-up mission: Practise a real debugger trace (write it in your own file and run it)
 5. Main mission: Independent Block 1 gate (write it in your own file and run it)
 
 Drills: d001 (predict), d002 (predict)

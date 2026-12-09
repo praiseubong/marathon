@@ -43,7 +43,7 @@ window.setupMissions = ({getState, save}) => {
       card.querySelector('[data-mission-notes]').value = entry?.notes || '';
       const output = card.querySelector('[data-mission-output]');
       if (output) output.value = entry?.output || '';
-      card.querySelector('[data-mission-feedback]').textContent = entry?.completedAt ? 'Your practice evidence is recorded. Keep the real source and results in your project.' : '';
+      card.querySelector('[data-mission-feedback]').textContent = entry?.completedAt ? 'Your notes are saved. Keep your real Java files and results in your project.' : '';
       const comparison = card.querySelector('[data-mission-comparison]');
       if (comparison) comparison.textContent = '';
     }
@@ -61,7 +61,7 @@ window.setupMissions = ({getState, save}) => {
       const checks = [...card.querySelectorAll('input[type=checkbox]')].map(input => input.checked);
       const target = card.querySelector('[data-mission-feedback]');
       if (!draft && (!checks.every(Boolean) || !notes.trim())) {
-        target.textContent = 'Write your evidence and confirm the three practice checks first.';
+        target.textContent = 'Write your notes and tick the three practice checks first.';
         return;
       }
       if (!draft && mission.cases.length && !compare(mission, output, card.querySelector('[data-mission-comparison]'))) {

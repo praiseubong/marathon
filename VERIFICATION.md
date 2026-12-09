@@ -1609,8 +1609,6 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Lesson anchor exists: #loops/loops-build
 - PASS: Navigation target exists: #loops/loops-test
 - PASS: Lesson anchor exists: #loops/loops-test
-- PASS: Navigation target exists: #loops/loops-review
-- PASS: Lesson anchor exists: #loops/loops-review
 - PASS: Navigation target exists: #loops/loops-build
 - PASS: Lesson anchor exists: #loops/loops-build
 - PASS: Navigation target exists: #drills/d223
@@ -1620,16 +1618,14 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Navigation target exists: #plan/day-52
 - PASS: Lesson anchor exists: #plan/day-52
 - PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #loops/loops-review
+- PASS: Lesson anchor exists: #loops/loops-review
 - PASS: Navigation target exists: #for-loops/for-purpose
 - PASS: Lesson anchor exists: #for-loops/for-purpose
 - PASS: Navigation target exists: #for-loops/for-header
 - PASS: Lesson anchor exists: #for-loops/for-header
 - PASS: Navigation target exists: #for-loops/for-trace
 - PASS: Lesson anchor exists: #for-loops/for-trace
-- PASS: Navigation target exists: #for-loops/for-bounds
-- PASS: Lesson anchor exists: #for-loops/for-bounds
-- PASS: Navigation target exists: #for-loops/for-bounds
-- PASS: Lesson anchor exists: #for-loops/for-bounds
 - PASS: Navigation target exists: #drills/d083
 - PASS: Lesson anchor exists: #drills/d083
 - PASS: Navigation target exists: #drills/d084
@@ -1637,12 +1633,16 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Navigation target exists: #plan/day-53
 - PASS: Lesson anchor exists: #plan/day-53
 - PASS: Navigation target exists: #plan
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
 - PASS: Navigation target exists: #for-loops/for-scope
 - PASS: Lesson anchor exists: #for-loops/for-scope
 - PASS: Navigation target exists: #for-loops/for-patterns
 - PASS: Lesson anchor exists: #for-loops/for-patterns
 - PASS: Navigation target exists: #for-loops/for-input
 - PASS: Lesson anchor exists: #for-loops/for-input
+- PASS: Navigation target exists: #for-loops/for-bounds
+- PASS: Lesson anchor exists: #for-loops/for-bounds
 - PASS: Navigation target exists: #drills/d085
 - PASS: Lesson anchor exists: #drills/d085
 - PASS: Navigation target exists: #drills/d086
@@ -3267,8 +3267,8 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 - PASS: Navigation target exists: #curriculum
 - PASS: Navigation target exists: #plan/day-46
 - PASS: Lesson anchor exists: #plan/day-46
-- PASS: Navigation target exists: #plan/day-52
-- PASS: Lesson anchor exists: #plan/day-52
+- PASS: Navigation target exists: #plan/day-53
+- PASS: Lesson anchor exists: #plan/day-53
 - PASS: Download or asset exists: downloads/repetition-with-while.pdf
 - PASS: Navigation target exists: #checkpoint
 - PASS: Navigation target exists: #loops/loops-sum

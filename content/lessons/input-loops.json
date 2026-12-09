@@ -173,7 +173,7 @@
       "paragraphs": [
         "A counted loop always reaches its end, because the counter keeps increasing. A stop-value loop depends on the user: the code must read again on every visit, and the user must eventually type the stop value. A user who keeps typing data keeps the loop running, and that is fine.",
         "If you remove the bottom read from PagesUntilStop, pages keeps its first value. A first data value makes the same record get added again and again. A first -1 still appears to work, so testing only immediate stopping misses this fault. Trace it on paper; do not run an unchanged runaway loop.",
-        "If invalid values are rejected, both acceptance and rejection must lead to the next read. Otherwise the program may keep checking the same rejected value. Put the refresh after the whole if/else when both paths need it. Do not test a boolean computed once before the loop and expect it to update itself.",
+        "If invalid values are rejected, both paths, accepted and rejected, must lead to the next read. Otherwise the program may keep checking the same rejected value. Put the refresh after the whole if/else when both paths need it. Do not test a boolean computed once before the loop and expect it to update itself.",
         "If a run never stops, press Ctrl+C in the terminal or the Stop button in IntelliJ, then fix the code and compile again. If it is just waiting at a prompt, type the next line it asks for. The supplied checker stops stuck test cases for you, including ones that print the same thing over and over."
       ],
       "takeaway": "Progress here means reaching a fresh read whose result can change the condition.",
@@ -230,7 +230,7 @@
         "feedback": [
           "Both extremes cannot hold for one number, so this would fail to retry.",
           "Correct. Either outside boundary makes the current target invalid.",
-          "That is the acceptance condition; repeating while it is true reverses the rule."
+          "That is the condition for accepting a value; repeating while it is true reverses the rule."
         ]
       },
       "keyIdea": "A retry loop says \"while the answer is not acceptable, say why and ask again\". After the loop you know the value is valid.",
@@ -403,7 +403,7 @@
         "Place the repeated prompt and read after the whole if/else. Print the summary only after the while loop ends."
       ],
       "reference": "solutions/PracticeLog.java",
-      "referenceNote": "The first read makes the first test possible. The shared bottom read refreshes input after acceptance or rejection. Only valid data updates results, and the sentinel never enters the body. Compile the same-named reference in its own folder; the checker in practice checks that folder's compiled PracticeLog.",
+      "referenceNote": "The first read makes the first test possible. The shared read at the bottom gets the next input whether the value was accepted or rejected. Only valid data updates results, and the sentinel never enters the body. Compile the same-named reference in its own folder; the checker in practice checks that folder's compiled PracticeLog.",
       "pdfReferenceBreakBeforeCode": true,
       "keyIdea": "Write down the three outcomes (stop, reject, accept) and what happens to the count and total in each, before coding.",
       "mistake": "Rejected values increasing the entry count. Only accepted values should change the count and the total.",
@@ -460,7 +460,7 @@
       "goal": "Retrieve do/while order on new values.",
       "paragraphs": [
         "Predict the two outputs. value decreases by 2, while attempts counts body executions. The first condition test follows the first subtraction. Include the last false test in your trace.",
-        "Revisit after 1, 7 and 30 calendar days. Change the initial value to 0, then to 1. Explain why the body still runs once for each, even when a comparable while loop starting at 0 would skip its body. Also try a fresh input-log task to assess retained input reasoning."
+        "Revisit after 1, 7 and 30 calendar days. Change the initial value to 0, then to 1. Explain why the body still runs once for each, even when a comparable while loop starting at 0 would skip its body. Also try a new input-log task to check you still understand reading input."
       ],
       "takeaway": "For do/while, execute the body once before deciding whether to repeat.",
       "code": "int value = 5;\nint attempts = 0;\ndo {\n    value = value - 2;\n    attempts = attempts + 1;\n} while (value > 0);\nSystem.out.println(value);\nSystem.out.println(attempts);",

@@ -1915,7 +1915,7 @@
      "build": false
     },
     {
-     "text": "Unit 10 · Schedule review without turning completion into certification",
+     "text": "Unit 10 · Plan your reviews: finishing is not the same as mastering",
      "route": "checkpoint/checkpoint-review",
      "build": false
     },
@@ -1938,7 +1938,7 @@
    ],
    "doneWhen": [
     "If you can handle a changed requirement, you really understand the reasoning.",
-    "Completion, independence and retention are different records.",
+    "Finishing, doing it alone and remembering it later are three different things.",
     "A loop repeats one body by testing a condition again.",
     "Read the braces: setup happens once, the body repeats, and continuation follows exit."
    ],
@@ -2142,7 +2142,7 @@
    "kind": "learn",
    "title": "Day 51: Unit 11: Repetition with while",
    "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records.",
-   "minutes": 75,
+   "minutes": 60,
    "tasks": [
     {
      "text": "Unit 11 · Add valid minutes across a requested number of sessions",
@@ -2155,11 +2155,6 @@
      "build": false
     },
     {
-     "text": "Unit 11 · Explain a loop that counts down",
-     "route": "loops/loops-review",
-     "build": false
-    },
-    {
      "text": "Main mission: PracticeMinutes (write it in your own file and run it)",
      "route": "loops/loops-build",
      "build": true,
@@ -2168,8 +2163,7 @@
    ],
    "doneWhen": [
     "Separate the input count, current record, accepted contribution and running total.",
-    "Check the number of visits, the contributions and the exit path separately.",
-    "A stopping explanation connects the update with the condition."
+    "Check the number of visits, the contributions and the exit path separately."
    ],
    "drills": [
     "d223",
@@ -2184,10 +2178,15 @@
    "day": 52,
    "week": 8,
    "kind": "learn",
-   "title": "Day 52: Unit 12: Counted loops with for",
-   "focus": "Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.",
+   "title": "Day 52: Unit 11: Repetition with while and Unit 12: Counted loops with for",
+   "focus": "Trace repeated tests and updates, accumulate values and read a requested number of records. Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.",
    "minutes": 65,
    "tasks": [
+    {
+     "text": "Unit 11 · Explain a loop that counts down",
+     "route": "loops/loops-review",
+     "build": false
+    },
     {
      "text": "Unit 12 · Group the three parts of a counting loop",
      "route": "for-loops/for-purpose",
@@ -2202,30 +2201,20 @@
      "text": "Unit 12 · Watch setup once and the final false test",
      "route": "for-loops/for-trace",
      "build": false
-    },
-    {
-     "text": "Unit 12 · Match the starting value to the endpoint",
-     "route": "for-loops/for-bounds",
-     "build": false
-    },
-    {
-     "text": "Warm-up mission: Light the even beacons (write it in your own file and run it)",
-     "route": "for-loops/for-bounds",
-     "build": true,
-     "extra": true
     }
    ],
    "doneWhen": [
+    "A stopping explanation connects the update with the condition.",
     "A for header makes a counting rule easy to inspect.",
     "Written position is not execution order: the header update follows the body.",
-    "Include setup, each update, and the final false test in your trace.",
-    "A start value and comparison work as a pair."
+    "Include setup, each update, and the final false test in your trace."
    ],
    "drills": [
     "d083",
     "d084"
    ],
    "units": [
+    "11",
     "12"
    ],
    "next": 53
@@ -2236,8 +2225,13 @@
    "kind": "learn",
    "title": "Day 53: Unit 12: Counted loops with for",
    "focus": "Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.",
-   "minutes": 55,
+   "minutes": 70,
    "tasks": [
+    {
+     "text": "Unit 12 · Match the starting value to the endpoint",
+     "route": "for-loops/for-bounds",
+     "build": false
+    },
     {
      "text": "Unit 12 · Give the counter and the accumulated result their own scope",
      "route": "for-loops/for-scope",
@@ -2252,9 +2246,16 @@
      "text": "Unit 12 · Preserve the reading log behaviour",
      "route": "for-loops/for-input",
      "build": false
+    },
+    {
+     "text": "Warm-up mission: Light the even beacons (write it in your own file and run it)",
+     "route": "for-loops/for-bounds",
+     "build": true,
+     "extra": true
     }
    ],
    "doneWhen": [
+    "A start value and comparison work as a pair.",
     "A header counter ends with the loop; a result needed afterwards belongs outside.",
     "Reason about the next stored value, not only the first printed value.",
     "When you rewrite a loop as a for loop, keep the same reads, updates, output and the case where it runs zero times."
@@ -3379,7 +3380,7 @@
    "minutes": 75,
    "tasks": [
     {
-     "text": "Unit 17 · Find the first divergent value, then test a new rule",
+     "text": "Unit 17 · Find the first wrong value, then test a new rule",
      "route": "console-integration/console-debug",
      "build": false
     },
@@ -3582,7 +3583,7 @@
    "minutes": 60,
    "tasks": [
     {
-     "text": "Recall: answer each \"Pause and check\" question again, without looking: Find the first divergent value, then test a new rule",
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Find the first wrong value, then test a new rule",
      "route": "console-integration/console-debug",
      "build": false
     },
@@ -3753,7 +3754,7 @@
    "kind": "learn",
    "title": "Day 87: Unit 19: Readable updates and menu choices",
    "focus": "Trace shorthand, compare switch forms and write an independently tested ticket menu.",
-   "minutes": 70,
+   "minutes": 75,
    "tasks": [
     {
      "text": "Unit 19 · Write TicketMenu from the requirement",
@@ -4065,7 +4066,7 @@
    "kind": "learn",
    "title": "Day 95: Unit 20: Primitive details and output reference and Unit 21: Algorithm design and bounded practice",
    "focus": "Choose types for large totals, explain precision/text/input hazards and format a tested stock report with flags. Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
-   "minutes": 65,
+   "minutes": 70,
    "tasks": [
     {
      "text": "Unit 20 · Check a new bound without losing the value model",
@@ -4366,7 +4367,7 @@
    "kind": "learn",
    "title": "Day 103: Unit 21: Algorithm design and bounded practice",
    "focus": "Write pseudocode, implement fresh bounded method tasks, explain labelled exits and compare sequential/nested operation counts.",
-   "minutes": 70,
+   "minutes": 75,
    "tasks": [
     {
      "text": "Unit 21 · Write each method from your own plan",
@@ -4516,7 +4517,7 @@
      "build": false
     },
     {
-     "text": "Warm-up mission: Deliver a local rehearsal (write it in your own file and run it)",
+     "text": "Warm-up mission: Practise sharing on your own computer (write it in your own file and run it)",
      "route": "git-sharing/sharing-rehearse",
      "build": true,
      "extra": true
@@ -4525,7 +4526,7 @@
    "doneWhen": [
     "Know which repository and which version an action affects.",
     "A remote workflow starts from a tested local commit.",
-    "A real local-path push is rehearsal for a hosted push."
+    "Pushing to a folder on your own computer is practice for pushing to GitHub."
    ],
    "drills": [
     "d259",
@@ -4810,7 +4811,7 @@
      "build": false
     },
     {
-     "text": "Warm-up mission: Rehearse a real debugger trace (write it in your own file and run it)",
+     "text": "Warm-up mission: Practise a real debugger trace (write it in your own file and run it)",
      "route": "block1-gate/gate-gcd",
      "build": true,
      "extra": true
@@ -5162,7 +5163,7 @@
   ],
   "11": [
    46,
-   51
+   52
   ],
   "12": [
    52,

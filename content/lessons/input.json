@@ -539,7 +539,7 @@
       "paragraphs": [
         "Assume the Scanner named input is already set up inside main. Supply two separate lines: 9, then 2. Trace each line into text, then into an int, then into the final calculation.",
         "Predict the two printed values in order. Explain why the first is a whole-number division result and the second retains a fraction. Neither read automatically performs that calculation.",
-        "Revisit after 1, 7 and 30 calendar days. Ask a teacher for new valid answers and a new name or label. Demonstrate a complete run without source edits, then identify what changes when numeric text is malformed or the input source ends early."
+        "Revisit after 1, 7 and 30 calendar days. Ask a teacher for new valid answers and a new name or label. Demonstrate a complete run without source edits, then identify what changes when the typed text is not a valid number or the input source ends early."
       ],
       "code": "String countText = input.nextLine();\nint count = Integer.parseInt(countText.trim());\nString groupsText = input.nextLine();\nint groups = Integer.parseInt(groupsText.trim());\nSystem.out.println(count / groups);\nSystem.out.println((double) count / groups);",
       "takeaway": "Trace the whole path: supplied line, stored text, parsed number, calculation and printed result.",

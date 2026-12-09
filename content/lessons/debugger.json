@@ -477,7 +477,7 @@
         "The total should start at 0 once before the loop, then preserve earlier contributions. Remove the repeated reset inside the loop. The supplied DailyTotalFixed shows that repair, with a comment in place of line 7 so the other line numbers remain comparable.",
         "End the old debugger session with exit. Save and run javac -g DailyTotalFixed.java, then java DailyTotalFixed. The result must be Total minutes: 30. Launch jdb -classpath . DailyTotalFixed, set stop at DailyTotalFixed:8 and run. Use locals and cont to see totals 0, 10 and 20 just before the three additions.",
         "The debugger pause before the summary at line 10 already has the final stored total, but the summary has not printed yet. next prints it and may pause at the closing line 11 before main returns. The next continuation finishes the application. These are different moments.",
-        "Test 0 days, 1 day, and 4 days at 7 minutes. Their correct totals are 0, 10 and 28 respectively. Recompile after every constant change. Supported study values are days 0-4 and minutesPerDay 0-60. These small constants are assumptions, not runtime input validation."
+        "Test 0 days, 1 day, and 4 days at 7 minutes. Their correct totals are 0, 10 and 28 respectively. Recompile after every constant change. This task only uses days 0-4 and minutesPerDay 0-60. These small constants are assumptions, not runtime input validation."
       ],
       "takeaway": "A repair needs fresh compilation, the original failing case and changed cases.",
       "source": "examples/DailyTotalFixed.java",
@@ -553,7 +553,7 @@
         "WeekTotals should report the minutes belonging to each week and the total across all weeks. Its configuration is weeks = 2, sessionsPerWeek = 3 and minutesPerSession = 5. Expected output is Week 1 minutes: 15, Week 2 minutes: 15, Total minutes: 30, then Plan finished, each on its own line.",
         "The practice file is deliberately faulty. Predict and run it before editing. One misplaced initialization causes a subtotal fault; do not change the three configuration values to hide it. Keep the nested loops and repair the cause.",
         "Use javac -g WeekTotals.java, then jdb -classpath . WeekTotals from the practice folder. In the original supplied starter, stop at WeekTotals:11 pauses before the weekMinutes addition. Inspect week, session, weekMinutes and totalMinutes. Continue to the first session of week 2 and compare the two totals with the requirement before stepping.",
-        "Record the first incorrect transition and justify a small source edit in DebuggerRecord.md. Your evidence must include a real debugger pause, locals before and after a step, a fresh compiled repair and changed tests. The browser model and an output match alone do not satisfy that evidence."
+        "Record the first incorrect transition and justify a small source edit in DebuggerRecord.md. Your record must show a real debugger pause, the local variables before and after a step, a recompiled fix and new tests. The browser model or matching output alone is not enough."
       ],
       "takeaway": "Fix the total at the loop level it belongs to, and confirm the fix with the debugger.",
       "source": "practice/WeekTotals.java",
@@ -589,7 +589,7 @@
         ]
       },
       "after": [
-        "Supported configuration constants are weeks 0-3, sessionsPerWeek 0-4 and minutesPerSession 0-60. They are not keyboard input; edit, save and recompile for each run. Slashes in the table separate the three constants. There is no range-validation or parsing requirement in this task.",
+        "This task only uses weeks 0-3, sessionsPerWeek 0-4 and minutesPerSession 0-60. They are not keyboard input; edit, save and recompile for each run. Slashes in the table separate the three constants. There is no range-validation or parsing requirement in this task.",
         "After your repair, put the three values back to 2 / 3 / 5. Run javac WeekTotals.java CheckWeekTotals.java, then java CheckWeekTotals. The checker tests only that original setting, and allows it ten seconds. It tells you whether your output matched. On a slow machine a correct program can still run out of time; read the message and run the program yourself if that happens.",
         "Test the other settings yourself and write down the results. Compile with -g again before going back to the debugger, because the checker command above compiles without it. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it. Save your Java file and DebuggerRecord.md yourself; the browser progress backup does not include them."
       ],
@@ -684,6 +684,6 @@
     "I explained Next versus Continue, recompiled after edits and tested a fresh preparation-minutes rule."
   ],
   "teacherNote": "Request the learner's DebuggerRecord, original prediction and source, real breakpoint observations, minimal repair and changed tests. Ask whether the indicated line has executed and what Next or Continue will do. Inspect their running class and -g compilation if locals are missing. For WeekTotals ask why the whole total can be correct while a weekly subtotal is wrong, and require a second-week observation. Recover by tracing one assignment on paper, then one real debugger step. A simulated trace, checker match or completion tick does not establish debugger skill. IDE-specific menus, remote debugging, input forwarding, threads, custom methods and checker internals are not assessed here.",
-  "next": "Unit 16, simple methods and parameters, is available within Block 1. The full Block 1 mastery gate remains ahead.",
+  "next": "Unit 16, simple methods and parameters, is available within Block 1. The full Block 1 final test (the gate) comes later.",
   "nextRoute": "methods"
 }

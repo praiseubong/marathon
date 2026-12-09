@@ -82,7 +82,7 @@
         "Download the Java practice pack and open practice/ReadingTracker.java. It supplies the class and main wrapper, plus totalPages = 24 and pagesRead = 7. Add the statements yourself.",
         "First declare pagesLeft using a calculation and print it. Next assign 9 to pagesRead and print pagesLeft again without recalculating. Finally recalculate pagesLeft from the current values and print it. The program must output three lines: 17, 17, 15.",
         "Run the supplied checks only after your first attempt. They compare the output, not the quality of your reasoning. You must also be able to explain why the middle line is 17 and the last line is 15.",
-        "The CheckPractice helper is supplied infrastructure. It captures the program's output and compares it with the three required values. You do not need to write or understand its imports and output-capture implementation yet.",
+        "The CheckPractice helper is ready-made code we give you. It captures the program's output and compares it with the three required values. You do not need to write or understand its imports and output-capture implementation yet.",
         "After this works, change totalPages to 30. Predict all three results before running: 23, 23, 21. The fixed-value checker is for the original 24-page task; restore 24 before using it again.",
         "When the tracker passes your own predictions and the checker, commit it: git add ReadingTracker.java, then git commit -m with a message that says what you built. One commit per exercise, every time."
       ],

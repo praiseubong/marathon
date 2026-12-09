@@ -220,7 +220,7 @@
       "title": "Keep other requirements satisfied while testing one condition",
       "goal": "Avoid letting an earlier failure hide the condition you intended to test.",
       "paragraphs": [
-        "When several rules are combined, choose inputs that expose one rule at a time. In Unit 08, invalid parcel weight has priority over unsupported destination. A bad weight can therefore prevent the destination branch from being reached.",
+        "When several rules are combined, choose inputs that expose one rule at a time. In Unit 08, invalid parcel weight is checked before a destination the service does not deliver to. A bad weight can therefore prevent the destination branch from being reached.",
         "To test the destination rule, hold the weight at a valid value such as 500. To test the maximum weight, use an accepted destination such as local. Then add a separate case where both rules fail to verify priority."
       ],
       "table": {
@@ -472,7 +472,7 @@
       "goal": "Decide what to check next, based on where the failure happened.",
       "paragraphs": [
         "If an edit appears to make no difference, first confirm that you saved the intended file, compiled it successfully and ran the matching class from the expected folder. With two example versions, java ReadingBoundaryBug and java ReadingBoundaryFixed run different classes.",
-        "A failed javac command can leave an older .class file in place. A later java command may then run that older compiled version. A run after a compilation failure is not evidence that the latest source works."
+        "A failed javac command can leave an older .class file in place. A later java command may then run that older compiled version. A run after a compilation failure does not prove that your latest code works."
       ],
       "table": {
         "headers": [

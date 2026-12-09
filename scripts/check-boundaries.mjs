@@ -27,7 +27,7 @@ export async function checkBoundaries({command,evaluate,click,fill,go,check,scre
   await go('boundaries/boundaries-regression');
   await check(`document.querySelector('#boundaries-test-results').hidden && document.querySelectorAll('#boundaries-test-form input:checked').length===4`, 'The debugging model starts with four representative cases and no fabricated run.');
   await click('#boundaries-test-form button');
-  await check(`document.querySelectorAll('#boundaries-test-rows tr').length===4 && document.querySelectorAll('#boundaries-test-rows tr[data-result="match"]').length===4 && document.querySelector('#boundaries-test-feedback').textContent.includes('check exact boundaries')`, 'The faulty program passes all four representative cases without a claim of universal correctness.');
+  await check(`document.querySelectorAll('#boundaries-test-rows tr').length===4 && document.querySelectorAll('#boundaries-test-rows tr[data-result="match"]').length===4 && document.querySelector('#boundaries-test-feedback').textContent.includes('check the exact boundaries')`, 'The faulty program passes all four representative cases without a claim of universal correctness.');
   await click('#boundaries-test-form input[value="10"]');
   await check(`document.querySelector('#boundaries-test-results').hidden && document.querySelector('#boundaries-test-rows').children.length===0`, 'Changing the selected tests clears and hides stale results.');
   await click('#boundaries-test-form button');

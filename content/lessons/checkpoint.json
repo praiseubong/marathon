@@ -36,7 +36,7 @@
       "paragraphs": [
         "Download and extract the Java practice ZIP. Use examples/KitTrace.java, practice/PracticePlanner.java, practice/AccessDecision.java and practice/CheckpointRecord.md. Keep same-named solution files in their own folder. Copy the record for this attempt and save your work locally.",
         "During your first attempt you may use the task description, the supplied class, main and Scanner setup, the run commands and the compiler's messages. Try it without earlier examples, hints, solution code or AI answers. If you need help, take it and write down where. That task then counts as practice with help, until you do a fresh version on your own.",
-        "A: predict the reading task before running. B: write and test the planner before using its checker. C: record a failing case and repair the access decision. Save each original attempt before comparing with step 5. No automatic time limit or total score decides readiness.",
+        "A: predict the reading task before running. B: write and test the planner before using its checker. C: record a failing case and repair the access decision. Save each original attempt before comparing with step 5. There is no time limit, and no single score decides whether you are ready to move on.",
         "The website remembers which steps you finished, when you used help, and your reviews. Your Java files, trace answers, tests and written record are separate files on your computer: save them and keep a backup yourself. Exporting browser progress does not copy them."
       ],
       "takeaway": "An honest attempt, with or without help, teaches you more than a copied perfect answer.",
@@ -249,7 +249,7 @@
       "goal": "Show that you can adapt the reasoning after closing the reference.",
       "paragraphs": [
         "Close the answers. Change the maximum number of practice sessions from 6 to 8; the question range remains 0-60. Before editing, write complete expected outputs for 16/8, 17/8, 18/9, 0/8 and -1/9 using any learner name. Explain which condition changes, which calculations stay the same and which error wins.",
-        "Compile the changed planner, run the cases and record the results. The supplied checker still uses the original maximum 6, so it cannot certify this changed requirement. Restore the original limit before using that checker again.",
+        "Compile the changed planner, run the cases and record the results. The supplied checker still uses the original maximum 6, so it cannot check this changed rule. Restore the original limit before using that checker again.",
         "In your repaired AccessDecision, raise the readiness threshold from 5 to 8. Predict and test 7, 8 and 9 as well as -1 and 0. Explain why invalid-count handling and the final line stay the same.",
         "If you already practised these changes with help, ask a teacher to pick new limits and inputs you have not seen, or pick a new change yourself after a few days. Then fill in the record again. A copied solution does not become your own just because you typed it again."
       ],
@@ -263,14 +263,14 @@
     {
       "id": "checkpoint-review",
       "shortTitle": "Record & revisit",
-      "title": "Schedule review without turning completion into certification",
+      "title": "Plan your reviews: finishing is not the same as mastering",
       "goal": "Keep your written record and revisit a trace of stored values.",
       "paragraphs": [
-        "Before completing this checkpoint, save tasks A-C, compare your results, and record a level plus a next action for each of the three dimensions. Completion here includes supported attempts and a recovery plan; it is not an automatic pass into advanced material.",
+        "Before ticking this checkpoint complete, save tasks A-C, compare your results, and write a level and a next step for each of the three skills. You may complete it with help and a practice plan; it does not unlock advanced material automatically.",
         "For the short review below, predict the two printed values and explain why spare does not change. This is only a quick memory check. A full review later also needs a new planner requirement and a new debugging explanation.",
         "The website schedules reviews after 1, 7 and 30 days. At the 7-day review, change the task's inputs or limits and solve it fresh before looking at old answers. Then note, for each skill, whether it is Independent, and whether it is now Retained."
       ],
-      "takeaway": "Completion, independence and retention are different records.",
+      "takeaway": "Finishing, doing it alone and remembering it later are three different things.",
       "code": "int questions = 13;\nint sessions = 4;\nint spare = questions % sessions;\nquestions = questions + 3;\nSystem.out.println(spare);\nSystem.out.println(questions);",
       "keyIdea": "Finishing, doing it on your own, and remembering it a week later are three different things. Record each one honestly.",
       "mistake": "Treating \"completed\" as \"mastered\". Come back after a few days and try a fresh version without notes."
@@ -288,6 +288,6 @@
     "For each skill, I wrote down my level and what I will practise or review next."
   ],
   "teacherNote": "Use the record and source files to judge reading, writing and debugging separately. Ask the learner to explain a stored result after a later assignment, validation before division, and the first true condition in the access chain. Observe a fresh limit change and boundary tests. If any dimension needs help, prescribe focused recovery and another fresh attempt. Treat completion and a passing output checker as evidence of activity, not independent readiness. Retention requires a changed task after a delay. The supplied checker internals are not assessed.",
-  "next": "After addressing checkpoint gaps, open Unit 11: Repetition with while. Counted loops with for, debugger use and basic methods follow later in Block 1. This checkpoint is not yet the full Block 1 mastery gate.",
+  "next": "After addressing checkpoint gaps, open Unit 11: Repetition with while. Counted loops with for, debugger use and basic methods follow later in Block 1. The full Block 1 final test (the gate) comes later.",
   "nextRoute": "loops"
 }

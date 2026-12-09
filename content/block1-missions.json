@@ -1073,12 +1073,12 @@
       "route": "git-sharing",
       "step": "sharing-rehearse",
       "kind": "mini",
-      "title": "Deliver a local rehearsal",
+      "title": "Practise sharing on your own computer",
       "story": "Practise receiving somebody else's Java source before using a hosted remote.",
       "requirements": [
-        "Follow the local remote rehearsal in this step, using the separate remote-sharing starter.",
+        "Follow the practice on your own computer in this step, using the separate remote-sharing starter.",
         "Open the received source in IntelliJ on JDK 21 and run ShareWelcome. Save the received output and source commit ID.",
-        "Explain which folder is the sender, which is the receiver, and what the remote stores. This rehearsal does not establish hosted sharing."
+        "Explain which folder is the sender, which is the receiver, and what the remote stores. This practice does not count as sharing on GitHub."
       ],
       "cases": [],
       "hints": [],
@@ -1107,7 +1107,7 @@
       "route": "block1-gate",
       "step": "gate-gcd",
       "kind": "mini",
-      "title": "Rehearse a real debugger trace",
+      "title": "Practise a real debugger trace",
       "story": "Prepare with a taught example before the independent gate starts.",
       "requirements": [
         "Open examples/GcdSubtract.java in IntelliJ and predict the changes to its two values.",

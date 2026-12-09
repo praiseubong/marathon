@@ -602,7 +602,7 @@
         "Change the maximum lots to 3000. Predict the report for Ada / 3000 / 2000000 / 0.25 / 2 before editing: Units: 6000000000, Mass: 1500000000.00 kg, Fragile: false and Express: true. Test 2999, 3000 and 3001 and preserve the original other input limits and validation priority.",
         "The original checker expects a maximum of 2000. Keep the changed version separately, derive new expectations and use manual runs for the variation. A reviewer should also ask for a fresh type choice and a new flag combination with the reference closed.",
         "Predict the snippet below. The cast happens before multiplication and printf shows the long count plus a one-place decimal fraction. Explain why using 5 / 2 would change the second result, and why placing the cast after multiplication would change the first.",
-        "Complete the checklist after saving the written record and Java source. Reviews after 1, 7 and 30 calendar days support retrieval; they do not establish unseen transfer. Recover the specific gap with a small range choice, operand trace, input remainder or format argument before retrying."
+        "Complete the checklist after saving the written record and Java source. Reviews after 1, 7 and 30 days help you remember, but only a new task shows you can use the idea elsewhere. Fix the specific gap with a small range choice, operand trace, input remainder or format argument before retrying."
       ],
       "takeaway": "Use a fresh bound and explanation to test understanding beyond the visible example.",
       "code": "long count = (long) 2000 * 2_000_000;\nSystem.out.printf(java.util.Locale.ROOT, \"%d,%.1f%n\", count, 5.0 / 2);",

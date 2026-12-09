@@ -43,7 +43,7 @@ window.setupBoundaryLab = data => {
     $('test-feedback').className = `feedback ${failures ? 'bad' : 'good'}`;
     $('test-feedback').textContent = failures
       ? `${failures} mismatch in ${cases.length} selected cases. Compare expected and actual, then trace the first wrong condition.`
-      : `All ${cases.length} selected cases match. This is evidence for these cases; check exact boundaries and explain the code before concluding more.`;
+      : `All ${cases.length} selected cases match. That shows the code works for these cases; also check the exact boundaries and explain the code before deciding it is right.`;
     $('test-results').hidden = false;
   });
 };

@@ -306,7 +306,7 @@
         "Complete practice/SavingsPlan.java. Print Weeks to plan:, then read and parse a trimmed int. Print Weekly deposit:, then read and parse a second trimmed int. Always read both lines before validation, even if weeks is invalid. Amounts are whole units, so no decimal or currency formatting is needed.",
         "Accept weeks from 0 through 5 inclusive and deposit from 0 through 100 inclusive. If weeks is invalid, print Check weeks. Otherwise, if deposit is invalid, print Check deposit. If both are invalid, the weeks message wins. Invalid inputs produce no schedule or total.",
         "For accepted inputs, start total at 0. Use a for loop to label weeks 1 through the requested count. On each visit add deposit to total first, then print Week:, the week number, Saved:, and the updated total, each on its own line. Do not ask for another deposit: the one input applies to every week.",
-        "After the loop print Total saved: and total on separate lines. For zero weeks, there are no Week: or Saved: lines and total is 0. Print Plan finished once after the whole decision. All required inputs are whole-number text within int range; malformed text and missing lines are outside this task."
+        "After the loop print Total saved: and total on separate lines. For zero weeks, there are no Week: or Saved: lines and total is 0. Print Plan finished once after the whole decision. All required inputs are whole-number text within int range; you do not need to handle text that is not a number, or missing lines."
       ],
       "takeaway": "Keep the weekly update, weekly display and final summary in their correct positions.",
       "table": {
@@ -411,7 +411,7 @@
       "goal": "Retrieve the execution order after a break.",
       "paragraphs": [
         "Predict the two printed values below. The header adds 2 to number after each body visit. Explain the visited numbers, the last false test, and why visits and total have different final values.",
-        "Revisit after 1, 7 and 30 calendar days. Change the limit from 5 to 1, then to 0. Predict before running and explain why the zero case executes setup but no body or update. Use a fresh counted schedule to assess transfer beyond this trace."
+        "Revisit after 1, 7 and 30 calendar days. Change the limit from 5 to 1, then to 0. Predict before running and explain why the zero case executes setup but no body or update. Then try a new counting task to check you can use the idea beyond this example."
       ],
       "takeaway": "Explain the sequence and each update, then check the output.",
       "code": "int limit = 5;\nint visits = 0;\nint total = 0;\nfor (int number = 1; number <= limit; number = number + 2) {\n    visits = visits + 1;\n    total = total + number;\n}\nSystem.out.println(visits);\nSystem.out.println(total);",

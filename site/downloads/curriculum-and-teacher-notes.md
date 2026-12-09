@@ -107,7 +107,7 @@ Check improvement through these behaviours:
 - Write code: Turn a new points or item-count requirement into a variable, updates and output statements.
 - Reason about a change: Change the starting value and explain why the same update instructions still work.
 - Debug: Explain why score = 1 keeps resetting a score, and replace it with an appropriate update.
-- Retain and transfer: After a break, solve a similar count problem with a different context and explain it without the reference.
+- Remember it and use it elsewhere: After a break, solve a similar count problem with a different context and explain it without the reference.
 
 ## Unit 04: arithmetic and integer division
 

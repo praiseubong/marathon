@@ -509,7 +509,7 @@
       "title": "Choose one message when several rules may fail",
       "goal": "Translate a priority requirement into one decision chain.",
       "paragraphs": [
-        "The parcel service still accepts 1 through 2000 grams inclusive, and exactly local or nearby as lowercase destination text. Now it wants a useful message instead of four boolean outputs. If the weight is invalid, print Check the weight. Otherwise, if the destination is unsupported, print Destination unavailable. Otherwise print Ready to send.",
+        "The parcel service still accepts 1 through 2000 grams inclusive, and exactly local or nearby as lowercase destination text. Now it wants a useful message instead of four boolean outputs. If the weight is invalid, print Check the weight. Otherwise, if the destination is not local or nearby, print Destination unavailable. Otherwise print Ready to send.",
         "Weight takes priority: when both rules fail, print only Check the weight. After whichever message is chosen, print Check finished once. This checks a request; it does not actually send a parcel.",
         "Open practice/ParcelDecision.java. The import, class, main and Scanner are supplied. Prompt with Weight in grams: and Destination: in that order. Read both lines before deciding; trim only the numeric line. Reuse the two named requirement checks from Unit 07, then write the decision chain yourself."
       ],
@@ -562,7 +562,7 @@
         "In practice, run javac ParcelDecision.java CheckParcelDecision.java, then java ParcelDecision. Type each row as two separate answers, one per line. The semicolon in the table separates answers and is not part of either input. A successful run prints two prompts, exactly one chosen message and Check finished.",
         "After your attempt, run java CheckParcelDecision. It types all seven test cases for you, so do not type anything into it. It stops at the first case where your output differs and tells you which one, or reports that all seven matched. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it.",
         "Test fresh cases: 1999/local, 1/nearby, 500 with an empty destination, and 0/far. Try spaces around the weight and then the destination. The original exact-text rule remains in force; spaces around destination text are not removed.",
-        "Close the reference. Change the requirement so an unsupported destination takes priority over an invalid weight. For -1/far, the new answer should be Destination unavailable; for 0/local, it should still be Check the weight. Recompile and test the change. Restore the original priority before using the supplied checker again."
+        "Close the reference. Change the requirement so a wrong destination is reported before an invalid weight. For -1/far, the new answer should be Destination unavailable; for 0/local, it should still be Check the weight. Recompile and test the change. Restore the original priority before using the supplied checker again."
       ],
       "hints": [
         "Name the two existing facts weightInRange and destinationSupported. Reuse their comparisons from Unit 07; a failed rule is expressed with !.",

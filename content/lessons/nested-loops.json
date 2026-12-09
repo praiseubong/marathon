@@ -37,7 +37,7 @@
       "paragraphs": [
         "Start without code: row 1 needs seats 1, 2 and 3; row 2 needs seats 1, 2 and 3. Finish the seat list for the current row before moving to the next row. The seat numbers restart, while the row number advances.",
         "The outer loop chooses the row. Its body contains an inner loop that visits that row's seats. Nested means that one loop is inside the other's body. These loops do not run at the same time; Java follows one statement at a time.",
-        "With two rows and three seats in each, there are six seat labels, not five. Adding the dimensions does not count the row-and-seat combinations. If either dimension is zero, there are no labels."
+        "With two rows and three seats in each, there are six seat labels, not five. Adding the two sizes (2 + 3) does not count the row-and-seat combinations; multiplying them does. If either size is zero, there are no labels."
       ],
       "takeaway": "Describe one outer task, then the smaller task repeated inside it.",
       "table": {
@@ -428,7 +428,7 @@
       "goal": "Retrieve both counters without running first.",
       "paragraphs": [
         "Predict the two printed values. Mark the body statements skipped for seat 2 and the update that still happens. Distinguish seat visits from increments of visits and rowsFinished.",
-        "Revisit after 1, 7 and 30 calendar days. Change continue to break, then separately change rows from 2 to 0 in the header bound. Predict again and explain why leaving the inner loop does not skip the row-finished increment. Also write a fresh small plan from requirements to assess retained skill."
+        "Revisit after 1, 7 and 30 calendar days. Change continue to break, then separately change rows from 2 to 0 in the header bound. Predict again and explain why leaving the inner loop does not skip the row-finished increment. Also write a small new plan from written requirements to check you still have the skill."
       ],
       "takeaway": "Trace the next executed statement; do not infer it from a keyword's name.",
       "code": "int visits = 0;\nint rowsFinished = 0;\nfor (int row = 1; row <= 2; row = row + 1) {\n    for (int seat = 1; seat <= 3; seat = seat + 1) {\n        if (seat == 2) {\n            continue;\n        }\n        visits = visits + 1;\n    }\n    rowsFinished = rowsFinished + 1;\n}\nSystem.out.println(visits);\nSystem.out.println(rowsFinished);",

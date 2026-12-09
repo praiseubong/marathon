@@ -113,7 +113,7 @@
         ]
       },
       "after": [
-        "int is short for integer. We use it for whole-number counts such as 0, 7 or -2, within its supported range. A value such as 3.5 needs a different type, which we will study later.",
+        "int is short for integer. We use it for whole-number counts such as 0, 7 or -2, up to about two billion either way. A value such as 3.5 needs a different type, which we will study later.",
         "You choose score; Java does not require that particular name. correctAnswers would also be meaningful for a count of correct answers. Keep the spelling and capitalisation consistent wherever you use the name.",
         "Now attach the technical words to the action you already understand: declaring a variable introduces its type and name; initialising it gives it a first value. This statement does both."
       ],
@@ -430,7 +430,7 @@
       "evidence": "Explain why score = 1 keeps resetting a score, and replace it with an appropriate update."
     },
     {
-      "skill": "Retain and transfer",
+      "skill": "Remember it and use it elsewhere",
       "evidence": "After a break, solve a similar count problem with a different context and explain it without the reference."
     }
   ],

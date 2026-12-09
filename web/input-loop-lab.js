@@ -25,7 +25,7 @@ window.setupInputLoopLab = data => {
     const raw = $('line').value.trim(), value = Number(raw);
     if (!/^[+-]?\d+$/.test(raw) || !Number.isInteger(value) || value < -1 || value > 100) {
       $('feedback').className = 'feedback bad';
-      $('feedback').textContent = 'For this model, enter -1 or a whole number from 0 through 100. The Java example assumes those inputs; it does not retry malformed text.';
+      $('feedback').textContent = 'For this model, enter -1 or a whole number from 0 through 100. The Java example assumes those inputs; it does not ask again if you type something that is not a number.';
       return;
     }
     run.pages = value;

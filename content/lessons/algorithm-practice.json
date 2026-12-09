@@ -192,7 +192,7 @@
       "paragraphs": [
         "For a nonnegative whole value, remaining % 10 gives its last decimal digit and remaining / 10 removes that digit using integer division. With 9070, digits arrive as 0, 7, 0 and 9. Their sum is 16 and their count is 4; zeros inside the number still count.",
         "DigitWalk keeps original for later explanation and changes a separate remaining value. After each iteration, sum and digits describe exactly the removed suffix. For a positive remaining value, division by 10 makes it smaller, so the process stops.",
-        "The decimal number 0 has one digit, with sum 0. A do/while visits it once before checking whether any value remains. A plain while starting at remaining > 0 would need a separate zero case for digitCount. Choose the loop from the zero-input contract.",
+        "The decimal number 0 has one digit, with sum 0. A do/while visits it once before checking whether any value remains. A plain while starting at remaining > 0 would need a separate zero case for digitCount. Choose the loop by asking what must happen when the input is 0.",
         "The task accepts 0-999999. That means at most six digits, and a digit sum of at most 54, which fits easily in an int. Negative numbers and decimals are not part of this task. Reversing text comes later, after Block 2."
       ],
       "takeaway": "Extract with % 10, remove with / 10, and handle zero deliberately.",
@@ -513,12 +513,12 @@
       "title": "Write each method from your own plan",
       "goal": "Produce independent methods and explain state, boundaries and exit paths.",
       "paragraphs": [
-        "Copy practice/AlgorithmTasks.java, CheckAlgorithms.java and AlgorithmsRecord.md into your own folder. Write the contract, pseudocode, expected cases and a trace before replacing each TODO. Work in four implementation batches: sums/extremes/labels, digits/factorial, primes/GCD, then search/pattern/work counts. Save a tested Git milestone after each batch.",
+        "Copy practice/AlgorithmTasks.java, CheckAlgorithms.java and AlgorithmsRecord.md into your own folder. Before replacing each TODO, write what the method must do, a plain-step plan (pseudocode), the expected results and a trace. Work in four implementation batches: sums/extremes/labels, digits/factorial, primes/GCD, then search/pattern/work counts. Save a tested Git milestone after each batch.",
         "The table below lists exactly what each method must do. You may assume every input is within the stated limits; this task has no keyboard reading, so bad text cannot happen. Keep the given method names, parameter types and return types. Integer.toString turns a whole number into text, for the event labels.",
         "Use an accumulating loop for sumThrough/factorial, candidate updates for extremes, justified divisor checks for isPrime, decimal-removal loops for digitSum/digitCount, and the remainder algorithm for gcd. Use a labelled outer-loop break in firstPair, nested counted loops for printStairs, and actual sequential/nested loops for bodyVisits. The checker verifies results; a reviewer inspects these required constructions.",
         "printStairs prints digits 1 through row without spaces, ending every nonzero row with one newline. All other methods return their result and print nothing. firstPair returns row,seat with a comma and no spaces, or the lowercase word none. eventLabel tests overlap before a single divisor.",
         "The supplied checker runs each of the twelve method groups separately, with a ten-second limit, and also catches methods that print when they should only return a value. You do not need to understand the checker's own code. A pass means your methods give the right answers for those tests. It does not show that you chose a good algorithm or that you will remember it, so explain each method afterwards.",
-        "Before opening the reference, save a first failure and identify the first divergent state. After repair, rerun original and boundary cases. Ask a reviewer for a fresh negative extreme, a square composite, a first-match search and a changed pattern bound with the reference closed."
+        "Before opening the reference, save a first failure and find the first value that differs from what you expected. After repair, rerun original and boundary cases. Ask a reviewer for a fresh negative extreme, a square composite, a first-match search and a changed pattern bound with the reference closed."
       ],
       "takeaway": "For each method, know exactly what it must return, what its variables hold, and test it on new values.",
       "practiceDownload": true,
@@ -625,9 +625,9 @@
       "goal": "Check you can apply the ideas to changed tasks, by predicting and explaining after a delay.",
       "paragraphs": [
         "Keep a separate variation where factorial returns long and accepts 13. Predict 13! = 6227020800, change the accumulating product before multiplying, then test 0, 12 and 13. The original checker requires an int signature and is not a checker for this variation.",
-        "Change event divisors to 5 and 7, with labels Five, Seven and FiveSeven. Predict 5, 7, 35 and 60 before editing. Preserve numeric text for neither case. A fresh truth table and an unfamiliar overlap are stronger evidence than another run of the original sample.",
+        "Change event divisors to 5 and 7, with labels Five, Seven and FiveSeven. Predict 5, 7, 35 and 60 before editing. Preserve numeric text for neither case. A new truth table and a new overlap case show more than rerunning the original example.",
         "The review snippet counts a triangular bound with four rows, then reduces a GCD pair. Predict the two comma-separated outputs before running. Explain each inner width and each pair/remainder update. The square-work browser model does not represent this changing inner bound.",
-        "Finish the evidence checklist only after saving source, pseudocode, failures, repairs, help and Git milestones. Reviews after 1, 7 and 30 calendar days support retrieval. A teacher should request fresh inputs and an explanation after a delay, recovering one specific state, boundary, type or exit gap before retrying."
+        "Tick the checklist only after saving source, pseudocode, failures, repairs, help and Git milestones. Reviews after 1, 7 and 30 days help you remember. A teacher should request fresh inputs and an explanation after a delay, and help you fix one specific gap (a value, a boundary, a type or a loop exit) before you retry."
       ],
       "takeaway": "Derive a changed requirement instead of replaying a memorised answer.",
       "code": "int visits = 0;\nfor (int row = 1; row <= 4; row++) {\n    for (int seat = 1; seat <= row; seat++) visits++;\n}\nint first = 18;\nint second = 12;\nwhile (second != 0) {\n    int remainder = first % second;\n    first = second;\n    second = remainder;\n}\nSystem.out.println(visits + \",\" + first);",

@@ -68,7 +68,7 @@
       "goal": "Explain the toolchain with actual paths.",
       "paragraphs": [
         "This step refreshes Unit 01, How Java runs. If anything here feels new rather than familiar, return to Unit 01 and redo its independent task before continuing.",
-        "The editor saves .java source. javac checks/compiles it into .class bytecode. java launches a JVM, which loads that bytecode and executes the entry method. A matching JVM/runtime is available for each supported operating system; the same compatible bytecode can run there. Native libraries, file paths and Java version requirements can still limit portability.",
+        "The editor saves .java source. javac checks/compiles it into .class bytecode. java launches a JVM, which loads that bytecode and executes the entry method. There is a JVM for each common operating system (Windows, macOS, Linux); the same compatible bytecode can run there. Native libraries, file paths and Java version requirements can still limit portability.",
         "A JVM is the execution engine. A runtime environment (the JRE concept) includes the JVM and runtime libraries needed to run Java. A JDK includes development tools such as javac and jdb plus a runtime. A standalone JRE package is not required for this course: install JDK 21 and verify both java and javac.",
         "In public static void main(String[] args): public lets the java command reach it; static means it runs without creating an object; void means it returns nothing; main is the name java looks for; the parentheses hold its parameter; String is the text type; [] means an array (a list of values, taught in Block 2); args is the parameter's name. The class braces group the class; the method braces group its statements.",
         "PATH is the list of folders the terminal searches when you type a command. JAVA_HOME names the JDK folder you chose (the main folder, not its bin folder); some tools use it, but setting it does not change which java the PATH finds. Read these values but do not overwrite other installations. If they point to the wrong Java, follow your JDK setup guide, reopen the terminal and check again. On macOS or Linux use which java, which javac, printenv JAVA_HOME and echo \"$PATH\"."
@@ -121,7 +121,7 @@
       "goal": "Explain what stays true at each step, why the loop stops, and how zero is handled.",
       "paragraphs": [
         "For positive numbers, replacing the larger by its difference with the smaller preserves their common divisors. Repeat until they are equal; that value is the GCD. The larger positive value decreases, so the bounded process progresses. Handle zero first: subtracting zero would never change the other value. This task defines gcd(0,0) as 0.",
-        "Predict 18/12: 18/12 -> 6/12 -> 6/6, giving 6. The complete source below also runs 0/12, 7/5 and 0/0. Its supported inputs are nonnegative 0-100, so signed/negative conventions are outside this exercise.",
+        "Predict 18/12: 18/12 -> 6/12 -> 6/6, giving 6. The complete source below also runs 0/12, 7/5 and 0/0. It only needs to handle whole numbers from 0 to 100, so you do not need to think about negative numbers here.",
         "Compare this with GcdSteps from Unit 21: one % does the work of many subtractions at once. For 98 and 7, subtraction needs thirteen loop passes to reach 7/7, while % needs one pass to reach 7/0. Explain why the two versions stop on different conditions and need different zero checks. Predict, then run 35/14 and 0/9."
       ],
       "takeaway": "An algorithm needs a fact that stays true at every step and a reason it eventually stops.",
@@ -214,7 +214,7 @@
       "goal": "Fix three compile faults and then one logic fault, explaining each.",
       "paragraphs": [
         "Copy faults/GateRepairA.java into a NEW repair folder and keep the original. Compile only that file. It has three deliberate mistakes that stop it compiling, and one mistake that makes it give the wrong answer. One compile mistake can cause several error messages, so always start with the first.",
-        "For each compile defect record the first relevant diagnostic: file, line and description. Make one focused correction and recompile. Explain the cause and what changed. Do not use the reference or change the task count to hide a fault.",
+        "For each compile error, write down the first error message that matters: the file, the line and what it says. Make one focused correction and recompile. Explain the cause and what changed. Do not use the reference or change the task count to hide a fault.",
         "The intended program sums integers 1 through count inclusive and prints the sum once when ready. For count 3 the required result is 6; for 0 it is 0; for 4 it is 10. Once the three compile defects are fixed, predict the remaining faulty result, find a failing case, repair the logic and retest all three counts.",
         "Pause the program with jdb or the IDE debugger at the line that adds to the total, on two different loop passes. Explain the value before and after, and confirm you are running the file you just fixed. Use the Unit 15 commands or the IDE steps from earlier. In the gate record, save the error messages, each version of the source, the input that failed, and the results of re-running all tests after your fix."
       ],
@@ -380,7 +380,7 @@
       "title": "B: Fresh errors and rule",
       "goal": "Retry debugging and the both-multiples rule without looking at the old answers.",
       "paragraphs": [
-        "Copy GateRepairB into a new folder and preserve it. Repair three deliberate compile SOURCE defects one at a time with diagnostics/explanations. Then fix its separate logic defect. It must sum 2*item for item 1 through rounds inclusive: rounds 3 needs 12, 0 needs 0 and 4 needs 20. Do not change rounds to hide the boundary error.",
+        "Copy GateRepairB into a new folder and preserve it. Fix its three planted compile errors one at a time, writing down each error message and why your fix works. Then fix its separate logic bug. It must sum 2*item for item 1 through rounds inclusive: rounds 3 needs 12, 0 needs 0 and 4 needs 20. Do not change rounds to hide the boundary error.",
         "Implement RetrySignals.label for inputs 1-72: multiples of 4 return Four, multiples of 6 return Six, overlap FourSix, otherwise decimal text. Return-only; no printed output. Observe fresh planning, tests and deciding properties.",
         "If your type and loop explanations, or your tools and Git work, needed fixing, do them again with a changed limit or task. Skills you already showed stay recorded; but if a fix changed something they depend on, check them again. Your teacher notes which new tasks you completed on your own."
       ],

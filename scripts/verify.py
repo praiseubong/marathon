@@ -330,7 +330,7 @@ check(all(text in boundaries_text for text in ['ReadingBoundaryBug','ReadingBoun
 checkpoint_pdf=PdfReader(ROOT/'output/pdf'/checkpoint_lesson['pdf'])
 checkpoint_text=re.sub(r'\s+',' ',' '.join(page.extract_text() or '' for page in checkpoint_pdf.pages))
 check(all(len((page.extract_text() or '').strip())>200 for page in checkpoint_pdf.pages),'Checkpoint PDF has no empty or near-empty pages.')
-check(all(text in checkpoint_text for text in ['KitTrace','PracticePlanner','AccessDecision','CheckpointRecord.md','Not yet','With support','Independent','Retained','maximum number of practice sessions from 6 to 8','not an automatic pass']),'Checkpoint PDF contains all tasks, evidence levels, changed requirements and completion limits.')
+check(all(text in checkpoint_text for text in ['KitTrace','PracticePlanner','AccessDecision','CheckpointRecord.md','Not yet','With support','Independent','Retained','maximum number of practice sessions from 6 to 8','does not unlock advanced material']),'Checkpoint PDF contains all tasks, evidence levels, changed requirements and completion limits.')
 check(all(len((page.extract_text() or '').strip())>200 for page in input_pdf.pages),'Input PDF has no empty or near-empty pages.')
 check(all(text in input_text for text in ['NameEcho','InteractiveReadingSummary','BasketPlanner','NumberFormatException','NoSuchElementException','Infinity','Teacher evidence and recovery']),'Input PDF includes its programs, input failure explanations and teacher guidance.')
 check(all(len((page.extract_text() or '').strip())>200 for page in types_pdf.pages),'Types PDF has no empty or near-empty pages.')
