@@ -4,7 +4,7 @@
   "title": "Share a repository with Git remotes",
   "subtitle": "Inspect the destination, send tested commits and verify them in another working copy.",
   "pdf": "share-a-repository-with-git-remotes.pdf",
-  "introduction": "Turn local Git history into a tested round trip. Start with a real offline rehearsal, then complete the hosted account/repository and receiving evidence required by Block 1.",
+  "introduction": "Send your Git history to another copy and back. Start by practising with a \"server\" folder on your own computer, then do it for real with a GitHub repository and a second copy that receives your changes.",
   "studyAdvice": "Use four study parts: steps 1-3 local rehearsal; 4-5 hosted setup/clone; 6-8 sharing and reference model; 9-12 recovery, independent work and retrieval. Allow about 4-7 active hours with breaks; account/connectivity delays vary. This estimate awaits beginner-pilot measurement. Reading and local rehearsal work offline after tools are installed; hosted sharing requires internet and authorised access.",
   "previous": {
     "route": "algorithm-practice",
@@ -12,7 +12,7 @@
   },
   "prerequisites": [
     "Complete Unit 18 local Git: verify roots, inspect both diffs, commit tested changes and ignore generated output.",
-    "Compile/run a complete Java program with JDK 21 and preserve authored source/evidence.",
+    "Compile and run a complete Java program with JDK 21, and keep your own source files and notes.",
     "Create separate fresh folders and explain why a saved edit is not automatically committed."
   ],
   "readiness": "In your Unit 18 repository inspect HEAD and an earlier snapshot; explain saved/staged/committed contents. If those differ unexpectedly, revisit Unit 18 before adding a remote.",
@@ -20,10 +20,10 @@
     "Identify a remote name/URL, local branch, upstream and cached remote-tracking branch.",
     "Rehearse a real baseline push, fresh clone and two-way update with independent builds.",
     "Set up an approved hosted account/repository, verify owner/access and inspect shared source/IDs.",
-    "Use fetch and ff-only pull with clear preconditions; diagnose staleness, authentication and divergence.",
+    "Use fetch and pull --ff-only correctly, and work out what is wrong when your copy is out of date, sign-in fails or two copies have different new commits.",
     "Preserve work during focused recovery and record observed independent sharing."
   ],
-  "supportPrompt": "Try the real commands before opening the reference. Record help. Keep local rehearsal and hosted evidence separate; ask for setup support at the point of failure.",
+  "supportPrompt": "Try the real commands before opening the reference, and note any help. Keep notes from the computer-only practice separate from your GitHub work. If setup fails, ask for help at that exact point.",
   "explanationPrompt": "Which root and destination are active? Which commits are local, cached or actually remote? What changed the receiver working source, and what proof shows the expected version arrived?",
   "review": {
     "answer": "A,A",
@@ -35,12 +35,12 @@
   "pdfReviewLabel": "Server main and receiver origin/main: __________ , __________",
   "completionChecks": [
     "I tested a baseline, author change and return README change in real separate repositories; I kept source/history and ignored class output.",
-    "I completed observed hosted account/repository setup, verified owner/access, compared shared IDs/source and compiled a fresh receiving clone. Local rehearsal alone is pending hosted evidence.",
-    "I explained stale refs and fetch versus pull, completed a fresh change with references closed and recorded help plus focused recovery evidence."
+    "I set up a GitHub repository (with someone watching), checked the owner and access, compared commit IDs and source in both copies, and compiled a fresh clone. If I only practised on my computer, the GitHub part is still to do.",
+    "I explained why origin/main can be out of date and the difference between fetch and pull, made a fresh change without the reference, and noted any help and fixes."
   ],
-  "completionNote": "Self-reported completion is not mastery. Hosted work must have actual evidence; if only local rehearsal is done, leave the hosted item unchecked.",
+  "completionNote": "Ticking complete is not proof of mastery. Only tick the GitHub item if you really did it on GitHub; if you only practised on your computer, leave it unticked.",
   "teacherNote": "Inspect actual roots, origins, branches/upstreams, tracked source, ignored class files and saved history in both clones. Observe account/repository owner/visibility and authorised hosted access without capturing credentials. Compare the actual server main ID/page source with local and receiving IDs; require builds of received source and a return README commit. Ask which ref changes after fetch and how clean status can be stale. Give an unseen message and observe the round trip with references closed. Review one refusal and preservation of both histories; explicit nonoverlapping merge/conflict abort is supported recovery, separate from the original milestones. Record assistance, targeted repair, delayed fresh work, active time and teacher demand. Local-path tests/model/checklists cannot establish hosted setup, independent ownership or retention. Full gate/retry and learner pilot/workload evidence still follow; Block 1 remains open.",
-  "next": "Next: Unit 23, the full Block 1 independent gate, equivalent retry and targeted recovery. Block 1 remains open pending observed assessment, delayed transfer and pilot/workload evidence.",
+  "next": "Next: Unit 23, the Block 1 test, with a fresh retry and focused practice if needed.",
   "pdfBreakBeforeTeacher": true,
   "steps": [
     {
@@ -198,7 +198,7 @@
         "answer": 0,
         "feedback": [
           "Correct. The nickname alone does not identify a safe destination.",
-          "Keep credentials out of tracked files and evidence.",
+          "Never put passwords or tokens in files Git tracks, or in your notes.",
           "origin can point anywhere; inspect its URL."
         ]
       },
@@ -323,7 +323,7 @@
         "Reset. This time let receiver make its own commit R on top of A, then let author make B and push. When receiver fetches, it sees that A now has two different next commits: B on the server and R locally. This is called divergence. pull --ff-only must refuse, and a push from receiver must also refuse, because it would throw away B. Both commits are kept so you can inspect them.",
         "The model keeps things simple: one branch, all work committed, and the server always reachable. It leaves out files, staging, sign-in, merge details and network problems. It does not run Git or create any repository. Compare its answers with your real practice; the same letter means the same commit."
       ],
-      "takeaway": "Remote-tracking references can be stale, and divergence needs inspection.",
+      "takeaway": "origin/main only shows what you last fetched, and when two copies have different new commits you must look before acting.",
       "lab": "remote-trace",
       "labPaper": "Make columns author main, server main, receiver main and receiver origin/main. Start A,A,A,A. Commit B then push: B,B,A,A. Fetch: B,B,A,B. Pull: B,B,B,B. Reset. Receiver R plus author B/push/fetch: B,B,R,B; ff-only pull refuses. Explain why neither branch may overwrite the other.",
       "question": {
@@ -355,7 +355,7 @@
       "id": "sharing-recover",
       "shortTitle": "Diagnose a refusal",
       "title": "Preserve work when sharing fails",
-      "goal": "Choose a focused recovery from observed evidence.",
+      "goal": "Choose the right fix based on what actually went wrong.",
       "paragraphs": [
         "Wrong or missing origin: inspect git remote -v and the repository page. Use remote add only when absent; use remote set-url when the named destination exists but is wrong. Recheck ls-remote before push. Authentication or repository-not-found errors require checking owner/path, account access and the credential manager; repeating commit does not grant permission.",
         "No main ref to push can mean no first commit or a differently named branch. Inspect log and branch --show-current; finish the tested baseline on the intended branch. A nonempty new hosted repository may already have a README commit unrelated to your local root. Do not force over it: use a truly empty new repository, or clone the existing repository into a fresh folder and copy only approved authored files into its history.",
@@ -374,7 +374,7 @@
         "answer": 1,
         "feedback": [
           "Force could overwrite the other branch.",
-          "Correct. Divergence requires integration with both histories retained.",
+          "Correct. When both copies have different new commits, you must combine them and keep both histories.",
           "ff-only refuses diverged branches."
         ]
       },
@@ -400,7 +400,7 @@
         "If both clones edit the same source line differently, merging may stop with a conflict. status shows unmerged paths and the file may contain <<<<<<<, ======= and >>>>>>> markers. Do not compile that file as a valid solution or commit markers. Read both intended changes with the teacher and either resolve/test/stage/commit the named file, or stop this attempted merge with git merge --abort.",
         "For this abort demonstration, begin with a clean committed tree and keep a backup. Abort returns to the pre-merge local commit and preserves local/remote committed history; it is not a general undo for earlier unsaved edits. Inspect status, HEAD, both snapshots and recompile after abort. If uncertain, stop and ask for support with the actual error."
       ],
-      "takeaway": "An integration must preserve intended work and pass fresh tests.",
+      "takeaway": "Combining two histories must keep everyone's work and still pass the tests.",
       "commands": "git status --short\ngit fetch origin\ngit --no-pager log --oneline --graph --all -10\ngit merge --no-edit origin/main",
       "after": [
         "Only if a merge is currently conflicted and you choose the rehearsed abort route: git merge --abort. Then inspect status, git rev-parse HEAD and the two directional logs. Never run abort as a substitute for reading which operation is active."
@@ -434,18 +434,18 @@
       "id": "sharing-build",
       "shortTitle": "Independent sharing",
       "title": "Complete a round trip with references closed",
-      "goal": "Supply inspectable source, history and receiving evidence.",
+      "goal": "Produce source, history and a receiving copy that someone else can check.",
       "paragraphs": [
         "Use the four-file starter in fresh folders and your own approved hosted repository. Perform the baseline push, fresh receiver clone, author second-line commit/push and receiver fetch/ff-only pull/test. In receiver configure identity, add a Receiver check section to README recording the successful two-line output, inspect/stage/commit/push it. In clean author fetch/inspect/ff-only pull; verify the README and recompile.",
         "For each milestone, write down which folder and remote you meant to use, your prediction, the compile and run result, your local HEAD, the fetched origin/main and the actual main on GitHub. Explain whether they were equal or out of date at that moment. Commit your source and test notes. Do not try to put a commit's own hash inside that same commit (it is impossible); write the final hash in your separate record after committing.",
         "Finish with a teacher-selected fresh message from author to receiver, reference closed. Explain why commit then push then receiver fetch/pull was needed. Demonstrate one focused recovery separately, preserving both versions. Keep pending hosted/account work explicit if you have only rehearsed offline."
       ],
-      "takeaway": "The evidence is a tested two-way history and an independent explanation.",
+      "takeaway": "You have shown the skill when changes travelled both ways, were tested, and you can explain each step.",
       "practiceDownload": true,
       "hints": [
         "Identify author, receiver and the actual origin URL first. Verify a tested baseline commit.",
         "After author push, fetch in receiver and compare local main with cached origin/main before ff-only pull.",
-        "Configure receiver identity, commit the README evidence and push; bring it back into a clean author. Compare real hashes and tests."
+        "Set the receiver's name and email, commit the README note and push; then bring it back into a clean author copy. Compare the real commit IDs and tests."
       ],
       "referenceCommands": "git status --short --branch\ngit remote -v\ngit rev-parse HEAD\ngit push -u origin main\n# In a NEW receiver cloned from the verified URL:\njavac ShareWelcome.java\njava ShareWelcome\n# After the tested author change has been committed/pushed:\ngit fetch origin\ngit --no-pager diff main..origin/main\ngit pull --ff-only origin main\njavac ShareWelcome.java\njava ShareWelcome\n# After editing README and configuring receiver identity:\ngit add README.md\ngit --no-pager diff --cached\ngit commit -m \"Record receiver build evidence\"\ngit push origin main\n# In clean author:\ngit fetch origin\ngit pull --ff-only origin main\njavac ShareWelcome.java\njava ShareWelcome",
       "referenceText": "This sequence lists the round-trip checkpoints. Prepare the new folders, baseline, verified remote, receiver identity and tested source change using earlier steps. Comments mark which clone is active. Run each command only after its prerequisites and the previous command succeed. Actual commit IDs, paths and timestamps depend on your run; the required equality, source and output do not.",
@@ -462,7 +462,7 @@
     },
     {
       "id": "sharing-review",
-      "shortTitle": "Retrieve and transfer",
+      "shortTitle": "Remember and reuse",
       "title": "Explain sharing after a delay",
       "goal": "Distinguish rehearsal, hosted work and retained skill.",
       "paragraphs": [

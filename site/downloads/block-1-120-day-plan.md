@@ -322,7 +322,7 @@ Done when:
 
 ### [ ] Day 19: Unit 05: Types, names & conversions (learning day, about 55 minutes)
 
-Focus: Choose suitable types and names, preserve fractional averages and explain conversion hazards.
+Focus: Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting.
 
 Tasks:
 
@@ -381,7 +381,7 @@ Done when:
 
 ### [ ] Day 22: Unit 05: Types, names & conversions (learning day, about 70 minutes)
 
-Focus: Choose suitable types and names, preserve fractional averages and explain conversion hazards.
+Focus: Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting.
 
 Tasks:
 
@@ -400,7 +400,7 @@ Done when:
 
 ### [ ] Day 23: Unit 05: Types, names & conversions (learning day, about 60 minutes)
 
-Focus: Choose suitable types and names, preserve fractional averages and explain conversion hazards.
+Focus: Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting.
 
 Tasks:
 
@@ -417,7 +417,7 @@ Done when:
 
 ### [ ] Day 24: Unit 05: Types, names & conversions and Unit 06: Keyboard input (learning day, about 45 minutes)
 
-Focus: Choose suitable types and names, preserve fractional averages and explain conversion hazards. Prompt, read complete lines, parse whole-number text and rerun a program with new answers.
+Focus: Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting. Prompt, read complete lines, parse whole-number text and rerun a program with new answers.
 
 Tasks:
 
@@ -694,7 +694,7 @@ Done when:
 
 ### [ ] Day 39: Unit 09: Boundaries & debugging (learning day, about 70 minutes)
 
-Focus: Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.
+Focus: Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works.
 
 Tasks:
 
@@ -715,7 +715,7 @@ Done when:
 
 ### [ ] Day 40: Unit 09: Boundaries & debugging (learning day, about 30 minutes)
 
-Focus: Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.
+Focus: Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works.
 
 Tasks:
 
@@ -728,7 +728,7 @@ Drills: d170 (predict), d171 (predict)
 Done when:
 
 - Keep the failing case and earlier correct cases in the test set after a repair.
-- Verify what was saved, compiled, run and supplied before blaming a condition.
+- Check what was saved, compiled, run and typed in before blaming a condition.
 
 ### [ ] Day 41: Revision of week 6 (revision day, about 60 minutes)
 
@@ -773,7 +773,7 @@ Done when:
 
 ### [ ] Day 43: Unit 09: Boundaries & debugging (learning day, about 65 minutes)
 
-Focus: Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.
+Focus: Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works.
 
 Tasks:
 
@@ -785,17 +785,17 @@ Drills: d174 (predict), d175 (predict)
 
 Done when:
 
-- Use counterexamples to justify each repair, then keep those cases as regression tests.
-- Keep code, requirements and expected results aligned, and explain the evidence for a repair.
+- Use a failing example to justify each fix, then keep that example as a test you rerun.
+- Keep code, requirements and expected results in step, and be able to explain why your fix is right.
 
 ### [ ] Day 44: Unit 09: Boundaries & debugging and Unit 10: Your first independent checkpoint (learning day, about 65 minutes)
 
-Focus: Choose boundary tests, reproduce faults, trace their causes and verify focused repairs. Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence.
+Focus: Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works. Read code you have not seen, write a practice planner, fix a bug and choose what to practise next.
 
 Tasks:
 
 1. Unit 09 · Distinguish a passing middle value from a correct boundary
-2. Unit 10 · Keep evidence of what you can do before getting help
+2. Unit 10 · Save what you can do before getting help
 3. Unit 10 · Predict KitTrace without running it first
 4. Unit 10 · Plan practice sessions from three input lines
 5. Main mission: Independent checkpoint (write it in your own file and run it)
@@ -805,13 +805,13 @@ Drills: d176 (predict), d177 (predict)
 Done when:
 
 - A passing middle value cannot tell you whether either endpoint is correct.
-- An honest unsupported or supported attempt is more useful than a copied perfect answer.
+- An honest attempt, with or without help, teaches you more than a copied perfect answer.
 - A trace explains the values a program stores, not only the message it eventually prints.
 - Build from the input rules and required outputs; keep calculations on a path where they are valid.
 
 ### [ ] Day 45: Unit 10: Your first independent checkpoint (learning day, about 70 minutes)
 
-Focus: Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence.
+Focus: Read code you have not seen, write a practice planner, fix a bug and choose what to practise next.
 
 Tasks:
 
@@ -823,13 +823,13 @@ Drills: d178 (predict), d179 (predict)
 
 Done when:
 
-- A repair needs a failing case, a reason and retest evidence.
+- A fix needs a failing example, a reason, and a rerun that now passes.
 - Use feedback to identify a skill to practise, not just a line to copy.
-- Recover the specific missing skill, then collect fresh evidence.
+- Practise the specific skill you were missing, then try a new problem to check.
 
 ### [ ] Day 46: Unit 10: Your first independent checkpoint and Unit 11: Repetition with while (learning day, about 60 minutes)
 
-Focus: Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence. Trace repeated tests and updates, accumulate values and read a requested number of records.
+Focus: Read code you have not seen, write a practice planner, fix a bug and choose what to practise next. Trace repeated tests and updates, accumulate values and read a requested number of records.
 
 Tasks:
 
@@ -843,7 +843,7 @@ Drills: d073 (predict), d074 (predict)
 
 Done when:
 
-- A changed requirement tests ownership of the reasoning.
+- If you can handle a changed requirement, you really understand the reasoning.
 - Completion, independence and retention are different records.
 - A loop repeats one body by testing a condition again.
 - Read the braces: setup happens once, the body repeats, and continuation follows exit.
@@ -876,7 +876,7 @@ Tasks:
 1. Recall: answer each "Pause and check" question again, without looking: Find three defects in workshop booking
 2. Recall: answer each "Pause and check" question again, without looking: Leave a useful debugging record and test a new limit
 3. Recall: answer each "Pause and check" question again, without looking: Distinguish a passing middle value from a correct boundary
-4. Recall: answer each "Pause and check" question again, without looking: Keep evidence of what you can do before getting help
+4. Recall: answer each "Pause and check" question again, without looking: Save what you can do before getting help
 5. Recall: answer each "Pause and check" question again, without looking: Predict KitTrace without running it first
 6. Recall: answer each "Pause and check" question again, without looking: Plan practice sessions from three input lines
 7. Prove it (Unit 09): the changed task from an empty file, with the lesson and reference closed
@@ -946,7 +946,7 @@ Done when:
 
 ### [ ] Day 52: Unit 12: Counted loops with for (learning day, about 65 minutes)
 
-Focus: Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.
+Focus: Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.
 
 Tasks:
 
@@ -967,7 +967,7 @@ Done when:
 
 ### [ ] Day 53: Unit 12: Counted loops with for (learning day, about 55 minutes)
 
-Focus: Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.
+Focus: Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.
 
 Tasks:
 
@@ -981,11 +981,11 @@ Done when:
 
 - A header counter ends with the loop; a result needed afterwards belongs outside.
 - Reason about the next stored value, not only the first printed value.
-- A translation must preserve reads, updates, output and the zero-visit path.
+- When you rewrite a loop as a for loop, keep the same reads, updates, output and the case where it runs zero times.
 
 ### [ ] Day 54: Unit 12: Counted loops with for (learning day, about 60 minutes)
 
-Focus: Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.
+Focus: Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.
 
 Tasks:
 
@@ -998,7 +998,7 @@ Drills: d087 (count), d088 (count)
 Done when:
 
 - Keep the weekly update, weekly display and final summary in their correct positions.
-- A passing total alone is insufficient; inspect every weekly row and rejected case.
+- A correct total is not enough; check every weekly row and every rejected value.
 
 ### [ ] Day 55: Revision of week 8 (revision day, about 60 minutes)
 
@@ -1043,7 +1043,7 @@ Done when:
 
 ### [ ] Day 57: Unit 12: Counted loops with for and Unit 13: Input loops and stopping rules (learning day, about 70 minutes)
 
-Focus: Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule. Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.
+Focus: Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan. Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.
 
 Tasks:
 
@@ -1096,7 +1096,7 @@ Drills: d102 (predict), d103 (predict)
 
 Done when:
 
-- Exclude the stop signal, preserve earlier work, and refresh input on both paths.
+- Do not count the stop value, keep earlier totals, and read a new value on every path that continues.
 - A stopping-rule change affects the condition, prompt, accepted policy and tests.
 - For do/while, execute the body once before deciding whether to repeat.
 
@@ -1194,12 +1194,12 @@ Drills: d112 (predict), d113 (predict)
 
 Done when:
 
-- Keep each row independent while preserving the whole-plan total.
+- Start each row's count fresh, but keep one total for the whole plan.
 - Test the path that is skipped or stopped, as well as the final number.
 
 ### [ ] Day 65: Unit 14: Nested loops and loop control and Unit 15: Debugging loops with breakpoints (learning day, about 70 minutes)
 
-Focus: Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan. Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.
+Focus: Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan. Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it.
 
 Tasks:
 
@@ -1220,7 +1220,7 @@ Done when:
 
 ### [ ] Day 66: Unit 15: Debugging loops with breakpoints (learning day, about 45 minutes)
 
-Focus: Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.
+Focus: Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it.
 
 Tasks:
 
@@ -1235,15 +1235,15 @@ Done when:
 
 - Inspect a value first, then deliberately choose how much code to execute.
 - A repair needs fresh compilation, the original failing case and changed cases.
-- Check the file, compilation, running class and variable scope before blaming the debugger.
+- Check the file, the compile, the class you ran, and where each variable exists before blaming the debugger.
 
 ### [ ] Day 67: Unit 15: Debugging loops with breakpoints (learning day, about 65 minutes)
 
-Focus: Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.
+Focus: Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it.
 
 Tasks:
 
-1. Unit 15 · Repair a fresh program using debugger evidence
+1. Unit 15 · Fix a new program using what the debugger shows
 2. Unit 15 · Use an explanation that can be tested again
 3. Main mission: WeekTotals (write it in your own file and run it)
 
@@ -1251,12 +1251,12 @@ Drills: d186 (predict), d187 (predict)
 
 Done when:
 
-- Repair the value at the level whose work it measures, using observed evidence.
+- Fix the total at the loop level it belongs to, and confirm the fix with the debugger.
 - A useful explanation predicts another configuration or requirement before you run it.
 
 ### [ ] Day 68: Unit 15: Debugging loops with breakpoints and Unit 16: Simple methods and parameters (learning day, about 65 minutes)
 
-Focus: Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence. Trace calls, pass values, return results and write a tested workshop booking using helpers.
+Focus: Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it. Trace calls, pass values, return results and write a tested workshop booking using helpers.
 
 Tasks:
 
@@ -1269,7 +1269,7 @@ Drills: d188 (predict), d189 (predict)
 
 Done when:
 
-- Inspection supplies evidence; an assignment changes stored state.
+- Looking at a value changes nothing; an assignment changes what is stored.
 - A method body runs when execution calls it.
 - Declarations live in the class; calls live where that work is needed.
 - Evaluate the argument now; use that value to start this call's parameter.
@@ -1354,7 +1354,7 @@ Done when:
 
 ### [ ] Day 73: Unit 16: Simple methods and parameters and Unit 17: Build a console program with methods (learning day, about 60 minutes)
 
-Focus: Trace calls, pass values, return results and write a tested workshop booking using helpers. Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.
+Focus: Trace calls, pass values, return results and write a tested workshop booking using helpers. Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own.
 
 Tasks:
 
@@ -1362,7 +1362,7 @@ Tasks:
 2. Unit 16 · Retrieve the call model without a reference
 3. Unit 17 · Decide what the application must do
 4. Unit 17 · Write pseudocode for a complete menu visit
-5. Unit 17 · Keep persistent totals in the coordinating method
+5. Unit 17 · Keep the running totals in main, which runs the whole menu
 
 Drills: d202 (predict), d203 (predict)
 
@@ -1370,12 +1370,12 @@ Done when:
 
 - Test a helper's returned rule and the behavior that uses it.
 - A returned value reaches the caller; an assignment decides where it is stored.
-- Make observable rules precise before translating them into code.
+- Make the rules exact (what is typed, what is printed) before turning them into code.
 - Every continuing path must eventually read the next menu choice.
 
 ### [ ] Day 74: Unit 17: Build a console program with methods (learning day, about 70 minutes)
 
-Focus: Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.
+Focus: Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own.
 
 Tasks:
 
@@ -1392,11 +1392,11 @@ Done when:
 - Let main coordinate the journey; let each helper perform a named small job.
 - A small working milestone gives the next change a reliable starting point.
 - The meaning of an input depends on the prompt and the current action.
-- Read the implementation against your plan and actual input/output evidence.
+- Check the program against your plan and against what it really reads and prints.
 
 ### [ ] Day 75: Unit 17: Build a console program with methods (learning day, about 55 minutes)
 
-Focus: Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.
+Focus: Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own.
 
 Tasks:
 
@@ -1407,7 +1407,7 @@ Drills: d206 (predict), d207 (predict)
 
 Done when:
 
-- Independent evidence includes a plan, working source, meaningful tests and an explanation.
+- Doing it yourself means a plan, working code, good tests, and an explanation in your own words.
 
 ### [ ] Day 76: Revision of week 11 (revision day, about 60 minutes)
 
@@ -1452,7 +1452,7 @@ Done when:
 
 ### [ ] Day 78: Unit 17: Build a console program with methods and Unit 18: Save meaningful versions with Git (learning day, about 75 minutes)
 
-Focus: Build a menu in milestones, preserve totals, use helpers and verify an independent sales log. Create local history, inspect selected snapshots and save tested changes with useful commit messages.
+Focus: Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own. Save versions of your work with Git, look at what each version contains and write useful commit messages.
 
 Tasks:
 
@@ -1465,14 +1465,14 @@ Drills: d225 (predict), d226 (predict)
 
 Done when:
 
-- One successful path cannot establish accumulation, recovery or ownership.
-- Retained skill means predicting, changing and verifying fresh work after a delay.
+- One input that works does not prove the totals, the retries, or your understanding are right.
+- You have kept the skill if, days later, you can predict, change and test a new version.
 - A commit is a deliberate saved version with a purpose.
 - Check the current folder before any repository command.
 
 ### [ ] Day 79: Unit 18: Save meaningful versions with Git (learning day, about 75 minutes)
 
-Focus: Create local history, inspect selected snapshots and save tested changes with useful commit messages.
+Focus: Save versions of your work with Git, look at what each version contains and write useful commit messages.
 
 Tasks:
 
@@ -1488,12 +1488,12 @@ Done when:
 
 - Initialization starts the repository; authored files still need deliberate selection.
 - Inspect the selected snapshot before recording it.
-- A meaningful version connects a requirement, tested behavior and an inspected change.
+- A good commit links one requirement, a test that passes, and a change you have looked at.
 - Use the actual snapshot to check what a commit message claims.
 
 ### [ ] Day 80: Unit 18: Save meaningful versions with Git (learning day, about 70 minutes)
 
-Focus: Create local history, inspect selected snapshots and save tested changes with useful commit messages.
+Focus: Save versions of your work with Git, look at what each version contains and write useful commit messages.
 
 Tasks:
 
@@ -1506,11 +1506,11 @@ Drills: d238 (count), d239 (count)
 Done when:
 
 - add selects saved contents at that moment; later edits need another selection.
-- Independent evidence is a real repository, inspected versions, tested changes and an explanation.
+- Doing it yourself means a real repository, versions you have looked at, tested changes and an explanation.
 
 ### [ ] Day 81: Unit 18: Save meaningful versions with Git (learning day, about 45 minutes)
 
-Focus: Create local history, inspect selected snapshots and save tested changes with useful commit messages.
+Focus: Save versions of your work with Git, look at what each version contains and write useful commit messages.
 
 Tasks:
 
@@ -1522,7 +1522,7 @@ Drills: d240 (count), d241 (count)
 Done when:
 
 - Inspect the current files, selected contents and saved version to locate the gap.
-- Retained skill is deliberate selection and explainable versions on a fresh task.
+- You have kept the skill if, on a new task, you choose what to commit on purpose and can explain each version.
 
 ### [ ] Day 82: Unit 19: Readable updates and menu choices (learning day, about 70 minutes)
 
@@ -1632,7 +1632,7 @@ Drills: d261 (predict), d262 (predict)
 Done when:
 
 - Build from the rule, then explain both the output and the code that produces it.
-- A changed requirement and explanation give stronger evidence than a repeated answer.
+- Handling a changed requirement, and explaining it, shows more than repeating the same answer.
 
 ### [ ] Day 88: Unit 20: Primitive details and output reference (learning day, about 50 minutes)
 
@@ -1741,7 +1741,7 @@ Drills: d273 (predict), d274 (predict)
 Done when:
 
 - Work one bit position at a time, then read the signed result correctly.
-- Validate the input contract and calculate in the right type before formatting.
+- Check the input is in range and calculate in the right type before formatting.
 
 ### [ ] Day 94: Unit 20: Primitive details and output reference (learning day, about 55 minutes)
 
@@ -1773,7 +1773,7 @@ Drills: d141 (predict), d142 (predict)
 Done when:
 
 - Use a fresh bound and explanation to test understanding beyond the visible example.
-- Make the contract, state, progress and stopping rule visible before coding.
+- Before coding, write down the inputs, what each variable holds, how the loop moves forward and when it stops.
 - A running sum and a conditional count describe different facts.
 
 ### [ ] Day 96: Unit 21: Algorithm design and bounded practice (learning day, about 50 minutes)
@@ -1855,7 +1855,7 @@ Focus: Write pseudocode, implement fresh bounded method tasks, explain labelled 
 
 Tasks:
 
-1. Unit 21 · Reject non-primes and stop when evidence is enough
+1. Unit 21 · Reject non-primes and stop once you have checked enough divisors
 2. Unit 21 · Replace a pair with a smaller remainder problem
 
 Drills: d282 (predict), d283 (predict)
@@ -1863,7 +1863,7 @@ Drills: d282 (predict), d283 (predict)
 Done when:
 
 - A factor proves false early; true requires exhausting the justified candidate range.
-- Preserve common divisors while the second value decreases to zero.
+- Each step keeps the same common divisors while the second number shrinks to zero.
 
 ### [ ] Day 101: Unit 21: Algorithm design and bounded practice (learning day, about 50 minutes)
 
@@ -1903,7 +1903,7 @@ Focus: Write pseudocode, implement fresh bounded method tasks, explain labelled 
 
 Tasks:
 
-1. Unit 21 · Implement the contracts from your own pseudocode
+1. Unit 21 · Write each method from your own plan
 2. Unit 21 · Use a fresh bound and a different loop shape
 3. Main mission: AlgorithmTasks (write it in your own file and run it)
 
@@ -1911,7 +1911,7 @@ Drills: d288 (predict), d289 (predict)
 
 Done when:
 
-- Use a precise contract, a state argument and fresh evidence for each method.
+- For each method, know exactly what it must return, what its variables hold, and test it on new values.
 - Derive a changed requirement instead of replaying a memorised answer.
 
 ### [ ] Day 104: Revision of week 15 (revision day, about 60 minutes)
@@ -1922,7 +1922,7 @@ Tasks:
 
 1. Recall: answer each "Pause and check" question again, without looking: Remove one decimal digit at a time
 2. Recall: answer each "Pause and check" question again, without looking: Start a repeated product with one
-3. Recall: answer each "Pause and check" question again, without looking: Reject non-primes and stop when evidence is enough
+3. Recall: answer each "Pause and check" question again, without looking: Reject non-primes and stop once you have checked enough divisors
 4. Recall: answer each "Pause and check" question again, without looking: Replace a pair with a smaller remainder problem
 5. Recall: answer each "Pause and check" question again, without looking: Derive a triangular output from row and column rules
 6. Recall: answer each "Pause and check" question again, without looking: Stop the whole search at the first matching pair
@@ -1956,7 +1956,7 @@ Done when:
 
 ### [ ] Day 106: Unit 22: Share a repository with Git remotes (learning day, about 50 minutes)
 
-Focus: Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.
+Focus: Put a repository on GitHub, push and pull tested changes, and check that both copies match.
 
 Tasks:
 
@@ -1975,7 +1975,7 @@ Done when:
 
 ### [ ] Day 107: Unit 22: Share a repository with Git remotes (learning day, about 70 minutes)
 
-Focus: Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.
+Focus: Put a repository on GitHub, push and pull tested changes, and check that both copies match.
 
 Tasks:
 
@@ -1995,7 +1995,7 @@ Done when:
 
 ### [ ] Day 108: Unit 22: Share a repository with Git remotes (learning day, about 65 minutes)
 
-Focus: Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.
+Focus: Put a repository on GitHub, push and pull tested changes, and check that both copies match.
 
 Tasks:
 
@@ -2007,13 +2007,13 @@ Drills: d270 (predict), d001 (predict)
 
 Done when:
 
-- Remote-tracking references can be stale, and divergence needs inspection.
+- origin/main only shows what you last fetched, and when two copies have different new commits you must look before acting.
 - Read the error, root, refs and diffs before choosing a recovery.
-- An integration must preserve intended work and pass fresh tests.
+- Combining two histories must keep everyone's work and still pass the tests.
 
 ### [ ] Day 109: Unit 22: Share a repository with Git remotes (learning day, about 45 minutes)
 
-Focus: Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.
+Focus: Put a repository on GitHub, push and pull tested changes, and check that both copies match.
 
 Tasks:
 
@@ -2025,7 +2025,7 @@ Drills: d001 (predict), d002 (predict)
 
 Done when:
 
-- The evidence is a tested two-way history and an independent explanation.
+- You have shown the skill when changes travelled both ways, were tested, and you can explain each step.
 - A received change and a clear explanation are stronger than a completion tick.
 
 ### [ ] Day 110: Unit 23: Block 1 independent gate and recovery (learning day, about 55 minutes)
@@ -2102,7 +2102,7 @@ Drills: d001 (predict), d002 (predict)
 
 Done when:
 
-- An algorithm needs both a preserved fact and a reason it progresses.
+- An algorithm needs a fact that stays true at every step and a reason it eventually stops.
 - Own the plan, complete source and tests before comparing.
 - Trace the executed path, including actions skipped by a jump.
 
@@ -2138,7 +2138,7 @@ Drills: d001 (predict), d002 (predict)
 Done when:
 
 - Check each skill separately. Several correct outputs cannot hide one missing skill.
-- Recovery targets the cause, and fresh observation tests the repair.
+- Practise the exact thing that went wrong, then check yourself on a new problem.
 
 ### [ ] Day 116: Unit 23: Block 1 independent gate and recovery (learning day, about 60 minutes)
 
@@ -2154,9 +2154,9 @@ Drills: d001 (predict), d002 (predict)
 
 Done when:
 
-- Equivalent retry preserves skill demand while changing the evidence.
-- Transfer the tracing method, not the previous answer.
-- A fresh retry tests whether the corrected idea transfers.
+- The retry tests the same skills with different numbers, so only real understanding helps.
+- Reuse the tracing method, not the previous answer.
+- A new retry shows whether your fixed understanding works on a different problem.
 
 ### [ ] Day 117: Unit 23: Block 1 independent gate and recovery (learning day, about 35 minutes)
 

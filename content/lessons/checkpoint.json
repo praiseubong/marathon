@@ -2,7 +2,7 @@
   "id": "checkpoint",
   "number": "10",
   "title": "Your first independent checkpoint",
-  "subtitle": "Read, build, debug and explain. Use evidence to choose your next step.",
+  "subtitle": "Read, build, debug and explain, then use your results to choose your next step.",
   "introduction": "This is a small assessment of the foundations you have studied. It asks what you can do with unfamiliar code and a fresh requirement. Keep your first attempt, compare it with the requirement, then use any gaps to choose specific practice.",
   "pdf": "first-independent-checkpoint.pdf",
   "previous": {
@@ -19,19 +19,19 @@
     "Predict unfamiliar code and justify its stored values and output.",
     "Write a small input-driven program from a requirement using taught concepts.",
     "Design tests, reproduce a bug and explain a correction.",
-    "Separate supported completion from independent evidence and plan recovery."
+    "Tell apart work you did with help from work you did alone, and plan what to practise."
   ],
   "studyAdvice": "Use four parts: prepare and read (steps 1-2), write and debug (3-4), compare and recover (5-6), then change and revisit (7-8). Take breaks between tasks. Record active study time rather than racing a deadline. Attempt tasks A-C before opening hints or reference answers.",
-  "supportPrompt": "Used notes, teacher help, AI or a solution during a task? Record the details in CheckpointRecord.md and mark support here. Help is useful; it changes the evidence for that attempt.",
+  "supportPrompt": "Used notes, teacher help, AI or a solution during a task? Write the details in CheckpointRecord.md and tick help here. Help is useful; it just means that attempt was not done alone.",
   "completionLabel": "Record checkpoint completion & schedule review",
-  "completionNote": "Record completion after attempting, comparing and planning recovery. Completion can include supported work; it does not certify independent readiness.",
-  "explanationPrompt": "Which evidence supports your level for reading, writing and debugging? Which fresh task will address the weakest dimension?",
+  "completionNote": "Tick complete after attempting, comparing and planning your practice. You can tick it even if you had help; it does not mean you can now do everything alone.",
+  "explanationPrompt": "What work shows your level for reading, writing and debugging code? Which new task will practise your weakest skill?",
   "pdfBreakBeforeTeacher": true,
   "steps": [
     {
       "id": "checkpoint-prepare",
       "shortTitle": "Prepare your attempt",
-      "title": "Keep evidence of what you can do before getting help",
+      "title": "Save what you can do before getting help",
       "goal": "Make an honest first attempt that leads to useful feedback.",
       "paragraphs": [
         "Download and extract the Java practice ZIP. Use examples/KitTrace.java, practice/PracticePlanner.java, practice/AccessDecision.java and practice/CheckpointRecord.md. Keep same-named solution files in their own folder. Copy the record for this attempt and save your work locally.",
@@ -39,7 +39,7 @@
         "A: predict the reading task before running. B: write and test the planner before using its checker. C: record a failing case and repair the access decision. Save each original attempt before comparing with step 5. No automatic time limit or total score decides readiness.",
         "The website remembers which steps you finished, when you used help, and your reviews. Your Java files, trace answers, tests and written record are separate files on your computer: save them and keep a backup yourself. Exporting browser progress does not copy them."
       ],
-      "takeaway": "An honest unsupported or supported attempt is more useful than a copied perfect answer.",
+      "takeaway": "An honest attempt, with or without help, teaches you more than a copied perfect answer.",
       "practiceDownload": true,
       "keyIdea": "This checkpoint shows you what you can already do on your own. An honest attempt, even an incomplete one, tells you exactly what to practise next.",
       "mistake": "Looking at the answers \"just to check\" before trying. Then the checkpoint can no longer tell you what you really know."
@@ -83,7 +83,7 @@
       "takeaway": "Build from the input rules and required outputs; keep calculations on a path where they are valid.",
       "table": {
         "headers": [
-          "Output contract",
+          "Required output",
           "Exact text or value"
         ],
         "rows": [
@@ -146,7 +146,7 @@
         "practice/AccessDecision.java contains one mistake on purpose. It compiles, but it gives a wrong answer for some inputs. Write down your own expected results, then find an input that shows the mistake. Record the wrong output before you change anything. Then follow the conditions in order, including any that get skipped, and find the line that causes it.",
         "Repair the cause and explain why the new order or condition follows the requirement. Recompile and rerun the failing input, then protect the other result classes and the values below, at and above the review threshold. Do not change the requirement to match the faulty output."
       ],
-      "takeaway": "A repair needs a failing case, a reason and retest evidence.",
+      "takeaway": "A fix needs a failing example, a reason, and a rerun that now passes.",
       "source": "practice/AccessDecision.java",
       "after": [
         "In the practice folder, run javac AccessDecision.java, then java AccessDecision, and type one whole number. Keep a copy of the original file and your debugging notes before you look at the reference. As in the input lessons, you do not need to handle words instead of numbers, or missing input."
@@ -201,17 +201,17 @@
       "id": "checkpoint-recover",
       "shortTitle": "Choose recovery",
       "title": "Judge each skill separately and practise the gap",
-      "goal": "Choose a next action from concrete evidence rather than a total score.",
+      "goal": "Choose what to do next from what actually went wrong, not from a total score.",
       "paragraphs": [
         "In CheckpointRecord.md, judge three skills separately: reading and tracing; writing and explaining; testing and debugging. Use the levels below. Do not average them: a strong writing result cannot make up for weak tracing or debugging.",
         "Independent means: a fresh task, no solution help, you can explain every statement, and you tested sensible inputs. Retained means you can still do a changed task after a delay. A checker pass alone shows neither.",
         "If any of the three skills (reading, writing, debugging) is Not yet or With support, pick the focused practice for that skill, then retry with changed numbers or a changed rule, without the reference. Keep your note about the earlier help. Move on to the later Block 1 units once all three skills are Independent; if a teacher is available, ask them to check one."
       ],
-      "takeaway": "Recover the specific missing skill, then collect fresh evidence.",
+      "takeaway": "Practise the specific skill you were missing, then try a new problem to check.",
       "table": {
         "headers": [
           "Level",
-          "Evidence and next action"
+          "What you saw, and what to do next"
         ],
         "rows": [
           [
@@ -253,7 +253,7 @@
         "In your repaired AccessDecision, raise the readiness threshold from 5 to 8. Predict and test 7, 8 and 9 as well as -1 and 0. Explain why invalid-count handling and the final line stay the same.",
         "If you already practised these changes with help, ask a teacher to pick new limits and inputs you have not seen, or pick a new change yourself after a few days. Then fill in the record again. A copied solution does not become your own just because you typed it again."
       ],
-      "takeaway": "A changed requirement tests ownership of the reasoning.",
+      "takeaway": "If you can handle a changed requirement, you really understand the reasoning.",
       "after": [
         "Record actual output, your explanation and assistance for each change. Keep the original requirement and tests separately so each version is checked against its own rules."
       ],
@@ -264,7 +264,7 @@
       "id": "checkpoint-review",
       "shortTitle": "Record & revisit",
       "title": "Schedule review without turning completion into certification",
-      "goal": "Keep the evidence record and revisit a stored-value trace.",
+      "goal": "Keep your written record and revisit a trace of stored values.",
       "paragraphs": [
         "Before completing this checkpoint, save tasks A-C, compare your results, and record a level plus a next action for each of the three dimensions. Completion here includes supported attempts and a recovery plan; it is not an automatic pass into advanced material.",
         "For the short review below, predict the two printed values and explain why spare does not change. This is only a quick memory check. A full review later also needs a new planner requirement and a new debugging explanation.",
@@ -285,7 +285,7 @@
   "completionChecks": [
     "I saved my original reading, programming and debugging attempts, with assistance recorded.",
     "I compared my work with the requirements and kept failing cases and retest results.",
-    "I recorded a level and a recovery or delayed-review action for each dimension."
+    "For each skill, I wrote down my level and what I will practise or review next."
   ],
   "teacherNote": "Use the record and source files to judge reading, writing and debugging separately. Ask the learner to explain a stored result after a later assignment, validation before division, and the first true condition in the access chain. Observe a fresh limit change and boundary tests. If any dimension needs help, prescribe focused recovery and another fresh attempt. Treat completion and a passing output checker as evidence of activity, not independent readiness. Retention requires a changed task after a delay. The supplied checker internals are not assessed.",
   "next": "After addressing checkpoint gaps, open Unit 11: Repetition with while. Counted loops with for, debugger use and basic methods follow later in Block 1. This checkpoint is not yet the full Block 1 mastery gate.",

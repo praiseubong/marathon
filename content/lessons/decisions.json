@@ -22,7 +22,7 @@
     "Turn input rules into useful messages with explicit priority.",
     "Test every branch and a fresh requirement change."
   ],
-  "studyAdvice": "Use four study parts: steps 1-3 choose and trace two paths; 4-5 store a result and extend the choice; 6-8 distinguish structures, diagnose and run; 9-10 build and revisit. Take breaks between parts. These programs run once per launch. Repeated prompting needs loops, and malformed numeric text still needs exception handling later.",
+  "studyAdvice": "Use four study parts: steps 1-3 choose and trace two paths; 4-5 store a result and extend the choice; 6-8 compare structures, find bugs and run; 9-10 build and review. Take breaks between parts. These programs run once per launch. Asking again needs loops (Unit 11), and text that is not a number still crashes the program until a later block.",
   "explanationPrompt": "Which condition is checked first, which branch runs, which statements are skipped, and what runs after the choice? Explain an input where two rules fail.",
   "pdfAnswerBreakBefore": [
     "decisions-independent"
@@ -543,7 +543,7 @@
           [
             "500; far",
             "Destination unavailable",
-            "Valid weight, unsupported text."
+            "Valid weight, destination not on the list."
           ],
           [
             "500; Local",
@@ -570,7 +570,7 @@
         "Put Check finished after the whole chain. Test both-invalid input to expose priority mistakes and confirm that exactly one advice line prints."
       ],
       "reference": "solutions/ParcelDecision.java",
-      "referenceNote": "The first failed rule selects its message. A both-invalid parcel receives Check the weight, while an unsupported destination with valid weight receives Destination unavailable. The common final line is outside all three bodies. Compile this same-named reference in its own folder.",
+      "referenceNote": "The first rule that fails chooses the message. A parcel with both problems gets Check the weight, while a destination not on the list with a valid weight gets Destination unavailable. The final line is outside all three if bodies. Compile this reference, which has the same name as your file, in its own folder.",
       "takeaway": "Make priority explicit, select one response, and test the case where requirements overlap or fail together.",
       "keyIdea": "When several things can be wrong at once, the requirement says which message wins. Put that rule first in the chain.",
       "mistake": "Testing each problem on its own only. Also test a case where two rules fail together, to check that the right message has priority.",

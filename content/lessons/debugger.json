@@ -8,7 +8,7 @@
     "route": "nested-loops",
     "label": "Nested loops and loop control"
   },
-  "introduction": "A debugger lets you pause a running Java program and inspect its current values. It does not decide whether those values are correct. You bring the requirement and a prediction; the debugger supplies evidence about what actually ran. In Unit 02 you paused StepThrough in IntelliJ, and that remains your everyday debugger. This unit uses jdb, the JDK's command-line debugger, because every command and value is written out explicitly and behaves the same on every computer. After each jdb investigation, repeat it in IntelliJ with a breakpoint and Step Over, and check that both show the same values.",
+  "introduction": "A debugger lets you pause a running Java program and look at its current values. It does not decide whether those values are correct. You bring the requirement and a prediction; the debugger shows you what actually happened. In Unit 02 you paused StepThrough in IntelliJ, and that remains your everyday debugger. This unit uses jdb, the JDK's command-line debugger, because every command and value is written out and behaves the same on every computer. After each jdb investigation, repeat it in IntelliJ with a breakpoint and Step Over, and check that both show the same values.",
   "prerequisites": [
     "Trace assignments, loop headers and nested counters on paper.",
     "Distinguish per-iteration values from a total that must survive iterations.",
@@ -20,7 +20,7 @@
     "Compile debug information, set an executable-line breakpoint and inspect locals.",
     "Distinguish the next source line from a statement already executed.",
     "Choose Next or Continue deliberately and identify the first wrong change.",
-    "Repair a loop, restart the compiled program and keep evidence from fresh tests."
+    "Fix a loop, recompile and restart the program, and keep the results of fresh tests."
   ],
   "studyAdvice": "Use four parts with breaks: steps 1-3 reproduce and pause; 4-5 practise debugger actions; 6-7 repair and check the running version; 8-10 investigate independently and review. The real walkthrough uses jdb, included in JDK 21. The browser model is preparation for that real session.",
   "explanationPrompt": "What did you predict before the pause? Which statement changed the value incorrectly? Why does the edit fix that transition, and which fresh test could disprove your explanation?",
@@ -371,7 +371,7 @@
         "Continue can return to the same line number with different values. It has executed the intervening addition and loop update. A breakpoint on a line is reached each time that line executes; it is not a request to pause only once.",
         "The model also provides a read-only expression check. Inspecting total + minutesPerDay calculates a value without assigning it to total. The fixed version pauses on line 8 because line 7 is now a comment. Its total survives each day. Restart to apply a changed version."
       ],
-      "takeaway": "Choose the debugger action according to the evidence you need next.",
+      "takeaway": "Choose the debugger command based on what you need to find out next.",
       "lab": "debugger-trace",
       "labPaper": "Write the faulty pause sequence: line 7/day 1/total 0; line 8/day 1/total 0; line 6/day 1/total 10; line 7/day 2/total 10; line 8/day 2/total 0. Mark which pauses Continue skips. For the fixed version, the three addition-line pauses have totals 0, 10 and 20. The fixed summary is 30.",
       "question": {
@@ -388,7 +388,7 @@
           "The Java loop update changed day."
         ]
       },
-      "keyIdea": "Next (Step Over) runs one line. Continue (Resume) runs until the next breakpoint. Choose the one that gets you to the evidence you need.",
+      "keyIdea": "Next (Step Over) runs one line. Continue (Resume) runs until the next breakpoint. Choose the one that gets you to what you need to see.",
       "mistake": "Pressing Continue when you wanted to watch one line. The program runs to the end and the moment you needed is gone.",
       "yourTurn": {
         "tasks": [
@@ -518,7 +518,7 @@
         "Editing the source while a debug session is paused does not make this workflow run the edited code. End the session, save, compile successfully, then start a new session. Do not assume a previous .class was replaced when compilation failed.",
         "A variable disappears once the program leaves the braces where it was declared. At the summary line after the for loop, day is gone, because it was declared in the loop header, but total still exists because it was declared in main. This is normal. If you need to see day, put the breakpoint inside the loop."
       ],
-      "takeaway": "Check the file, compilation, running class and variable scope before blaming the debugger.",
+      "takeaway": "Check the file, the compile, the class you ran, and where each variable exists before blaming the debugger.",
       "question": {
         "prompt": "You edited the Java file while paused. What should you do to test that edit in this workflow?",
         "options": [
@@ -547,7 +547,7 @@
     {
       "id": "debug-build",
       "shortTitle": "Investigate a weekly subtotal",
-      "title": "Repair a fresh program using debugger evidence",
+      "title": "Fix a new program using what the debugger shows",
       "goal": "Apply the observation method without copying the earlier repair.",
       "paragraphs": [
         "WeekTotals should report the minutes belonging to each week and the total across all weeks. Its configuration is weeks = 2, sessionsPerWeek = 3 and minutesPerSession = 5. Expected output is Week 1 minutes: 15, Week 2 minutes: 15, Total minutes: 30, then Plan finished, each on its own line.",
@@ -555,11 +555,11 @@
         "Use javac -g WeekTotals.java, then jdb -classpath . WeekTotals from the practice folder. In the original supplied starter, stop at WeekTotals:11 pauses before the weekMinutes addition. Inspect week, session, weekMinutes and totalMinutes. Continue to the first session of week 2 and compare the two totals with the requirement before stepping.",
         "Record the first incorrect transition and justify a small source edit in DebuggerRecord.md. Your evidence must include a real debugger pause, locals before and after a step, a fresh compiled repair and changed tests. The browser model and an output match alone do not satisfy that evidence."
       ],
-      "takeaway": "Repair the value at the level whose work it measures, using observed evidence.",
+      "takeaway": "Fix the total at the loop level it belongs to, and confirm the fix with the debugger.",
       "source": "practice/WeekTotals.java",
       "sourceNumbered": true,
       "practiceDownload": true,
-      "pdfBreakBeforeTable": "Weekly configurations and evidence",
+      "pdfBreakBeforeTable": "Weekly settings and results",
       "table": {
         "headers": [
           "weeks / sessionsPerWeek / minutesPerSession",
@@ -645,7 +645,7 @@
           "Your explanation: \"the week total was never reset\". Predict week 3's total with 3 weeks before and after the fix."
         ],
         "answer": [
-          "Before the fix: week 3 shows **45** (it keeps adding). After the fix: **15**. If the run matches both predictions, your explanation is supported."
+          "Before the fix: week 3 shows **45** (it keeps adding). After the fix: **15**. If the run matches both predictions, your explanation is right."
         ]
       }
     },
@@ -658,7 +658,7 @@
         "Imagine a breakpoint on the first println in this fragment. The loop has finished, but neither print has executed. Predict both printed values and the current stored total before running.",
         "Inspecting total + 4 at that pause would show the second value without changing total. Revisit after 1, 7 and 30 calendar days. Change the loop bound to 0, then change the contribution from 4 to 3. Also repeat a real debugger investigation on a fresh small loop."
       ],
-      "takeaway": "Inspection supplies evidence; an assignment changes stored state.",
+      "takeaway": "Looking at a value changes nothing; an assignment changes what is stored.",
       "code": "int total = 0;\nfor (int day = 1; day <= 2; day = day + 1) {\n    total = total + 4;\n}\nSystem.out.println(total);\nSystem.out.println(total + 4);",
       "keyIdea": "Inspecting a value is just looking. Only an assignment changes what is stored.",
       "mistake": "Thinking that evaluating an expression in the debugger changes the variable.",
@@ -680,7 +680,7 @@
   },
   "completionChecks": [
     "I used real jdb breakpoints, locals and stepping to compare a prediction with a running Java program.",
-    "I repaired WeekTotals, saved debugger evidence and tested the original and changed configurations.",
+    "I fixed WeekTotals, saved notes of what the debugger showed, and tested the original and changed settings.",
     "I explained Next versus Continue, recompiled after edits and tested a fresh preparation-minutes rule."
   ],
   "teacherNote": "Request the learner's DebuggerRecord, original prediction and source, real breakpoint observations, minimal repair and changed tests. Ask whether the indicated line has executed and what Next or Continue will do. Inspect their running class and -g compilation if locals are missing. For WeekTotals ask why the whole total can be correct while a weekly subtotal is wrong, and require a second-week observation. Recover by tracing one assignment on paper, then one real debugger step. A simulated trace, checker match or completion tick does not establish debugger skill. IDE-specific menus, remote debugging, input forwarding, threads, custom methods and checker internals are not assessed here.",

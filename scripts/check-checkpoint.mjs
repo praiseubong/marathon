@@ -38,7 +38,7 @@ export async function checkCheckpoint({command,evaluate,click,fill,go,check,scre
   }
   await check(`document.querySelector('#checkpoint-hint').disabled`, 'Checkpoint hints stop after the supplied three.');
   await go('checkpoint/checkpoint-review');
-  await check(`document.querySelector('#checkpoint-complete-form').textContent.includes('does not certify independent readiness') && document.querySelector('#checkpoint-complete').textContent==='Record checkpoint completion & schedule review'`, 'Checkpoint completion is explicitly distinct from independent readiness.');
+  await check(`document.querySelector('#checkpoint-complete-form').textContent.includes('does not mean you can now do everything alone') && document.querySelector('#checkpoint-complete').textContent==='Record checkpoint completion & schedule review'`, 'Checkpoint completion is explicitly distinct from independent readiness.');
   await click('#checkpoint-complete');
   await check(`JSON.parse(localStorage.getItem('java-marathon-progress-v1')).checkpoint.completedAt===null`, 'Checkpoint completion requires all three evidence-record checklist items.');
   await evaluate(`document.querySelectorAll('#checkpoint-complete-form input').forEach(e=>e.checked=true)`);await click('#checkpoint-complete');

@@ -4,8 +4,8 @@
   "title": "Algorithm design and bounded practice",
   "subtitle": "Plan the steps, trace the state and explain the work.",
   "pdf": "algorithm-design-and-bounded-practice.pdf",
-  "introduction": "Use the language already taught to design small algorithms. Derive input/output contracts, state updates and stopping rules, then practise sums, extremes, swaps, divisibility, digits, bounded products/primes/GCD, patterns, labelled exits and work counts.",
-  "studyAdvice": "Study five parts with breaks: steps 1-3 on planning and running state, 4-6 on labels/digits/products, 7-9 on primes/GCD/patterns, 10-12 on exits and counts, then 13-14 on independent evidence and transfer. Allow about 10-16 active hours; this provisional estimate awaits beginner-pilot measurement. A study unit is not one calendar day.",
+  "introduction": "Use the Java you already know to design small algorithms. For each one, first write down its inputs and outputs, what each variable holds, how it moves forward and when it stops. Then practise sums, largest and smallest values, swaps, divisibility, digits, products, primes, GCD, patterns, labelled exits and counting how much work a loop does.",
+  "studyAdvice": "Study in five parts with breaks: steps 1-3 on planning and tracking variables, 4-6 on labels, digits and products, 7-9 on primes, GCD and patterns, 10-12 on exits and counting work, then 13-14 on your own build and review. Expect roughly 10-16 hours of active work spread over several days.",
   "previous": {
     "route": "primitive-output",
     "label": "primitive types and output"
@@ -17,7 +17,7 @@
   ],
   "readiness": "Trace a loop with zero body visits and its final false test. Explain a helper return, a remainder and a cast before division. Revisit the earlier lesson if any of these steps is unclear.",
   "outcomes": [
-    "Write precise bounded contracts, pseudocode, state traces and stopping explanations.",
+    "Write exactly what a method accepts and returns, plan it in plain English, trace its variables and explain why it stops.",
     "Implement and explain the required numeric algorithms and simple patterns.",
     "Use a labelled exit and distinguish it from ordinary switch/loop break.",
     "Compare sequential and fixed nested body/test counts when input doubles.",
@@ -37,7 +37,7 @@
         "Before each next addition, total contains the sum of the earlier values and next names the next value to add. Adding next preserves that fact. Increasing next makes progress; eventually it exceeds limit. For limit 3, trace total/next as 0/1, 1/2, 3/3 and 6/4. The final comparison is false.",
         "The largest sum this task needs is 500500 (for limit 1000), which fits in an int. That is true only because the task limits the input to 1000; it would not hold for any int. There is also a formula that gives this sum without a loop, but this task is loop practice, so use the loop and be able to explain what total and next hold at each step."
       ],
-      "takeaway": "Make the contract, state, progress and stopping rule visible before coding.",
+      "takeaway": "Before coding, write down the inputs, what each variable holds, how the loop moves forward and when it stops.",
       "code": "INPUT limit (whole number 0-1000)\nSET total TO 0\nSET next TO 1\nWHILE next <= limit\n    SET total TO total + next\n    SET next TO next + 1\nRETURN total",
       "question": {
         "prompt": "What result should sumThrough(0) return?",
@@ -49,8 +49,8 @@
         "answer": 0,
         "feedback": [
           "There are no values from 1 through 0. The additive starting value is 0 and the first test is false.",
-          "Trace the contract and state again. There are no values from 1 through 0. The additive starting value is 0 and the first test is false.",
-          "Trace the contract and state again. There are no values from 1 through 0. The additive starting value is 0 and the first test is false."
+          "Not quite. Trace it again, writing down each variable's value. There are no values from 1 through 0. The additive starting value is 0 and the first test is false.",
+          "Not quite. Trace it again, writing down each variable's value. There are no values from 1 through 0. The additive starting value is 0 and the first test is false."
         ]
       },
       "keyIdea": "Before coding, write down the inputs, the output, the allowed range, the unusual cases, and the steps in plain English.",
@@ -88,9 +88,9 @@
         ],
         "answer": 1,
         "feedback": [
-          "Trace the contract and state again. The rule is points >= 500, so the boundary itself contributes to matching.",
+          "Not quite. Trace it again, writing down each variable's value. The rule is points >= 500, so the boundary itself contributes to matching.",
           "The rule is points >= 500, so the boundary itself contributes to matching.",
-          "Trace the contract and state again. The rule is points >= 500, so the boundary itself contributes to matching."
+          "Not quite. Trace it again, writing down each variable's value. The rule is points >= 500, so the boundary itself contributes to matching."
         ]
       },
       "keyIdea": "You do not need to store every value. Keep only what the answer needs, such as a running total and a count.",
@@ -127,9 +127,9 @@
         ],
         "answer": 1,
         "feedback": [
-          "Trace the contract and state again. A candidate must come from the actual inputs; otherwise the result can be a value that never appeared.",
+          "Not quite. Trace it again, writing down each variable's value. A candidate must come from the actual inputs; otherwise the result can be a value that never appeared.",
           "A candidate must come from the actual inputs; otherwise the result can be a value that never appeared.",
-          "Trace the contract and state again. A candidate must come from the actual inputs; otherwise the result can be a value that never appeared."
+          "Not quite. Trace it again, writing down each variable's value. A candidate must come from the actual inputs; otherwise the result can be a value that never appeared."
         ]
       },
       "keyIdea": "To find the largest value, start with the first real value, not 0. To swap two values, save one of them in a spare variable first.",
@@ -168,8 +168,8 @@
         ],
         "answer": 2,
         "feedback": [
-          "Trace the contract and state again. 12 is divisible by both 4 and 6. The combined case must take priority.",
-          "Trace the contract and state again. 12 is divisible by both 4 and 6. The combined case must take priority.",
+          "Not quite. Trace it again, writing down each variable's value. 12 is divisible by both 4 and 6. The combined case must take priority.",
+          "Not quite. Trace it again, writing down each variable's value. 12 is divisible by both 4 and 6. The combined case must take priority.",
           "12 is divisible by both 4 and 6. The combined case must take priority."
         ]
       },
@@ -207,9 +207,9 @@
         ],
         "answer": 1,
         "feedback": [
-          "Trace the contract and state again. The decimal representation of zero has one digit. The task deliberately processes zero once.",
+          "Not quite. Trace it again, writing down each variable's value. The decimal representation of zero has one digit. The task deliberately processes zero once.",
           "The decimal representation of zero has one digit. The task deliberately processes zero once.",
-          "Trace the contract and state again. The decimal representation of zero has one digit. The task deliberately processes zero once."
+          "Not quite. Trace it again, writing down each variable's value. The decimal representation of zero has one digit. The task deliberately processes zero once."
         ]
       },
       "keyIdea": "% 10 gives the last digit and / 10 removes it. Repeat until the number reaches 0.",
@@ -247,8 +247,8 @@
         "answer": 0,
         "feedback": [
           "The limit follows the product's range, not the counter's ability to represent the input.",
-          "Trace the contract and state again. The limit follows the product's range, not the counter's ability to represent the input.",
-          "Trace the contract and state again. The limit follows the product's range, not the counter's ability to represent the input."
+          "Not quite. Trace it again, writing down each variable's value. The limit follows the product's range, not the counter's ability to represent the input.",
+          "Not quite. Trace it again, writing down each variable's value. The limit follows the product's range, not the counter's ability to represent the input."
         ]
       },
       "keyIdea": "A running product starts at 1, not 0, because multiplying by 1 changes nothing.",
@@ -265,7 +265,7 @@
     {
       "id": "algorithm-prime",
       "shortTitle": "Find a factor",
-      "title": "Reject non-primes and stop when evidence is enough",
+      "title": "Reject non-primes and stop once you have checked enough divisors",
       "goal": "Explain a bounded trial-division algorithm.",
       "paragraphs": [
         "A prime is a whole number greater than 1 whose only positive divisors are 1 and itself. Thus 0 and 1 are not prime, while 2 is prime. PrimeSteps first rejects values below 2, then tests candidate divisors from 2 upward.",
@@ -286,8 +286,8 @@
         "answer": 0,
         "feedback": [
           "The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor.",
-          "Trace the contract and state again. The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor.",
-          "Trace the contract and state again. The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor."
+          "Not quite. Trace it again, writing down each variable's value. The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor.",
+          "Not quite. Trace it again, writing down each variable's value. The inclusive comparison tests divisor 7 for 49; a strict comparison stops before that factor."
         ]
       },
       "keyIdea": "One divisor proves a number is not prime, so you can stop early. To prove it is prime, you must try every candidate in the range.",
@@ -312,7 +312,7 @@
         "Test second != 0 before taking the remainder, because remainder by zero fails. Store remainder before overwriting first. Inputs are nonnegative 0-10000; (0,b) returns b and (a,0) returns a. There is no largest positive divisor of (0,0), so this exercise explicitly defines that case's return as 0.",
         "Predict (12,18), (7,5), (0,12) and (12,0). Use the pair/remainder trace to locate a faulty update order. A while loop suits this changing remainder-based stopping condition better than guessing a fixed number of iterations."
       ],
-      "takeaway": "Preserve common divisors while the second value decreases to zero.",
+      "takeaway": "Each step keeps the same common divisors while the second number shrinks to zero.",
       "source": "examples/GcdSteps.java",
       "commands": "javac GcdSteps.java\njava GcdSteps",
       "question": {
@@ -325,8 +325,8 @@
         "answer": 0,
         "feedback": [
           "Overwriting first too early loses the old dividend, changing the reduction to a different problem.",
-          "Trace the contract and state again. Overwriting first too early loses the old dividend, changing the reduction to a different problem.",
-          "Trace the contract and state again. Overwriting first too early loses the old dividend, changing the reduction to a different problem."
+          "Not quite. Trace it again, writing down each variable's value. Overwriting first too early loses the old dividend, changing the reduction to a different problem.",
+          "Not quite. Trace it again, writing down each variable's value. Overwriting first too early loses the old dividend, changing the reduction to a different problem."
         ]
       },
       "keyIdea": "Euclid's idea: replace (a, b) with (b, a % b). The answer stays the same while the numbers get smaller, until b reaches 0.",
@@ -363,9 +363,9 @@
         ],
         "answer": 1,
         "feedback": [
-          "Trace the contract and state again. The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row.",
+          "Not quite. Trace it again, writing down each variable's value. The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row.",
           "The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row.",
-          "Trace the contract and state again. The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row."
+          "Not quite. Trace it again, writing down each variable's value. The widths are 1, 2, 3 and 4, whose sum is 10. The inner bound changes with the row."
         ]
       },
       "keyIdea": "Describe each row first: row r has r marks. The outer loop picks the row, the inner loop prints the marks, and println ends the line.",
@@ -409,8 +409,8 @@
         ],
         "answer": 2,
         "feedback": [
-          "Trace the contract and state again. The label names the outer for statement. Execution resumes after that whole statement.",
-          "Trace the contract and state again. The label names the outer for statement. Execution resumes after that whole statement.",
+          "Not quite. Trace it again, writing down each variable's value. The label names the outer for statement. Execution resumes after that whole statement.",
+          "Not quite. Trace it again, writing down each variable's value. The label names the outer for statement. Execution resumes after that whole statement.",
           "The label names the outer for statement. Execution resumes after that whole statement."
         ]
       },
@@ -449,8 +449,8 @@
         ],
         "answer": 2,
         "feedback": [
-          "Trace the contract and state again. Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests.",
-          "Trace the contract and state again. Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests.",
+          "Not quite. Trace it again, writing down each variable's value. Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests.",
+          "Not quite. Trace it again, writing down each variable's value. Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests.",
           "Each loop checks its condition once and immediately finishes. There are two loops, hence two false tests."
         ]
       },
@@ -491,9 +491,9 @@
         ],
         "answer": 1,
         "feedback": [
-          "Trace the contract and state again. Both the number of outer visits and the inner visits per outer run double, giving four times the body visits.",
+          "Not quite. Trace it again, writing down each variable's value. Both the number of outer visits and the inner visits per outer run double, giving four times the body visits.",
           "Both the number of outer visits and the inner visits per outer run double, giving four times the body visits.",
-          "Trace the contract and state again. Both the number of outer visits and the inner visits per outer run double, giving four times the body visits."
+          "Not quite. Trace it again, writing down each variable's value. Both the number of outer visits and the inner visits per outer run double, giving four times the body visits."
         ]
       },
       "keyIdea": "A loop inside a loop multiplies the work: n outer visits with n inner visits each is n x n. Double n and the work becomes four times as big.",
@@ -510,7 +510,7 @@
     {
       "id": "algorithm-build",
       "shortTitle": "Your bounded algorithms",
-      "title": "Implement the contracts from your own pseudocode",
+      "title": "Write each method from your own plan",
       "goal": "Produce independent methods and explain state, boundaries and exit paths.",
       "paragraphs": [
         "Copy practice/AlgorithmTasks.java, CheckAlgorithms.java and AlgorithmsRecord.md into your own folder. Write the contract, pseudocode, expected cases and a trace before replacing each TODO. Work in four implementation batches: sums/extremes/labels, digits/factorial, primes/GCD, then search/pattern/work counts. Save a tested Git milestone after each batch.",
@@ -520,13 +520,13 @@
         "The supplied checker runs each of the twelve method groups separately, with a ten-second limit, and also catches methods that print when they should only return a value. You do not need to understand the checker's own code. A pass means your methods give the right answers for those tests. It does not show that you chose a good algorithm or that you will remember it, so explain each method afterwards.",
         "Before opening the reference, save a first failure and identify the first divergent state. After repair, rerun original and boundary cases. Ask a reviewer for a fresh negative extreme, a square composite, a first-match search and a changed pattern bound with the reference closed."
       ],
-      "takeaway": "Use a precise contract, a state argument and fresh evidence for each method.",
+      "takeaway": "For each method, know exactly what it must return, what its variables hold, and test it on new values.",
       "practiceDownload": true,
       "commands": "javac AlgorithmTasks.java CheckAlgorithms.java\njava CheckAlgorithms",
       "table": {
         "headers": [
           "Required method",
-          "Input contract",
+          "Allowed inputs",
           "Result / example"
         ],
         "pdfColWidths": [
@@ -582,7 +582,7 @@
           ],
           [
             "String firstPair(int rows, int seats, int target)",
-            "Dimensions 0-6; target 1-36",
+            "Rows and seats 0-6; target 1-36",
             "First row-major product match; (3,3,6) -> 2,3; absent -> none"
           ],
           [
@@ -597,24 +597,24 @@
           ]
         ]
       },
-      "pdfBreakBeforeTable": "AlgorithmTasks: method contracts",
+      "pdfBreakBeforeTable": "AlgorithmTasks: what each method must do",
       "hints": [
         "Seed extremes from the first argument. Use overlap-first labels and a do/while or explicit zero case for decimal digits.",
         "Start products at 1; reject prime values below 2 and include the square-bound equality. Save a remainder before replacing the GCD pair.",
-        "Label the outer search, preserve its first match, and derive each inner bound from the contract. Count body visits with actual loops."
+        "Label the outer search loop, keep its first match, and work out each inner loop's end value from the task. Count body visits with real loops."
       ],
       "reference": "solutions/AlgorithmTasks.java",
       "referenceNote": "This is one bounded implementation. Inspect state updates and actual loops as well as return values. firstPair exits the labelled outer statement; gcd never takes remainder by zero. The fixed checker applies to the original signatures, rules and limits.",
       "pdfReferenceBreakBeforeCode": true,
       "pdfReferenceSplitBefore": "    public static String firstPair",
-      "keyIdea": "For each method: contract, plain-English plan, expected cases, then code. Work in small batches and test each one.",
+      "keyIdea": "For each method: what it accepts and returns, a plain-English plan, expected cases, then code. Work in small batches and test each one.",
       "mistake": "Writing all the methods before testing any. Test each one as soon as it is written.",
       "yourTurn": {
         "tasks": [
           "Before replacing a TODO, write the four things the step asks for, for the digit-sum method."
         ],
         "answer": [
-          "**Contract:** input 0 or more, returns the sum of its digits. **Pseudocode:** sum = 0; if n is 0, return 0; while n > 0: add n % 10, then n = n / 10. **Cases:** 0 gives 0, 7 gives 7, 507 gives 12. **Trace:** write the steps for 507 as in step 5."
+          "**What it does:** accepts 0 or more and returns the sum of its digits. **Pseudocode:** sum = 0; if n is 0, return 0; while n > 0: add n % 10, then n = n / 10. **Cases:** 0 gives 0, 7 gives 7, 507 gives 12. **Trace:** write the steps for 507 as in step 5."
         ]
       }
     },
@@ -622,7 +622,7 @@
       "id": "algorithm-review",
       "shortTitle": "Change and revisit",
       "title": "Use a fresh bound and a different loop shape",
-      "goal": "Test transfer with predictions and delayed explanation.",
+      "goal": "Check you can apply the ideas to changed tasks, by predicting and explaining after a delay.",
       "paragraphs": [
         "Keep a separate variation where factorial returns long and accepts 13. Predict 13! = 6227020800, change the accumulating product before multiplying, then test 0, 12 and 13. The original checker requires an int signature and is not a checker for this variation.",
         "Change event divisors to 5 and 7, with labels Five, Seven and FiveSeven. Predict 5, 7, 35 and 60 before editing. Preserve numeric text for neither case. A fresh truth table and an unfamiliar overlap are stronger evidence than another run of the original sample.",
@@ -645,7 +645,7 @@
   ],
   "completionChecks": [
     "I planned, predicted and ran every required algorithm, including swap, zero cases and labelled exits.",
-    "I implemented AlgorithmTasks, passed the original checker and saved fresh-rule/type/pattern evidence.",
+    "I wrote AlgorithmTasks, passed the checker, and saved my tests for a changed rule, a changed type and a changed pattern.",
     "I saved source, pseudocode, failures, repairs, help and Git milestones in AlgorithmsRecord and scheduled review."
   ],
   "review": {
@@ -664,6 +664,6 @@
   "pdfHintsOnAnswerPage": true,
   "pdfBreakBeforeTeacher": true,
   "teacherNote": "Assess planning, state reasoning, implementation and operation counts separately. Inspect real candidate updates, loop progress, zero cases, prime square equality, safe factorial types, GCD update order, first-match labelled exit and pattern bounds. Ask for fresh negative extremes, overlap, square composite, digits containing zero, a changed type and a triangular trace. The checker, model and completion tick do not establish ownership. Record substantial help and observe delayed fresh work; recover a specific state, range, bound or exit gap before an equivalent retry. Arrays/string reversal, duplicate detection, formal complexity and checker internals are not assessed here.",
-  "next": "Next planned: hands-on Git remote sharing, followed by the full observed Block 1 gate, equivalent retry and targeted recovery. Beginner-pilot and measured workload evidence remain outstanding. Block 1 remains open.",
+  "next": "Next: Unit 22, sharing your Git repository on GitHub, then the Block 1 test in Unit 23.",
   "nextRoute": "git-sharing"
 }

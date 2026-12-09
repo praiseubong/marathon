@@ -1,7 +1,7 @@
 """One source for the readiness entry point, printable pilot guide and protocol."""
 from html import escape
 from pathlib import Path
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Preformatted, PageBreak, Table, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Preformatted, PageBreak, Table, TableStyle, KeepTogether
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -127,8 +127,9 @@ def make_pilot_pdf(path,data,course):
         if section.get('table'):story.append(table(section['table']['headers'],section['table']['rows']))
         if section['id']=='pilot-hours':
             story.append(table(['Original category','Hours'],[[data['categoryLabels'][k],str(v)] for k,v in data['originalHours'].items()]))
-        story.append(p('Record your evidence:'))
-        for field in section['fields']:story += [p(field+':'),p('________________________________________________________________')]
+        record=[p('Record your evidence:')]
+        for field in section['fields']:record += [p(field+':'),p('________________________________________________________________')]
+        story.append(KeepTogether(record))
     def decorate(canvas,doc):
         w,h=A4;canvas.setFont('PilotBody',8);canvas.setFillColor(green);canvas.drawString(50,h-30,'JAVA MARATHON / BLOCK 1 READINESS AND PILOT');canvas.drawString(50,30,'Protocol ready. Actual learner evidence pending.');canvas.drawRightString(w-50,30,str(doc.page))
     SimpleDocTemplate(str(path),pagesize=A4,leftMargin=50,rightMargin=50,topMargin=58,bottomMargin=50,title=data['title'],author='Java Marathon').build(story,onFirstPage=decorate,onLaterPages=decorate)

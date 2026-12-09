@@ -5,7 +5,7 @@
   "subtitle": "Inspect a change, select its exact contents and save a version you can explain.",
   "pdf": "save-meaningful-versions-with-git.pdf",
   "introduction": "Your Java source changes as you experiment and repair faults. Git lets you save named points in that work and inspect what changed between them. Learn the local workflow in a small, separate practice folder, then apply the habit to your own exercises.",
-  "studyAdvice": "Study steps 1-3 for setup, 4-6 for saving and inspection, and 7-10 for the staging model, independent task and review. Allow about 2-4 hours of active work with breaks. This is a provisional estimate awaiting beginner-pilot evidence. Git works locally after installation; this lesson needs no online account.",
+  "studyAdvice": "Study steps 1-3 for setup, 4-6 for saving and looking at versions, and 7-10 for the staging model, your own task and review. Expect about 2-4 hours of active work with breaks. Git works on your computer once installed; this lesson needs no online account.",
   "previous": {
     "route": "console-integration",
     "label": "the console program"
@@ -24,7 +24,7 @@
     "Save and verify two meaningful changes independently, with a written record."
   ],
   "supportPrompt": "Try each command in your practice folder before opening the reference sequence. Record help and explain an unseen edit with the reference closed.",
-  "explanationPrompt": "What is saved in the editor, what is selected for the next commit and what is already in history? Use status, both diffs and a saved commit as evidence.",
+  "explanationPrompt": "What is saved in the editor, what is staged for the next commit, and what is already in history? Use status, both diffs and a commit to show it.",
   "steps": [
     {
       "id": "git-purpose",
@@ -230,7 +230,7 @@
           "Initialization does not inspect selected changes."
         ]
       },
-      "takeaway": "A meaningful version connects a requirement, tested behavior and an inspected change.",
+      "takeaway": "A good commit links one requirement, a test that passes, and a change you have looked at.",
       "after": [
         "In the table, [space] represents one blank character. Short status has two columns: the first describes staging versus the latest commit; the second describes working files versus staging. The terminal preserves those spaces."
       ],
@@ -327,7 +327,7 @@
       "referenceCommands": "git init\ngit config user.name \"Student Name\"\ngit config user.email \"student@example.test\"\njavac HelloVersions.java\njava HelloVersions\ngit add HelloVersions.java .gitignore README.md GitRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Add verified greeting baseline and practice notes\"\n\n# After saving the first source change and its test record:\njavac HelloVersions.java\njava HelloVersions\ngit --no-pager diff\ngit add HelloVersions.java GitRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Welcome independent Java practice\"\n\n# After saving the second source change and its test record:\njavac HelloVersions.java\njava HelloVersions\ngit --no-pager diff\ngit add HelloVersions.java GitRecord.md\ngit --no-pager diff --cached\ngit commit -m \"Add encouragement as a second output line\"\ngit status --short\ngit --no-pager log --oneline",
       "referenceText": "First change: replace the existing println text with Hello, practice!. Second change: retain that statement and add System.out.println(\"One step at a time\"); underneath it inside main. Update the record before each add. Commit IDs and name/email metadata will differ. The final three tracked source snapshots print Hello, Java!; Hello, practice!; and Hello, practice! followed by One step at a time. Close this reference and complete an unseen change before recording independent evidence.",
       "pdfReferenceBreakBeforeCode": true,
-      "takeaway": "Independent evidence is a real repository, inspected versions, tested changes and an explanation.",
+      "takeaway": "Doing it yourself means a real repository, versions you have looked at, tested changes and an explanation.",
       "keyIdea": "Start in a fresh folder, make each change in small steps, and check status before every commit.",
       "mistake": "Practising inside a folder that is already a repository. Your history gets mixed with someone else's.",
       "yourTurn": {
@@ -412,7 +412,7 @@
         "Revisit after 1, 7 and 30 calendar days. In a fresh practice repository, repeat the baseline and two verified changes without copying the command sequence. Explain what init, add and commit each do, inspect an earlier version and demonstrate the difference between save and stage.",
         "Use this habit on every new programming exercise. Commit your source code and useful notes, ignore generated files such as .class, and keep a separate backup. GitHub accounts, remote repositories, push, pull and working with others are practised in a later unit. This lesson covers Git on your own computer; algorithm practice, the remaining Java topics and the final Block 1 gate are still ahead."
       ],
-      "takeaway": "Retained skill is deliberate selection and explainable versions on a fresh task.",
+      "takeaway": "You have kept the skill if, on a new task, you choose what to commit on purpose and can explain each version.",
       "keyIdea": "A commit records what was added, not what is on screen. Save B, add, save C, commit: the commit has B, and the file now shows C.",
       "mistake": "Assuming the commit always contains the newest text in the file.",
       "yourTurn": {
@@ -434,7 +434,7 @@
   },
   "completionChecks": [
     "I created a real practice repository, verified its root and kept generated class files out of tracking.",
-    "I saved a tested baseline and two independently verified changes, inspected all three snapshots and kept GitRecord.md with the evidence.",
+    "I saved a tested first version and two tested changes, looked at all three versions, and kept GitRecord.md with my notes.",
     "I explained save, stage and commit, demonstrated an edit after add and completed a fresh change with the reference closed."
   ],
   "teacherNote": "Inspect the learner's actual practice repository, not just a screenshot or browser checklist. Verify its root, the four authored tracked files, ignored class output, three meaningful commits, exact source snapshots and corresponding GitRecord predictions/results. Ask for a fresh greeting and an edit made after staging; require both diffs and a prediction of the selected snapshot before committing. Compare the actual commit with that prediction and require recompilation. Commit messages, clean status and a checker pass alone cannot establish understanding. Recover one gap at a time: locating the root, saving versus staging, selected contents or old compiled output. The interactive model is a simulation with an existing baseline; initialization and first-commit work must be done in real Git. Remote sharing and history repair remain later practice. Block 1 is still open. Ask for a mistaken selection to be corrected while preserving the saved source and another staged file. Check recovery commands are used on the named file with their stated preconditions. Observe this separately from the three-commit independent task; extra recovery commits do not invalidate that task's original evidence.",

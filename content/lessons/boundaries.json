@@ -22,7 +22,7 @@
     "Reproduce, trace and repair a fault with a small justified change.",
     "Rerun earlier tests and explain what a passing test set does and does not show."
   ],
-  "studyAdvice": "Use four study parts: steps 1-3 design tests; 4-6 reproduce, trace and repair a guided bug; 7-8 diagnose the environment and repair a fresh program; 9-10 record evidence and revisit. Several files are deliberately faulty and clearly labelled. Attempt a repair before opening the reference. No loops, custom test framework or debugger setup are required for this unit.",
+  "studyAdvice": "Use four study parts: steps 1-3 choose test values; 4-6 reproduce, trace and fix a guided bug; 7-8 check your setup and fix a new program; 9-10 record what you did and review. Several files contain bugs on purpose and are clearly labelled. Try a fix before opening the reference. This unit needs no loops, test framework or debugger.",
   "explanationPrompt": "Which input exposed each defect? Identify the first wrong condition or calculation, justify the correction, and list the cases you reran.",
   "pdfAnswerBreakBefore": [
     "boundaries-trace"
@@ -112,7 +112,7 @@
           ],
           [
             "Comparison",
-            "A different message is evidence of a defect or a misunderstood requirement."
+            "A different message means there is a bug, or the requirement was misunderstood."
           ]
         ]
       },
@@ -266,7 +266,7 @@
         "answer": 0,
         "feedback": [
           "Correct. Use a valid weight with far to reach the destination branch, then test both failures separately for priority.",
-          "far is unsupported by this requirement.",
+          "far is not one of the allowed values in this requirement.",
           "-1 is valid int text. It fails the task rule after parsing."
         ]
       },
@@ -469,7 +469,7 @@
       "id": "boundaries-environment",
       "shortTitle": "Check what ran",
       "title": "Separate source, build, input and logic problems",
-      "goal": "Choose the next diagnostic action from the observed failure stage.",
+      "goal": "Decide what to check next, based on where the failure happened.",
       "paragraphs": [
         "If an edit appears to make no difference, first confirm that you saved the intended file, compiled it successfully and ran the matching class from the expected folder. With two example versions, java ReadingBoundaryBug and java ReadingBoundaryFixed run different classes.",
         "A failed javac command can leave an older .class file in place. A later java command may then run that older compiled version. A run after a compilation failure is not evidence that the latest source works."
@@ -482,7 +482,7 @@
         "rows": [
           [
             "Compiler error",
-            "Read the first relevant diagnostic; fix source and compile successfully."
+            "Read the first error message; fix the source and compile without errors."
           ],
           [
             "NumberFormatException",
@@ -516,11 +516,11 @@
         "answer": 1,
         "feedback": [
           "A running old class does not prove that the current source compiled.",
-          "Correct. Verify the saved file, folder and successful build before trusting that run as evidence of your edit.",
+          "Correct. Check the saved file, the folder and that the compile succeeded before trusting that the run shows your edit.",
           "A compiler error means the requested compilation did not succeed."
         ]
       },
-      "takeaway": "Verify what was saved, compiled, run and supplied before blaming a condition.",
+      "takeaway": "Check what was saved, compiled, run and typed in before blaming a condition.",
       "keyIdea": "When a change \"makes no difference\", check the boring things first: did you save, did it compile, did you run the right class from the right folder?",
       "mistake": "Rewriting a correct condition because the output did not change, when you had only forgotten to compile again.",
       "yourTurn": {
@@ -536,7 +536,7 @@
       "id": "boundaries-build",
       "shortTitle": "Repair a fresh program",
       "title": "Find three defects in workshop booking",
-      "goal": "Design revealing tests, repair causes and preserve the booking contract.",
+      "goal": "Choose tests that expose bugs, fix their causes and keep the booking rules exactly as required.",
       "paragraphs": [
         "WorkshopBooking is a deliberately faulty starter. Availability must be a non-negative int. A request must be from 1 through 4 seats inclusive and must not exceed availability. Exact availability is enough to book. On success print Booked and the remaining seat count on separate lines.",
         "Use this priority: negative availability prints Check availability; otherwise an out-of-range request prints Check request; otherwise an excessive request prints Not enough seats; otherwise book. Print Check finished once after the choice. For an error case, do not print a remaining count.",
@@ -627,7 +627,7 @@
       ],
       "reference": "solutions/WorkshopBooking.java",
       "referenceNote": "The corrections are || for the two invalid-request alternatives, > for insufficient capacity, and subtraction for remaining seats. Other inputs and output wording stay the same. Each correction should be explained through a failing case. Compile the same-named reference in its own folder.",
-      "takeaway": "Use counterexamples to justify each repair, then keep those cases as regression tests.",
+      "takeaway": "Use a failing example to justify each fix, then keep that example as a test you rerun.",
       "keyIdea": "Hunt one defect at a time: find an input that shows it, explain the cause, fix it, then keep that input as a test.",
       "mistake": "Fixing all three defects at once by rewriting the method. Then you cannot show which change fixed what, or that nothing else broke.",
       "yourTurn": {
@@ -643,14 +643,14 @@
       "id": "boundaries-evidence",
       "shortTitle": "Explain and change it",
       "title": "Leave a useful debugging record and test a new limit",
-      "goal": "Demonstrate ownership through evidence and a changed requirement.",
+      "goal": "Show the work is yours: explain your tests and handle a changed requirement.",
       "paragraphs": [
         "A useful repair note says more than 'fixed the if'. Write down the requirement, the exact input, the expected and actual outputs, the first wrong statement, why it was wrong, your correction and your retest. Also note any help you used, so you can see later which repairs you managed on your own.",
         "Now close the reference and change the maximum request to 6 seats. Write fresh expectations before editing: 8 available with 5 requested books 3 remaining; 6 with 6 books 0; 8 with 7 gives Check request. Also keep 6/0 invalid and 4/4 as a successful exact fit."
       ],
       "table": {
         "headers": [
-          "Evidence",
+          "What you can show",
           "What it demonstrates"
         ],
         "rows": [
@@ -664,7 +664,7 @@
           ],
           [
             "Rerun failing and earlier cases",
-            "The repair works for those cases without observed regression."
+            "The fix works for those cases, and the tests that passed before still pass."
           ],
           [
             "Fresh limit and new predictions",
@@ -690,7 +690,7 @@
           "The new rule is valid; its tests must reflect the new requirement."
         ]
       },
-      "takeaway": "Keep code, requirements and expected results aligned, and explain the evidence for a repair.",
+      "takeaway": "Keep code, requirements and expected results in step, and be able to explain why your fix is right.",
       "keyIdea": "A good repair note answers: what should happen, what happened, which line was wrong, why, what you changed and how you retested.",
       "mistake": "Writing \"fixed the if\". In a week you will not remember what was wrong, and nobody else can check your reasoning.",
       "yourTurn": {

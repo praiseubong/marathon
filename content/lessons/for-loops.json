@@ -22,7 +22,7 @@
     "Trace increasing, decreasing and step-size patterns.",
     "Write and test a counted savings schedule, then change its requirement."
   ],
-  "studyAdvice": "Use four parts with breaks: steps 1-3 connect and trace; 4-6 check bounds, scope and patterns; 7-8 apply and build; 9-10 test and revisit. Keep full assignments such as week = week + 1. Shorthand increments, nested loops and retry rules can follow once this order is clear.",
+  "studyAdvice": "Use four parts with breaks: steps 1-3 connect and trace; 4-6 check start and end values, scope and patterns; 7-8 apply and build; 9-10 test and review. Keep full assignments such as week = week + 1. Shorthand like week++, nested loops and retry rules come later.",
   "explanationPrompt": "Why does this header produce the requested weeks? When is the total updated and printed? What happens for zero weeks? Where are week and total in scope?",
   "pdfAnswerBreakBefore": [
     "for-scope"
@@ -259,13 +259,13 @@
       "id": "for-input",
       "shortTitle": "Repeat input with for",
       "title": "Preserve the reading log behaviour",
-      "goal": "Translate a familiar loop without changing its contract.",
+      "goal": "Rewrite a familiar while loop as a for loop without changing what it does.",
       "paragraphs": [
         "ReadingLogFor uses the same input and output rules as ReadingLog. An accepted day count is known before repetition. The header controls which day is being recorded, while the body reads that day's value and adds it to the total.",
         "Moving the counter setup and update does not move the input read. It must remain in the body to obtain a fresh line for each requested day. Do not retain the old day update in the body as well as the new one in the header.",
         "The example checks that the number of days is from 0 to 3. It assumes each day's pages are whole numbers from 0 to 100. It does not ask again, check the daily values, or cope with words instead of numbers. Those are separate decisions from choosing for or while."
       ],
-      "takeaway": "A translation must preserve reads, updates, output and the zero-visit path.",
+      "takeaway": "When you rewrite a loop as a for loop, keep the same reads, updates, output and the case where it runs zero times.",
       "source": "examples/ReadingLogFor.java",
       "pdfBreakBeforeAfter": "Compare the two reading logs",
       "after": [
@@ -378,7 +378,7 @@
         "A semicolon after for (...) creates an empty body. With the counter update in the header, this empty loop can finish; the following braced block is separate and runs once. It is still wrong for a repeated body. If the separate block tries to read a counter declared in the header, it fails to compile.",
         "Fresh requirement: raise the maximum weeks from 5 to 7, leaving deposits unchanged. For 7 and 3, expect week labels 1 through 7, saved amounts 3, 6, 9, 12, 15, 18, 21 and total 21. For 8 and 3, expect Check weeks; for 0 and 3, total 0. Preserve the final line. The original checker still rejects 6, so restore maximum 5 before using it again."
       ],
-      "takeaway": "A passing total alone is insufficient; inspect every weekly row and rejected case.",
+      "takeaway": "A correct total is not enough; check every weekly row and every rejected value.",
       "question": {
         "prompt": "A three-week plan prints only weeks 1 and 3. Which change should you investigate first?",
         "options": [

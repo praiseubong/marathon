@@ -135,7 +135,7 @@ def verify_sharing(source, run_folder, javac, java, qa, check):
     # Materials agree with downloads and the restricted simulation.
     data=json.loads((root/'content/lessons/git-sharing.json').read_text(encoding='utf-8'))
     check(len(data['steps'])==12 and len(data['completionChecks'])==3,'Sharing has twelve taught steps and three explicit completion evidence checks.')
-    check('hosted' in data['completionChecks'][1] and 'Local rehearsal' in data['completionChecks'][1],'Hosted acceptance is distinct from local rehearsal.')
+    check('GitHub' in data['completionChecks'][1] and 'only practised on my computer' in data['completionChecks'][1],'Hosted acceptance is distinct from local rehearsal.')
     check(data['review']['answer']=='A,A','Fresh retrieval separates local-only commit from server knowledge.')
     pdf=PdfReader(root/'output/pdf'/data['pdf']);text=' '.join(p.extract_text() or '' for p in pdf.pages)
     check(all(len((p.extract_text() or '').strip())>180 for p in pdf.pages),'Sharing PDF has no near-empty pages.')

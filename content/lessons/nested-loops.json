@@ -20,7 +20,7 @@
     "Place a row count and a whole-plan total in the scopes that match their jobs.",
     "Explain the exact destination of an unlabeled break or continue.",
     "Build a seating plan that skips unavailable seats and respects a per-row limit.",
-    "Test empty dimensions, skipped seats, early exits and a changed rule."
+    "Test zero rows or zero seats, skipped seats, early exits and a changed rule."
   ],
   "studyAdvice": "Use four parts with breaks: steps 1-3 understand and trace nesting; 4-7 study counts and loop control; step 8 build independently; steps 9-10 test and revisit. Start with two rows and three seats. No arrays or custom methods are needed.",
   "explanationPrompt": "Which loop repeats next? Which counter changes? What is skipped, what still runs, and why does each row start with a fresh count?",
@@ -65,7 +65,7 @@
         ],
         "answer": 1,
         "feedback": [
-          "Adding dimensions does not count their combinations.",
+          "Adding rows and seats does not count every row-and-seat combination; multiplying does.",
           "Correct. Two labels for each of three rows gives six.",
           "Each row needs more than one label."
         ]
@@ -325,7 +325,7 @@
         "Otherwise, if this seat equals unavailableSeat, continue the inner loop without printing or counting it. For any other seat, print Seat followed by its number, then increase assignedInRow and totalAssigned by 1. After the inner loop print Assigned: followed by the row count. After all rows print Total assigned: followed by the whole count. Finally print Plan finished in both valid and invalid plans.",
         "Zero rows gives no row sections and total 0. Zero seats or a zero maximum gives a zero count for every requested row. Unavailable seat 0 means none, since real seats begin at 1; a number beyond this row's seat count also skips nothing. A maximum above available capacity assigns only the seats that exist. All summaries use one space between the label and number."
       ],
-      "takeaway": "Keep each row independent while preserving the whole-plan total.",
+      "takeaway": "Start each row's count fresh, but keep one total for the whole plan.",
       "practiceDownload": true,
       "pdfBreakBeforeTable": "Seating plan examples",
       "table": {
@@ -451,7 +451,7 @@
     "incorrect": "Count only the increments that execute. continue at seat 2 still reaches the inner header update; rowsFinished changes after the inner loop."
   },
   "completionChecks": [
-    "I traced both counters, inner restarts, zero dimensions and the final false tests.",
+    "I traced both counters, the inner loop restarting, zero rows or seats, and the final false tests.",
     "I wrote and tested WorkshopSeats, including unavailable seats and a per-row maximum.",
     "I explained the destination of break and continue and predicted a changed seating rule before running."
   ],

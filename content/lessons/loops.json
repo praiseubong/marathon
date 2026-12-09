@@ -280,7 +280,7 @@
         "feedback": [
           "Reading a line does not reset the total; only an assignment would do that.",
           "Correct. Every body visit consumes its own input line.",
-          "A loop does not make malformed text valid; parsing can still fail."
+          "A loop does not make text like \"ten\" valid; turning it into a number still crashes."
         ]
       },
       "keyIdea": "Put the read inside the loop body, so every visit gets a new value.",
@@ -315,7 +315,7 @@
         ],
         "answer": 1,
         "feedback": [
-          "That would leave progress unchanged for a rejected record and alter the input contract.",
+          "That would not move the loop forward after a rejected record, and it would change the rules for what is read.",
           "Correct. Counting processed records is separate from accepting contributions.",
           "The condition and start value control the count; the placement preserves progress on both paths."
         ]
@@ -401,7 +401,7 @@
       "id": "loops-test",
       "shortTitle": "Test and change it",
       "title": "Use zero, one, many and skipped records to expose faults",
-      "goal": "Keep regression cases and test a fresh limit.",
+      "goal": "Keep your earlier test cases, rerun them, and test a new limit.",
       "paragraphs": [
         "Start loop tests with zero visits, one visit and several visits. Zero reveals work that wrongly happens before or after the body. One exposes a start-value or endpoint error. Different contributions such as 10, 20 and 30 reveal a total being reset or one input being reused.",
         "For PracticeMinutes also test 5 sessions; initial counts -1 and 6; minute values 0, 120, -1 and 121; mixed accepted/skipped records; and all-skipped records. With two skipped records, the program must finish after two reads with total 0. Preserve both the skip messages and the final continuation.",

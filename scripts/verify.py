@@ -224,6 +224,7 @@ verify_foundations(source,run_folder,javac,java,QA,check,ROOT)
 _day_tests=subprocess.run([sys.executable,str(ROOT/'scripts/verify_day_tests.py')],capture_output=True,text=True,timeout=1800)
 for _line in _day_tests.stdout.splitlines():
     if _line.startswith(('PASS: ','FAIL: ')):check(_line.startswith('PASS: '),'Day tests: '+_line[6:])
+if _day_tests.returncode:print(_day_tests.stderr[-3000:])
 check(_day_tests.returncode==0,'Every end-of-day written test is complete and its Java answers are correct.')
 verify_builds(source,run_folder,javac,java,QA,check,ROOT)
 verify_plan(check,ROOT)

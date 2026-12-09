@@ -5,7 +5,7 @@
   "subtitle": "Choose the value model, trace the calculation and display the result clearly.",
   "pdf": "primitive-details-and-output-reference.pdf",
   "introduction": "Extend the types and input you already use. This unit supplies the remaining primitive/literal details, conversion and precision hazards, Unicode/reference beginnings, formatting, text blocks, token/line behavior and basic bitwise operations required in Block 1.",
-  "studyAdvice": "Study four parts with breaks: steps 1-3 on types and calculation, 4-6 on precision/text/formatting, 7-9 on output/input/bits, and 10-12 on real programs and independent evidence. Allow about 6-10 active study hours; this provisional estimate awaits beginner-pilot measurement. This is a study unit, not one calendar day.",
+  "studyAdvice": "Study four parts with breaks: steps 1-3 on types and calculation, 4-6 on precision, text and formatting, 7-9 on output, input and bits, and 10-12 on real programs and your own build. Expect about 6-10 hours of active study spread over several days.",
   "previous": {
     "route": "choices",
     "label": "updates and menu choices"
@@ -403,7 +403,7 @@
       "id": "primitive-input",
       "shortTitle": "Tokens versus complete lines",
       "title": "Explain what a read consumes and what remains",
-      "goal": "Diagnose nextInt followed by nextLine and identify resource ownership.",
+      "goal": "Work out why nextLine after nextInt returns an empty line, and why a helper should not close a Scanner it was given.",
       "paragraphs": [
         "Scanner.nextInt() reads an integer token, not necessarily the rest of its line. With input lines 7 then Ada, it consumes 7 and leaves the line ending. The following nextLine() returns the empty remainder of that first line, so TokenLineTrap prints Name: []. Ada has not been consumed as the name.",
         "With 7 Ada on one line, nextLine() returns the remaining text including its leading space. This is why blindly discarding a line can lose real data. The behavior depends on the input layout; it is not that nextLine always returns an empty String.",
@@ -501,7 +501,7 @@
         "totalUnits returns long, and its cast changes an operand before multiplication. For Ada / 2000 / 2000000 / 0.25, predict Units: 4000000000 and Mass: 1000000000.00 kg. For zero lots the formatted total is zero, while an invalid mass still gets its error message.",
         "Locale.ROOT and %.2f make the report presentation stable; neither changes the measurement's stored precision. The largest stated mass is within finite double range. Save the prediction, real output and a tested local Git milestone. Inspect the helper call as well as the printed answer."
       ],
-      "takeaway": "Validate the input contract and calculate in the right type before formatting.",
+      "takeaway": "Check the input is in range and calculate in the right type before formatting.",
       "source": "examples/DispatchSummary.java",
       "pdfBreakBeforeSource": "DispatchSummary: complete source",
       "commands": "javac DispatchSummary.java\njava DispatchSummary",
@@ -581,7 +581,7 @@
       ],
       "reference": "solutions/StockReport.java",
       "pdfReferenceBreakBeforeCode": true,
-      "referenceNote": "main calls both helpers only after ordered validation. The long operand prevents int overflow within the contract; the double total is formatted for presentation. The mask tests recognise both flags at value 3. Source, predictions, errors, fixes and fresh changes remain separate from browser backups.",
+      "referenceNote": "main calls both helpers only after checking the inputs in order. The long operand prevents int overflow for the allowed inputs; the double total is formatted only for display. The mask tests see both flags when the value is 3. Keep your source, predictions, errors, fixes and changes in your own files; browser backups do not include them.",
       "keyIdea": "Choose each type from the largest value it must hold, and write the expected report before you run.",
       "mistake": "Using int for a total that can reach billions. Work out the biggest possible value first.",
       "yourTurn": {

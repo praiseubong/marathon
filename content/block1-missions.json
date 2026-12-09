@@ -36,8 +36,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Write the three-line day-one plan from an empty file and run its supplied checker.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -77,9 +77,9 @@
       "title": "ToolCheck",
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
-        "Build, deliberately break, repair and debug ToolCheck in IntelliJ. Preserve your IDE evidence.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "Build ToolCheck in IntelliJ, break it on purpose, fix it and step through it in the debugger. Keep notes of what you saw.",
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -120,8 +120,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Build the quiz-score exercise yourself, then retry with the changed starting score.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -162,8 +162,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Calculate full bracelets and leftover beads from the complete requirement in this step.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -204,8 +204,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Build the independent reading summary, keeping counts, fractions, text and facts distinct.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -254,8 +254,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Read the requested lines, calculate the basket plan and run the supplied checks.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -312,8 +312,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Combine the parcel rules and prove that accepted and rejected boundaries behave correctly.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -374,8 +374,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Give the correct single parcel message, including the stated priority when two rules fail.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -431,9 +431,9 @@
       "title": "WorkshopBooking",
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
-        "Reproduce and repair the fresh booking fault. Preserve failing and repaired test evidence.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "Make the new booking bug happen, then fix it. Keep the failing test and the passing test after your fix.",
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -490,8 +490,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Attempt PracticePlanner, the unfamiliar trace and AccessDecision repair before consulting references.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -544,8 +544,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Write the running-total program, test zero visits and explain why the loop stops.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -598,8 +598,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Build and test the counted savings plan, including its zero and boundary cases.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -652,8 +652,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Keep valid data, rejected data and the stop signal separate in a complete input log.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -670,7 +670,7 @@
       "requirements": [
         "Read rows then seatsPerRow, each a valid int from 0 to 3.",
         "Use nested loops and print each label as row,seat, starting both numbers at 1.",
-        "Reset the seat counter for each new row. If either dimension is 0, print nothing."
+        "Reset the seat counter for each new row. If the number of rows or seats is 0, print nothing."
       ],
       "cases": [
         {
@@ -706,8 +706,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Build the seating plan, inspect both counters and test the changed seating rules.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -724,7 +724,7 @@
       "requirements": [
         "The starter reads three valid integer deliveries from 0 to 20. It should print their combined total once.",
         "Reproduce the wrong answer. In IntelliJ Debug, pause before each total reset and inspect delivery and total.",
-        "Move the reset to the correct scope, rerun the tests and explain the first incorrect state transition."
+        "Move the reset to the right place (inside the correct braces), rerun the tests and explain the first moment a variable got a wrong value."
       ],
       "cases": [
         {
@@ -756,8 +756,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Investigate the weekly subtotal in IntelliJ and preserve real debugger states before repairing it.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -806,8 +806,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Implement the required helpers, call them from main and run the direct-helper and console checks.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -860,8 +860,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Build the complete menu program in milestones, then run all supplied input sequences.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -894,8 +894,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Make two meaningful Java changes, run each in IntelliJ, inspect staging and preserve the two commits.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -952,8 +952,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Build the ticket menu and explain the selected branches and state updates.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -1002,8 +1002,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Build a formatted large stock report and prove the calculation remains safe at its stated bounds.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -1060,8 +1060,8 @@
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
         "Implement the twelve required helpers and justify their state, progress and boundaries.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -1093,9 +1093,9 @@
       "title": "Independent hosted delivery",
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
-        "Complete the real hosted push, clone and receive route. Run received Java in IntelliJ and preserve two-way evidence.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "Push to GitHub, clone into a second folder and pull changes back. Run the received Java in IntelliJ and keep notes showing changes travelled both ways.",
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],
@@ -1112,7 +1112,7 @@
       "requirements": [
         "Open examples/GcdSubtract.java in IntelliJ and predict the changes to its two values.",
         "Use a breakpoint and Step Over to compare your prediction with real states. Save two inspected transitions.",
-        "Explain why subtraction preserves the common divisor and why the values make progress. Keep this rehearsal separate from your independent gate evidence."
+        "Explain why subtracting keeps the same common divisor, and why the numbers keep getting smaller. Keep this practice separate from your Block 1 test attempt."
       ],
       "cases": [],
       "hints": [],
@@ -1127,9 +1127,9 @@
       "title": "Independent Block 1 gate",
       "story": "Your main mission: combine this unit's ideas in a program you can explain.",
       "requirements": [
-        "Complete the writing, trace, repair, reasoning and Git evidence. Use the assessor criteria and fresh retry route after your attempt.",
-        "Use the complete requirements, test cases and evidence template in this lesson step.",
-        "Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass."
+        "Complete all five parts of the test: writing, tracing, fixing, reasoning and Git. After your attempt, compare with the teacher guide and take the fresh retry if needed.",
+        "The full task, its test cases and a record template are in this lesson step.",
+        "Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it."
       ],
       "cases": [],
       "hints": [],

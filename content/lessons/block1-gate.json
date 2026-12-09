@@ -2,46 +2,46 @@
   "id": "block1-gate",
   "number": "23",
   "title": "Block 1 independent gate and recovery",
-  "subtitle": "Write, trace, repair and justify fresh work; use observed evidence to choose the next step.",
+  "subtitle": "Write, trace, fix and explain new code on your own, then use the results to decide what to practise next.",
   "pdf": "block-1-independent-gate.pdf",
   "introduction": "A full observed assessment of the taught Block 1 foundations, with explicit preparation bridges, a fresh equivalent retry, a six-form reasoning bank and targeted recovery.",
-  "studyAdvice": "Study in five parts: readiness/bridges (1-4), Form A (5-9), compare/recover (10-11), fresh B (12-14), bank/transfer/review (15-17). Keep supported preparation separate from the unsupported assessment. The original 2.5-hour gate budget is a target requiring pilot evidence; record preparation, attempt, recovery, retry and teacher time separately. Take breaks; no automatic timer or total score certifies mastery.",
+  "studyAdvice": "Study in five parts: preparation (steps 1-4), the test, Form A (5-9), comparing and practising what went wrong (10-11), the fresh Form B (12-14), then the question bank and later reviews (15-17). Do the preparation with help if you like, but take the test itself without help. The test is designed for about 2.5 hours, but there is no timer: take breaks whenever you need them.",
   "previous": {
     "route": "git-sharing",
     "label": "remote sharing"
   },
   "prerequisites": [
     "Complete Units 01-22, with actual local Git, runnable methods/loops and tested numeric algorithms.",
-    "Complete the runtime/IDE and subtraction-GCD preparation before the unsupported attempt.",
-    "Have a JDK 21, separate folders, assessor access and a preserved original attempt/evidence record."
+    "Do the preparation steps (how Java runs, the IDE and subtraction GCD) before your first attempt at the test.",
+    "Have JDK 21 installed, separate folders for each attempt, a teacher or helper who can look at your work, and your first attempt saved unchanged."
   ],
-  "readiness": "If basic running, selected Git contents or a single loop trace are still unclear, recover that prerequisite first. Unit 10 is interim; Unit 23 assesses the cumulative taught scope.",
+  "readiness": "If running a program, choosing what Git saves, or tracing a single loop still feels unclear, go back to that unit first. Unit 10 was a halfway check; this test covers everything in Block 1.",
   "outcomes": [
     "Write a complete correct console program from English and run it from the command line.",
     "Hand-trace exactly twenty lines containing nested loops, continue and a labelled exit before executing.",
-    "Repair three source compile defects and one logic defect with diagnostics and regression evidence.",
+    "Fix three compile errors and one logic error, using the error messages, and rerun the tests afterwards.",
     "Defend primitive/loop choices with changed constraints and solve a fresh bounded label method.",
     "Show actual tool/IDE observations, meaningful hosted Git history and a fresh receiving build.",
-    "Use fresh retry, targeted recovery and delayed transfer with explicit evidence levels."
+    "Practise exactly what went wrong, take a fresh retry, and check again after a delay, noting how much help you used each time."
   ],
-  "supportPrompt": "Record notes, teacher/AI help, reference/key exposure and when it occurred. Support is useful; obtain fresh unsupported work for Master dimensions.",
-  "explanationPrompt": "Which observable artifact and explanation support each dimension? What is the smallest targeted recovery and a fresh retry that could establish the missing evidence?",
+  "supportPrompt": "Write down any notes, teacher or AI help, or answer keys you used, and when. Help is fine for practice; to show a skill is yours, do a fresh task without help.",
+  "explanationPrompt": "For each skill, what can you show (code, a trace, a commit) and explain? For your weakest skill, what small practice and fresh retry would show you have it now?",
   "review": {
     "answer": "NO,TRACE",
-    "label": "Can readiness be certified, and which mandatory dimension is missing?",
+    "label": "Is this learner ready for Block 2? Which required skill is missing?",
     "placeholder": "NO,TRACE",
-    "explanation": "NO,TRACE. A supported checker pass cannot replace an independent exact hand trace. Recover the specific tracing gap and observe a fresh trace before considering Block 2 readiness.",
+    "explanation": "NO,TRACE. Passing the checker with help does not replace tracing the loop exactly by hand on your own. Practise that specific tracing skill, then do a fresh trace without help before moving to Block 2.",
     "incorrect": "Independent tracing is mandatory. Record the support and missing trace, practise the weak path, then assess a fresh unseen trace."
   },
   "completionChecks": [
-    "I preserved my original program, trace, diagnostics, tests and actual tool/Git evidence or explicitly recorded pending dimensions.",
-    "I compared each dimension with observable criteria, labelled help and made a targeted recovery/fresh retry plan with the assessor.",
-    "I recorded the next delayed observations and workload evidence to collect; I understand unit completion is not a Block 1 pass."
+    "I kept my first attempt unchanged: program, trace, error messages, tests and Git work. Anything I could not do yet is written down.",
+    "I compared each skill with the teacher guide, noted any help, and planned with my teacher what to practise and which fresh retry to take.",
+    "I wrote down when I will review (after 1, 7 and 30 days). I understand that ticking this unit complete is not the same as passing Block 1."
   ],
-  "completionNote": "Self-reported study completion can include supported work. Only observed fresh evidence supports readiness; this button cannot close Block 1.",
+  "completionNote": "Ticking complete records that you studied this unit, with or without help. It does not mean you passed: only fresh work done without help shows you are ready.",
   "completionLabel": "Record gate study & recovery plan",
   "teacherNote": "Hold original mastery scope and Apply permissions. Observe full command-line writing, exact pre-run twenty-line trace, all three SOURCE compile faults plus a logic repair, property-based primitive/loop/algorithm explanations and actual meaningful hosted Git round trip. Observe IDE/JDK/source/run/debugger identity after preparation. Preserve original and fresh retry artifacts and record assistance/answer exposure. A total score cannot average away an essential dimension; unsupported exact tracing is mandatory before Block 2. Use a targeted corrective exercise and a fresh equivalent task, then recheck affected integration. The six-form 126-item bank supports breadth, with named prerequisites/variations; sample unseen items and require deciding properties. Use actual learner evidence for retention and pilot/workload; author QA does not establish mastery or invent study time. Arrays/string algorithms and formal complexity retain Block 2 prerequisites. The learner PDF omits reference keys; the separate teacher guide contains them. Block 1 remains open until observed gate/retry, hosted/IDE, delayed transfer and pilot/hour evidence exist. Assessor notes moved from the learner steps: record Not yet / With support / Independent (observed) / Retained (fresh delayed) per dimension; Apply-level dimensions may use recorded documentation, Master dimensions need unsupported use; prior answer exposure needs a changed task; an essential dimension cannot be averaged away and an exact hand trace is mandatory before Block 2. Hosted Git evidence needs actual account and remote inspection, not screenshots or a local bare-remote rehearsal. The 2.5-hour first-attempt budget excludes preparation, recovery and setup, which should be logged separately; pilot workload evidence needs representative beginners and measured learner and teacher time.",
-  "next": "Next work is evidence collection and reconciliation for Block 1: observed gate/retry, actual tool/hosted sharing, delayed transfer and beginner-pilot workload. Block 2 remains planned; do not infer readiness from lesson ticks or checker counts.",
+  "next": "Next: take the fresh retry if any skill needed practice, and do your 1-, 7- and 30-day reviews. Block 2 is still being written; finishing lessons or passing checkers alone does not mean you are ready for it.",
   "pdfCompact": true,
   "pdfOmitReferences": true,
   "steps": [
@@ -118,13 +118,13 @@
       "id": "gate-gcd",
       "shortTitle": "Bridge: subtraction GCD",
       "title": "Bridge: subtraction GCD",
-      "goal": "Explain preservation, progress and zero cases before transfer.",
+      "goal": "Explain what stays true at each step, why the loop stops, and how zero is handled.",
       "paragraphs": [
         "For positive numbers, replacing the larger by its difference with the smaller preserves their common divisors. Repeat until they are equal; that value is the GCD. The larger positive value decreases, so the bounded process progresses. Handle zero first: subtracting zero would never change the other value. This task defines gcd(0,0) as 0.",
         "Predict 18/12: 18/12 -> 6/12 -> 6/6, giving 6. The complete source below also runs 0/12, 7/5 and 0/0. Its supported inputs are nonnegative 0-100, so signed/negative conventions are outside this exercise.",
         "Compare this with GcdSteps from Unit 21: one % does the work of many subtractions at once. For 98 and 7, subtraction needs thirteen loop passes to reach 7/7, while % needs one pass to reach 7/0. Explain why the two versions stop on different conditions and need different zero checks. Predict, then run 35/14 and 0/9."
       ],
-      "takeaway": "An algorithm needs both a preserved fact and a reason it progresses.",
+      "takeaway": "An algorithm needs a fact that stays true at every step and a reason it eventually stops.",
       "source": "examples/GcdSubtract.java",
       "question": {
         "prompt": "Remove the zero guards and start 0/9. What happens?",
@@ -188,7 +188,7 @@
         "In the table, slashes separate input lines; do not print them. Copy the supplied GateChecks.java from gate/ into your attempt folder. It runs each case separately, with a ten-second limit and a cap on how much output it accepts. The code inside the checker uses tools you have not learned yet; you do not need to understand or copy it. Use final constants for the limits, choose meaningful names, and do not reset total inside the record loop."
       ],
       "keyIdea": "Plan first: prompts, valid ranges, each output line. Then build in small pieces and test each one.",
-      "mistake": "Comparing with the reference before your own attempt is saved. Save your first attempt first; it is the evidence."
+      "mistake": "Opening the reference before your own attempt is saved. Save your first attempt first: it shows what you can really do."
     },
     {
       "id": "gate-trace",
@@ -245,7 +245,7 @@
     },
     {
       "id": "gate-sharing",
-      "shortTitle": "Show real Git ownership",
+      "shortTitle": "Show your real Git work",
       "title": "Show your Git history and share one change",
       "goal": "Prove you can keep and share real work with Git.",
       "paragraphs": [
@@ -272,14 +272,14 @@
       ],
       "takeaway": "Check each skill separately. Several correct outputs cannot hide one missing skill.",
       "lab": "gate-recovery",
-      "labPaper": "Choose the weakest dimension. Mark its observed level and artifact, identify one relevant lesson/step, prescribe a small practice, then select a fresh retry. No total or completion tick can replace the missing hand trace.",
+      "labPaper": "Choose your weakest skill. Write down its level and what shows it (code, trace, commit), pick one lesson step to revisit, plan a small practice, then choose a fresh retry. No score or tick can replace a missing hand trace.",
       "hints": [
         "Trace one reached action at a time and preserve the first wrong prediction.",
         "Use the task bounds to plan validation, accepted records and zero cases before calculations.",
         "After one focused correction, close the reference and use fresh values or Form B; record help honestly."
       ],
       "reference": "gate/solutions/SessionAudit.java",
-      "referenceNote": "This is one solution. The assessor still inspects actual loop/helper use, exact tests and a fresh explanation. Keep it closed during the first attempt; reading it changes the assistance evidence.",
+      "referenceNote": "This is one possible solution. Your teacher will still check how you used loops and helpers, your exact tests and a fresh explanation. Keep it closed during your first attempt; opening it counts as help.",
       "referenceSources": [
         {
           "title": "ParcelAudit retry reference",
@@ -322,7 +322,7 @@
         "If you could not justify your type or loop choices: change one limit or stopping rule and ask exactly why your earlier choice would now fail. If sharing went wrong: check the repository folder, what was staged, the remote address and the commit IDs, using Units 18 and 22. Practise the fix in a separate practice repository before retrying with GitHub.",
         "After practising with help, close all references and try a NEW problem of the same kind. Keep both attempts and note any help. You do not need to repeat the whole block for one weak skill, but you also cannot skip a skill that is required."
       ],
-      "takeaway": "Recovery targets the cause, and fresh observation tests the repair.",
+      "takeaway": "Practise the exact thing that went wrong, then check yourself on a new problem.",
       "keyIdea": "Fix the cause, not the symptom: go back to the unit that teaches the missing skill, practise it, then try a fresh task.",
       "mistake": "Redoing the same task until the answer is memorised. Use a new task to check the skill."
     },
@@ -337,7 +337,7 @@
         "Print Parcel report:, name, Total weight: plus sum, Light parcels: plus accepted values BELOW 40 (including 0), Average: with dot/two decimals, Peak: plus maximum, and Report finished. For zero records use zeros and 0.00. Provide/use boolean validValue(int), counted record and retry loops, meaningful names and fixed bounds.",
         "Form B tests the same skills as Form A (checking input, retrying, totals, average, peak, and writing it all yourself), but the rule and values are different, so remembering Form A's output will not help. Your teacher may also change the threshold from 40 to 30 after you predict the retry behaviour. Save your new attempt, done without help, before comparing it with anything."
       ],
-      "takeaway": "Equivalent retry preserves skill demand while changing the evidence.",
+      "takeaway": "The retry tests the same skills with different numbers, so only real understanding helps.",
       "commands": "javac ParcelAudit.java GateChecks.java\njava ParcelAudit\njava GateChecks parcels",
       "table": {
         "headers": [
@@ -367,7 +367,7 @@
         "Before running GateTraceB, write down row, seat, total and the next action every time the inner body starts. Predict every output line and how many checks and updates happen. Look closely at what changed from Form A: the continue condition, what is added to the total, and the break threshold. Do not assume the output is the same as Form A.",
         "Keep your prediction and note the first place it differs from the real output. A trace done with help can show you what to fix, but copying the teacher's answer does not show you can do it alone. If you have already seen Form B, ask your teacher to change a third number and trace that instead."
       ],
-      "takeaway": "Transfer the tracing method, not the previous answer.",
+      "takeaway": "Reuse the tracing method, not the previous answer.",
       "source": "gate/retry/GateTraceB.java",
       "sourceNumbered": true,
       "commands": "javac GateTraceB.java\njava GateTraceB",
@@ -378,13 +378,13 @@
       "id": "gate-retry-repair",
       "shortTitle": "B: Fresh errors and rule",
       "title": "B: Fresh errors and rule",
-      "goal": "Retry debugging and overlap ownership without the old answer.",
+      "goal": "Retry debugging and the both-multiples rule without looking at the old answers.",
       "paragraphs": [
         "Copy GateRepairB into a new folder and preserve it. Repair three deliberate compile SOURCE defects one at a time with diagnostics/explanations. Then fix its separate logic defect. It must sum 2*item for item 1 through rounds inclusive: rounds 3 needs 12, 0 needs 0 and 4 needs 20. Do not change rounds to hide the boundary error.",
         "Implement RetrySignals.label for inputs 1-72: multiples of 4 return Four, multiples of 6 return Six, overlap FourSix, otherwise decimal text. Return-only; no printed output. Observe fresh planning, tests and deciding properties.",
         "If your type and loop explanations, or your tools and Git work, needed fixing, do them again with a changed limit or task. Skills you already showed stay recorded; but if a fix changed something they depend on, check them again. Your teacher notes which new tasks you completed on your own."
       ],
-      "takeaway": "A fresh retry tests whether the corrected idea transfers.",
+      "takeaway": "A new retry shows whether your fixed understanding works on a different problem.",
       "source": "gate/faults/GateRepairB.java",
       "commands": "javac GateRepairB.java\n# Run after compilation succeeds.\njava GateRepairB\n# In your separate signals folder:\njava GateChecks retry-signals",
       "keyIdea": "Same method as before: first compile error, recompile, repeat; then test the logic with known answers.",
@@ -408,7 +408,7 @@
     },
     {
       "id": "gate-delayed",
-      "shortTitle": "Collect delayed transfer",
+      "shortTitle": "Review after a delay",
       "title": "Check it stays: come back after 1, 7 and 30 days",
       "goal": "Show the skills are still yours after time has passed.",
       "paragraphs": [

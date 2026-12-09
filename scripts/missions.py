@@ -56,13 +56,13 @@ def render_room():
     options = ''.join(f'<option value="{u}">Unit {u}</option>' for u in sorted({m['unit'] for m in BANK['missions']}))
     return ('<section data-view="missions" class="view narrow-view" aria-labelledby="missions-title"><span class="eyebrow">YOUR PRACTICE TRAIL</span><h1 id="missions-title">Less scrolling.<br><em>More building.</em></h1>'
             '<p class="lead">46 practice missions. Write, run, debug and remix your own Java in IntelliJ, one taught concept at a time.</p><div class="mission-trail"><strong id="mission-total">0 of 46 missions recorded</strong><progress id="mission-progress" value="0" max="46" aria-label="Recorded practice missions"></progress><p id="mission-next">Start with Unit 01, then follow the lessons in order.</p></div>'
-            '<p>Your trail counts self-reported practice, including supported work. It is separate from lesson completion and an assessor’s judgement. Mission notes travel in your progress export; Java files remain in your project.</p>'
+            '<p>Your trail counts the missions you tick off yourself, including ones you did with help. It is separate from finishing lessons, and it is not a teacher’s mark. Your mission notes are included when you export your progress; your Java files stay in your IntelliJ project.</p>'
             '<p><a class="button button-green" href="downloads/intellij-missions.zip" download>Get the IntelliJ starter pack</a> <a class="button button-outline" href="downloads/intellij-missions.md" download>Download the mission workbook</a></p>'
             f'<label for="missions-filter">Show missions for</label><select id="missions-filter"><option value="all">All units</option>{options}</select><div class="mission-unit-list">'+''.join(groups)+'</div></section>')
 
 
 def workbook():
-    lines = ['# Java Marathon: IntelliJ practice missions', '', 'Write code, predict results, run every case and explain one decision. Do the relevant lesson step before its mission. Keep source and test evidence; a recorded mission is not an assessor pass.', '', 'The 20 new coding starters and supplied checker are in intellij-missions.zip. Main missions use the existing java-practice.zip tasks. Unit 01 starts with the JDK terminal route before IntelliJ is taught in Unit 02.', '']
+    lines = ['# Java Marathon: IntelliJ practice missions', '', 'Write code, predict results, run every case and explain one decision. Do the relevant lesson step before its mission. Keep your Java files and test results; ticking a mission off does not mean a teacher has checked it.', '', 'The 20 new coding starters and supplied checker are in intellij-missions.zip. Main missions use the existing java-practice.zip tasks. Unit 01 starts with the JDK terminal route before IntelliJ is taught in Unit 02.', '']
     for m in BANK['missions']:
         lines += [f'## Unit {m["unit"]}: {m["title"]}', '', f'Lesson: #{m["route"]}/{m["step"]}', '', m['story'], '']
         lines += [f'{i}. {r}' for i,r in enumerate(m['requirements'],1)]
@@ -70,7 +70,7 @@ def workbook():
             lines += ['', f'File: src/{m["className"]}.java', '', '```text', f'javac -d out src/{m["className"]}.java src/CheckMission.java', f'java -cp out CheckMission {m["className"]}', '```']
         for i,c in enumerate(m['cases'],1):
             lines += ['', f'Case {i} input:', '```text', c['input'].rstrip() or '(no input)', '```', 'Expected output:', '```text', c['output'].rstrip() or '(no output)', '```']
-        lines += ['', 'Remix: '+m['stretch'], '', 'Evidence: ____________________', 'Tests and explanation: ____________________', 'Help used: ____________________', '']
+        lines += ['', 'Remix: '+m['stretch'], '', 'What I saved: ____________________', 'Tests and explanation: ____________________', 'Help used: ____________________', '']
     return '\n'.join(lines)+'\n'
 
 

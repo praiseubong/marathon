@@ -1,6 +1,6 @@
 # Java Marathon: IntelliJ practice missions
 
-Write code, predict results, run every case and explain one decision. Do the relevant lesson step before its mission. Keep source and test evidence; a recorded mission is not an assessor pass.
+Write code, predict results, run every case and explain one decision. Do the relevant lesson step before its mission. Keep your Java files and test results; ticking a mission off does not mean a teacher has checked it.
 
 The 20 new coding starters and supplied checker are in intellij-missions.zip. Main missions use the existing java-practice.zip tasks. Unit 01 starts with the JDK terminal route before IntelliJ is taught in Unit 02.
 
@@ -34,7 +34,7 @@ Mission accepted
 
 Remix: Add a fourth message, recompile and explain why the old class file does not update itself.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -45,12 +45,12 @@ Lesson: #runtime/runtime-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Write the three-line day-one plan from an empty file and run its supplied checker.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -84,7 +84,7 @@ Crew ready
 
 Remix: Change the third message and prove that your run configuration executes Mission02.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -94,13 +94,13 @@ Lesson: #ide/ide-build
 
 Your main mission: combine this unit's ideas in a program you can explain.
 
-1. Build, deliberately break, repair and debug ToolCheck in IntelliJ. Preserve your IDE evidence.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+1. Build ToolCheck in IntelliJ, break it on purpose, fix it and step through it in the debugger. Keep notes of what you saw.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -134,7 +134,7 @@ Expected output:
 
 Remix: Start with 5 hearts instead. Predict all three outputs before running again.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -145,12 +145,12 @@ Lesson: #lesson/first-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Build the quiz-score exercise yourself, then retry with the changed starting score.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -183,7 +183,7 @@ Expected output:
 
 Remix: Use 8 coins per pouch. Explain why / and % answer different questions.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -194,12 +194,12 @@ Lesson: #arithmetic/arithmetic-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Calculate full bracelets and leftover beads from the complete requirement in this step.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -232,7 +232,7 @@ Expected output:
 
 Remix: Change to 10 points and 4 rounds. Predict the double and int results separately.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -243,12 +243,12 @@ Lesson: #types/types-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Build the independent reading summary, keeping counts, fractions, text and facts distinct.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -307,7 +307,7 @@ Jo
 
 Remix: Add a third score. Keep reading complete lines; predict the new total for three cases.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -318,12 +318,12 @@ Lesson: #input/input-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Read the requested lines, calculate the basket plan and run the supplied checks.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -396,7 +396,7 @@ false
 
 Remix: Change the maximum level to 12. Name the two new neighbouring boundary cases.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -407,12 +407,12 @@ Lesson: #booleans/booleans-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Combine the parcel rules and prove that accepted and rejected boundaries behave correctly.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -489,7 +489,7 @@ Potion
 
 Remix: Add a 20-coin Shield tier. Test 19, 20 and 21 before showing anyone your code.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -500,12 +500,12 @@ Lesson: #decisions/decisions-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Give the correct single parcel message, including the stated priority when two rules fail.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -573,7 +573,7 @@ Try again
 
 Remix: Change the capacity to 7 and write five useful test inputs before editing the program.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -583,13 +583,13 @@ Lesson: #boundaries/boundaries-build
 
 Your main mission: combine this unit's ideas in a program you can explain.
 
-1. Reproduce and repair the fresh booking fault. Preserve failing and repaired test evidence.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+1. Make the new booking bug happen, then fix it. Keep the failing test and the passing test after your fix.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -657,7 +657,7 @@ Expected output:
 
 Remix: Change the threshold and bonus together. Produce new expectations without consulting the old output.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -668,12 +668,12 @@ Lesson: #checkpoint/checkpoint-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Attempt PracticePlanner, the unfamiliar trace and AccessDecision repair before consulting references.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -732,7 +732,7 @@ Expected output:
 
 Remix: Start rewards at 2 instead of 1. Trace the zero-step case and a three-step case.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -743,12 +743,12 @@ Lesson: #loops/loops-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Write the running-total program, test zero visits and explain why the loop stops.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -813,7 +813,7 @@ Expected output:
 
 Remix: Print the first count odd numbers instead. Test count 0, 1 and 5.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -824,12 +824,12 @@ Lesson: #for-loops/for-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Build and test the counted savings plan, including its zero and boundary cases.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -898,7 +898,7 @@ Expected output:
 
 Remix: Change the stop signal to -9. Keep zero valid and retest an immediate stop.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -909,12 +909,12 @@ Lesson: #input-loops/until-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Keep valid data, rejected data and the stop signal separate in a complete input log.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -926,7 +926,7 @@ Each row needs its own sequence of seat labels.
 
 1. Read rows then seatsPerRow, each a valid int from 0 to 3.
 2. Use nested loops and print each label as row,seat, starting both numbers at 1.
-3. Reset the seat counter for each new row. If either dimension is 0, print nothing.
+3. Reset the seat counter for each new row. If the number of rows or seats is 0, print nothing.
 
 File: src/Mission14.java
 
@@ -982,7 +982,7 @@ Expected output:
 
 Remix: Skip seat 2 in each row using continue. Predict the exact labels before running.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -993,12 +993,12 @@ Lesson: #nested-loops/nested-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Build the seating plan, inspect both counters and test the changed seating rules.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1010,7 +1010,7 @@ The running supply total keeps forgetting earlier deliveries.
 
 1. The starter reads three valid integer deliveries from 0 to 20. It should print their combined total once.
 2. Reproduce the wrong answer. In IntelliJ Debug, pause before each total reset and inspect delivery and total.
-3. Move the reset to the correct scope, rerun the tests and explain the first incorrect state transition.
+3. Move the reset to the right place (inside the correct braces), rerun the tests and explain the first moment a variable got a wrong value.
 
 File: src/Mission15.java
 
@@ -1054,7 +1054,7 @@ Expected output:
 
 Remix: Read four deliveries instead. Explain why moving the reset is still necessary.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1065,12 +1065,12 @@ Lesson: #debugger/debug-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Investigate the weekly subtotal in IntelliJ and preserve real debugger states before repairing it.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1123,7 +1123,7 @@ Expected output:
 
 Remix: Add a second helper that decides whether the returned score meets a target.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1134,12 +1134,12 @@ Lesson: #methods/methods-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Implement the required helpers, call them from main and run the direct-helper and console checks.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1209,7 +1209,7 @@ Expected output:
 
 Remix: Add a reset command. Write an input sequence that proves earlier totals do not survive a reset.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1220,12 +1220,12 @@ Lesson: #console-integration/console-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Build the complete menu program in milestones, then run all supplied input sequences.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1241,7 +1241,7 @@ Make your working Java program recoverable.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1252,12 +1252,12 @@ Lesson: #git/git-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Make two meaningful Java changes, run each in IntelliJ, inspect staging and preserve the two commits.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1325,7 +1325,7 @@ Unknown
 
 Remix: Make choice 3 calculate a points value in a block and yield its label.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1336,12 +1336,12 @@ Lesson: #choices/choices-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Build the ticket menu and explain the selected branches and state updates.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1397,7 +1397,7 @@ Expected output:
 
 Remix: Try casting after multiplication. Preserve the large failing result and explain the order of operations.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1408,12 +1408,12 @@ Lesson: #primitive-output/primitive-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Build a formatted large stock report and prove the calculation remains safe at its stated bounds.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1481,7 +1481,7 @@ Expected output:
 
 Remix: Trace 1002 in a state table. Explain why the input bound keeps the reversed int safe.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1492,12 +1492,12 @@ Lesson: #algorithm-practice/algorithm-build
 Your main mission: combine this unit's ideas in a program you can explain.
 
 1. Implement the twelve required helpers and justify their state, progress and boundaries.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1513,7 +1513,7 @@ Practise receiving somebody else's Java source before using a hosted remote.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1523,13 +1523,13 @@ Lesson: #git-sharing/sharing-build
 
 Your main mission: combine this unit's ideas in a program you can explain.
 
-1. Complete the real hosted push, clone and receive route. Run received Java in IntelliJ and preserve two-way evidence.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+1. Push to GitHub, clone into a second folder and pull changes back. Run the received Java in IntelliJ and keep notes showing changes travelled both ways.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1541,11 +1541,11 @@ Prepare with a taught example before the independent gate starts.
 
 1. Open examples/GcdSubtract.java in IntelliJ and predict the changes to its two values.
 2. Use a breakpoint and Step Over to compare your prediction with real states. Save two inspected transitions.
-3. Explain why subtraction preserves the common divisor and why the values make progress. Keep this rehearsal separate from your independent gate evidence.
+3. Explain why subtracting keeps the same common divisor, and why the numbers keep getting smaller. Keep this practice separate from your Block 1 test attempt.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 
@@ -1555,13 +1555,13 @@ Lesson: #block1-gate/gate-write
 
 Your main mission: combine this unit's ideas in a program you can explain.
 
-1. Complete the writing, trace, repair, reasoning and Git evidence. Use the assessor criteria and fresh retry route after your attempt.
-2. Use the complete requirements, test cases and evidence template in this lesson step.
-3. Save your own source, test results and one explanation. Record any help used honestly; a checklist is not an assessor pass.
+1. Complete all five parts of the test: writing, tracing, fixing, reasoning and Git. After your attempt, compare with the teacher guide and take the fresh retry if needed.
+2. The full task, its test cases and a record template are in this lesson step.
+3. Save your Java file, your test results and one explanation in your own words. Note honestly any help you used. Ticking a mission off does not mean a teacher has checked it.
 
 Remix: After recording this attempt, try a changed requirement on another day and explain it without the old answer.
 
-Evidence: ____________________
+What I saved: ____________________
 Tests and explanation: ____________________
 Help used: ____________________
 

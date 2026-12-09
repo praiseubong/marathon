@@ -117,7 +117,7 @@
       "id": "types",
       "number": "05",
       "title": "Types, names & conversions",
-      "description": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+      "description": "Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting.",
       "route": "types",
       "status": "Lesson ready"
     },
@@ -151,7 +151,7 @@
       "title": "Boundaries & debugging",
       "status": "Lesson ready",
       "route": "boundaries",
-      "description": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs."
+      "description": "Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works."
     },
     {
       "id": "checkpoint",
@@ -159,7 +159,7 @@
       "title": "Your first independent checkpoint",
       "status": "Checkpoint ready",
       "route": "checkpoint",
-      "description": "Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence."
+      "description": "Read code you have not seen, write a practice planner, fix a bug and choose what to practise next."
     },
     {
       "id": "loops",
@@ -174,7 +174,7 @@
       "number": "12",
       "title": "Counted loops with for",
       "status": "Lesson ready",
-      "description": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+      "description": "Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.",
       "route": "for-loops"
     },
     {
@@ -198,7 +198,7 @@
       "number": "15",
       "title": "Debugging loops with breakpoints",
       "status": "Lesson ready",
-      "description": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+      "description": "Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it.",
       "route": "debugger"
     },
     {
@@ -214,7 +214,7 @@
       "number": "17",
       "title": "Build a console program with methods",
       "status": "Lesson ready",
-      "description": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+      "description": "Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own.",
       "route": "console-integration"
     },
     {
@@ -222,7 +222,7 @@
       "number": "18",
       "title": "Save meaningful versions with Git",
       "status": "Lesson ready",
-      "description": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+      "description": "Save versions of your work with Git, look at what each version contains and write useful commit messages.",
       "route": "git"
     },
     {
@@ -254,7 +254,7 @@
       "number": "22",
       "title": "Share a repository with Git remotes",
       "status": "Lesson ready",
-      "description": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+      "description": "Put a repository on GitHub, push and pull tested changes, and check that both copies match.",
       "route": "git-sharing"
     },
     {

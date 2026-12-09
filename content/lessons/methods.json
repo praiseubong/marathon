@@ -5,14 +5,14 @@
   "subtitle": "Name a small job, pass it values, then follow execution back to its caller.",
   "pdf": "simple-methods-and-parameters.pdf",
   "introduction": "You can already trace values and loops. A method gives a small piece of work a name so another part of the program can request it. Start with one printed message, then pass a number, then return a calculation. Run every complete example locally on JDK 21.",
-  "studyAdvice": "Study in four parts with breaks: steps 1-3 name and call; steps 4-5 trace separate local values; steps 6-7 return and combine; steps 8-10 build, change and review. Allow about 3-5 hours including real coding; this estimate is provisional until beginner pilot evidence is available.",
+  "studyAdvice": "Study in four parts with breaks: steps 1-3 name and call; steps 4-5 trace separate local values; steps 6-7 return and combine; steps 8-10 build, change and review. Expect about 3-5 hours including real coding.",
   "prerequisites": [
     "Compile and run a saved class; distinguish source from its compiled version.",
     "Declare int, boolean and String values; evaluate arithmetic and inclusive range conditions.",
     "Read complete lines with Scanner, parse int text and follow if/else and for.",
     "Trace scope, predict values before running and test boundary neighbours."
   ],
-  "readiness": "Can you explain why a loop subtotal must start again but a whole total must survive? If not, revisit Unit 14 or 15 before adding another scope.",
+  "readiness": "Can you explain why a loop subtotal must start again but a whole total must keep going? If not, revisit Unit 14 or 15 before learning how methods keep their own variables.",
   "previous": {
     "route": "debugger",
     "label": "debugging with breakpoints"
@@ -308,7 +308,7 @@
         "Implement and use all three supplied helper signatures: isValidSeats(int seats) returns boolean; totalCost(int seats, int pricePerSeat) returns int; printBooking(String name, int cost) returns void and prints Booking for: followed by a space and the exact name, then Cost: followed by a space and the number. main must call these helpers for their respective jobs. totalCost and isValidSeats print nothing.",
         "Whether the booking is rejected or accepted, main prints Booking finished exactly once at the end. Do not print anything else, and do not ask again. Because of the limits, the cost is never more than 120. You may assume both numbers are typed as whole numbers. If someone types a word, a huge number or nothing at all, the program may crash, as in earlier lessons; handling that properly comes later."
       ],
-      "pdfBreakBeforeTable": "Booking cases and evidence",
+      "pdfBreakBeforeTable": "Booking cases and results",
       "table": {
         "headers": [
           "Input: name / seats / price",

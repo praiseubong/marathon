@@ -739,7 +739,7 @@
    "week": 3,
    "kind": "learn",
    "title": "Day 19: Unit 05: Types, names & conversions",
-   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+   "focus": "Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting.",
    "minutes": 55,
    "tasks": [
     {
@@ -878,7 +878,7 @@
    "week": 4,
    "kind": "learn",
    "title": "Day 22: Unit 05: Types, names & conversions",
-   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+   "focus": "Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting.",
    "minutes": 70,
    "tasks": [
     {
@@ -922,7 +922,7 @@
    "week": 4,
    "kind": "learn",
    "title": "Day 23: Unit 05: Types, names & conversions",
-   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards.",
+   "focus": "Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting.",
    "minutes": 60,
    "tasks": [
     {
@@ -960,7 +960,7 @@
    "week": 4,
    "kind": "learn",
    "title": "Day 24: Unit 05: Types, names & conversions and Unit 06: Keyboard input",
-   "focus": "Choose suitable types and names, preserve fractional averages and explain conversion hazards. Prompt, read complete lines, parse whole-number text and rerun a program with new answers.",
+   "focus": "Choose suitable types and names, keep the decimal part of averages, and explain what can go wrong when converting. Prompt, read complete lines, parse whole-number text and rerun a program with new answers.",
    "minutes": 45,
    "tasks": [
     {
@@ -1591,7 +1591,7 @@
    "week": 6,
    "kind": "learn",
    "title": "Day 39: Unit 09: Boundaries & debugging",
-   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.",
+   "focus": "Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works.",
    "minutes": 70,
    "tasks": [
     {
@@ -1640,7 +1640,7 @@
    "week": 6,
    "kind": "learn",
    "title": "Day 40: Unit 09: Boundaries & debugging",
-   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.",
+   "focus": "Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works.",
    "minutes": 30,
    "tasks": [
     {
@@ -1662,7 +1662,7 @@
    ],
    "doneWhen": [
     "Keep the failing case and earlier correct cases in the test set after a repair.",
-    "Verify what was saved, compiled, run and supplied before blaming a condition."
+    "Check what was saved, compiled, run and typed in before blaming a condition."
    ],
    "drills": [
     "d170",
@@ -1779,7 +1779,7 @@
    "week": 7,
    "kind": "learn",
    "title": "Day 43: Unit 09: Boundaries & debugging",
-   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs.",
+   "focus": "Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works.",
    "minutes": 65,
    "tasks": [
     {
@@ -1800,8 +1800,8 @@
     }
    ],
    "doneWhen": [
-    "Use counterexamples to justify each repair, then keep those cases as regression tests.",
-    "Keep code, requirements and expected results aligned, and explain the evidence for a repair."
+    "Use a failing example to justify each fix, then keep that example as a test you rerun.",
+    "Keep code, requirements and expected results in step, and be able to explain why your fix is right."
    ],
    "drills": [
     "d174",
@@ -1817,7 +1817,7 @@
    "week": 7,
    "kind": "learn",
    "title": "Day 44: Unit 09: Boundaries & debugging and Unit 10: Your first independent checkpoint",
-   "focus": "Choose boundary tests, reproduce faults, trace their causes and verify focused repairs. Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence.",
+   "focus": "Pick test values at the edges, reproduce a bug, trace its cause and check that your fix works. Read code you have not seen, write a practice planner, fix a bug and choose what to practise next.",
    "minutes": 65,
    "tasks": [
     {
@@ -1826,7 +1826,7 @@
      "build": false
     },
     {
-     "text": "Unit 10 · Keep evidence of what you can do before getting help",
+     "text": "Unit 10 · Save what you can do before getting help",
      "route": "checkpoint/checkpoint-prepare",
      "build": false
     },
@@ -1849,7 +1849,7 @@
    ],
    "doneWhen": [
     "A passing middle value cannot tell you whether either endpoint is correct.",
-    "An honest unsupported or supported attempt is more useful than a copied perfect answer.",
+    "An honest attempt, with or without help, teaches you more than a copied perfect answer.",
     "A trace explains the values a program stores, not only the message it eventually prints.",
     "Build from the input rules and required outputs; keep calculations on a path where they are valid."
    ],
@@ -1868,7 +1868,7 @@
    "week": 7,
    "kind": "learn",
    "title": "Day 45: Unit 10: Your first independent checkpoint",
-   "focus": "Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence.",
+   "focus": "Read code you have not seen, write a practice planner, fix a bug and choose what to practise next.",
    "minutes": 70,
    "tasks": [
     {
@@ -1888,9 +1888,9 @@
     }
    ],
    "doneWhen": [
-    "A repair needs a failing case, a reason and retest evidence.",
+    "A fix needs a failing example, a reason, and a rerun that now passes.",
     "Use feedback to identify a skill to practise, not just a line to copy.",
-    "Recover the specific missing skill, then collect fresh evidence."
+    "Practise the specific skill you were missing, then try a new problem to check."
    ],
    "drills": [
     "d178",
@@ -1906,7 +1906,7 @@
    "week": 7,
    "kind": "learn",
    "title": "Day 46: Unit 10: Your first independent checkpoint and Unit 11: Repetition with while",
-   "focus": "Read unfamiliar code, write a practice planner, repair a fault and choose recovery from evidence. Trace repeated tests and updates, accumulate values and read a requested number of records.",
+   "focus": "Read code you have not seen, write a practice planner, fix a bug and choose what to practise next. Trace repeated tests and updates, accumulate values and read a requested number of records.",
    "minutes": 60,
    "tasks": [
     {
@@ -1937,7 +1937,7 @@
     }
    ],
    "doneWhen": [
-    "A changed requirement tests ownership of the reasoning.",
+    "If you can handle a changed requirement, you really understand the reasoning.",
     "Completion, independence and retention are different records.",
     "A loop repeats one body by testing a condition again.",
     "Read the braces: setup happens once, the body repeats, and continuation follows exit."
@@ -2020,7 +2020,7 @@
      "build": false
     },
     {
-     "text": "Recall: answer each \"Pause and check\" question again, without looking: Keep evidence of what you can do before getting help",
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Save what you can do before getting help",
      "route": "checkpoint/checkpoint-prepare",
      "build": false
     },
@@ -2185,7 +2185,7 @@
    "week": 8,
    "kind": "learn",
    "title": "Day 52: Unit 12: Counted loops with for",
-   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+   "focus": "Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.",
    "minutes": 65,
    "tasks": [
     {
@@ -2235,7 +2235,7 @@
    "week": 8,
    "kind": "learn",
    "title": "Day 53: Unit 12: Counted loops with for",
-   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+   "focus": "Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.",
    "minutes": 55,
    "tasks": [
     {
@@ -2257,7 +2257,7 @@
    "doneWhen": [
     "A header counter ends with the loop; a result needed afterwards belongs outside.",
     "Reason about the next stored value, not only the first printed value.",
-    "A translation must preserve reads, updates, output and the zero-visit path."
+    "When you rewrite a loop as a for loop, keep the same reads, updates, output and the case where it runs zero times."
    ],
    "drills": [
     "d085",
@@ -2273,7 +2273,7 @@
    "week": 8,
    "kind": "learn",
    "title": "Day 54: Unit 12: Counted loops with for",
-   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule.",
+   "focus": "Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan.",
    "minutes": 60,
    "tasks": [
     {
@@ -2295,7 +2295,7 @@
    ],
    "doneWhen": [
     "Keep the weekly update, weekly display and final summary in their correct positions.",
-    "A passing total alone is insufficient; inspect every weekly row and rejected case."
+    "A correct total is not enough; check every weekly row and every rejected value."
    ],
    "drills": [
     "d087",
@@ -2412,7 +2412,7 @@
    "week": 9,
    "kind": "learn",
    "title": "Day 57: Unit 12: Counted loops with for and Unit 13: Input loops and stopping rules",
-   "focus": "Trace for headers, choose consistent bounds and scope, and build a tested weekly savings schedule. Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.",
+   "focus": "Trace for-loop headers, choose start and end values that match, and build a tested weekly savings plan. Read until a stop value, retry rejected numbers, trace do/while and build a tested practice log.",
    "minutes": 70,
    "tasks": [
     {
@@ -2532,7 +2532,7 @@
     }
    ],
    "doneWhen": [
-    "Exclude the stop signal, preserve earlier work, and refresh input on both paths.",
+    "Do not count the stop value, keep earlier totals, and read a new value on every path that continues.",
     "A stopping-rule change affects the condition, prompt, accepted policy and tests.",
     "For do/while, execute the body once before deciding whether to repeat."
    ],
@@ -2762,7 +2762,7 @@
     }
    ],
    "doneWhen": [
-    "Keep each row independent while preserving the whole-plan total.",
+    "Start each row's count fresh, but keep one total for the whole plan.",
     "Test the path that is skipped or stopped, as well as the final number."
    ],
    "drills": [
@@ -2779,7 +2779,7 @@
    "week": 10,
    "kind": "learn",
    "title": "Day 65: Unit 14: Nested loops and loop control and Unit 15: Debugging loops with breakpoints",
-   "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan. Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+   "focus": "Trace inner and outer progress, explain break and continue, and build a tested workshop seating plan. Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it.",
    "minutes": 70,
    "tasks": [
     {
@@ -2829,7 +2829,7 @@
    "week": 10,
    "kind": "learn",
    "title": "Day 66: Unit 15: Debugging loops with breakpoints",
-   "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+   "focus": "Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it.",
    "minutes": 45,
    "tasks": [
     {
@@ -2857,7 +2857,7 @@
    "doneWhen": [
     "Inspect a value first, then deliberately choose how much code to execute.",
     "A repair needs fresh compilation, the original failing case and changed cases.",
-    "Check the file, compilation, running class and variable scope before blaming the debugger."
+    "Check the file, the compile, the class you ran, and where each variable exists before blaming the debugger."
    ],
    "drills": [
     "d116",
@@ -2873,11 +2873,11 @@
    "week": 10,
    "kind": "learn",
    "title": "Day 67: Unit 15: Debugging loops with breakpoints",
-   "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence.",
+   "focus": "Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it.",
    "minutes": 65,
    "tasks": [
     {
-     "text": "Unit 15 · Repair a fresh program using debugger evidence",
+     "text": "Unit 15 · Fix a new program using what the debugger shows",
      "route": "debugger/debug-build",
      "build": true
     },
@@ -2894,7 +2894,7 @@
     }
    ],
    "doneWhen": [
-    "Repair the value at the level whose work it measures, using observed evidence.",
+    "Fix the total at the loop level it belongs to, and confirm the fix with the debugger.",
     "A useful explanation predicts another configuration or requirement before you run it."
    ],
    "drills": [
@@ -2911,7 +2911,7 @@
    "week": 10,
    "kind": "learn",
    "title": "Day 68: Unit 15: Debugging loops with breakpoints and Unit 16: Simple methods and parameters",
-   "focus": "Use real jdb breakpoints, inspect locals, find a faulty reset and repair a weekly subtotal with evidence. Trace calls, pass values, return results and write a tested workshop booking using helpers.",
+   "focus": "Pause a program with jdb, look at its stored values, find a total that is wrongly reset and fix it. Trace calls, pass values, return results and write a tested workshop booking using helpers.",
    "minutes": 65,
    "tasks": [
     {
@@ -2936,7 +2936,7 @@
     }
    ],
    "doneWhen": [
-    "Inspection supplies evidence; an assignment changes stored state.",
+    "Looking at a value changes nothing; an assignment changes what is stored.",
     "A method body runs when execution calls it.",
     "Declarations live in the class; calls live where that work is needed.",
     "Evaluate the argument now; use that value to start this call's parameter."
@@ -3146,7 +3146,7 @@
    "week": 11,
    "kind": "learn",
    "title": "Day 73: Unit 16: Simple methods and parameters and Unit 17: Build a console program with methods",
-   "focus": "Trace calls, pass values, return results and write a tested workshop booking using helpers. Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+   "focus": "Trace calls, pass values, return results and write a tested workshop booking using helpers. Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own.",
    "minutes": 60,
    "tasks": [
     {
@@ -3170,7 +3170,7 @@
      "build": false
     },
     {
-     "text": "Unit 17 · Keep persistent totals in the coordinating method",
+     "text": "Unit 17 · Keep the running totals in main, which runs the whole menu",
      "route": "console-integration/console-state",
      "build": false
     }
@@ -3178,7 +3178,7 @@
    "doneWhen": [
     "Test a helper's returned rule and the behavior that uses it.",
     "A returned value reaches the caller; an assignment decides where it is stored.",
-    "Make observable rules precise before translating them into code.",
+    "Make the rules exact (what is typed, what is printed) before turning them into code.",
     "Every continuing path must eventually read the next menu choice."
    ],
    "drills": [
@@ -3196,7 +3196,7 @@
    "week": 11,
    "kind": "learn",
    "title": "Day 74: Unit 17: Build a console program with methods",
-   "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+   "focus": "Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own.",
    "minutes": 70,
    "tasks": [
     {
@@ -3230,7 +3230,7 @@
     "Let main coordinate the journey; let each helper perform a named small job.",
     "A small working milestone gives the next change a reliable starting point.",
     "The meaning of an input depends on the prompt and the current action.",
-    "Read the implementation against your plan and actual input/output evidence."
+    "Check the program against your plan and against what it really reads and prints."
    ],
    "drills": [
     "d204",
@@ -3246,7 +3246,7 @@
    "week": 11,
    "kind": "learn",
    "title": "Day 75: Unit 17: Build a console program with methods",
-   "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log.",
+   "focus": "Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own.",
    "minutes": 55,
    "tasks": [
     {
@@ -3262,7 +3262,7 @@
     }
    ],
    "doneWhen": [
-    "Independent evidence includes a plan, working source, meaningful tests and an explanation."
+    "Doing it yourself means a plan, working code, good tests, and an explanation in your own words."
    ],
    "drills": [
     "d206",
@@ -3375,7 +3375,7 @@
    "week": 12,
    "kind": "learn",
    "title": "Day 78: Unit 17: Build a console program with methods and Unit 18: Save meaningful versions with Git",
-   "focus": "Build a menu in milestones, preserve totals, use helpers and verify an independent sales log. Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "focus": "Build a menu program in small stages, keep running totals, use helper methods and test a sales log on your own. Save versions of your work with Git, look at what each version contains and write useful commit messages.",
    "minutes": 75,
    "tasks": [
     {
@@ -3400,8 +3400,8 @@
     }
    ],
    "doneWhen": [
-    "One successful path cannot establish accumulation, recovery or ownership.",
-    "Retained skill means predicting, changing and verifying fresh work after a delay.",
+    "One input that works does not prove the totals, the retries, or your understanding are right.",
+    "You have kept the skill if, days later, you can predict, change and test a new version.",
     "A commit is a deliberate saved version with a purpose.",
     "Check the current folder before any repository command."
    ],
@@ -3420,7 +3420,7 @@
    "week": 12,
    "kind": "learn",
    "title": "Day 79: Unit 18: Save meaningful versions with Git",
-   "focus": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "focus": "Save versions of your work with Git, look at what each version contains and write useful commit messages.",
    "minutes": 75,
    "tasks": [
     {
@@ -3453,7 +3453,7 @@
    "doneWhen": [
     "Initialization starts the repository; authored files still need deliberate selection.",
     "Inspect the selected snapshot before recording it.",
-    "A meaningful version connects a requirement, tested behavior and an inspected change.",
+    "A good commit links one requirement, a test that passes, and a change you have looked at.",
     "Use the actual snapshot to check what a commit message claims."
    ],
    "drills": [
@@ -3470,7 +3470,7 @@
    "week": 12,
    "kind": "learn",
    "title": "Day 80: Unit 18: Save meaningful versions with Git",
-   "focus": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "focus": "Save versions of your work with Git, look at what each version contains and write useful commit messages.",
    "minutes": 70,
    "tasks": [
     {
@@ -3492,7 +3492,7 @@
    ],
    "doneWhen": [
     "add selects saved contents at that moment; later edits need another selection.",
-    "Independent evidence is a real repository, inspected versions, tested changes and an explanation."
+    "Doing it yourself means a real repository, versions you have looked at, tested changes and an explanation."
    ],
    "drills": [
     "d238",
@@ -3508,7 +3508,7 @@
    "week": 12,
    "kind": "learn",
    "title": "Day 81: Unit 18: Save meaningful versions with Git",
-   "focus": "Create local history, inspect selected snapshots and save tested changes with useful commit messages.",
+   "focus": "Save versions of your work with Git, look at what each version contains and write useful commit messages.",
    "minutes": 45,
    "tasks": [
     {
@@ -3524,7 +3524,7 @@
    ],
    "doneWhen": [
     "Inspect the current files, selected contents and saved version to locate the gap.",
-    "Retained skill is deliberate selection and explainable versions on a fresh task."
+    "You have kept the skill if, on a new task, you choose what to commit on purpose and can explain each version."
    ],
    "drills": [
     "d240",
@@ -3774,7 +3774,7 @@
    ],
    "doneWhen": [
     "Build from the rule, then explain both the output and the code that produces it.",
-    "A changed requirement and explanation give stronger evidence than a repeated answer."
+    "Handling a changed requirement, and explaining it, shows more than repeating the same answer."
    ],
    "drills": [
     "d261",
@@ -4016,7 +4016,7 @@
    ],
    "doneWhen": [
     "Work one bit position at a time, then read the signed result correctly.",
-    "Validate the input contract and calculate in the right type before formatting."
+    "Check the input is in range and calculate in the right type before formatting."
    ],
    "drills": [
     "d273",
@@ -4085,7 +4085,7 @@
    ],
    "doneWhen": [
     "Use a fresh bound and explanation to test understanding beyond the visible example.",
-    "Make the contract, state, progress and stopping rule visible before coding.",
+    "Before coding, write down the inputs, what each variable holds, how the loop moves forward and when it stops.",
     "A running sum and a conditional count describe different facts."
    ],
    "drills": [
@@ -4273,7 +4273,7 @@
    "minutes": 50,
    "tasks": [
     {
-     "text": "Unit 21 · Reject non-primes and stop when evidence is enough",
+     "text": "Unit 21 · Reject non-primes and stop once you have checked enough divisors",
      "route": "algorithm-practice/algorithm-prime",
      "build": false
     },
@@ -4285,7 +4285,7 @@
    ],
    "doneWhen": [
     "A factor proves false early; true requires exhausting the justified candidate range.",
-    "Preserve common divisors while the second value decreases to zero."
+    "Each step keeps the same common divisors while the second number shrinks to zero."
    ],
    "drills": [
     "d282",
@@ -4369,7 +4369,7 @@
    "minutes": 70,
    "tasks": [
     {
-     "text": "Unit 21 · Implement the contracts from your own pseudocode",
+     "text": "Unit 21 · Write each method from your own plan",
      "route": "algorithm-practice/algorithm-build",
      "build": true
     },
@@ -4386,7 +4386,7 @@
     }
    ],
    "doneWhen": [
-    "Use a precise contract, a state argument and fresh evidence for each method.",
+    "For each method, know exactly what it must return, what its variables hold, and test it on new values.",
     "Derive a changed requirement instead of replaying a memorised answer."
    ],
    "drills": [
@@ -4417,7 +4417,7 @@
      "build": false
     },
     {
-     "text": "Recall: answer each \"Pause and check\" question again, without looking: Reject non-primes and stop when evidence is enough",
+     "text": "Recall: answer each \"Pause and check\" question again, without looking: Reject non-primes and stop once you have checked enough divisors",
      "route": "algorithm-practice/algorithm-prime",
      "build": false
     },
@@ -4497,7 +4497,7 @@
    "week": 16,
    "kind": "learn",
    "title": "Day 106: Unit 22: Share a repository with Git remotes",
-   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "focus": "Put a repository on GitHub, push and pull tested changes, and check that both copies match.",
    "minutes": 50,
    "tasks": [
     {
@@ -4541,7 +4541,7 @@
    "week": 16,
    "kind": "learn",
    "title": "Day 107: Unit 22: Share a repository with Git remotes",
-   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "focus": "Put a repository on GitHub, push and pull tested changes, and check that both copies match.",
    "minutes": 70,
    "tasks": [
     {
@@ -4585,7 +4585,7 @@
    "week": 16,
    "kind": "learn",
    "title": "Day 108: Unit 22: Share a repository with Git remotes",
-   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "focus": "Put a repository on GitHub, push and pull tested changes, and check that both copies match.",
    "minutes": 65,
    "tasks": [
     {
@@ -4605,9 +4605,9 @@
     }
    ],
    "doneWhen": [
-    "Remote-tracking references can be stale, and divergence needs inspection.",
+    "origin/main only shows what you last fetched, and when two copies have different new commits you must look before acting.",
     "Read the error, root, refs and diffs before choosing a recovery.",
-    "An integration must preserve intended work and pass fresh tests."
+    "Combining two histories must keep everyone's work and still pass the tests."
    ],
    "drills": [
     "d270",
@@ -4623,7 +4623,7 @@
    "week": 16,
    "kind": "learn",
    "title": "Day 109: Unit 22: Share a repository with Git remotes",
-   "focus": "Create and inspect a remote repository, push/pull tested changes and record observed sharing evidence.",
+   "focus": "Put a repository on GitHub, push and pull tested changes, and check that both copies match.",
    "minutes": 45,
    "tasks": [
     {
@@ -4644,7 +4644,7 @@
     }
    ],
    "doneWhen": [
-    "The evidence is a tested two-way history and an independent explanation.",
+    "You have shown the skill when changes travelled both ways, were tested, and you can explain each step.",
     "A received change and a clear explanation are stronger than a completion tick."
    ],
    "drills": [
@@ -4823,7 +4823,7 @@
     }
    ],
    "doneWhen": [
-    "An algorithm needs both a preserved fact and a reason it progresses.",
+    "An algorithm needs a fact that stays true at every step and a reason it eventually stops.",
     "Own the plan, complete source and tests before comparing.",
     "Trace the executed path, including actions skipped by a jump."
    ],
@@ -4895,7 +4895,7 @@
    ],
    "doneWhen": [
     "Check each skill separately. Several correct outputs cannot hide one missing skill.",
-    "Recovery targets the cause, and fresh observation tests the repair."
+    "Practise the exact thing that went wrong, then check yourself on a new problem."
    ],
    "drills": [
     "d001",
@@ -4931,9 +4931,9 @@
     }
    ],
    "doneWhen": [
-    "Equivalent retry preserves skill demand while changing the evidence.",
-    "Transfer the tracing method, not the previous answer.",
-    "A fresh retry tests whether the corrected idea transfers."
+    "The retry tests the same skills with different numbers, so only real understanding helps.",
+    "Reuse the tracing method, not the previous answer.",
+    "A new retry shows whether your fixed understanding works on a different problem."
    ],
    "drills": [
     "d001",

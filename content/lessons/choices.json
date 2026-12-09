@@ -5,7 +5,7 @@
   "subtitle": "Trace changing values, choose one action and explain the code you write.",
   "pdf": "readable-updates-and-menu-choices.pdf",
   "introduction": "You can already build a menu with if/else and methods. Now read common shorthand carefully, compare the two switch forms and choose a clear expression for one returned value. Keep every update and input path visible.",
-  "studyAdvice": "Study steps 1-3 for names and updates, 4-7 for value and action choices, then 8-10 for real programs, independent practice and review. Allow about 3-5 active study hours with breaks; this estimate awaits beginner-pilot evidence.",
+  "studyAdvice": "Study steps 1-3 for names and updates, 4-7 for choosing values and actions, then 8-10 for real programs, your own practice and review. Expect about 3-5 hours of active study, with breaks.",
   "previous": {
     "route": "git",
     "label": "local Git practice"
@@ -402,7 +402,7 @@
         "Predict the snippet below before running. Start with count 3: saved receives the old 3 and count becomes 4; case 3 yields 4, so the outputs are 4 and 4. Explain why yield does not prevent the later prints.",
         "Tick the checklist only after you have saved your source, predictions, tests and a note of any help in ChoicesRecord. The browser trusts your ticks. Reviews after 1, 7 and 30 days help you remember; to be sure you can do it alone, have a teacher or friend give you a task you have not seen."
       ],
-      "takeaway": "A changed requirement and explanation give stronger evidence than a repeated answer.",
+      "takeaway": "Handling a changed requirement, and explaining it, shows more than repeating the same answer.",
       "code": "int count = 3;\nint saved = count++;\nint cost = switch (saved) {\n    case 3 -> {\n        int base = 6;\n        yield base - 2;\n    }\n    default -> 0;\n};\nSystem.out.println(count);\nSystem.out.println(cost);",
       "keyIdea": "When a rule changes, change exactly the code for that rule and predict the new output before running.",
       "mistake": "Changing a shared number that two rules use, and accidentally changing both rules.",

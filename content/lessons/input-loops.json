@@ -22,7 +22,7 @@
     "Write a numeric retry loop and explain the order of do/while.",
     "Test immediate stopping, retries, boundaries and a changed stop value."
   ],
-  "studyAdvice": "Use four parts with breaks: steps 1-3 understand and trace a stop value; 4-6 refresh input and retry; 7-8 combine rules and build; 9-10 test and revisit. These programs expect whole-number text. Retrying a parsed value does not yet handle malformed text or missing input.",
+  "studyAdvice": "Use four parts with breaks: steps 1-3 understand and trace a stop value; 4-6 read again and retry; 7-8 combine rules and build; 9-10 test and review. These programs expect whole-number text. Retrying does not yet handle words or missing input; that comes in a later block.",
   "explanationPrompt": "What causes the next test to become false? Where is the next value read? Why are the stop value and rejected values excluded from the count and total?",
   "pdfAnswerBreakBefore": [
     "until-retry"
@@ -33,7 +33,7 @@
       "id": "until-purpose",
       "shortTitle": "Choose a stopping rule",
       "title": "Decide what ends the repetition",
-      "goal": "Separate three different input contracts.",
+      "goal": "Tell apart three different kinds of input: a fixed count, a stop value, and a retry until valid.",
       "paragraphs": [
         "A counted loop processes a requested number of records, such as exactly three days. A stop-value loop processes records until a special input says to finish. A retry loop asks again while the current answer is unacceptable. These rules answer different questions.",
         "A sentinel is a special value that means \"stop\", not \"here is more data\". In a page log where real values are 0 to 100, we can use -1 to mean \"finished\". Zero is still real data: a day with no pages read. The sentinel must be a value that can never be real data.",
@@ -357,7 +357,7 @@
         "Inside the body, accept values 0 through 120 inclusive. Add an accepted value to total minutes and increase accepted entries by 1. For any other int, print Check minutes and change neither count nor total. Both paths must reach the next prompt and read.",
         "After the loop, print Accepted entries:, the count, Total minutes:, the total, and Log finished, each on its own line. If -1 is typed first, the count and total are both 0, after one prompt. In this task there will be at most 100 accepted entries and the user always finishes with -1, so you do not need to check for that, or for words instead of numbers."
       ],
-      "takeaway": "Exclude the stop signal, preserve earlier work, and refresh input on both paths.",
+      "takeaway": "Do not count the stop value, keep earlier totals, and read a new value on every path that continues.",
       "table": {
         "headers": [
           "Input lines (separated by / here)",

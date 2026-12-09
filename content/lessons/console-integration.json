@@ -2,16 +2,16 @@
   "id": "console-integration",
   "number": "17",
   "title": "Build a console program with methods",
-  "subtitle": "Turn a requirement into a menu, persistent totals, small helpers and evidence that it works.",
+  "subtitle": "Turn a requirement into a menu with running totals and small helper methods, and test that it works.",
   "pdf": "console-program-with-methods.pdf",
   "introduction": "Build one small application by combining skills you already know. First develop a reading club log in reviewable milestones. Then build a workshop sales log from a fresh requirement. Each menu visit has an input, a selected action and a return to the next choice.",
-  "studyAdvice": "Study in four parts: steps 1-3 plan and state; steps 4-6 helpers, milestones and trace; steps 7-8 worked program and independent build; steps 9-10 debugging, change and review. Allow about 4-6 hours of active work with breaks. This is a provisional estimate awaiting beginner-pilot evidence, not a one-day deadline.",
+  "studyAdvice": "Study in four parts: steps 1-3 plan the program and its variables; steps 4-6 helpers, milestones and tracing; steps 7-8 the worked program and your own build; steps 9-10 debugging, a changed rule and review. Expect about 4-6 hours of active work with breaks, spread over more than one day.",
   "previous": {
     "route": "methods",
     "label": "simple methods and parameters"
   },
   "prerequisites": [
-    "Read complete lines with Scanner and parse int text; understand the existing valid-text input contract.",
+    "Read whole lines with Scanner and turn them into ints; know that the programs assume every line is a valid whole number.",
     "Trace while, if/else, counter scope, running totals and sentinel stopping.",
     "Declare static helpers, pass typed values, return int/boolean results and distinguish printing from returning.",
     "Recompile after edits, test boundary neighbours and inspect a real debugger pause."
@@ -22,7 +22,7 @@
     "Build and verify one small milestone before adding the next.",
     "Keep totals across menu visits while summaries and rejected inputs leave them unchanged.",
     "Write an independent menu application using the taught helpers and control flow.",
-    "Reproduce a fault, use real debugger evidence and test an unseen requirement change."
+    "Reproduce a bug, check it with the real debugger and test a new requirement change."
   ],
   "supportPrompt": "Attempt the plan and each milestone before opening the completed example. Record substantial help and use a fresh independent change after closing the reference.",
   "explanationPrompt": "Which values survive a menu visit? Which branch changes each value? Explain each helper's inputs and return or output, and point to its actual calls in main.",
@@ -69,7 +69,7 @@
           ]
         ]
       },
-      "takeaway": "Make observable rules precise before translating them into code.",
+      "takeaway": "Make the rules exact (what is typed, what is printed) before turning them into code.",
       "question": {
         "prompt": "After accepting an entry of zero pages, what changes?",
         "options": [
@@ -166,7 +166,7 @@
     {
       "id": "console-state",
       "shortTitle": "Choose state and scope",
-      "title": "Keep persistent totals in the coordinating method",
+      "title": "Keep the running totals in main, which runs the whole menu",
       "goal": "Distinguish whole-application state from one entry's temporary value.",
       "paragraphs": [
         "main owns entries, totalPages and the current choice. Declare the totals before the while loop so they survive every visit. Declare pages inside the add-entry branch because it describes only the current entry.",
@@ -174,7 +174,7 @@
         "Guided state trace: the first assignment to totalPages below uses an accepted 7-page entry; the second accepted entry has 0 pages. Predict both printed values. Then repeat with two different nonzero amounts. Keep the entry count distinct from the sum."
       ],
       "code": "int entries = 0;\nint totalPages = 0;\nentries = entries + 1;\ntotalPages = totalPages + 7;\nentries = entries + 1;\ntotalPages = totalPages + 0;\nSystem.out.println(entries);\nSystem.out.println(totalPages);",
-      "takeaway": "The scope and initialization point must match the work a value measures.",
+      "takeaway": "Declare and start each variable where it matches what it counts: once for the whole run, or fresh for each entry.",
       "question": {
         "prompt": "Where should the whole log's totalPages start at zero?",
         "options": [
@@ -267,7 +267,7 @@
             "1, 7, 0: one entry and 7 pages."
           ],
           [
-            "Persistent state and validation",
+            "Running totals and input checks",
             "1, 7, 1, 0, 1, 51, 0: two entries and 7 pages."
           ],
           [
@@ -338,7 +338,7 @@
       ],
       "pdfBreakBeforeSource": "ReadingClub: complete program",
       "source": "examples/ReadingClub.java",
-      "takeaway": "Read the implementation against your plan and actual input/output evidence.",
+      "takeaway": "Check the program against your plan and against what it really reads and prints.",
       "keyIdea": "Compare the complete program with your own plan, line by line. Each part of the plan should match one part of the code.",
       "mistake": "Copying the reference instead of comparing. Find the one thing you did differently and understand why.",
       "yourTurn": {
@@ -407,8 +407,8 @@
       ],
       "reference": "solutions/WorkshopSales.java",
       "pdfReferenceBreakBeforeCode": true,
-      "referenceNote": "main owns persistent state and calls all four helpers. Validation and calculation return values; display helpers print totals. Compile the reference separately, then close it before attempting the fresh fee rule.",
-      "takeaway": "Independent evidence includes a plan, working source, meaningful tests and an explanation.",
+      "referenceNote": "main keeps the running totals and calls all four helpers. The checking and calculating helpers return values; the display helpers print. Compile the reference in its own folder, then close it before trying the new fee rule.",
+      "takeaway": "Doing it yourself means a plan, working code, good tests, and an explanation in your own words.",
       "keyIdea": "A finished program comes with a plan, tests with expected outputs and a short explanation. The working code is only one part.",
       "mistake": "Testing only the happy path of one sale and then finishing. Also test a wrong choice, several sales and finishing straight away.",
       "yourTurn": {
@@ -424,7 +424,7 @@
       "id": "console-debug",
       "shortTitle": "Debug and change the program",
       "title": "Find the first divergent value, then test a new rule",
-      "goal": "Use evidence to repair and modify a complete application.",
+      "goal": "Use tests and the debugger to fix and change a complete program.",
       "paragraphs": [
         "Temporarily change credits = credits + saleCredits(quantity) to credits = saleCredits(quantity). One sale still looks correct. For input 1, 2, 1, 3, 0, correct final credits are 35; the faulty replacement gives 21. Keep the faulty copy separately and record this distinguishing test.",
         "Put the supplied DebugWorkshopSales.java in the same folder as your WorkshopSales.java. It types the five input lines above for you, so in jdb you only type debugger commands. Like the checker, it uses tools you have not learned yet; you do not need to understand or copy it. Compile with javac -g WorkshopSales.java DebugWorkshopSales.java, then start jdb -classpath . DebugWorkshopSales. Type stop at WorkshopSales:N, where N is the line number of your credits assignment, then run.",
@@ -432,7 +432,7 @@
         "Fresh requirement: add a fee of 2 credits to every accepted transaction, including zero tickets. Change saleCredits only to implement quantity * 7 + 2. For quantities 0, 2 and 3, the contributions are 2, 16 and 23; total credits are 41 for those three accepted transactions. Transactions and tickets retain their original rules. Rejected quantities contribute no fee.",
         "Predict and test the changed rule with zero, several accepted quantities and rejected entries. The supplied checker still expects fee-free credits, so it rejects the new rule. Use manual new expectations, then restore the original rule to use that checker. Ask someone to give you an unseen input sequence or a fresh rate change and explain your edit with the reference closed."
       ],
-      "takeaway": "One successful path cannot establish accumulation, recovery or ownership.",
+      "takeaway": "One input that works does not prove the totals, the retries, or your understanding are right.",
       "question": {
         "prompt": "Which original test exposes replacing the credit total rather than adding to it?",
         "options": [
@@ -469,7 +469,7 @@
         "This unit is a project that brings Block 1 skills together. Its checklist and checker are not the final Block 1 test. Still ahead are Git practice, a few remaining topics, and the final Block 1 gate, with a retry if needed."
       ],
       "code": "// Inside main:\nint credits = saleCredits(2);\nSystem.out.println(credits);\ncredits = credits + saleCredits(3);\nSystem.out.println(credits);\n\n// Beside main, inside the class:\nstatic int saleCredits(int quantity) {\n    return quantity * 7;\n}",
-      "takeaway": "Retained skill means predicting, changing and verifying fresh work after a delay.",
+      "takeaway": "You have kept the skill if, days later, you can predict, change and test a new version.",
       "keyIdea": "Each returned value is added to the running total, and earlier additions stay in it.",
       "mistake": "Forgetting that the total keeps its earlier contributions between menu visits.",
       "yourTurn": {
@@ -489,11 +489,11 @@
     "incorrect": "Calculate each returned contribution and add the second to the existing total; do not replace it."
   },
   "completionChecks": [
-    "I planned and built the menu in milestones, tested recovery paths and explained persistent state and helper calls.",
+    "I planned and built the menu in milestones, tested the rejected-input paths and explained the running totals and helper calls.",
     "I independently wrote WorkshopSales, checked complete transcripts and saved my source and ConsoleProjectRecord.",
     "I recorded a real debugging investigation, repaired its cause and verified the fresh per-transaction fee rule."
   ],
   "teacherNote": "Review the learner's pseudocode, milestone evidence, source, input transcripts and ConsoleProjectRecord. Inspect all four helper calls and the shared next-choice read. Ask for zero quantity, a rejected entry followed by valid data, repeated summaries and two nonzero sales. Have the learner predict before running and perform an unseen rate or fee change with the reference closed. A checker pass can be achieved by bypassing helpers, so require source inspection and explanation. For debugging, require a real pause and before/after locals showing the first divergent assignment, a fresh repair and regression tests. Recover the specific gap: one state trace, one input path or one helper call. Arrays, object/reference parameters, fields, persistence, switch, exceptions for malformed-input recovery and checker infrastructure are not assessed here. This is an integrated lesson, not the full Block 1 gate.",
-  "next": "Next in Block 1: save meaningful versions with local Git in Unit 18. Remaining language inventory, remote-sharing practice, full gate and fresh retry, beginner pilot and hour reconciliation are still outstanding.",
+  "next": "Next: Unit 18, saving meaningful versions of your work with Git.",
   "nextRoute": "git"
 }

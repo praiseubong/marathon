@@ -10,6 +10,8 @@ import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Same slow-computer setting as verify.py: stretch the Java time limits.
+SCALE = float(os.environ.get('VERIFY_TIMEOUT_SCALE', '1') or 1)
 
 
 def lines_form(text):
@@ -40,10 +42,10 @@ def run_snippet(body, javac, java, stdin=''):
         + '\n'.join('        ' + line for line in body.split('\n')) + '\n    }\n}\n')
     with tempfile.TemporaryDirectory() as folder:
         Path(folder, 'DayTest.java').write_text(source, encoding='utf-8')
-        done = subprocess.run([javac, '--release', '21', 'DayTest.java'], cwd=folder, capture_output=True, text=True, timeout=180)
+        done = subprocess.run([javac, '--release', '21', 'DayTest.java'], cwd=folder, capture_output=True, text=True, timeout=180 * SCALE)
         if done.returncode:
             return None, done.stderr
-        ran = subprocess.run([java, 'DayTest'], cwd=folder, input=stdin, capture_output=True, text=True, timeout=60)
+        ran = subprocess.run([java, 'DayTest'], cwd=folder, input=stdin, capture_output=True, text=True, timeout=60 * SCALE)
         return ran.stdout, ran.stderr
 
 

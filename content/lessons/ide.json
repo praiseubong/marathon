@@ -440,7 +440,7 @@
         "For the debugger predictions, remember that the paused line has not run yet. Paused at line 5, points is still 0."
       ],
       "reference": "solutions/ToolCheck.java",
-      "referenceNote": "The output check is the easy part. The evidence that matters is in IdeRecord.md: three first-error descriptions you read yourself, and debugger predictions written before you pressed Debug.",
+      "referenceNote": "The output check is the easy part. What really shows your skill is in IdeRecord.md: three first-error descriptions you read yourself, and debugger predictions written before you pressed Debug.",
       "takeaway": "You can drive the whole cycle in the IDE and explain each step in terms of the JDK underneath.",
       "keyIdea": "Breaking working code on purpose, one mistake at a time, is the fastest way to learn what each error message really means.",
       "mistake": "Making two mistakes at once while practising. Then you cannot tell which message belongs to which mistake. Break one thing, read the error, repair it, then break the next.",
