@@ -39,7 +39,7 @@ export async function checkGate({command,evaluate,click,fill,go,check,screenshot
   }
   for(const level of ['2','3']) {
     await evaluate(`document.querySelectorAll('#block1-gate-evidence-form select').forEach(e=>e.value='${level}')`);await click('#block1-gate-evidence-form button');
-    await check(`${el('evidence-next')}.childElementCount===0 && ${el('evidence-feedback')}.textContent.includes('do not certify readiness') && ${state}.block1Gate.completedAt===null`,'High evidence selections still require assessor and delayed/pilot evidence: '+level);
+    await check(`${el('evidence-next')}.childElementCount===0 && ${el('evidence-feedback')}.textContent.includes('do not decide whether you are ready') && ${state}.block1Gate.completedAt===null`,'High evidence selections still require assessor and delayed/pilot evidence: '+level);
   }
   await evaluate(`${el('evidence-lab')}.scrollIntoView({block:'start',behavior:'instant'})`);await screenshot('gate-recovery-mobile.png');
   await go('block1-gate/gate-bank');

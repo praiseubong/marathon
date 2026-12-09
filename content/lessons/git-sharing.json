@@ -148,7 +148,7 @@
       "takeaway": "Pushing to a folder on your own computer is practice for pushing to GitHub.",
       "commands": "cd ..\ngit init --bare -b main remote.git\ncd author\ngit remote add origin \"../remote.git\"\ngit remote -v\ngit push -u origin main\ngit branch -vv\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/main",
       "question": {
-        "prompt": "What is remote.git in this rehearsal?",
+        "prompt": "What is remote.git in this practice setup?",
         "options": [
           "The folder where you edit Java",
           "A bare repository storing shared history",
@@ -186,7 +186,7 @@
       "takeaway": "Inspect the destination and the shared commit, not just a success message.",
       "commands": "git remote add origin \"https://github.com/YOUR_ACCOUNT/java-sharing-practice.git\"\ngit remote -v\ngit push -u origin main\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/main",
       "after": [
-        "If continuing the local rehearsal repository instead, origin already exists: inspect it, then use git remote set-url origin \"YOUR_VERIFIED_HTTPS_URL\" before the hosted push. This sends existing commits to the new empty destination; it does not delete remote.git or rewrite history. For current credential instructions: https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git"
+        "If you are continuing in your practice repository instead, origin already exists: inspect it, then use git remote set-url origin \"YOUR_VERIFIED_HTTPS_URL\" before the hosted push. This sends existing commits to the new empty destination; it does not delete remote.git or rewrite history. For current credential instructions: https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git"
       ],
       "question": {
         "prompt": "Which check belongs before a first hosted push?",
@@ -403,7 +403,7 @@
       "takeaway": "Combining two histories must keep everyone's work and still pass the tests.",
       "commands": "git status --short\ngit fetch origin\ngit --no-pager log --oneline --graph --all -10\ngit merge --no-edit origin/main",
       "after": [
-        "Only if a merge is currently conflicted and you choose the rehearsed abort route: git merge --abort. Then inspect status, git rev-parse HEAD and the two directional logs. Never run abort as a substitute for reading which operation is active."
+        "Only if a merge is currently conflicted and you choose to undo it the way you practised: git merge --abort. Then inspect status, git rev-parse HEAD and the two directional logs. Never run abort as a substitute for reading which operation is active."
       ],
       "question": {
         "prompt": "What does ff-only do with two different children of one baseline?",

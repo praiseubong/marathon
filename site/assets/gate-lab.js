@@ -6,7 +6,7 @@ window.setupGateRecovery = data => {
     if(fields.some(e=>!['0','1','2','3'].includes(e.value))) { $('feedback').textContent='Choose a valid observed level for every dimension.';return; }
     const missing=fields.filter(e=>Number(e.value)<2);
     $('next').replaceChildren();
-    $('feedback').textContent=missing.length ? 'Choose targeted recovery for the dimensions below, then observe a fresh retry. An exact independent hand trace is mandatory before Block 2.' : 'Record the actual assessor decision and collect delayed transfer, hosted/IDE observations and pilot/workload evidence. These selections do not certify readiness.';
+    $('feedback').textContent=missing.length ? 'Choose targeted recovery for the dimensions below, then observe a fresh retry. An exact independent hand trace is mandatory before Block 2.' : 'Write down the assessor’s actual decision. Still to do later: a changed task after a delay, checks of your GitHub sharing and IDE use, and the beginner pilot. These selections do not decide whether you are ready.';
     for(const field of missing) {
       const a=document.createElement('a');a.href=field.dataset.revisit;
       a.className='button button-outline';a.textContent='Revisit '+field.parentElement.firstChild.textContent.trim();
