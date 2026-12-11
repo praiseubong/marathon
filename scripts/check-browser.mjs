@@ -40,7 +40,13 @@ const browser = spawn(chrome, ['--headless=new', `--remote-debugging-port=${port
 let stderr=''; browser.stderr.on('data', data => stderr+=data);
 let socket, id=0; const pending=new Map(), errors=[], checks=[];
 const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
-function command(method,params={}) { return new Promise((resolve,reject) => { const number=++id; const timeout=setTimeout(()=>{pending.delete(number);reject(Error(`Timeout: ${method}`));},15000);pending.set(number,{resolve,reject,timeout});socket.send(JSON.stringify({id:number,method,params})); }); }
+function rawCommand(method,params={}) { return new Promise((resolve,reject) => { const number=++id; const timeout=setTimeout(()=>{pending.delete(number);reject(Error(`Timeout: ${method}`));},15000);pending.set(number,{resolve,reject,timeout});socket.send(JSON.stringify({id:number,method,params})); }); }
+// After a backup file is handed to the import box, wait until the page has read it (it clears the box when done).
+async function command(method,params={}) {
+  const result=await rawCommand(method,params);
+  if(method==='DOM.setFileInputFiles')for(let i=0;i<50;i++){if(await evaluate(`document.querySelector('#import-progress')?.value===''`))break;await wait(100);}
+  return result;
+}
 async function afterPageLoad(action) {
   let timer, listener;
   const loaded=new Promise((resolve,reject)=>{

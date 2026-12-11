@@ -4,7 +4,7 @@
   "title": "Block 1 independent gate and recovery",
   "subtitle": "Write, trace, fix and explain new code on your own, then use the results to decide what to practise next.",
   "pdf": "block-1-independent-gate.pdf",
-  "introduction": "A full observed assessment of the taught Block 1 foundations, with explicit preparation bridges, a fresh equivalent retry, a six-form reasoning bank and targeted recovery.",
+  "introduction": "The full Block 1 test, taken while a teacher watches. It covers everything taught so far, with steps to prepare, a second try with new questions, a bank of 126 explain-why questions, and focused help with anything you miss.",
   "studyAdvice": "Study in five parts: preparation (steps 1-4), the test, Form A (5-9), comparing and practising what went wrong (10-11), the fresh Form B (12-14), then the question bank and later reviews (15-17). Do the preparation with help if you like, but take the test itself without help. The test is designed for about 2.5 hours, but there is no timer: take breaks whenever you need them.",
   "previous": {
     "route": "git-sharing",
@@ -392,17 +392,17 @@
     },
     {
       "id": "gate-bank",
-      "shortTitle": "Use the six-form reasoning bank",
-      "title": "Use the six-form reasoning bank",
-      "goal": "Sample breadth and require a deciding property.",
+      "shortTitle": "Use the reasoning question bank",
+      "title": "Use the reasoning question bank",
+      "goal": "Practise every topic and always explain why.",
       "paragraphs": [
-        "The question bank has 126 questions: twenty-one topics, each asked in six ways. The six ways are: Why this, not that; Break the choice; Consequence; Trade-off defence; Transfer; Diagnose the design. Each question says which earlier lesson it relies on and gives a changed version to try, plus notes for the teacher.",
+        "The question bank has 126 questions: twenty-one topics, each asked in six ways. The six ways are: Why this way?; When does it break?; What if a step is missing?; Defend the choice; Use it in a new case; Spot the weak design. Each question says which earlier lesson it relies on and gives a changed version to try, plus notes for the teacher.",
         "When practising, filter by topic or question type. Write your answer in your record before opening the answer key, then try the changed version with the key closed. Opening a key counts as getting help. In the real gate, your teacher picks a mixed set you have not seen, and writes down your answer, the reason you gave, what you assumed, and how you handled the changed case.",
         "Over your study and reviews, work through every topic group; the six questions in the gate cannot cover them all. The coverage map shows which skills are checked by the bank, which by the practical test, and which by earlier exercises. The number of questions only shows how much material exists; it does not mean answering them all takes fifteen hours, or that you have mastered them."
       ],
       "takeaway": "An answer names what decides the choice, not just the chosen syntax.",
       "lab": "reasoning-bank",
-      "labPaper": "Choose one item from each of the six forms. Write the deciding property, assumption, changed case and answer. Compare only after the first answer; revisit a fresh variation after closing the key.",
+      "labPaper": "Choose one question from each of the six ways. Write your reason, what you assumed, how the changed case comes out, and your answer. Compare only after your first answer, then try a changed version with the answer closed.",
       "keyIdea": "A good answer names what decides the choice (\"because the count is unknown in advance\"), not just which syntax to use.",
       "mistake": "Answering \"use a for loop\" without saying why."
     },

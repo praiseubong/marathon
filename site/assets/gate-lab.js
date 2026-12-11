@@ -20,18 +20,18 @@ window.setupGateBank = (data,recordSupport) => {
   const topics=[...new Set(bank.items.map(i=>i.topic))];
   function option(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
   $('topic').replaceChildren(...topics.map(t=>option(t,t)));
-  $('form-filter').replaceChildren(option('all','All six forms'),...bank.forms.map((f,i)=>option(String(i+1),f)));
+  $('form-filter').replaceChildren(option('all','All six ways'),...bank.forms.map((f,i)=>option(String(i+1),f)));
   function render() {
     const selected=bank.items.filter(i=>i.topic===$('topic').value&&($('form-filter').value==='all'||String(i.form)===$('form-filter').value));
-    $('summary').textContent=`${selected.length} ${selected.length===1?'question':'questions'} selected from 126 authored items. Record the deciding property before viewing keys.`;
+    $('summary').textContent=`${selected.length} ${selected.length===1?'question':'questions'} selected from 126. Write down your reason before you open an answer.`;
     $('results').replaceChildren();
     for(const item of selected) {
       const card=document.createElement('article');card.className='plain-card';card.dataset.reasoningItem=item.id;
       const h=document.createElement('h4');h.textContent=`${item.id} / ${item.formName}`;
       const prompt=document.createElement('p');prompt.textContent=item.prompt;
-      const variation=document.createElement('p');variation.textContent='Fresh variation: '+item.variation;
+      const variation=document.createElement('p');variation.textContent='Changed version: '+item.variation;
       const a=document.createElement('a');a.href=item.route;a.textContent='Prerequisite: '+item.prerequisite;
-      const key=document.createElement('details');const summary=document.createElement('summary');summary.textContent='I have attempted it. Compare the deciding property.';
+      const key=document.createElement('details');const summary=document.createElement('summary');summary.textContent='I have answered it. Show the answer to compare.';
       const answer=document.createElement('p');answer.textContent=item.answer;
       key.append(summary,answer);key.addEventListener('toggle',()=>{if(key.open)recordSupport();});
       card.append(h,prompt,variation,a,key);$('results').append(card);

@@ -18,12 +18,14 @@ window.dayTestMatches = (() => {
   const textForm = (s, cs) => { const t = clean(s).trim().replace(/\s+/g, ' ').replace(/[.!;]+$/, '').trim(); return cs ? t : t.toLowerCase(); };
   const lineForm = (s, cs) => clean(s).split('\n').map(l => textForm(l, cs)).filter(Boolean).join('\n');
   const flatForm = (s, cs) => textForm(s, cs).split(/[\s,]+/).filter(w => w && w !== 'then' && w !== 'and').join(' ');
-  const forms = (s, match, cs) => match === 'code' ? [codeForm(s)] : match === 'lines' ? [lineForm(s, cs), flatForm(s, cs)] : [textForm(s, cs), flatForm(s, cs)];
+  // A one-line answer typed inside quotes, such as "Ready for review", is marked without the quotes.
+  const unquote = s => { const t = clean(s).trim(), m = t.match(/^(["'])([^"']*)\1$/); return m ? m[2] : t; };
+  const forms = (s, match, cs) => match === 'code' ? [codeForm(s)] : match === 'lines' ? [lineForm(s, cs), flatForm(s, cs)] : [textForm(unquote(s), cs), flatForm(unquote(s), cs)];
   return (answer, q) => {
     if (!String(answer).trim()) return false;
     const mine = forms(answer, q.match, q.case);
     return q.accept.some(item => {
-      if (item.startsWith('re:')) return new RegExp(item.slice(3), q.case ? '' : 'i').test(q.match === 'code' ? mine[0] : textForm(answer, q.case));
+      if (item.startsWith('re:')) return new RegExp(item.slice(3), q.case ? '' : 'i').test(q.match === 'code' ? mine[0] : textForm(q.match === 'text' ? unquote(answer) : answer, q.case));
       const theirs = forms(item, q.match, q.case);
       return mine.some((m, i) => m === theirs[i]);
     });

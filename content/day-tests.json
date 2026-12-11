@@ -114,7 +114,8 @@
           "public static void main(String[] args) {",
           "public static void main(String args[]) {",
           "public static void main(String[] args)",
-          "public static void main(String args[])"
+          "public static void main(String args[])",
+          "re:^(publicstatic|staticpublic)voidmain\\((final)?(String\\[\\][A-Za-z_]\\w*|String[A-Za-z_]\\w*\\[\\]|String\\.\\.\\.[A-Za-z_]\\w*)\\)\\{?$"
         ],
         "model": "public static void main(String[] args) {",
         "case": true
@@ -145,7 +146,8 @@
         "match": "code",
         "accept": [
           "public class Echo { public static void main(String[] args) { System.out.println(\"Ready\"); System.out.println(\"Go\"); } }",
-          "public class Echo { public static void main(String args[]) { System.out.println(\"Ready\"); System.out.println(\"Go\"); } }"
+          "public class Echo { public static void main(String args[]) { System.out.println(\"Ready\"); System.out.println(\"Go\"); } }",
+          "re:^publicclassEcho\\{(publicstatic|staticpublic)voidmain\\((final)?(String\\[\\][A-Za-z_]\\w*|String[A-Za-z_]\\w*\\[\\]|String\\.\\.\\.[A-Za-z_]\\w*)\\)\\{(System\\.out\\.println\\(\"Ready\"\\);System\\.out\\.println\\(\"Go\"\\);|System\\.out\\.println\\(\"Ready\\\\nGo\"\\);)\\}\\}$"
         ],
         "model": "public class Echo {\n    public static void main(String[] args) {\n        System.out.println(\"Ready\");\n        System.out.println(\"Go\");\n    }\n}",
         "case": true,
@@ -216,7 +218,8 @@
         "match": "code",
         "accept": [
           "public static void main(String[] args) {",
-          "public static void main(String args[]) {"
+          "public static void main(String args[]) {",
+          "re:^(publicstatic|staticpublic)voidmain\\((final)?(String\\[\\][A-Za-z_]\\w*|String[A-Za-z_]\\w*\\[\\]|String\\.\\.\\.[A-Za-z_]\\w*)\\)\\{$"
         ],
         "code": "Public static void Main(string[] args) {",
         "model": "public static void main(String[] args) {  (lowercase public and main, capital S in String).",
@@ -432,7 +435,8 @@
         "prompt": "A box holds 24 eggs and 9 are broken. Write three declarations: totalEggs, brokenEggs, and goodEggs calculated from the other two using their names.",
         "match": "code",
         "accept": [
-          "int totalEggs = 24; int brokenEggs = 9; int goodEggs = totalEggs - brokenEggs;"
+          "int totalEggs = 24; int brokenEggs = 9; int goodEggs = totalEggs - brokenEggs;",
+          "int totalEggs = 24, brokenEggs = 9, goodEggs = totalEggs - brokenEggs;"
         ],
         "model": "int totalEggs = 24;\nint brokenEggs = 9;\nint goodEggs = totalEggs - brokenEggs;",
         "case": true,
@@ -592,7 +596,7 @@
         "match": "code",
         "accept": [
           "players % teamSize",
-          "re:^(int[A-Za-z]+=)?players%teamSize$"
+          "re:^(int[A-Za-z]+=)?\\(?players%teamSize\\)?$"
         ],
         "model": "players % teamSize  (it gives 2).",
         "case": true
@@ -626,7 +630,7 @@
         "match": "code",
         "accept": [
           "int fullBoxes = eggs / 6;",
-          "re:^(int)?[A-Za-z]+=eggs/6$"
+          "re:^(int)?[A-Za-z]+=\\(?eggs/6\\)?$"
         ],
         "model": "int fullBoxes = eggs / 6;  (it stores 6).",
         "case": true
@@ -842,7 +846,8 @@
         "prompt": "Write the import line that goes at the very top of the file so you can use Scanner.",
         "match": "code",
         "accept": [
-          "import java.util.Scanner;"
+          "import java.util.Scanner;",
+          "import java.util.*;"
         ],
         "model": "import java.util.Scanner;",
         "case": true
@@ -852,7 +857,8 @@
         "match": "text",
         "accept": [
           "1",
-          "one"
+          "one",
+          "re:^(just |only )?(1|one)( scanner)?$"
         ],
         "model": "One, reused for every question."
       }
@@ -912,7 +918,8 @@
         "prompt": "Which exception does Integer.parseInt(\"ten\") cause? One word.",
         "match": "text",
         "accept": [
-          "NumberFormatException"
+          "NumberFormatException",
+          "java.lang.NumberFormatException"
         ],
         "model": "NumberFormatException."
       },
@@ -1052,7 +1059,8 @@
         "match": "code",
         "accept": [
           "age >= 16",
-          "16 <= age"
+          "16 <= age",
+          "re:^\\(?(age>=16|16<=age|age>15|15<age)\\)?$"
         ],
         "model": "age >= 16",
         "case": true
@@ -1073,7 +1081,8 @@
         "accept": [
           "height >= 100 && height <= 140",
           "height <= 140 && height >= 100",
-          "100 <= height && height <= 140"
+          "100 <= height && height <= 140",
+          "re:^\\(?(\\(?height>=100\\)?&&\\(?height<=140\\)?|\\(?height<=140\\)?&&\\(?height>=100\\)?|\\(?100<=height\\)?&&\\(?height<=140\\)?)\\)?$"
         ],
         "model": "height >= 100 && height <= 140",
         "case": true
@@ -1087,7 +1096,8 @@
           "age < 3 || age > 70",
           "age > 70 || age < 3",
           "age <= 2 || age >= 71",
-          "3 > age || age > 70"
+          "3 > age || age > 70",
+          "re:^\\(?(\\(?age<3\\)?\\|\\|\\(?age>70\\)?|\\(?age>70\\)?\\|\\|\\(?age<3\\)?|\\(?age<=2\\)?\\|\\|\\(?age>=71\\)?)\\)?$"
         ],
         "model": "age < 3 || age > 70",
         "case": true
@@ -1224,7 +1234,10 @@
         "prompt": "Which of these does NOT compile: boolean same = pages == 10; or boolean same = pages = 10;? Write a or b (a is the first).",
         "match": "text",
         "accept": [
-          "b"
+          "b",
+          "(b)",
+          "the second",
+          "second"
         ],
         "model": "b. A single = stores 10, which is an int, not true or false."
       }
@@ -1391,7 +1404,8 @@
         "match": "code",
         "accept": [
           "pages >= 10",
-          "10 <= pages"
+          "10 <= pages",
+          "re:^\\(?(pages>=10|10<=pages|pages>9)\\)?$"
         ],
         "model": "pages >= 10",
         "case": true
@@ -1414,7 +1428,8 @@
         "accept": [
           "save",
           "saved",
-          "save it"
+          "save it",
+          "saved it"
         ],
         "model": "Save. Then check that it compiled without errors and that you ran the right class."
       },
@@ -1509,7 +1524,8 @@
         "match": "text",
         "accept": [
           "rejected",
-          "reject"
+          "reject",
+          "re:^(it(s|'s| is| will be| gets)? )?(rejected|reject)$"
         ],
         "model": "Rejected. 4 is in the 1-4 range, but more than the 3 available."
       },
@@ -1519,7 +1535,8 @@
         "accept": [
           "booked",
           "book",
-          "accepted"
+          "accepted",
+          "re:^(it(s|'s| is| will be| gets)? )?(booked|book|accepted)$"
         ],
         "model": "Booked, leaving 0. Exactly the available number is enough."
       },
@@ -1528,7 +1545,7 @@
         "match": "code",
         "accept": [
           "requested >= 1 && requested <= 4 && requested <= available",
-          "re:^(requested>=1&&requested<=4&&requested<=available|requested>=1&&requested<=available&&requested<=4|requested<=available&&requested>=1&&requested<=4|requested>0&&requested<=4&&requested<=available)$"
+          "re:^\\(?(\\(?requested(>=1|>0)\\)?&&\\(?requested<=4\\)?&&\\(?requested<=available\\)?|\\(?requested(>=1|>0)\\)?&&\\(?requested<=available\\)?&&\\(?requested<=4\\)?|\\(?requested<=4\\)?&&\\(?requested(>=1|>0)\\)?&&\\(?requested<=available\\)?|\\(?requested<=4\\)?&&\\(?requested<=available\\)?&&\\(?requested(>=1|>0)\\)?|\\(?requested<=available\\)?&&\\(?requested(>=1|>0)\\)?&&\\(?requested<=4\\)?|\\(?requested<=available\\)?&&\\(?requested<=4\\)?&&\\(?requested(>=1|>0)\\)?)\\)?$"
         ],
         "model": "requested >= 1 && requested <= 4 && requested <= available",
         "case": true
@@ -1589,7 +1606,8 @@
         "match": "code",
         "accept": [
           "sessions >= 5",
-          "5 <= sessions"
+          "5 <= sessions",
+          "re:^\\(?(sessions>=5|5<=sessions|sessions>4)\\)?$"
         ],
         "model": "sessions >= 5",
         "case": true
@@ -1798,8 +1816,7 @@
         "match": "code",
         "accept": [
           "for (int n = 1; n <= 4; n = n + 1) { System.out.println(n); }",
-          "re:^for\\(int([a-z][A-Za-z0-9]*)=1;\\1<=4;\\1(=\\1\\+1|\\+\\+|\\+=1)\\)\\{System\\.out\\.println\\(\\1\\);\\}$",
-          "re:^for\\(int([a-z][A-Za-z0-9]*)=1;\\1<5;\\1(=\\1\\+1|\\+\\+|\\+=1)\\)\\{System\\.out\\.println\\(\\1\\);\\}$"
+          "re:^for\\(int([a-z][A-Za-z0-9]*)=1;\\1(<=4|<5);\\1(=\\1\\+1|\\+\\+|\\+=1)\\)(\\{System\\.out\\.println\\(\\1\\);\\}|System\\.out\\.println\\(\\1\\))$"
         ],
         "code": "int n = 1;\nwhile (n <= 4) {\n    System.out.println(n);\n    n = n + 1;\n}",
         "model": "for (int n = 1; n <= 4; n = n + 1) {\n    System.out.println(n);\n}",
@@ -1988,7 +2005,8 @@
           "stop value",
           "stop-value",
           "a stop value",
-          "sentinel"
+          "sentinel",
+          "re:^(a )?stop\\W*value( loop)?$"
         ],
         "model": "Stop value: the user decides when to finish."
       },
@@ -2031,7 +2049,8 @@
         "accept": [
           "target < 0 || target > 20",
           "target > 20 || target < 0",
-          "!(target >= 0 && target <= 20)"
+          "!(target >= 0 && target <= 20)",
+          "re:^\\(?(\\(?target<0\\)?\\|\\|\\(?target>20\\)?|\\(?target>20\\)?\\|\\|\\(?target<0\\)?|!\\(target>=0&&target<=20\\))\\)?$"
         ],
         "model": "target < 0 || target > 20",
         "case": true
@@ -2106,7 +2125,8 @@
         "prompt": "4 rows of 5 seats. How many labels does the nested loop print?",
         "match": "text",
         "accept": [
-          "20"
+          "20",
+          "re:^20( labels)?$"
         ],
         "model": "20 (4 x 5)."
       },
@@ -2496,7 +2516,8 @@
           "static int tripled(int n) { return n * 3; }",
           "static int tripled(int n) { return 3 * n; }",
           "public static int tripled(int n) { return n * 3; }",
-          "public static int tripled(int n) { return 3 * n; }"
+          "public static int tripled(int n) { return 3 * n; }",
+          "re:^(public)?staticinttripled\\(int([a-z]\\w*)\\)\\{return\\(?(\\2\\*3|3\\*\\2|\\2\\+\\2\\+\\2)\\)?;\\}$"
         ],
         "model": "static int tripled(int n) {\n    return n * 3;\n}",
         "case": true,
@@ -2667,7 +2688,8 @@
         "match": "code",
         "accept": [
           "credits = credits + saleCredits(quantity);",
-          "credits += saleCredits(quantity);"
+          "credits += saleCredits(quantity);",
+          "credits = saleCredits(quantity) + credits;"
         ],
         "model": "credits = credits + saleCredits(quantity);",
         "case": true
@@ -2777,7 +2799,8 @@
         "prompt": "You save version A, run git add, save version B, then commit. Which version does the commit contain: A or B?",
         "match": "text",
         "accept": [
-          "A"
+          "A",
+          "re:^(version )?a$"
         ],
         "model": "A. git add took a copy at that moment."
       },
@@ -2813,7 +2836,8 @@
         "prompt": "Committed file says A. Save B, add, save C, commit without adding again. What is in the new commit?",
         "match": "text",
         "accept": [
-          "B"
+          "B",
+          "re:^(version )?b$"
         ],
         "model": "B. The working file shows C."
       },
@@ -2874,7 +2898,8 @@
         "prompt": "Save A, git add, save B, git add, commit. Which version is in the commit?",
         "match": "text",
         "accept": [
-          "B"
+          "B",
+          "re:^(version )?b$"
         ],
         "model": "B. The second add replaced the selection."
       },
@@ -2929,7 +2954,8 @@
         "match": "code",
         "accept": [
           "String price = age < 5 ? \"Free\" : \"Paid\";",
-          "String price = (age < 5) ? \"Free\" : \"Paid\";"
+          "String price = (age < 5) ? \"Free\" : \"Paid\";",
+          "re:^(String)?price=\\(?age<5\\)?\\?\"Free\":\"Paid\"$"
         ],
         "model": "String price = age < 5 ? \"Free\" : \"Paid\";",
         "case": true
@@ -2978,7 +3004,8 @@
         "prompt": "Write a switch expression that stores 5 for choice 1, 4 for choice 2 and 0 otherwise, in int price.",
         "match": "code",
         "accept": [
-          "int price = switch (choice) { case 1 -> 5; case 2 -> 4; default -> 0; };"
+          "int price = switch (choice) { case 1 -> 5; case 2 -> 4; default -> 0; };",
+          "re:^(int)?price=switch\\(choice\\)\\{case1->5;case2->4;default->0;\\}$"
         ],
         "model": "int price = switch (choice) {\n    case 1 -> 5;\n    case 2 -> 4;\n    default -> 0;\n};",
         "case": true,
@@ -3444,7 +3471,8 @@
         "prompt": "Trace Euclid's algorithm for (48, 18): write the pairs it moves through until the second number is 0. Then write the GCD. (Just the GCD is enough.)",
         "match": "text",
         "accept": [
-          "6"
+          "6",
+          "re:(^|\\D)6$"
         ],
         "model": "(48, 18), (18, 12), (12, 6), (6, 0). The GCD is 6."
       }
